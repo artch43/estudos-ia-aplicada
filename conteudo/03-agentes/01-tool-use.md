@@ -41,13 +41,7 @@ Quando ele decide usar uma tool, a resposta chega com `stop_reason: "tool_use"` 
 
 ### O loop
 
-```
-você ──mensagem + tools──▶ modelo
-modelo ──stop_reason=tool_use──▶ você
-você executa a função
-você ──tool_result──▶ modelo
-modelo ──stop_reason=end_turn (texto final)──▶ você
-```
+![Diagrama do ciclo do tool use em 4 passos: (1) seu app envia a pergunta e a lista de ferramentas; (2) o modelo responde com stop_reason "tool_use" pedindo buscar_clima com a cidade; (3) seu código executa a função; (4) o resultado volta como tool_result. O ciclo se repete até o modelo responder em texto com stop_reason "end_turn".](./img/tool-use-ciclo.png)
 
 Enquanto o motivo de parada for `tool_use`, você executa e continua a conversa. Qualquer outro valor (`end_turn`, `max_tokens`, `stop_sequence`, `refusal`) encerra o ciclo. Esse `while` é o esqueleto de todo agente; o próximo tópico só dá mais autonomia a ele.
 

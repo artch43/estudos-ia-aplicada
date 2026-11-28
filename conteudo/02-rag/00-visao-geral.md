@@ -49,6 +49,8 @@ A ordem do roadmap agrupa por tema. Para aprender, funciona melhor seguir o cami
 
 ## Como as peças se encaixam
 
+![Diagrama do caminho completo do RAG. Fase 1, preparar: documentos, chunking, embedding e banco vetorial. Fase 2, responder: pergunta, embedding, busca dos k trechos mais próximos no banco, reranking opcional, prompt com pergunta e trechos, e o modelo respondendo com citação da fonte.](./img/rag-caminho-completo.png)
+
 - O chunking decide o que pode ser encontrado. Se o pedaço está mal cortado, nenhuma etapa seguinte o conserta.
 - A busca vetorial e a BM25 trazem muitos candidatos (por exemplo, 50). O reranking reduz a poucos (por exemplo, 5).
 - Os metadados guardados no banco (documento, página, minuto) são o que permite citar a fonte no final.

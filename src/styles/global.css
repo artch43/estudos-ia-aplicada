@@ -113,7 +113,7 @@ th { color: var(--ink); font-weight: 600; }
   margin: 0 0 16px;
 }
 .bloco > :last-child { margin-bottom: 0; }
-.bloco img { max-width: 100%; height: auto; }
+.bloco img { display: block; width: 100%; height: auto; margin: 20px 0; border-radius: var(--radius); }
 
 /* Páginas */
 .voltar { font-size: 14px; color: var(--muted); text-decoration: none; }
