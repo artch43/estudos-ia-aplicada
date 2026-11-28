@@ -2,7 +2,7 @@
 titulo: Tool use
 etapa: 03 · Agentes
 ordem: 1
-resumo: O modelo não executa nada: ele pede para você chamar uma função com certos argumentos, e esse ciclo de pedir, executar e devolver é a base de qualquer agente.
+resumo: "O modelo não executa nada: ele pede para você chamar uma função com certos argumentos, e esse ciclo de pedir, executar e devolver é a base de qualquer agente."
 tempo_leitura: 9 min
 atualizado_em: 2026-11-28
 ---

@@ -2,7 +2,7 @@
 titulo: Janela de contexto
 etapa: 01 · Fundamentos
 ordem: 5
-resumo: A janela de contexto é a "mesa de trabalho" do modelo em cada chamada: tudo o que ele pode consultar cabe ali, e o espaço é limitado.
+resumo: "A janela de contexto é a \"mesa de trabalho\" do modelo em cada chamada: tudo o que ele pode consultar cabe ali, e o espaço é limitado."
 tempo_leitura: 8 min
 atualizado_em: 2026-11-28
 ---

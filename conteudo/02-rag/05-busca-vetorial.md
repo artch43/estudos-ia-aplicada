@@ -2,7 +2,7 @@
 titulo: Busca vetorial
 etapa: 02 · RAG
 ordem: 5
-resumo: Busca vetorial acha textos pelo significado: transforma a pergunta em um vetor e devolve os k trechos mais próximos dele.
+resumo: "Busca vetorial acha textos pelo significado: transforma a pergunta em um vetor e devolve os k trechos mais próximos dele."
 tempo_leitura: 9 min
 atualizado_em: 2026-11-28
 ---

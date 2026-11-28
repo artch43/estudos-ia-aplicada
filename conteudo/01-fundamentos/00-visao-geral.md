@@ -2,7 +2,7 @@
 titulo: Visão geral de Fundamentos
 etapa: 01 · Fundamentos
 ordem: 0
-resumo: O que acontece entre o texto que você manda e o texto que volta: tokens, amostragem, prompt, ajuste fino, contexto, alucinação, saída estruturada e embeddings.
+resumo: "O que acontece entre o texto que você manda e o texto que volta: tokens, amostragem, prompt, ajuste fino, contexto, alucinação, saída estruturada e embeddings."
 ---
 
 ## O que esta etapa cobre

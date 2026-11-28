@@ -2,7 +2,7 @@
 titulo: Visão geral da etapa 07 · Produção
 etapa: 07 · Produção
 ordem: 0
-resumo: O que muda quando seu projeto de IA ganha usuários reais: enxergar o que acontece, sobreviver a falhas, respeitar limites e absorver picos.
+resumo: "O que muda quando seu projeto de IA ganha usuários reais: enxergar o que acontece, sobreviver a falhas, respeitar limites e absorver picos."
 ---
 
 ## O que esta etapa cobre

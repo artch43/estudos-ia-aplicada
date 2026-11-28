@@ -2,7 +2,7 @@
 titulo: Visão geral da etapa 03 · Agentes
 etapa: 03 · Agentes
 ordem: 0
-resumo: Como fazer o modelo agir, e não só responder: tools, agentes, MCP, workflows e o ponto em que um humano precisa aprovar.
+resumo: "Como fazer o modelo agir, e não só responder: tools, agentes, MCP, workflows e o ponto em que um humano precisa aprovar."
 tempo_leitura: 6 min
 atualizado_em: 2026-11-28
 ---

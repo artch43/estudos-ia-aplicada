@@ -16,10 +16,13 @@ export function mdHrefParaUrl(href: string, arquivoOrigem: string, base: string)
   const alvo = posix.normalize(posix.join(posix.dirname(arquivoOrigem), caminho));
   if (alvo.startsWith('..')) return null;
 
-  const semExt = alvo.slice(0, -'.md'.length);
-  const pasta = posix.dirname(semExt);
-  const nome = posix.basename(semExt);
+  return urlDeId(alvo.slice(0, -'.md'.length), base) + resto;
+}
+
+/** URL de uma página a partir do id `<pasta>/<arquivo-sem-.md>`. */
+export function urlDeId(id: string, base: string): string {
+  const pasta = posix.dirname(id);
+  const nome = posix.basename(id);
   const raiz = base.replace(/\/+$/, '');
-  const url = nome === '00-visao-geral' ? `${raiz}/${pasta}/` : `${raiz}/${semExt}/`;
-  return url + resto;
+  return nome === '00-visao-geral' ? `${raiz}/${pasta}/` : `${raiz}/${id}/`;
 }

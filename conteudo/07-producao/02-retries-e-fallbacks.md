@@ -2,7 +2,7 @@
 titulo: Retries e fallbacks
 etapa: 07 · Produção
 ordem: 2
-resumo: Como lidar com falhas do provedor de LLM: tentar de novo com paciência o que é passageiro, trocar de modelo quando insistir não adianta e nunca repetir o que não deve ser repetido.
+resumo: "Como lidar com falhas do provedor de LLM: tentar de novo com paciência o que é passageiro, trocar de modelo quando insistir não adianta e nunca repetir o que não deve ser repetido."
 tempo_leitura: 9 min
 atualizado_em: 2026-11-28
 ---

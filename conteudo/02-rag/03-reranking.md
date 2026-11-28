@@ -2,7 +2,7 @@
 titulo: Reranking
 etapa: 02 · RAG
 ordem: 3
-resumo: Reranking é a segunda triagem: um modelo mais cuidadoso reordena os candidatos da busca para que só os melhores cheguem à IA.
+resumo: "Reranking é a segunda triagem: um modelo mais cuidadoso reordena os candidatos da busca para que só os melhores cheguem à IA."
 tempo_leitura: 8 min
 atualizado_em: 2026-11-28
 ---

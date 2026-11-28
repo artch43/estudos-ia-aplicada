@@ -2,7 +2,7 @@
 titulo: Visão geral de RAG
 etapa: 02 · RAG
 ordem: 0
-resumo: Como fazer a IA responder com base nos seus documentos: dividir, indexar, buscar, reordenar e citar a fonte.
+resumo: "Como fazer a IA responder com base nos seus documentos: dividir, indexar, buscar, reordenar e citar a fonte."
 ---
 
 ## O que é RAG, em palavras simples

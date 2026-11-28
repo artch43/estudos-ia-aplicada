@@ -2,7 +2,7 @@
 titulo: MCP
 etapa: 03 · Agentes
 ordem: 4
-resumo: O Model Context Protocol é um padrão aberto para conectar aplicações de IA a ferramentas e dados: você escreve um servidor uma vez e qualquer cliente compatível o usa.
+resumo: "O Model Context Protocol é um padrão aberto para conectar aplicações de IA a ferramentas e dados: você escreve um servidor uma vez e qualquer cliente compatível o usa."
 tempo_leitura: 10 min
 atualizado_em: 2026-11-28
 ---

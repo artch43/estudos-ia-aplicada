@@ -2,7 +2,7 @@
 titulo: Human-in-the-loop
 etapa: 03 · Agentes
 ordem: 6
-resumo: Ações irreversíveis não devem depender só do modelo: o fluxo pausa, mostra o que vai fazer e espera uma pessoa aprovar antes de continuar.
+resumo: "Ações irreversíveis não devem depender só do modelo: o fluxo pausa, mostra o que vai fazer e espera uma pessoa aprovar antes de continuar."
 tempo_leitura: 9 min
 atualizado_em: 2026-11-28
 ---
