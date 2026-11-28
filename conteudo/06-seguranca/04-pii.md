@@ -41,7 +41,7 @@ Esta página é material técnico, não aconselhamento jurídico. Base legal, o 
 
 ### Detecção e mascaramento
 
-O Microsoft Presidio é a ferramenta de código aberto de referência. Ele tem módulos para analisar texto (*analyzer*, que acha os dados), anonimizar (*anonymizer*, que os troca), redigir imagens com OCR e tratar dados estruturados. A detecção combina NER (*named entity recognition*, um modelo que reconhece nomes de pessoas e lugares no texto), expressões regulares, regras e checksums (cálculos que validam números como CPF), e aceita detectores customizados. O próprio projeto avisa: por ser automática, não há garantia de que ache toda informação sensível, e recomenda proteções adicionais [3].
+O Microsoft Presidio é a ferramenta de código aberto de referência. Ele tem módulos para analisar texto (*analyzer*, que acha os dados), anonimizar (*anonymizer*, que os troca), redigir imagens com OCR e tratar dados estruturados. A detecção combina NER (*named entity recognition*, um modelo que reconhece nomes de pessoas e lugares no texto), expressões regulares, regras e checksums (cálculos que validam números), e aceita detectores customizados. A lista de entidades prontas do Presidio traz documentos de vários países, mas não inclui o CPF brasileiro [4]; por isso o exemplo abaixo cria um detector próprio. O próprio projeto avisa: por ser automática, não há garantia de que ache toda informação sensível, e recomenda proteções adicionais [3].
 
 | Técnica | Bom para | Falha em |
 |---|---|---|
@@ -62,7 +62,7 @@ Se o modelo precisa saber que existe um e-mail, mas não qual, use *pseudonimiza
 
 ## Na prática
 
-O código abaixo troca CPF, e-mail, telefone e nomes por `<PII>`. Ele usa o Presidio e um detector de CPF criado por nós com regex (em produção, valide também os dígitos verificadores). Ao rodar o exemplo no fim, você deve ver o texto sem os dados.
+O código abaixo troca CPF, e-mail, telefone e nomes por `<PII>`. Ele usa o Presidio e um detector de CPF criado por nós com regex (o Presidio não traz CPF pronto) (em produção, valide também os dígitos verificadores). Ao rodar o exemplo no fim, você deve ver o texto sem os dados.
 
 ```python
 # pip install presidio-analyzer presidio-anonymizer
@@ -140,3 +140,4 @@ Para texto em português, configure um motor de NLP com modelo em português, pa
 1. OWASP GenAI — LLM02:2025 Sensitive Information Disclosure. https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
 2. Brasil — Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais, LGPD), Planalto. https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
 3. Microsoft Presidio (documentação). https://presidio.dataprivacystack.org/ (o link do roadmap, https://microsoft.github.io/presidio/, redireciona para este endereço) (roadmap)
+4. Microsoft Presidio. "Supported entities". https://presidio.dataprivacystack.org/supported_entities/

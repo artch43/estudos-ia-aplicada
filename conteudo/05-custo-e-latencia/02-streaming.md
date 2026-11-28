@@ -79,7 +79,7 @@ print("tokens:", mensagem.usage.input_tokens, "->", mensagem.usage.output_tokens
 
 O `get_final_message()` junta todos os pedaços no mesmo objeto que uma chamada normal devolveria, então você ainda consegue ler o `usage` para calcular o custo [1].
 
-No front-end, o AI SDK da Vercel é um kit em TypeScript para criar apps com IA em React, Next.js, Vue, Svelte e Node, com uma API única para vários provedores e ganchos prontos para interfaces de chat [3]. Ele leva o stream até o componente na tela. Para detalhes como `streamText` e `useChat`, consulte a documentação dele; não verifiquei essas funções nesta pesquisa.
+No front-end, o AI SDK da Vercel é um kit em TypeScript para criar apps com IA em React, Next.js, Vue, Svelte e Node, com uma API única para vários provedores e ganchos prontos para interfaces de chat [3]. Ele leva o stream até o componente na tela. Duas peças principais: no servidor, `streamText` (do pacote `ai`) chama o modelo e devolve o texto aos poucos, por exemplo em `textStream` ou como resposta HTTP com `toUIMessageStreamResponse()`; na tela, o gancho `useChat` (em React, do pacote `@ai-sdk/react`) devolve `messages`, `sendMessage` e `status` [5][6]. Os nomes e as opções mudam entre versões, então confira a documentação da versão que você instalar.
 
 ## Decisões e trade-offs
 
@@ -115,3 +115,5 @@ No front-end, o AI SDK da Vercel é um kit em TypeScript para criar apps com IA 
 2. Anthropic, "Effort" (Claude Docs). https://platform.claude.com/docs/en/build-with-claude/effort
 3. Vercel, "AI SDK, Introduction" (roadmap). https://ai-sdk.dev/docs/introduction
 4. Anthropic, "Pricing" (Claude Docs), seção Fast mode, em nov/2026. https://platform.claude.com/docs/en/about-claude/pricing
+5. Vercel, "AI SDK Core: streamText". https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-text
+6. Vercel, "AI SDK UI: useChat". https://ai-sdk.dev/docs/reference/ai-sdk-ui/use-chat

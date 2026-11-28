@@ -111,7 +111,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
-A página oficial lista `github-token`, `prompts` e `config` como entradas obrigatórias da action, e `openai-api-key` como opcional [2]. Passar `ANTHROPIC_API_KEY` por `env` é uma adaptação minha para o provider Anthropic: confirme no repositório `promptfoo/promptfoo-action` antes de usar. A documentação também não detalha o que a action faz quando a avaliação falha, então teste num PR de brincadeira.
+Pela documentação da action, só `config` e `github-token` são obrigatórios; `prompts` e as chaves de provedores (como `openai-api-key` e `anthropic-api-key`) são opcionais [2]. As variáveis de ambiente do workflow são repassadas ao Promptfoo, por isso `ANTHROPIC_API_KEY` em `env` funciona; a entrada `anthropic-api-key` é a alternativa, e ela tem precedência sobre a variável. A documentação não deixa claro se o job falha por padrão quando um teste falha. Para garantir o bloqueio, defina `fail-on-threshold` (porcentagem mínima de aprovação, de 0 a 100) e teste num PR de brincadeira.
 
 Uma alternativa sem a action é rodar o comando direto num passo do workflow: `npx promptfoo@latest eval -o results.junit.xml`. O código de saída derruba o job, e o formato `junit.xml` é um dos formatos de saída aceitos [3].
 

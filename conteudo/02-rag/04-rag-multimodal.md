@@ -139,7 +139,7 @@ def descrever_imagem(caminho_png: str) -> str:
 
 ## Fontes
 
-1. OpenAI. "Whisper". https://github.com/openai/whisper (roadmap)
+1. OpenAI. "Whisper". https://github.com/openai/whisper (roadmap). O retorno de `transcribe()` (com `segments`, cada um com `start`, `end` e `text`) está em https://github.com/openai/whisper/blob/main/whisper/transcribe.py
 2. OpenAI. "CLIP: Connecting text and images". https://openai.com/index/clip/ (roadmap)
 3. Claude Docs. "Vision". https://platform.claude.com/docs/en/build-with-claude/vision (roadmap)
 4. Claude Docs. "Embeddings" (modelos multimodais da Voyage). https://platform.claude.com/docs/en/build-with-claude/embeddings

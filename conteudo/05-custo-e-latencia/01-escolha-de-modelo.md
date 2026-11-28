@@ -81,8 +81,9 @@ def classificar(pergunta: str) -> str:
                "várias fontes ou raciocinar em vários passos.",
         messages=[{"role": "user", "content": pergunta}],
     )
-    # pega o último bloco de resposta (assumimos que é texto; valide nos seus testes)
-    return r.content[-1].text.strip().lower()
+    # a resposta vem em blocos; pegue o primeiro de tipo "text" (podem existir outros tipos)
+    texto = next(b.text for b in r.content if b.type == "text")
+    return texto.strip().lower()
 
 def responder(pergunta: str, contexto: str) -> str:
     # escolhe o modelo conforme a dificuldade

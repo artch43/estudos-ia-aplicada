@@ -58,7 +58,7 @@ RRF:       A e C sobem (aparecem bem nas duas); D e E ficam atrás
 ### Onde fazer a fusão
 
 - No próprio banco: o Qdrant tem consultas com `prefetch` (sub-buscas) e fusão RRF (ou DBSF) no servidor, combinando vetores densos e esparsos.
-- No Postgres: o texto completo (full-text search) usa `tsvector` e `tsquery`, com índice GIN. Atenção: o `ts_rank` do Postgres não é BM25. Se você precisa de BM25 de verdade, procure uma extensão (por exemplo, `pg_search`) e verifique a disponibilidade e a versão antes de adotar.
+- No Postgres: o texto completo (full-text search) usa `tsvector` e `tsquery`, com índice GIN. Atenção: o `ts_rank` do Postgres é uma função de ranqueamento simples (considera frequência dos termos e, no `ts_rank_cd`, a proximidade entre eles) e, segundo a documentação, não usa informação global do conjunto de textos [7]; por isso não é o BM25 clássico. Se você precisa de BM25, procure uma extensão: o ParadeDB, por exemplo, anuncia BM25 por meio da extensão `pg_search` [8]. Confira licença, versão e disponibilidade no seu provedor antes de adotar.
 - Na sua aplicação: roda as duas buscas e funde em código.
 
 ## Na prática
@@ -135,3 +135,5 @@ Notas sobre o SQL: `websearch_to_tsquery` aceita texto de caixa de busca (aspas 
 4. Anthropic. "Introducing Contextual Retrieval". https://www.anthropic.com/research/contextual-retrieval
 5. pgvector. README do projeto. https://github.com/pgvector/pgvector
 6. Pinecone. "What is Retrieval Augmented Generation (RAG)?". https://www.pinecone.io/learn/retrieval-augmented-generation/
+7. PostgreSQL. "Controlling Text Search" (ranking e `websearch_to_tsquery`). https://www.postgresql.org/docs/current/textsearch-controls.html
+8. ParadeDB. Repositório do projeto (extensão `pg_search`). https://github.com/paradedb/paradedb
