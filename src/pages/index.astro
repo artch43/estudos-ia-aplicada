@@ -14,7 +14,8 @@ const etapas = montarEtapas(entradas);
   <div class="container">
     <header class="cabecalho-pagina">
       <h1>Estudos de IA aplicada</h1>
-      <p>Baseado no roadmap de IA aplicada de <a href="https://ganeko.dev/roadmaps">ganeko.dev</a></p>
+      <p>Um guia didático, do zero, para aprender a construir com IA: fundamentos, RAG, agentes, avaliação, custo, segurança, produção e Claude Code.</p>
+      <p class="credito">Baseado no roadmap de IA aplicada de <a href="https://ganeko.dev/roadmaps">ganeko.dev</a></p>
     </header>
     {etapas.map((etapa) => (
       <section class="etapa" aria-labelledby={`etapa-${etapa.pasta}`}>

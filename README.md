@@ -19,7 +19,7 @@ npm run check      # gera o site e verifica se há links internos quebrados
 
 ## Como adicionar um tópico
 
-1. Crie um arquivo `conteudo/<pasta-etapa>/<NN-slug>.md`, por exemplo `conteudo/02-rag/05-reranking.md`.
+1. Crie um arquivo `conteudo/<pasta-etapa>/<NN-slug>.md`, por exemplo `conteudo/02-rag/08-reranking.md`.
 2. Siga o modelo e as regras de `conteudo/_guia-de-escrita.md`.
 3. Preencha o frontmatter:
 
@@ -27,7 +27,7 @@ npm run check      # gera o site e verifica se há links internos quebrados
 ---
 titulo: Reranking
 etapa: 02 · RAG
-ordem: 5
+ordem: 8
 resumo: Uma frase que diz o que é e por que importa.
 tempo_leitura: 8 min
 atualizado_em: 2026-11-28

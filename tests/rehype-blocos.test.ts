@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
+import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
-import { rehypeBlocos } from '../src/lib/rehype-blocos';
+import { rehypeBlocos, rehypeTabelas } from '../src/lib/rehype-blocos';
 
 async function render(md: string) {
   return String(
@@ -32,5 +33,17 @@ describe('rehypeBlocos', () => {
         .use(rehypeBlocos).use(rehypeStringify).process('## A\n\nx'),
     );
     expect(html).toContain('aria-labelledby="a"');
+  });
+  it('ignora comentários como espaço (não cria bloco vazio)', async () => {
+    const html = await render('<!-- nota -->\n\n## A\n\nx');
+    expect(html.match(/<section class="bloco"/g)).toHaveLength(1);
+  });
+  it('envolve tabelas no wrapper rolável e focável', async () => {
+    const html = String(
+      await unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(rehypeBlocos).use(rehypeTabelas).use(rehypeStringify)
+        .process('## A\n\n| a | b |\n|---|---|\n| 1 | 2 |'),
+    );
+    expect(html).toMatch(/<div class="tabela-wrapper"[^>]*tabindex="0"[^>]*role="region"[^>]*><table>/);
+    expect(html).toContain('</table></div>');
   });
 });

@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
-const BASE = '/estudos-ia-aplicada';
+import { base as BASE } from '../site.config.mjs';
 const DIST = resolve(process.argv[2] ?? 'dist');
 
 const decodeEntities = (s) =>
@@ -42,7 +42,7 @@ const broken = [];
 let total = 0;
 for (const file of htmls) {
   const page = '/' + relative(DIST, file).replace(/index\.html$/, '');
-  const html = readFileSync(file, 'utf8');
+  const html = readFileSync(file, 'utf8').replace(/<pre[\s\S]*?<\/pre>/g, '');
   const hrefs = [...html.matchAll(/\s(?:href|src)=(?:"([^"]*)"|'([^']*)')/g)].map((m) =>
     decodeEntities(m[1] ?? m[2]),
   );

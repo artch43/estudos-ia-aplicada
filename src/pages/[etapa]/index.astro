@@ -5,8 +5,8 @@ import BlocoTopico from '../../components/BlocoTopico.astro';
 import { montarEtapas, urlDe } from '../../lib/roadmap';
 
 export async function getStaticPaths() {
-  const entradas = (await getCollection('conteudo')).map((e) => ({ id: e.id, data: e.data, body: e.body ?? '' }));
   const brutas = await getCollection('conteudo');
+  const entradas = brutas.map((e) => ({ id: e.id, data: e.data, body: e.body ?? '' }));
   return montarEtapas(entradas).map((etapa) => ({
     params: { etapa: etapa.pasta },
     props: { etapa, bruta: brutas.find((b) => b.id === etapa.visaoGeral.id)! },
@@ -25,9 +25,9 @@ const d = etapa.visaoGeral.data;
     <div class="leitura">
       <div class="cabecalho-linha"><a class="voltar" href={raiz}>← Roadmap</a></div>
       <header class="cabecalho-pagina">
-        <p class="rotulo" style="margin-bottom:12px">{etapa.numero} · {etapa.nome}</p>
+        <p class="rotulo">{etapa.numero} · {etapa.nome}</p>
         <h1>{d.titulo}</h1>
-        <p style="margin-top:12px">{d.resumo}</p>
+        <p>{d.resumo}</p>
       </header>
       <Content />
       <h2 class="lista-titulo rotulo">Tópicos da etapa</h2>

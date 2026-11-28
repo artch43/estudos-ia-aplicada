@@ -77,6 +77,8 @@ pre {
   border-radius: var(--radius);
 }
 pre code { font-size: inherit; }
+/* Shiki grava background-color inline (#22272e); força o token --surface. */
+pre.astro-code { background-color: var(--surface) !important; }
 
 .tabela-wrapper { overflow-x: auto; max-width: 100%; }
 table { border-collapse: collapse; font-size: 14px; }
@@ -98,6 +100,7 @@ th { color: var(--ink); font-weight: 600; }
   padding: 24px;
   margin: 0 0 12px;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .bloco > h2 {
   font-family: var(--font-mono);
@@ -110,7 +113,6 @@ th { color: var(--ink); font-weight: 600; }
   margin: 0 0 16px;
 }
 .bloco > :last-child { margin-bottom: 0; }
-.bloco table { display: block; overflow-x: auto; max-width: 100%; }
 .bloco img { max-width: 100%; height: auto; }
 
 /* Páginas */
@@ -129,9 +131,13 @@ th { color: var(--ink); font-weight: 600; }
   border: 1px solid var(--edge); border-radius: var(--radius);
   color: var(--ink); text-decoration: none; line-height: 1.4;
 }
-.nav-topicos a:hover { border-color: var(--edge-strong); }
+.nav-topicos a:hover { border-color: var(--edge-strong); background: var(--surface); }
 .nav-topicos a small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; }
 .nav-topicos .prox { text-align: right; }
-.bloco { overflow-wrap: anywhere; }
 .bloco pre, .bloco pre code { overflow-wrap: normal; }
 .cabecalho-linha a.rotulo { text-decoration: none; }
+
+.cabecalho-pagina p.rotulo { margin-bottom: 12px; }
+.cabecalho-pagina h1 + p { margin-top: 12px; }
+.nav-topicos .vazio { flex: 1; }
+.cabecalho-pagina .credito { margin-top: 8px; font-size: 14px; }

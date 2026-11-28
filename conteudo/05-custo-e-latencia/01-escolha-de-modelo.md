@@ -82,7 +82,7 @@ def classificar(pergunta: str) -> str:
         messages=[{"role": "user", "content": pergunta}],
     )
     # a resposta vem em blocos; pegue o primeiro de tipo "text" (podem existir outros tipos)
-    texto = next(b.text for b in r.content if b.type == "text")
+    texto = next((b.text for b in r.content if b.type == "text"), "")
     return texto.strip().lower()
 
 def responder(pergunta: str, contexto: str) -> str:
@@ -95,7 +95,7 @@ def responder(pergunta: str, contexto: str) -> str:
                    "content": f"Contexto:\n{contexto}\n\nPergunta: {pergunta}"}],
     )
     # procura o bloco do tipo texto (pode haver blocos de raciocínio antes dele)
-    return next(b.text for b in r.content if b.type == "text")
+    return next((b.text for b in r.content if b.type == "text"), "")
 ```
 
 Para validar a troca, rode o mesmo conjunto de perguntas com cada modelo e compare nota, custo e tempo lado a lado.
