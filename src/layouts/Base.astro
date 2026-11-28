@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+}
+
+const NOME = 'Estudos de IA aplicada';
+const { titulo, descricao } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} · ${NOME}` : NOME;
+const base = import.meta.env.BASE_URL;
+const raiz = base.endsWith('/') ? base : `${base}/`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {descricao && <meta name="description" content={descricao} />}
+    <title>{tituloCompleto}</title>
+  </head>
+  <body>
+    <header class="topo">
+      <div class="container topo-interno">
+        <a class="site-nome" href={raiz}>{NOME}</a>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="rodape">
+      <div class="container">
+        <p>Baseado no roadmap de IA aplicada de <a href="https://ganeko.dev/roadmaps">ganeko.dev</a></p>
+        <p>Conteúdo pesquisado e escrito com ajuda de IA, com fontes citadas.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .topo { border-bottom: 1px solid var(--edge); }
+  .topo-interno { display: flex; align-items: center; min-height: 56px; padding: 0 24px; }
+  .site-nome { color: var(--ink); font-weight: 600; text-decoration: none; letter-spacing: -0.02em; }
+  .rodape { border-top: 1px solid var(--edge); padding: 32px 24px; font-size: 14px; color: var(--muted); }
+  .rodape p { margin: 0 0 4px; }
+</style>

@@ -1,0 +1,92 @@
+@import '@fontsource/onest/400.css';
+@import '@fontsource/onest/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+:root {
+  --bg: #000000;
+  --surface: #0c0e11;
+  --edge: #1c2026;
+  --edge-strong: #2a2f36;
+  --ink: #ffffff;
+  --ink-soft: #e6e8eb;
+  --muted: #a1a6ae;
+  --gold: #c9a96e;
+  --gold-bg: rgba(201, 169, 110, 0.14);
+  --radius: 4px;
+  --radius-btn: 6px;
+  --font-sans: 'Onest', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+main { flex: 1; width: 100%; padding: 64px 24px 96px; }
+
+.container { max-width: 1120px; margin-inline: auto; }
+.leitura { max-width: 720px; margin-inline: auto; }
+
+h1, h2, h3, h4 { color: var(--ink); font-weight: 600; margin: 0; }
+h1 { font-size: 32px; letter-spacing: -0.04em; line-height: 1.15; }
+h2 { font-size: 28px; letter-spacing: -0.03em; line-height: 1.2; }
+h3 { font-size: 16px; line-height: 1.4; }
+@media (min-width: 768px) { h1 { font-size: 44px; } }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.meta { font-size: 14px; color: var(--muted); }
+
+.rotulo {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+code, kbd, samp, pre { font-family: var(--font-mono); }
+code { font-size: 0.9em; }
+
+pre {
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+}
+pre code { font-size: inherit; }
+
+.tabela-wrapper { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; font-size: 14px; }
+th, td { border: 1px solid var(--edge); padding: 8px 12px; text-align: left; }
+th { color: var(--ink); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
