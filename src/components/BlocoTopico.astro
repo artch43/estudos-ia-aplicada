@@ -1,0 +1,22 @@
+---
+interface Props { href: string; titulo: string; resumo: string }
+const { href, titulo, resumo } = Astro.props;
+---
+<a class="bloco-topico" href={href}>
+  <span class="t"><strong>{titulo}</strong><span class="seta" aria-hidden="true">→</span></span>
+  <span class="r">{resumo}</span>
+</a>
+<style>
+  .bloco-topico {
+    display: block; padding: 20px 24px; min-width: 0;
+    border: 1px solid var(--edge); border-radius: var(--radius);
+    background: var(--bg); color: var(--ink); text-decoration: none; line-height: 1.5;
+    transition: border-color 0.15s;
+  }
+  .bloco-topico:hover { border-color: var(--edge-strong); }
+  .bloco-topico:hover .seta { color: var(--gold); }
+  .t { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .t strong { font-weight: 600; }
+  .seta { color: var(--muted); }
+  .r { display: block; color: var(--muted); font-size: 14px; }
+</style>

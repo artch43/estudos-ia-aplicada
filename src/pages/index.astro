@@ -1,10 +1,42 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import BlocoTopico from '../components/BlocoTopico.astro';
+import BlocoProjeto from '../components/BlocoProjeto.astro';
+import { montarEtapas, urlDe } from '../lib/roadmap';
+
+const base = import.meta.env.BASE_URL;
+const entradas = (await getCollection('conteudo')).map((e) => ({ id: e.id, data: e.data, body: e.body ?? '' }));
+const etapas = montarEtapas(entradas);
 ---
 
-<Base>
+<Base descricao="Estudos de IA aplicada: fundamentos, RAG, agentes, avaliação e produção, em tópicos curtos com fontes.">
   <div class="container">
-    <h1>Estudos de IA aplicada</h1>
-    <p class="meta">Em construção.</p>
+    <header class="cabecalho-pagina">
+      <h1>Estudos de IA aplicada</h1>
+      <p>Baseado no roadmap de IA aplicada de <a href="https://ganeko.dev/roadmaps">ganeko.dev</a></p>
+    </header>
+    {etapas.map((etapa) => (
+      <section class="etapa" aria-labelledby={`etapa-${etapa.pasta}`}>
+        <h2 id={`etapa-${etapa.pasta}`} class="rotulo-etapa">
+          <a class="rotulo" href={urlDe(etapa.visaoGeral, base)}>{etapa.numero} {etapa.nome} →</a>
+        </h2>
+        <p class="desc">{etapa.visaoGeral.data.resumo}</p>
+        <div class="grade-topicos">
+          {etapa.topicos.map((t) => (
+            <BlocoTopico href={urlDe(t, base)} titulo={t.data.titulo} resumo={t.data.resumo} />
+          ))}
+        </div>
+        {etapa.projeto && <BlocoProjeto href={`${urlDe(etapa.visaoGeral, base)}#${etapa.projeto.ancora}`} titulo={etapa.projeto.titulo} />}
+      </section>
+    ))}
   </div>
 </Base>
+
+<style>
+  .etapa { margin-top: 64px; }
+  .rotulo-etapa { font-size: 12px; letter-spacing: 0; margin: 0 0 8px; }
+  .rotulo-etapa a { text-decoration: none; }
+  .rotulo-etapa a:hover { text-decoration: underline; }
+  .desc { color: var(--muted); margin: 0 0 20px; max-width: 720px; }
+</style>

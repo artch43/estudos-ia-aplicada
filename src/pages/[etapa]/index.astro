@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BlocoTopico from '../../components/BlocoTopico.astro';
+import { montarEtapas, urlDe } from '../../lib/roadmap';
+
+export async function getStaticPaths() {
+  const entradas = (await getCollection('conteudo')).map((e) => ({ id: e.id, data: e.data, body: e.body ?? '' }));
+  const brutas = await getCollection('conteudo');
+  return montarEtapas(entradas).map((etapa) => ({
+    params: { etapa: etapa.pasta },
+    props: { etapa, bruta: brutas.find((b) => b.id === etapa.visaoGeral.id)! },
+  }));
+}
+
+const { etapa, bruta } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const raiz = base.endsWith('/') ? base : `${base}/`;
+const { Content } = await render(bruta);
+const d = etapa.visaoGeral.data;
+---
+
+<Base titulo={d.titulo} descricao={d.resumo}>
+  <div class="container">
+    <div class="leitura">
+      <div class="cabecalho-linha"><a class="voltar" href={raiz}>← Roadmap</a></div>
+      <header class="cabecalho-pagina">
+        <p class="rotulo" style="margin-bottom:12px">{etapa.numero} · {etapa.nome}</p>
+        <h1>{d.titulo}</h1>
+        <p style="margin-top:12px">{d.resumo}</p>
+      </header>
+      <Content />
+      <h2 class="lista-titulo rotulo">Tópicos da etapa</h2>
+    </div>
+    <div class="grade-topicos">
+      {etapa.topicos.map((t) => (
+        <BlocoTopico href={urlDe(t, base)} titulo={t.data.titulo} resumo={t.data.resumo} />
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .lista-titulo { margin: 48px 0 16px; font-size: 12px; letter-spacing: 0.12em; font-weight: 500; }
+</style>

@@ -90,3 +90,48 @@ th { color: var(--ink); font-weight: 600; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Blocos de conteúdo (gerados pelo rehype) */
+.bloco {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 0 0 12px;
+  min-width: 0;
+}
+.bloco > h2 {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 0 0 16px;
+}
+.bloco > :last-child { margin-bottom: 0; }
+.bloco table { display: block; overflow-x: auto; max-width: 100%; }
+.bloco img { max-width: 100%; height: auto; }
+
+/* Páginas */
+.voltar { font-size: 14px; color: var(--muted); text-decoration: none; }
+.voltar:hover { color: var(--ink); }
+.cabecalho-linha { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+.cabecalho-pagina { margin-bottom: 40px; }
+.cabecalho-pagina h1 { margin-bottom: 12px; }
+.cabecalho-pagina p { margin: 0; color: var(--muted); }
+.cabecalho-pagina a.rotulo { text-decoration: none; }
+.grade-topicos { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+@media (min-width: 720px) { .grade-topicos { grid-template-columns: 1fr 1fr; } }
+.nav-topicos { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; }
+.nav-topicos a {
+  display: block; flex: 1; min-width: 0; padding: 16px 20px;
+  border: 1px solid var(--edge); border-radius: var(--radius);
+  color: var(--ink); text-decoration: none; line-height: 1.4;
+}
+.nav-topicos a:hover { border-color: var(--edge-strong); }
+.nav-topicos a small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; }
+.nav-topicos .prox { text-align: right; }
+.bloco { overflow-wrap: anywhere; }
+.bloco pre, .bloco pre code { overflow-wrap: normal; }
+.cabecalho-linha a.rotulo { text-decoration: none; }

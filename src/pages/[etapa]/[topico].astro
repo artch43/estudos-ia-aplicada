@@ -1,0 +1,46 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { montarEtapas, vizinhos, urlDe } from '../../lib/roadmap';
+
+export async function getStaticPaths() {
+  const brutas = await getCollection('conteudo');
+  const entradas = brutas.map((e) => ({ id: e.id, data: e.data, body: e.body ?? '' }));
+  const etapas = montarEtapas(entradas);
+  return etapas.flatMap((etapa) =>
+    etapa.topicos.map((t) => {
+      const [pasta, arquivo] = t.id.split('/');
+      return {
+        params: { etapa: pasta, topico: arquivo },
+        props: { etapa, entrada: t, viz: vizinhos(etapas, t.id), bruta: brutas.find((b) => b.id === t.id)! },
+      };
+    }),
+  );
+}
+
+const { etapa, entrada, viz, bruta } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const raiz = base.endsWith('/') ? base : `${base}/`;
+const { Content } = await render(bruta);
+const d = entrada.data;
+---
+
+<Base titulo={d.titulo} descricao={d.resumo}>
+  <div class="container">
+    <div class="leitura">
+      <div class="cabecalho-linha">
+        <a class="voltar" href={raiz}>← Roadmap</a>
+        <a class="rotulo" href={urlDe(etapa.visaoGeral, base)}>{etapa.numero} · {etapa.nome}</a>
+      </div>
+      <header class="cabecalho-pagina">
+        <h1>{d.titulo}</h1>
+        <p style="margin-top:12px">{d.resumo}{d.tempo_leitura ? ` · ${d.tempo_leitura}` : ''}</p>
+      </header>
+      <Content />
+      <nav class="nav-topicos" aria-label="Navegação entre tópicos">
+        {viz.anterior ? <a href={urlDe(viz.anterior, base)}><small>← Anterior</small>{viz.anterior.data.titulo}</a> : <span style="flex:1"></span>}
+        {viz.proximo ? <a class="prox" href={urlDe(viz.proximo, base)}><small>Próximo →</small>{viz.proximo.data.titulo}</a> : <span style="flex:1"></span>}
+      </nav>
+    </div>
+  </div>
+</Base>

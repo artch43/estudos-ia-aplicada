@@ -1,0 +1,20 @@
+---
+interface Props { href: string; titulo: string }
+const { href, titulo } = Astro.props;
+---
+<a class="bloco-projeto" href={href}>
+  <span class="rotulo">Projeto prático</span>
+  <span class="t"><strong>{titulo}</strong><span aria-hidden="true">→</span></span>
+</a>
+<style>
+  .bloco-projeto {
+    display: block; padding: 20px 24px; margin-bottom: 12px;
+    border: 1px solid var(--gold); border-radius: var(--radius);
+    background: var(--gold-bg); color: var(--ink); text-decoration: none; line-height: 1.5;
+  }
+  .bloco-projeto:hover { border-width: 1px; background: rgba(201, 169, 110, 0.2); }
+  .rotulo { display: block; margin-bottom: 6px; }
+  .t { display: flex; justify-content: space-between; gap: 12px; }
+  .t strong { font-weight: 600; }
+  .t span { color: var(--gold); }
+</style>
