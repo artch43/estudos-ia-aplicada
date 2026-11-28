@@ -22,6 +22,10 @@ function walk(dir) {
 
 const files = walk(DIST);
 const htmls = files.filter((f) => f.endsWith('.html'));
+if (htmls.length === 0) {
+  console.error(`FAIL: nenhum arquivo HTML encontrado em ${DIST}`);
+  process.exit(1);
+}
 const idCache = new Map();
 const idsOf = (file) => {
   if (!idCache.has(file)) {

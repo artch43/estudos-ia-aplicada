@@ -62,7 +62,7 @@ Se o modelo precisa saber que existe um e-mail, mas não qual, use *pseudonimiza
 
 ## Na prática
 
-O código abaixo troca CPF, e-mail, telefone e nomes por `<PII>`. Ele usa o Presidio e um detector de CPF criado por nós com regex (o Presidio não traz CPF pronto) (em produção, valide também os dígitos verificadores). Ao rodar o exemplo no fim, você deve ver o texto sem os dados.
+O código abaixo troca CPF, e-mail, telefone e nomes por `<PII>`. Ele usa o Presidio e um detector de CPF criado por nós com regex (o Presidio não traz CPF pronto; em produção, valide também os dígitos verificadores). Ao rodar o exemplo no fim, você deve ver o texto sem os dados.
 
 ```python
 # pip install presidio-analyzer presidio-anonymizer
