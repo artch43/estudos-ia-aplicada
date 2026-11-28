@@ -25,9 +25,11 @@ atualizado_em: 2026-11-28
 4. `## Na prática` — exemplo de código curto e funcional (Python ou TypeScript), comentado em português. Use APIs e nomes de modelo atuais (verifique na documentação oficial; ex.: Claude `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-opus-5-5`). Se o tema não tiver código natural, use um exemplo passo a passo.
 5. `## Decisões e trade-offs` — quando usar, quando não usar, valores típicos (tamanho de chunk, k, temperatura…), alternativas.
 6. `## Erros comuns` — lista de armadilhas reais.
-7. `## Como estudar` — sequência curta: o que ler/assistir primeiro, um exercício pequeno para fazer.
-8. `## Conecta com` — links relativos para tópicos relacionados do roadmap (ex.: `[Embeddings](../01-fundamentos/08-embeddings.md)`).
-9. `## Fontes` — lista numerada com título, autor/organização e URL. Inclua os links do roadmap original **e** as fontes extras que você usou. Marque com "(roadmap)" os que vieram do roadmap.
+7. `## Resumo para fixar` — 4–6 bullets com as ideias que o leitor precisa lembrar.
+8. `## Como estudar` — sequência curta: o que ler primeiro, um exercício pequeno para fazer (com o resultado esperado).
+9. `## Vídeos para estudar` — 2–4 vídeos, cada um com: título exato, canal, duração aproximada (se souber), idioma, e uma frase dizendo o que o vídeo explica e para quem serve. Prefira vídeos em português quando houver um bom; senão, os melhores em inglês. **Todo vídeo precisa ser verificado**: confirme título e canal via `https://www.youtube.com/oembed?url=<URL>&format=json`. Vídeo não verificado não entra.
+10. `## Conecta com` — links relativos para tópicos relacionados do roadmap (ex.: `[Embeddings](../01-fundamentos/08-embeddings.md)`).
+11. `## Fontes` — lista numerada com título, autor/organização e URL. Inclua os links do roadmap original **e** as fontes extras que você usou. Marque com "(roadmap)" os que vieram do roadmap.
 
 ## Tom: didático e introdutório (pedido do usuário — prioridade máxima)
 - Escreva para **qualquer pessoa entender**, inclusive quem nunca programou com IA. Pressuponha só curiosidade, não conhecimento prévio.
@@ -38,8 +40,14 @@ atualizado_em: 2026-11-28
 - O código em "Na prática" é curto, comentado linha a linha em português, e precedido de uma frase dizendo o que ele faz e o que o leitor vai ver.
 - Evite tom acadêmico. Fale com o leitor ("você").
 
+## Profundidade (v2, revisão de 2026-11-28)
+- "Como funciona" é o coração da página: explique o mecanismo **passo a passo, numerado**, com um **exemplo trabalhado** (números ou texto reais acompanhando cada passo). Depois aprofunde: variações, detalhes que um iniciante encontra na prática.
+- Antecipe as dúvidas que um iniciante teria e responda no texto ("Mas e se…?").
+- Onde um desenho ajudaria a entender, deixe um marcador numa linha própria: `<!-- diagrama: <id-curto> — <o que o desenho deve mostrar, em 1–2 frases> -->`. No máximo 2 por tópico. Eles serão substituídos por imagens do Figma.
+- Cite pelo menos 5 fontes boas, de tipos diferentes (documentação oficial, paper ou blog técnico de referência, tutorial reconhecido).
+
 ## Regras
-- Tamanho: 900–1800 palavras por tópico. Completo, mas sem enrolação.
+- Tamanho: 1800–3000 palavras por tópico. Completo, mas sem enrolação: cada parágrafo ensina algo.
 - Toda afirmação técnica específica (números, preços, limites, nomes de parâmetros) precisa vir de uma fonte que você leu e que está listada em Fontes. Prefira documentação oficial e autores reconhecidos (Anthropic, OpenAI, Hugging Face, papers, Hamel Husain, Eugene Yan, Simon Willison, Chip Huyen, Pinecone Learn…).
 - Não invente URL. Só liste link que você abriu ou que está no roadmap.
 - Preços e limites mudam: quando citar, diga "em nov/2026" e aponte a fonte.
