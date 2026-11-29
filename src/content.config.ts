@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const conteudo = defineCollection({
-  loader: glob({ base: './conteudo', pattern: '*/[0-9]*.md' }),
+  loader: glob({ base: './conteudo', pattern: '{[0-9]*/[0-9]*.md,system-design/[0-9]*/[0-9]*.md}' }),
   schema: z.object({
     titulo: z.string(),
     etapa: z.string(),

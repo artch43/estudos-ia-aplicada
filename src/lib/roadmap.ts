@@ -10,8 +10,13 @@ export type Dados = {
   atualizado_em?: string;
 };
 export type Entrada = { id: string; data: Dados; body: string };
+export type Trilha = 'ia-aplicada' | 'system-design';
 export type Etapa = {
+  trilha: Trilha;
+  /** Caminho da pasta relativo a `conteudo/` (ex.: `02-rag`, `system-design/01-junior`). */
   pasta: string;
+  /** Último segmento da pasta, usado na URL (ex.: `01-junior`). */
+  slug: string;
   numero: string;
   nome: string;
   visaoGeral: Entrada;
@@ -19,7 +24,16 @@ export type Etapa = {
   projeto: { titulo: string; ancora: string } | null;
 };
 
-const pastaDe = (id: string) => id.split('/')[0];
+const pastaDe = (id: string) => id.split('/').slice(0, -1).join('/');
+
+export const TRILHAS: Record<Trilha, { nome: string; caminho: string }> = {
+  'ia-aplicada': { nome: 'IA aplicada', caminho: '' },
+  'system-design': { nome: 'System Design', caminho: 'system-design/' },
+};
+
+export function trilhaDe(id: string): Trilha {
+  return id.startsWith('system-design/') ? 'system-design' : 'ia-aplicada';
+}
 const ehVisaoGeral = (id: string) => id.endsWith('/00-visao-geral');
 
 export function extrairProjeto(body: string): { titulo: string; ancora: string } | null {
@@ -38,7 +52,8 @@ export function extrairProjeto(body: string): { titulo: string; ancora: string }
   return null;
 }
 
-export function montarEtapas(entradas: Entrada[]): Etapa[] {
+export function montarEtapas(todas: Entrada[], trilha: Trilha = 'ia-aplicada'): Etapa[] {
+  const entradas = todas.filter((e) => trilhaDe(e.id) === trilha);
   const pastas = [...new Set(entradas.map((e) => pastaDe(e.id)))].sort();
   return pastas.map((pasta) => {
     const doGrupo = entradas.filter((e) => pastaDe(e.id) === pasta);
@@ -46,7 +61,9 @@ export function montarEtapas(entradas: Entrada[]): Etapa[] {
     if (!visaoGeral) throw new Error(`Etapa ${pasta} sem 00-visao-geral.md`);
     const [numero, ...resto] = visaoGeral.data.etapa.split('·').map((s) => s.trim());
     return {
+      trilha,
       pasta,
+      slug: pasta.split('/').pop()!,
       numero,
       nome: resto.join(' · '),
       visaoGeral,

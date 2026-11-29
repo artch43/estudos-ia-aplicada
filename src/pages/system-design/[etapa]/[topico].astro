@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import PaginaTopico from '../../../components/PaginaTopico.astro';
+import { montarEtapas, vizinhos } from '../../../lib/roadmap';
+
+export async function getStaticPaths() {
+  const brutas = await getCollection('conteudo');
+  const entradas = brutas.map((e) => ({ id: e.id, data: e.data, body: e.body ?? '' }));
+  const etapas = montarEtapas(entradas, 'system-design');
+  return etapas.flatMap((etapa) =>
+    etapa.topicos.map((t) => ({
+      params: { etapa: etapa.slug, topico: t.id.split('/').pop()! },
+      props: { etapa, entrada: t, viz: vizinhos(etapas, t.id), bruta: brutas.find((b) => b.id === t.id)! },
+    })),
+  );
+}
+---
+<PaginaTopico {...Astro.props} />
