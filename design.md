@@ -114,3 +114,11 @@ Bloco com fundo `--surface`, borda `--edge`, JetBrains Mono 14px, destaque de si
 | Stack | Astro, site estático gerado a partir de `conteudo/`. |
 | Publicação | GitHub Pages, repositório público novo, deploy por GitHub Actions — só após aprovação do site rodando local. |
 | Antes de publicar | Revisão do conteúdo: pontos não verificados, links relativos, exemplos de código executáveis. |
+
+## Trilha System Design (2026-11-29)
+| Tema | Decisão |
+|---|---|
+| Lugar | Trilha separada na home (seletor "IA aplicada / System Design"); URLs em `/system-design/<etapa>/<tópico>/`. URLs da trilha de IA não mudam. |
+| Conteúdo | `conteudo/system-design/<etapa>/`; etapas 01 Júnior (8), 02 Pleno (10), 03 Sênior (8), 04 Estudos de caso (2: encurtador de URL, feed). |
+| Profundidade | Igual à trilha de IA: ~3000 palavras, 1–2 diagramas, vídeos verificados. |
+| Crédito | Trilha própria; fontes citadas em cada tópico (não vem do roadmap do Ganeko). |
