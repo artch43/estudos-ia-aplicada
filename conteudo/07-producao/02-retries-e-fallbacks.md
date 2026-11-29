@@ -3,7 +3,7 @@ titulo: Retries e fallbacks
 etapa: 07 · Produção
 ordem: 2
 resumo: "Como lidar com falhas do provedor de LLM: tentar de novo com paciência o que é passageiro, trocar de modelo quando insistir não adianta e nunca repetir o que não deve ser repetido."
-tempo_leitura: 9 min
+tempo_leitura: 15 min
 atualizado_em: 2026-11-28
 ---
 
@@ -15,11 +15,13 @@ Retry é ligar de novo quando a linha cai; fallback é ligar para outro número 
 
 Todo provedor de IA fica lento, devolve erro ou sobrecarrega de vez em quando. Se o seu código trata isso como falha fatal, o usuário vê "erro inesperado" justamente nos horários de mais movimento.
 
-Mas insistir demais também faz mal. Pense numa loja com fila enorme: se todo mundo que não foi atendido volta correndo para o balcão ao mesmo tempo, a fila só cresce. A Amazon chama retries de "egoístas": cada um gasta capacidade do servidor para aumentar a chance de uma única requisição. E eles se multiplicam em camadas: com cinco camadas repetindo três vezes cada, o serviço com problema pode receber cerca de 243 vezes a carga normal [4].
+Mas insistir demais também faz mal. Pense numa loja com fila enorme: se todo mundo que não foi atendido volta correndo para o balcão ao mesmo tempo, a fila só cresce. A Amazon chama retries de "egoístas": cada um gasta capacidade do servidor para aumentar a chance de uma única requisição. E eles se multiplicam em camadas: num sistema com cinco camadas em que cada uma tenta três vezes, o banco de dados com problema pode receber 3^5 = 243 vezes a carga normal [4].
+
+Então a pergunta certa nunca é "devo repetir?", e sim: **este erro pode passar sozinho? Quem repete? Quantas vezes? Esperando quanto? E se não passar, qual é o plano B?** Este tópico responde cada uma dessas perguntas.
 
 ## Como funciona
 
-### Primeiro: quais erros vale repetir
+### Passo 1: classificar o erro
 
 Quando uma chamada falha, a Claude API responde com um JSON que traz `type`, `message` e `request_id`. Em nov/2026, os principais códigos são [1]:
 
@@ -29,37 +31,94 @@ Quando uma chamada falha, a Claude API responde com um JSON que traz `type`, `me
 | 401 / 403 | `authentication_error` / `permission_error` | Não repetir. É problema de chave ou permissão. |
 | 402 | `billing_error` | Não repetir. É problema de cobrança. |
 | 413 | `request_too_large` | Não repetir. Reduza o tamanho da requisição. |
-| 429 | `rate_limit_error` | Repetir, esperando o tempo do header `retry-after` (veja [Rate limits](03-rate-limits.md)). Exceção: o teto mensal de gasto não traz `retry-after` e falha até o acesso voltar [2]. |
+| 429 | `rate_limit_error` | Repetir, esperando o tempo do header `retry-after` (veja [Rate limits](03-rate-limits.md)). Exceção: o teto mensal de gasto não traz `retry-after` e falha até o acesso voltar [1][2]. |
 | 500 | `api_error` | Repetir só se o header `x-should-retry` não for `false`. |
 | 504 | `timeout_error` | Repetir. Para respostas longas, use streaming. |
 | 529 | `overloaded_error` | Repetir com espera crescente; considerar fallback. |
 
 A regra de bolso: repita o que pode dar certo mais tarde (queda de rede, timeout, limite por minuto, erro 5xx) e não repita erros seus (família 4xx), que vão falhar do mesmo jeito [4].
 
-### O que o SDK já faz por você
+![Fluxograma de decisão para uma chamada que falhou. Erros 400, 401, 402, 403 e 413: não repetir, corrigir o pedido. Erro 429 com retry-after: esperar o tempo do header e repetir. Erro 429 de teto mensal: parar. Erro 500 com x-should-retry: false: parar. Erro 529: esperar com backoff e repetir até 2 vezes; se continuar, fallback para claude-haiku-5-5.](./img/retry-decisao.png)
 
-Os SDKs oficiais da Anthropic repetem sozinhos até duas vezes (três tentativas no total). Se a resposta tiver o header `x-should-retry`, eles obedecem. Senão, repetem erros de conexão, timeouts e os status 408, 409, 429 e 5xx. A espera é o valor de `retry-after` ou, sem ele, um backoff exponencial de 0,5 a 8 segundos. O parâmetro é `max_retries` (`maxRetries` no TypeScript), e `0` desliga [1]. Antes de escrever seu próprio loop, saiba o que o SDK já cobre.
+### Passo 2: saber o que o SDK já faz por você
 
-### Backoff e jitter
+Os SDKs oficiais da Anthropic repetem sozinhos até duas vezes (três tentativas no total). Se a resposta tiver o header `x-should-retry` (`true` ou `false`), eles obedecem. Senão, repetem erros de conexão, timeouts e os status 408, 409, 429 e 5xx. A espera é o valor de `retry-after` ou, sem ele, um backoff exponencial de 0,5 a 8 segundos. O parâmetro é `max_retries` (`maxRetries` no TypeScript), e `0` desliga [1]. Antes de escrever seu próprio loop, saiba o que o SDK já cobre.
 
-**Backoff exponencial** significa esperar cada vez mais entre as tentativas: 0,5 s, 1 s, 2 s, 4 s, até um teto. **Jitter** é um pouco de aleatoriedade nessa espera, para que mil clientes não tentem de novo exatamente no mesmo instante [4]. Sempre limite o número de tentativas e ponha um timeout (tempo máximo de espera) em toda chamada remota; um timeout curto demais também provoca tempestade de retries [4].
+Para ver isso funcionando sem gastar um centavo, montei um servidor falso (um transporte HTTP simulado) que devolve erros no formato da Claude API, e apontei o SDK Python (`anthropic` 2.14.0) para ele. Saída real:
+
+```
+400 invalid_request_error                  -> 1 chamada(s),  0.0s, BadRequestError(status=400)
+401 authentication_error                   -> 1 chamada(s),  0.0s, AuthenticationError(status=401)
+529 overloaded (sempre)                    -> 3 chamada(s),  1.2s, OverloadedError(status=529)
+529 overloaded, volta na 3a chamada        -> 3 chamada(s),  1.4s, sucesso
+529 com x-should-retry: false              -> 1 chamada(s),  0.0s, OverloadedError(status=529)
+429 com retry-after: 1                     -> 3 chamada(s),  2.0s, RateLimitError(status=429)
+529 com max_retries=0                      -> 1 chamada(s),  0.0s, OverloadedError(status=529)
+```
+
+Leia assim: erros 4xx do tipo "culpa sua" (400, 401) não foram repetidos; o 529 foi tentado 3 vezes (a original mais duas), com espera crescente (cerca de 1,2 s no total); `x-should-retry: false` e `max_retries=0` desligaram a repetição; e o `retry-after: 1` foi obedecido (duas esperas de 1 s somam os 2,0 s). Isso é exatamente o que a documentação descreve [1].
+
+### Passo 3: backoff e jitter
+
+**Backoff exponencial** significa esperar cada vez mais entre as tentativas: 0,5 s, 1 s, 2 s, 4 s, até um teto. A ideia é dar tempo para o serviço se recuperar em vez de martelá-lo.
+
+**Jitter** é um pouco de aleatoriedade nessa espera. Sem ele, mil clientes que falharam juntos esperariam exatamente o mesmo tempo e tentariam de novo juntos, causando um novo pico. Com jitter, as tentativas se espalham no tempo [4]. A versão mais simples, chamada "full jitter", sorteia a espera entre 0 e o valor exponencial:
+
+```python
+import random
+
+def espera(tentativa: int, base: float = 0.5, teto: float = 8.0) -> float:
+    # tentativa 0 -> sorteia entre 0 e 0,5 s; 1 -> 0 a 1 s; 2 -> 0 a 2 s; ... até 8 s
+    return random.uniform(0, min(teto, base * 2 ** tentativa))
+```
+
+Sempre limite o número de tentativas e ponha um **timeout** (tempo máximo de espera) em toda chamada remota, inclusive de conexão. O artigo da Amazon sugere escolher uma taxa aceitável de falsos timeouts (o exemplo é 0,1%) e usar a latência do percentil correspondente (p99,9) como base. Um timeout alto demais desperdiça recursos, e um baixo demais provoca retries em excesso [4].
+
+### Passo 4: retry ajuda quanto? Uma simulação
+
+Retry não é mágica: ele só ajuda quando a falha é **passageira**. Simulei (com `random`, sem API) 100.000 requisições em que cada tentativa falha com 50% de chance, de forma independente, usando o backoff com jitter acima:
+
+```
+falha por tentativa = 50% (erros independentes)
+max_retries=0: sucesso=0.500 | tentativas médias por requisição=1.00
+max_retries=2: sucesso=0.874 | tentativas médias por requisição=1.75
+max_retries=5: sucesso=0.984 | tentativas médias por requisição=1.97
+
+provedor fora do ar (100% de falha):
+max_retries=0: sucesso=0.00 | carga no provedor = 1x
+max_retries=2: sucesso=0.00 | carga no provedor = 3x
+max_retries=5: sucesso=0.00 | carga no provedor = 6x
+
+camadas empilhadas (cada uma com 3 tentativas): carga = [3, 9, 27, 243]
+```
+
+Três lições nos números. Primeiro, 2 retries levam o sucesso de 50% para cerca de 87%: o ganho é enorme. Segundo, de 2 para 5 retries o ganho é pequeno (87% para 98%) e a carga extra no provedor cresce. Terceiro, quando o provedor está realmente fora do ar, nenhum retry ajuda, e cada um só soma carga (3x com 2 retries, 6x com 5). É aqui que entra o fallback. E a última linha mostra a multiplicação por camadas: se SDK, gateway e aplicação repetem 3 vezes cada, são 27 tentativas por requisição original.
+
+![Duas linhas do tempo de 0 a 4 segundos com cinco clientes que falharam no mesmo instante. Sem jitter, os cinco tentam de novo juntos em 1 s, 2 s e 4 s, formando picos de 5 chamadas de uma vez. Com jitter, as tentativas são sorteadas entre 0 e 1 s, 0 e 2 s e 0 e 4 s, ficam espalhadas e o tráfego fica achatado.](./img/retry-backoff-jitter.png)
 
 ### Streaming muda as regras
 
-Streaming é a resposta chegando aos poucos. Se um erro aparece depois que o stream começou, o HTTP já respondeu 200 e o SDK não repete a requisição. Um `overloaded_error` nesse ponto chega como erro com `type == "overloaded_error"`, e quem decide o que fazer é o seu código [3]. Se você já mostrou texto parcial na tela, recomeçar do zero pode duplicar conteúdo; a documentação de streaming tem uma seção de recuperação de erro, indicada em [3].
+Streaming é a resposta chegando aos poucos. Se um erro aparece depois que o stream começou, o HTTP já respondeu 200 e o SDK não repete a requisição. Um `overloaded_error` nesse ponto chega como `APIStatusError` com `type == "overloaded_error"` (o status HTTP é o 200 do stream ou vem vazio), então um `except` para um status específico não o pega: quem decide o que fazer é o seu código [3]. Se a conexão cai no meio do stream, nem sequer chega um evento de erro [3]. E se você já mostrou texto parcial na tela, recomeçar do zero pode duplicar conteúdo. A documentação de streaming tem uma seção de recuperação de erro (Error recovery), indicada em [3].
 
-### Fallback
+### Fallback: o plano B
 
-Fallback é uma lista ordenada de plano B. Há duas formas comuns:
+Fallback é uma lista ordenada de alternativas. Há duas formas comuns:
 
 1. **No seu código**: tenta o modelo principal e, se falhar, chama o secundário. É simples, mas você cuida dos formatos.
-2. **Em um gateway** (um intermediário entre seu app e o provedor): o **Cloudflare AI Gateway** aceita, no endpoint Universal, uma lista de requisições; a primeira é a principal e as seguintes são tentadas em ordem se houver erro ou timeout. O header de resposta `cf-aig-step` diz qual passo atendeu (`0` é o principal, `1` o primeiro fallback) [6]. O gateway também configura retries por headers: `cf-aig-max-attempts` (máximo 5), `cf-aig-retry-delay` (máximo 60 s) e `cf-aig-backoff` (`constant`, `linear` ou `exponential`), além de `cf-aig-request-timeout` em milissegundos [7].
+2. **Em um gateway** (um intermediário entre seu app e o provedor).
+
+Exemplos de gateways, as ferramentas citadas no roadmap:
+
+- **Cloudflare AI Gateway**: no endpoint Universal, você envia uma lista de requisições; a primeira é a principal e as seguintes são tentadas em ordem se houver erro ou timeout. O header de resposta `cf-aig-step` diz qual passo atendeu (`0` é o principal, `1` o primeiro fallback) [6]. O gateway também configura retries por headers: `cf-aig-max-attempts` (máximo 5), `cf-aig-retry-delay` (máximo 60 s) e `cf-aig-backoff` (`constant`, `linear` ou `exponential`), além de `cf-aig-request-timeout` em milissegundos [7].
+- **OpenRouter**: você passa um array `models` em ordem de prioridade; se o primeiro retorna erro, tenta o próximo. Por padrão, qualquer erro pode disparar o fallback (a documentação cita erros de tamanho de contexto, moderação, rate limit e indisponibilidade). O campo `model` da resposta diz qual modelo realmente respondeu, e você paga a tarifa do modelo que atendeu [8].
 
 Atenção: trocar de modelo muda qualidade, formato e custo da resposta. Valide o fallback com seus evals.
 
+![A requisição "Como cancelo minha assinatura?" entra num gateway. Ele tenta primeiro o claude-sonnet-5-5, que retorna 529 duas vezes, e segue para o claude-haiku-5-5 (cf-aig-step: 1), que responde. O trace registra: tentativa 1, sonnet 529; tentativa 2, sonnet 529; tentativa 3, haiku OK.](./img/fallback-cascata.png)
+
 ## Na prática
 
-O código abaixo tenta o modelo principal e, se ele falhar por motivo passageiro, tenta o menor. Ao rodar, você recebe o texto e o nome do modelo que realmente respondeu. O SDK cuida dos retries de baixo nível; o código só decide o fallback.
+O código abaixo tenta o modelo principal e, se ele falhar por motivo passageiro, tenta o menor. Ao rodar, você recebe o texto e o nome do modelo que realmente respondeu. O SDK cuida dos retries de baixo nível; o código só decide o fallback. **Não executei esta função com a API real** (exige chave); a lógica de retries e as classes de erro foram verificadas com o servidor falso da seção anterior e com a documentação [3].
 
 ```python
 import anthropic
@@ -92,16 +151,21 @@ def perguntar(texto: str) -> tuple[str, str]:
     raise RuntimeError("Todos os modelos falharam") from ultimo_erro
 ```
 
-Repare na ordem dos `except`: o caso específico (`EnforcedSpendLimitReachedError`) vem antes do geral (`RateLimitError`), porque o teto de gasto também é um 429 e seria pego pelo ramo errado [2][3]. Registre no trace qual modelo respondeu (veja [Observabilidade](01-observabilidade.md)).
+Repare na ordem dos `except`: o caso específico (`EnforcedSpendLimitReachedError`) vem antes do geral (`RateLimitError`), porque o teto de gasto também é um 429 e seria pego pelo ramo errado [2][3]. Confirmei no SDK instalado que `EnforcedSpendLimitReachedError` é subclasse de `RateLimitError`, o que explica a regra. Registre no trace qual modelo respondeu e quantas tentativas houve (veja [Observabilidade](01-observabilidade.md)): sem isso, uma degradação silenciosa passa despercebida.
+
+### Como testar sem esperar o provedor cair
+
+O exercício mais útil é provocar a falha você mesmo. O truque usado na seção "O que o SDK já faz" funciona para qualquer teste: injetar um transporte HTTP falso no cliente, que devolve 529 nas N primeiras chamadas e 200 depois. Assim você confirma, em milissegundos e sem custo, que seu fallback é acionado, que erros 4xx não são repetidos e que o código não entra em loop.
 
 ## Decisões e trade-offs
 
-- **Quantas tentativas**: 2 a 3 costuma bastar. Mais que isso raramente ajuda e aumenta a carga.
+- **Quantas tentativas**: 2 a 3 costuma bastar (a simulação acima mostra o ganho decrescente). Mais que isso raramente ajuda e aumenta a carga.
 - **Onde repetir**: em uma camada só [4]. Se o SDK já repete e você põe outro loop por cima, as tentativas se multiplicam (3 x 3 = 9).
 - **Fallback na mesma família** (Sonnet para Haiku) é mais fácil de validar que entre provedores, onde mensagens, tools e saída estruturada podem divergir.
 - **Gateway ou código próprio**: o gateway centraliza a política e as métricas e muda sem novo deploy; o código próprio dá controle fino sobre o que é "degradação aceitável".
 - **Degradar em vez de trocar**: às vezes o melhor plano B é um aviso ao usuário, um resultado em cache ou uma resposta mais simples.
-- **Idempotência** (repetir sem efeito duplicado): repetir uma chamada ao modelo é seguro, mas repetir uma tool com efeito colateral, como enviar e-mail ou cobrar, não é, a menos que exista uma chave de idempotência [4].
+- **Idempotência** (repetir sem efeito duplicado): repetir uma chamada ao modelo é seguro, mas repetir uma tool com efeito colateral, como enviar e-mail ou cobrar, não é, a menos que exista uma chave de idempotência [4]. A Amazon dá como exemplo a API RunInstances do EC2, que usa um token para garantir que a mesma criação não aconteça duas vezes [4].
+- **Limitar retries globalmente**: em vez de contar tentativas por requisição, o artigo da Amazon descreve um "token bucket" local: as chamadas repetem livremente enquanto há fichas e, quando acabam, só repetem a uma taxa fixa. Isso evita que uma queda geral multiplique a carga [4].
 
 ## Erros comuns
 
@@ -113,12 +177,33 @@ Repare na ordem dos `except`: o caso específico (`EnforcedSpendLimitReachedErro
 - Fallback sem avaliação: o modelo reserva responde pior e ninguém percebe.
 - Reiniciar um stream no meio e duplicar texto na tela.
 - Não registrar qual tentativa ou fallback atendeu, o que esconde a degradação.
+- Repetir uma tool com efeito colateral (cobrança, e-mail) sem chave de idempotência.
+- Timeout curto demais: a chamada que ia dar certo é cortada e repetida, aumentando a carga [4].
+
+## Resumo para fixar
+
+- Primeiro classifique o erro: repita o que é passageiro (rede, timeout, 429 por minuto, 5xx, 529) e nunca os 4xx que são culpa sua.
+- O SDK da Anthropic já repete 2 vezes com backoff e obedece a `retry-after` e `x-should-retry`: não empilhe outro loop por cima.
+- Backoff exponencial com jitter espalha as tentativas e evita tempestades; sempre limite as tentativas e use timeout.
+- Retry cura falha passageira; quando o provedor está fora do ar, só o fallback (outro modelo ou provedor) mantém o produto vivo.
+- Valide o modelo reserva com evals e registre no trace qual tentativa respondeu.
+- Repetir uma tool com efeito colateral exige idempotência.
 
 ## Como estudar
 
 1. Leia a página de erros da Claude API [1] e o guia "Handle errors" [3].
 2. Leia o artigo da AWS sobre timeouts, retries e jitter [4].
-3. Exercício: crie um servidor local de brincadeira que devolve erro 529 em metade das chamadas. Meça quantas chamadas dão certo com 0, 2 e 5 retries, e depois com fallback para um segundo modelo.
+3. Assista a um dos vídeos abaixo sobre retry com backoff.
+4. Exercício: crie um servidor local de brincadeira que devolve erro 529 em metade das chamadas (ou rode o transporte falso do exemplo acima). Meça quantas chamadas dão certo com 0, 2 e 5 retries, e depois com fallback para um segundo modelo. Resultado esperado: sucesso perto de 50%, 87% e 98%, e perto de 100% com fallback se o segundo modelo estiver saudável.
+
+## Vídeos para estudar
+
+Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026. As descrições se baseiam apenas no título e no canal; não verifiquei durações.
+
+- **"Retry Pattern, o jeito certo para tratar com indisponibilidades"**, canal Elemar Junior - ACERVO, em português. Pelo título, apresenta o padrão Retry para lidar com indisponibilidades. Boa base conceitual em português. https://www.youtube.com/watch?v=KJ8UwpQUgTo
+- **"Retry com backoff: por que insistir mais devagar resolve"**, canal Fase Oculta, em português. Pelo título, explica por que esperar mais entre as tentativas ajuda. Para fixar a intuição do backoff. https://www.youtube.com/watch?v=mte5l1MNxtc
+- **"Exponential Backoff and Jitter, Explained (AWS Retries)"**, canal Manoj Fernando, em inglês. Pelo título, explica backoff exponencial e jitter no contexto de retries da AWS. Complementa a leitura do artigo da Amazon. https://www.youtube.com/watch?v=igUE4q93DtY
+- **"Retry não é resiliência: fallback de LLM com limite (Laravel)"**, canal Tiago Kochem, em português. Pelo título, trata de fallback de LLM com limite, usando Laravel. Para quem quer ver o fallback aplicado a LLM (o exemplo é em outra linguagem). https://www.youtube.com/watch?v=2lccr73JzGA
 
 ## Conecta com
 
@@ -126,6 +211,8 @@ Repare na ordem dos `except`: o caso específico (`EnforcedSpendLimitReachedErro
 - [Filas e picos](04-filas-e-picos.md): fila com retry e fila de mensagens mortas para trabalho em segundo plano.
 - [Observabilidade](01-observabilidade.md): registrar tentativas e fallbacks.
 - [Escolha de modelo](../05-custo-e-latencia/01-escolha-de-modelo.md): o modelo reserva deve ser escolhido com evals.
+- [Streaming](../05-custo-e-latencia/02-streaming.md): o que fazer quando o erro vem no meio da resposta.
+- [Tool use](../03-agentes/01-tool-use.md): tools com efeito colateral exigem cuidado ao repetir.
 
 ## Fontes
 
@@ -136,3 +223,4 @@ Repare na ordem dos `except`: o caso específico (`EnforcedSpendLimitReachedErro
 5. Cloudflare AI Gateway. Cloudflare. https://developers.cloudflare.com/ai-gateway/ (roadmap)
 6. AI Gateway: Fallbacks. Cloudflare. https://developers.cloudflare.com/ai-gateway/configuration/fallbacks/
 7. AI Gateway: Request handling. Cloudflare. https://developers.cloudflare.com/ai-gateway/configuration/request-handling/
+8. Model Fallbacks. OpenRouter (roadmap cita a ferramenta). https://openrouter.ai/docs/guides/routing/model-fallbacks

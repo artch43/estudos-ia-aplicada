@@ -3,23 +3,39 @@ titulo: Visão geral de Evals
 etapa: 04 · Evals
 ordem: 0
 resumo: Como medir com números se uma mudança no prompt, no modelo ou na busca melhorou ou piorou o sistema, e como automatizar isso.
+tempo_leitura: 10 min
+atualizado_em: 2026-11-28
 ---
 
 ## O que esta etapa cobre
 
-Imagine que você ajusta a receita de um bolo. Ficou melhor ou pior? Se você só "sente", pode se enganar. Se tem uma ficha de notas e vários provadores, sabe com mais segurança.
+Imagine que você ajusta a receita de um bolo. Ficou melhor ou pior? Se você só "sente", pode se enganar: hoje o bolo estava com fome, amanhã com pressa. Se tem uma ficha de notas, vários provadores e a mesma receita-base para comparar, sabe com mais segurança.
 
 Evals ("avaliações") são isso para sistemas de IA. Você mudou o prompt (as instruções dadas ao modelo), o modelo ou o chunking (o jeito de picar os documentos em trechos): melhorou ou piorou? Evals trocam o palpite por números que dá para repetir.
 
-A etapa percorre as peças de um sistema de avaliação:
-
-1. Um conjunto fixo de casos de teste (golden set).
-2. Um corretor automático para respostas em texto livre (LLM-as-judge), que precisa ser conferido contra humanos.
-3. A execução automática a cada mudança (CI, a "integração contínua").
-4. Métricas próprias para a busca de um RAG.
-5. Critérios claros e do tipo sim/não, que fazem juiz e humano concordarem (rubricas).
+Por que isso é necessário? Porque um modelo de linguagem responde com texto livre, e cada resposta pode sair um pouco diferente. Um teste comum de software ("a função devolve 4") não basta: a resposta pode estar certa com palavras diferentes, ou errada de um jeito sutil. Além disso, uma melhoria num ponto costuma estragar outro, e você só descobre quando um cliente reclama. Evals são a rede de segurança que avisa antes.
 
 Um fio condutor, vindo de Hamel Husain: a falta de avaliação é o gargalo de muitos produtos de IA que travam, e o valor está tanto em olhar os dados com cuidado quanto nas ferramentas [1].
+
+### Como as peças se encaixam
+
+A etapa percorre cinco peças de um sistema de avaliação, e é bom enxergá-las como um ciclo, não como uma lista:
+
+1. **Golden set:** um conjunto fixo de casos de teste. É a "prova" que você aplica toda vez.
+2. **Métricas de retrieval:** réguas baratas, feitas por código, para a busca de um RAG (o sistema que busca trechos de documentos e os entrega ao modelo). Dizem se o trecho certo veio e em que posição.
+3. **Rubricas:** critérios sim/não que dizem o que é uma resposta boa. Servem de ficha de correção [7].
+4. **LLM-as-judge:** um modelo que aplica a rubrica em escala, nas respostas em texto livre que o código não consegue corrigir. Ele precisa ser conferido contra humanos (TPR e TNR) [8].
+5. **Evals no CI:** a execução automática (CI é a "integração contínua", o robô que roda a cada mudança) que barra uma mudança que piora os números.
+
+O ciclo fecha assim: o CI roda o golden set, as métricas e o juiz dizem o que falhou, você corrige, e as falhas reais viram casos novos no golden set. Quanto mais o sistema falha em produção, mais o conjunto de teste cresce.
+
+![Ciclo de avaliação em cinco caixas. O golden set (50 perguntas, por exemplo "qual o prazo de reembolso?" com a fonte esperada politica-12) alimenta duas etapas: a busca, medida por recall@5 e MRR, e a resposta. A resposta passa pela rubrica com juiz, que dá critérios sim ou não. As medidas da busca e da rubrica chegam ao CI, que barra o PR se o recall@5 ficar abaixo do limite. Uma seta de volta indica que as falhas reais viram casos novos no golden set.](./img/evals-ciclo.png)
+
+Ligando com um exemplo: a pergunta "qual o prazo de reembolso?" vive no golden set com o trecho `politica-12` como fonte esperada. A métrica de busca diz se `politica-12` veio. A rubrica diz se a resposta citou a fonte e foi fiel ao trecho. O CI repete tudo isso a cada PR.
+
+### O que cada parte aprende do "olhar para os dados"
+
+Todas as peças dependem de uma coisa que nenhuma ferramenta faz por você: ler respostas reais. Hamel insiste que o valor está em olhar os dados com cuidado [1]. O estudo "Who Validates the Validators?" mostra que as pessoas só descobrem boa parte dos critérios depois de ver exemplos (o "criteria drift") [6]. Por isso, a ordem sugerida abaixo começa com casos reais, não com ferramentas.
 
 ## Ordem sugerida de estudo
 
@@ -62,9 +78,9 @@ Construir um sistema de avaliação para o RAG da etapa 02 que responda, a cada 
 
 ### Passos sugeridos
 
-1. **Monte o golden set (30 a 50 perguntas).** Use perguntas reais (de logs, de colegas, ou geradas por IA a partir dos seus documentos e revisadas por você). Para cada uma, registre a resposta esperada ou os fatos obrigatórios, e os IDs dos trechos ou documentos relevantes. Inclua pelo menos 5 casos difíceis: perguntas sem resposta nos documentos, perguntas ambíguas e perguntas com siglas.
-2. **Meça a busca.** Escreva um script que roda só a busca e calcula recall@k, precision@k e MRR. Use o mesmo k que o seu sistema manda ao modelo. Anote o resultado inicial: é a linha de base.
-3. **Defina a rubrica.** Rotule à mão 30 respostas do sistema como passou/falhou, com uma frase de crítica. Agrupe os motivos de falha e escreva de 3 a 5 critérios sim/não (por exemplo: responde à pergunta, cita a fonte, fiel ao contexto).
+1. **Monte o golden set (30 a 50 perguntas).** Use perguntas reais (de logs, de colegas, ou geradas por IA a partir dos seus documentos e revisadas por você). Para cada uma, registre a resposta esperada ou os fatos obrigatórios, e os IDs dos trechos ou documentos relevantes. Inclua pelo menos 5 casos difíceis: perguntas sem resposta nos documentos, perguntas ambíguas e perguntas com siglas. Guarde num arquivo versionado (JSONL ou YAML).
+2. **Meça a busca.** Escreva um script que roda só a busca e calcula recall@k, precision@k e MRR (veja [Métricas de retrieval](04-metricas-de-retrieval.md)). Use o mesmo k que o seu sistema manda ao modelo. Anote o resultado inicial: é a linha de base.
+3. **Defina a rubrica.** Rotule à mão 30 respostas do sistema como passou/falhou, com uma frase de crítica. Agrupe os motivos de falha e escreva de 3 a 5 critérios sim/não (por exemplo: responde à pergunta, cita a fonte, fiel ao contexto). Veja [Rubricas](05-rubricas.md).
 4. **Construa e confira o juiz.** Faça um prompt por critério, com exemplos de crítica. Compare com os seus rótulos usando TPR e TNR, em casos que não estão no prompt. Ajuste até concordar de forma aceitável e documente os números.
 5. **Junte tudo num só comando.** Ele roda busca, geração, métricas de retrieval, juiz e verificações por código, e imprime um resumo por métrica e por critério.
 6. **Coloque no CI.** Crie um workflow que rode o comando em PRs que mexem em prompts, chunking, busca ou modelo. Defina um limite de aprovação e faça o job falhar abaixo dele. Use cache e, se possível, um subconjunto rápido no PR.
@@ -80,9 +96,27 @@ Construir um sistema de avaliação para o RAG da etapa 02 que responda, a cada 
 - Evidência de que o CI pega regressão: um PR ruim barrado e um PR bom aprovado.
 - Um README curto explicando como rodar no seu computador, o custo aproximado de cada execução e como adicionar um caso novo.
 
+### Armadilhas comuns
+
+- **Golden set tirado só da sua cabeça.** Perguntas inventadas por quem construiu o sistema são fáceis demais. Misture com perguntas reais de outras pessoas.
+- **Gabarito gerado pela própria busca.** Você mede se ela concorda consigo mesma. O gabarito vem de humano.
+- **Juiz que nunca foi conferido.** Um juiz sem TPR e TNR é uma opinião com cara de número.
+- **Limite no chute.** Defina o limite a partir da linha de base medida, não de um valor redondo.
+- **Rodar tudo em todo PR.** Se a execução leva horas e custa caro, ninguém mais a usa. Use um subconjunto no PR e o conjunto completo à noite.
+- **Resultado instável.** Se o CI falha numa rodada e passa na seguinte sem mudança, o limite está apertado demais ou o golden set é pequeno demais para o ruído do juiz.
+- **Esquecer os casos sem resposta.** Eles testam se o sistema diz "não sei" em vez de inventar.
+
 ### Como saber se está bom
 
 Você deve conseguir trocar o modelo que responde, ver o impacto em minutos e decidir com números. Se o resultado só "parece" melhor, falta caso no golden set ou critério na rubrica.
+
+## Vídeos para estudar
+
+Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da busca do YouTube quando indicadas. As descrições se baseiam em título e canal.
+
+- **"Avaliações de LLM e LLM como Juiz: Fundamentos"**, canal Arize AI, cerca de 10 minutos, em português. Apresenta os fundamentos de avaliar sistemas com LLM, incluindo o juiz. Uma visão curta para abrir a etapa. https://www.youtube.com/watch?v=8QhBknQ3wbc
+- **"Como Avaliar IA Sem Achismo: LLM como Juiz na Prática"**, canal Fabricio Veronez, cerca de 40 minutos, em português. Sobre avaliar IA usando LLM como juiz na prática. Para quem quer ver o assunto desenvolvido com calma. https://www.youtube.com/watch?v=32NpGOnQuQM
+- **"[Evals Workshop] Mastering AI Evaluation: From Playground to Production"**, canal AI Engineer, em inglês. Workshop sobre avaliação de IA do protótipo à produção. Para um panorama mais longo da etapa. https://www.youtube.com/watch?v=9iN-cPnp7xg
 
 ## Fontes
 
@@ -91,3 +125,6 @@ Você deve conseguir trocar o modelo que responde, ver o impacto em minutos e de
 3. Braintrust. Documentação. https://docs.braintrust.dev/ (roadmap)
 4. Ragas. Documentação. https://docs.ragas.io/en/stable/ (roadmap)
 5. DeepEval. "Getting started". https://deepeval.com/docs/getting-started (roadmap)
+6. Shreya Shankar et al. "Who Validates the Validators?" (arXiv, 2024). https://arxiv.org/abs/2404.12272
+7. Anthropic. "Define success criteria and build evaluations" (Claude Docs). https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
+8. Hamel Husain. "Creating a LLM-as-a-Judge That Drives Business Results". https://hamel.dev/blog/posts/llm-judge/

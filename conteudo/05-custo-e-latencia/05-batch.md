@@ -3,44 +3,77 @@ titulo: Batch
 etapa: 05 · Custo e latência
 ordem: 5
 resumo: Para trabalho que ninguém está esperando (indexar, rodar testes, classificar em massa), a API de lotes processa tudo mais devagar, mas pela metade do preço.
-tempo_leitura: 8 min
+tempo_leitura: 12 min
 atualizado_em: 2026-11-28
 ---
 
 ## Em uma frase
 
-É a diferença entre o correio expresso e o envio comum: se você não tem pressa, manda tudo junto no envio comum e paga a metade. A Message Batches API recebe milhares de pedidos de uma vez, processa depois e cobra 50% a menos.
+É a diferença entre o correio expresso e o envio comum: se você não tem pressa, manda tudo junto no envio comum e paga a metade. A Message Batches API recebe milhares de pedidos de uma vez, processa depois e cobra 50% a menos [1].
 
 ## Por que isso importa
 
 Nem toda chamada a um modelo tem uma pessoa esperando na tela. Gerar resumos de 20.000 documentos antes de indexá-los, classificar um histórico de tickets ou rodar todo o seu conjunto de testes depois de mudar um prompt são tarefas que podem esperar minutos ou horas. Fazê-las em chamadas normais é pagar preço de pressa sem ter pressa.
 
-Veja a conta para 10.000 documentos, com 2.000 tokens de entrada e 300 de saída cada (em nov/2026 [1]). Um **token** é um pedacinho de texto, e o preço é por milhão deles (MTok):
+Veja a conta para 10.000 documentos, com 2.000 tokens de entrada e 300 de saída cada (preços de nov/2026 [1]). Um **token** é um pedacinho de texto, parecido com uma sílaba, e o preço é por milhão deles (MTok). Calculei em Python:
 
-- Sonnet 5.5 em chamadas normais ($2 / $10 por MTok): cerca de $0,007 por documento, ou **$70** no total.
-- Sonnet 5.5 em lote ($1 / $5): **$35**.
-- Haiku 5.5 em lote ($0,05 / $0,25, para prompts até 100 mil tokens): cerca de **$1,75**.
+- Sonnet 5.5 em chamadas normais (US$ 2 / US$ 10 por MTok): US$ 0,007 por documento, **US$ 70** no total.
+- Sonnet 5.5 em lote (US$ 1 / US$ 5): **US$ 35**.
+- Haiku 5.5 em chamadas normais (US$ 0,10 / US$ 0,50, para prompts até 100 mil tokens): **US$ 3,50**.
+- Haiku 5.5 em lote (US$ 0,05 / US$ 0,25): **US$ 1,75**.
+
+Do primeiro para o último item, o custo cai 40 vezes. Metade vem do lote, o resto vem de escolher o modelo certo para a tarefa (veja [Escolha de modelo](01-escolha-de-modelo.md)).
 
 ## Como funciona
 
-### A ideia
+### A intuição: do restaurante ao pedido por encomenda
 
-Em vez de enviar um pedido, esperar a resposta e enviar o próximo, você monta uma lista de pedidos, entrega tudo de uma vez e volta mais tarde para buscar os resultados. A Anthropic processa quando tem capacidade livre, e por isso cobra menos.
+Numa chamada normal, você faz o pedido no balcão e espera o prato. No lote, você entrega uma lista de encomendas e volta mais tarde. Como a Anthropic escolhe quando processar (usando capacidade que estiver livre), ela cobra menos. Cada pedido é processado de forma independente dos outros [1].
+
+### Passo a passo, com 10.000 documentos para resumir
+
+1. **Monte a lista de pedidos.** Cada pedido tem um `custom_id` (a etiqueta, por exemplo `doc-00042`) e `params`, que são os mesmos parâmetros de uma chamada normal: modelo, `max_tokens` e mensagens [1].
+2. **Crie o lote.** Você envia a lista inteira numa única requisição. A resposta volta na hora, com um `id` de lote (algo como `msgbatch_...`) e `processing_status` igual a `in_progress` (em andamento) [1].
+3. **Espere e consulte.** Você pergunta de tempos em tempos qual é o estado do lote. A maioria termina em menos de 1 hora, mas o limite é 24 horas [1]. O campo `request_counts` mostra quantos pedidos estão processando e quantos terminaram em cada resultado.
+4. **Quando o estado vira `ended`,** todos os pedidos têm um resultado, e o lote ganha um `results_url` para baixar as respostas [1].
+5. **Leia os resultados em fluxo** (um por linha, num arquivo `.jsonl`, porque pode ser enorme) e use o `custom_id` para ligar cada resposta ao documento de origem [1].
+
+![Linha do tempo de um lote de 10.000 documentos: 1, lista de pedidos de doc-00001 a doc-10000; 2, criar o lote devolve msgbatch_... em in_progress; 3, polling com request_counts em que processing vai de 10000 a 3000 a 0; 4, ended com results_url; 5, arquivo de resultados com linhas fora de ordem, cada uma com custom_id e um tipo (succeeded, errored, expired ou canceled). Faixas marcam até 24 h de processamento e resultados disponíveis por 29 dias.](./img/ciclo-do-lote.png)
+
+### O que cada resultado pode ser
+
+Cada pedido termina em um de quatro tipos [1]:
+
+| Tipo | O que significa | Cobrado? |
+| :--- | :--- | :--- |
+| `succeeded` | Deu certo; traz a mensagem. | Sim |
+| `errored` | Erro (pedido inválido ou erro interno); não gerou mensagem. | Não |
+| `canceled` | Você cancelou o lote antes de o pedido ser enviado ao modelo. | Não |
+| `expired` | Passaram 24 horas antes de o pedido ser processado. | Não |
+
+O erro de um pedido não derruba os outros: cada um é independente [1]. Para pedidos `errored`, a documentação distingue dois casos: `invalid_request_error` pede que você **corrija** o pedido antes de reenviar; os outros erros (de servidor) podem ser reenviados como estão [1].
 
 ### Limites e prazos
 
-Segundo a documentação oficial [2]:
+Segundo a documentação oficial [1]:
 
-- Um lote aceita até **100.000 pedidos** ou **256 MB**, o que for atingido primeiro.
-- A maioria termina em menos de 1 hora, mas o prazo máximo é de **24 horas**. Pedidos que não forem processados nesse prazo expiram, e pedidos expirados não são cobrados [2].
-- Os resultados ficam disponíveis por **29 dias** após a criação. Depois disso, você ainda vê o lote, mas não baixa os resultados [2].
-- Cada pedido precisa de um `custom_id` único (1 a 64 caracteres: letras, números, hífen e sublinhado) e de `params` iguais aos de uma chamada normal [2].
-- `max_tokens` deve ser pelo menos 1 [2].
-- Não conte com a ordem dos resultados: use sempre o `custom_id` para ligar cada resposta ao pedido (os resultados vêm em linhas JSON, cada uma com seu `custom_id`) [2].
+- Um lote aceita até **100.000 pedidos** ou **256 MB**, o que for atingido primeiro. Acima disso, o erro é 413 (`request_too_large`).
+- Os resultados ficam disponíveis por **29 dias contados da criação do lote** (não do fim do processamento). Depois, você ainda vê o lote, mas não baixa os resultados.
+- Lotes ficam restritos ao **workspace** (espaço de trabalho do Console) em que foram criados.
+- A Batch API tem limites de taxa próprios, compartilhados entre todos os modelos: uma taxa de requisições HTTP por minuto e um teto de pedidos esperando na fila de processamento. Em nov/2026, no nível Start são 1.000 requisições por minuto e 200.000 pedidos na fila; no Build, 2.000 e 300.000; no Scale, 4.000 e 500.000 [5]. Além disso, o processamento pode ficar mais lento conforme a demanda, com mais pedidos expirando [1].
+- Cada pedido precisa de `custom_id` único: de 1 a 64 caracteres, só letras, números, hífen e sublinhado.
+- `max_tokens` deve ser pelo menos 1.
+- Os lotes podem ultrapassar um pouco o limite de gasto configurado no workspace, por causa da alta concorrência [1].
+
+Um lote não pode ser editado depois de enviado. Se errou algo, cancele e envie outro; mas o cancelamento pode não ser imediato (o estado passa por `canceling` antes de `ended`) [1].
+
+### O que pode e o que não pode entrar num lote
+
+Quase tudo que a Messages API aceita entra no lote: visão (imagens), uso de ferramentas, mensagens de sistema, conversas com vários turnos e raciocínio estendido [1]. Não são aceitos: `stream: true` (os resultados vêm num arquivo único, não em fluxo), `speed` (o fast mode), `fallbacks` e `max_tokens: 0` [1].
 
 ### Preços (em nov/2026)
 
-Desconto de 50% na entrada e na saída [1]:
+Desconto de 50% na entrada e na saída [1][2]:
 
 | Modelo | Entrada | Saída |
 | :--- | :--- | :--- |
@@ -48,39 +81,41 @@ Desconto de 50% na entrada e na saída [1]:
 | Opus 5.5 | $2 / MTok | $10 / MTok |
 | Sonnet 5.5 | $1 / MTok | $5 / MTok |
 | Haiku 5.5 (até 100 mil tokens) | $0,05 / MTok | $0,25 / MTok |
+| Haiku 5.5 (acima de 100 mil tokens) | $0,25 / MTok | $1,25 / MTok |
 
-O desconto **se soma** ao do prompt caching [1]. O fast mode não está disponível em lote [1].
+O desconto do lote **se soma** ao do prompt caching [2]. Por exemplo, ler 8.000 tokens do cache no Sonnet 5.5 em lote custa metade de US$ 0,10 por MTok, e o resultado final cai para cerca de 1/9 do da chamada normal sem cache (calculei: US$ 0,0021 contra US$ 0,0194 por pedido, no exemplo do tópico de [Prompt caching](04-prompt-caching.md)).
 
-### O ciclo de vida
+### Cache dentro do lote: "na medida do possível"
 
-1. Você cria o lote. Ele começa com `processing_status` igual a `in_progress` (em andamento).
-2. Você consulta de tempos em tempos até virar `ended` (terminado).
-3. Você lê os resultados em fluxo, porque podem ser grandes [2].
+Como o lote processa pedidos ao mesmo tempo e em qualquer ordem, os acertos de cache são dados de forma **best-effort** (na medida do possível); a documentação cita taxas típicas de 30% a 98% [1]. Para aumentar a chance:
 
-Cada resultado tem um tipo: `succeeded` (deu certo), `errored` (erro), `canceled` (cancelado) ou `expired` (expirou) [2]. Um pedido inválido não derruba os outros.
+1. Coloque blocos `cache_control` idênticos em todos os pedidos.
+2. Mantenha um fluxo constante de pedidos para o cache de 5 minutos não expirar.
+3. Estruture os pedidos para compartilhar o máximo de conteúdo.
+
+Há um truque da documentação de caching: junte os pedidos que têm o mesmo prefixo, envie primeiro um lote com um único pedido que grave o prefixo no cache de 1 hora, e só quando ele terminar envie o resto. Como lotes levam entre 5 minutos e 1 hora com frequência, o cache de 1 hora costuma ser melhor que o de 5 minutos [3].
 
 ## Na prática
 
-O código abaixo envia dois documentos para o Haiku 5.5 resumir, espera o lote terminar e imprime cada resumo ao lado do seu `custom_id`. Você verá uma linha por documento, ou uma mensagem dizendo o que fazer com os que falharam.
+O código abaixo envia dois documentos para o Haiku 5.5 resumir, espera o lote terminar e guarda cada resumo ao lado do seu `custom_id`; os que não foram processados vão para uma lista de "refazer". Você verá no final um dicionário de resumos e a lista de pedidos a reenviar.
 
 ```python
 import time
 import anthropic
 
-client = anthropic.Anthropic()
+client = anthropic.Anthropic()  # lê a chave ANTHROPIC_API_KEY do ambiente
 
 documentos = {"doc-001": "texto 1...", "doc-002": "texto 2..."}  # id -> texto
 
 # 1) Cria o lote: um pedido por documento
-lote = client.messages.batches.create(
+lote_criado = client.messages.batches.create(
     requests=[
         {
             "custom_id": doc_id,   # a etiqueta que volta junto com a resposta
             "params": {            # os mesmos parâmetros de uma chamada normal
                 "model": "claude-haiku-5-5",
                 "max_tokens": 300,
-                "messages": [{"role": "user",
-                              "content": f"Resuma em 3 frases:\n\n{texto}"}],
+                "messages": [{"role": "user", "content": f"Resuma em 3 frases:\n\n{texto}"}],
             },
         }
         for doc_id, texto in documentos.items()
@@ -88,54 +123,94 @@ lote = client.messages.batches.create(
 )
 
 # 2) Espera terminar (em produção, use uma tarefa agendada, não um loop parado)
-while client.messages.batches.retrieve(lote.id).processing_status != "ended":
+while (estado := client.messages.batches.retrieve(lote_criado.id)).processing_status != "ended":
     time.sleep(60)   # pergunta de novo a cada minuto
+print(estado.request_counts)
 
-# 3) Lê os resultados um a um e trata cada tipo
-for item in client.messages.batches.results(lote.id):
-    match item.result.type:
+# 3) Lê os resultados um a um (em fluxo) e trata cada tipo
+resumos, refazer = {}, []
+for item in client.messages.batches.results(lote_criado.id):
+    resultado = item.result
+    match resultado.type:
         case "succeeded":
-            texto = next(b.text for b in item.result.message.content if b.type == "text")
-            print(item.custom_id, "->", texto)
+            # o primeiro bloco pode não ser texto (ex.: raciocínio); pegue o de texto
+            resumos[item.custom_id] = next(b.text for b in resultado.message.content if b.type == "text")
         case "errored":
-            print(item.custom_id, "erro:", item.result.error)   # tente de novo depois
+            refazer.append(item.custom_id)   # erro de servidor: tente de novo; invalid_request_error: corrija o pedido
         case "expired" | "canceled":
-            print(item.custom_id, "não processado")             # reenvie em outro lote
+            refazer.append(item.custom_id)   # não processado (e não cobrado): reenvie em outro lote
+
+print(resumos)
+print("refazer:", refazer)
 ```
 
-Se os pedidos compartilham um trecho grande (instruções, documento de referência), combine com [prompt caching](04-prompt-caching.md) e use o cache de 1 hora. Lotes podem demorar mais que 5 minutos, e o cache de 5 minutos expiraria no meio [2].
+**O que foi executado e o que não foi.** Não rodei contra a API real, porque exige chave. Instalei o SDK `anthropic` 2.14.0 e executei exatamente esse código contra um servidor falso (um `MockTransport`) que devolve um lote com um resultado `succeeded` e um `expired`, propositalmente na ordem inversa da que enviei. A saída:
+
+```
+MessageBatchRequestCounts(canceled=0, errored=0, expired=1, processing=0, succeeded=1)
+{'doc-001': 'Resumo do doc 1'}
+refazer: ['doc-002']
+```
+
+Isso confirma que a sintaxe do SDK está certa e que a lógica casa os resultados pelo `custom_id`, não pela ordem. Um detalhe que o teste revelou: `client.messages.batches.results(...)` falha com "No `results_url`" se o lote ainda não terminou, por isso o código espera o estado `ended` antes. Os textos e os números do resultado são inventados pelo servidor falso.
+
+Se os pedidos compartilham um trecho grande (instruções, documento de referência), combine com [prompt caching](04-prompt-caching.md) e use o cache de 1 hora, como descrito acima [3].
 
 ## Decisões e trade-offs
 
-- **Use** para indexação, enriquecimento de dados, avaliação em massa (rodar o golden set), relatórios e tudo o que for agendado.
+- **Use** para indexação, enriquecimento de dados, avaliação em massa (rodar o golden set), relatórios, moderação de conteúdo e tudo o que for agendado [1].
 - **Não use** quando há uma pessoa esperando ou o fluxo tem vários passos interativos: o resultado pode levar até 24 horas.
 - **Modelo menor + lote:** os dois descontos se acumulam. Para classificar e extrair dados, Haiku 5.5 em lote é a opção mais barata deste material.
-- **Fila própria ou lote?** Uma fila com trabalhadores em chamadas normais dá controle de ritmo e resposta mais rápida, mas a preço cheio. O lote troca tempo por 50% de desconto, embora a Batch API tenha seus próprios limites [2].
-- **Privacidade:** a doc marca o batch como não elegível a zero data retention, com retenção de 29 dias [2]. Veja se isso serve para os seus dados.
+- **Fila própria ou lote?** Uma fila com trabalhadores em chamadas normais dá controle de ritmo e resposta mais rápida, mas a preço cheio. O lote troca tempo por 50% de desconto. Veja [Filas e picos](../07-producao/04-filas-e-picos.md).
+- **Antes de enviar 10.000 pedidos,** teste um pedido só na Messages API normal: a doc recomenda esse "ensaio" para pegar erros de validação [1].
+- **Privacidade:** a doc marca o batch como **não elegível** a zero data retention, com retenção de 29 dias [1]. Você pode apagar um lote já processado com o endpoint `DELETE /v1/messages/batches/{batch_id}` (para apagar um lote em andamento, cancele antes) [1]. Veja se isso serve para os seus dados.
 
 ## Erros comuns
 
-- Ligar resultados a pedidos pela posição em vez de pelo `custom_id`.
+- Ligar resultados a pedidos pela posição em vez de pelo `custom_id`: a ordem não é garantida [1].
 - Esquecer de tratar `errored` e `expired`: itens somem do seu fluxo sem aviso.
-- Usar lote em etapa que o usuário está esperando.
-- Passar de 100.000 pedidos ou 256 MB sem dividir em vários lotes.
-- Não baixar os resultados dentro dos 29 dias.
-- Usar `max_tokens: 0` (aquecimento de cache), que não é aceito dentro de lote [2].
+- Usar lote numa etapa que o usuário está esperando.
+- Passar de 100.000 pedidos ou 256 MB sem dividir em vários lotes [1].
+- Não baixar os resultados dentro dos 29 dias (contados da criação) [1].
+- Usar `max_tokens: 0` (aquecimento de cache) ou `stream: true`: não são aceitos em lote [1].
 - Contar com o cache de 5 minutos em um lote demorado.
+- Assumir que o primeiro bloco da resposta é texto: com raciocínio ligado, pode vir outro tipo de bloco [4].
+- Reenviar tudo quando só alguns falharam: reenvie só os `custom_id` que falharam.
+
+## Resumo para fixar
+
+- O lote troca tempo por dinheiro: até 24 horas de espera (em geral menos de 1 hora) por 50% de desconto em entrada e saída.
+- Cada pedido tem um `custom_id` único; os resultados voltam sem ordem garantida e precisam ser ligados por ele.
+- Existem quatro resultados: `succeeded`, `errored`, `canceled` e `expired`. Só `succeeded` é cobrado.
+- Limites: 100.000 pedidos ou 256 MB por lote; resultados por 29 dias.
+- O desconto do lote soma com o do prompt caching e com a escolha de um modelo menor.
+- Não serve para o que tem usuário esperando.
 
 ## Como estudar
 
-1. Leia a página de batch processing [2], nas seções de limites e de resultados.
-2. Exercício: rode seu conjunto de testes em lote com o Haiku 5.5 e depois em chamadas normais. Compare o custo (pelo `usage` de cada resultado) e o tempo. Repita com um prefixo compartilhado e cache de 1 hora, e veja a leitura de cache aparecer.
+1. Leia a página de batch processing [1], nas seções de limites e de resultados, e veja o caderno do Cookbook [4]. Depois assista a um dos vídeos abaixo.
+2. Exercício: rode seu conjunto de testes em lote com o Haiku 5.5 e depois em chamadas normais. Compare o custo (pelo `usage` de cada resultado) e o tempo. Resultado esperado: custo do lote perto de 50% do normal, e tempo total bem maior. Repita com um prefixo compartilhado e cache de 1 hora, e veja `cache_read_input_tokens` aparecer em parte dos pedidos.
+
+## Vídeos para estudar
+
+Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do vídeo. As descrições se baseiam em título e canal.
+
+- **"Claude Message Batches API Explained: Save 50% on Cost and Handle Large Workloads"**, canal theAI Dev, cerca de 9 minutos, em inglês. Explica a Message Batches API da Anthropic e a economia de 50%. Serve para quem quer uma visão geral antes de ler a documentação. https://www.youtube.com/watch?v=BwW8Z6KrPRE
+- **"Como usar os modelos Sabiá via Batch API (processamento em lotes)"**, canal Rodrigo Nogueira, cerca de 6 minutos, em português. Mostra o processamento em lotes com os modelos Sabiá (de outro provedor, não da Anthropic); serve para ver a mesma ideia de lote em português. https://www.youtube.com/watch?v=_olpSI9ZGK8
+- **"Batch Processing in the Claude API: Cut Costs 50% on Large Jobs | Claude Master"**, canal Cognitive Capital, cerca de 4 minutos, em inglês. Resumo curto sobre cortar custos em tarefas grandes com batch na API do Claude. https://www.youtube.com/watch?v=Oj5TUWXmTK4
 
 ## Conecta com
 
-- [Prompt caching](04-prompt-caching.md)
-- [Golden set](../04-evals/01-golden-set.md) e [Evals no CI](../04-evals/03-evals-no-ci.md)
-- [Filas e picos](../07-producao/04-filas-e-picos.md)
-- [Escolha de modelo](01-escolha-de-modelo.md)
+- [Prompt caching](04-prompt-caching.md): o outro desconto, que se soma ao do lote.
+- [Escolha de modelo](01-escolha-de-modelo.md): o modelo menor multiplica a economia.
+- [Golden set](../04-evals/01-golden-set.md) e [Evals no CI](../04-evals/03-evals-no-ci.md): candidatos naturais a rodar em lote.
+- [Filas e picos](../07-producao/04-filas-e-picos.md): a alternativa com ritmo controlado e preço cheio.
+- [Observabilidade](../07-producao/01-observabilidade.md): para registrar custo e falhas por `custom_id`.
 
 ## Fontes
 
-1. Anthropic, "Pricing" (Claude Docs), seção Batch processing, em nov/2026. https://platform.claude.com/docs/en/about-claude/pricing
-2. Anthropic, "Batch processing" (Claude Docs) (roadmap), em nov/2026. https://platform.claude.com/docs/en/build-with-claude/batch-processing
+1. Anthropic, "Batch processing" (Claude Docs) (roadmap), em nov/2026. https://platform.claude.com/docs/en/build-with-claude/batch-processing
+2. Anthropic, "Pricing" (Claude Docs), seções "Batch processing" e "Prompt caching", em nov/2026. https://platform.claude.com/docs/en/about-claude/pricing
+3. Anthropic, "Prompt caching" (Claude Docs), FAQ sobre uso com a Message Batches API. https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+4. Anthropic, "Batch processing with Message Batches API" (Claude Cookbook). https://platform.claude.com/cookbook/misc-batch-processing
+5. Anthropic, "Rate limits" (Claude Docs), seção "Message Batches API", em nov/2026. https://platform.claude.com/docs/en/api/rate-limits

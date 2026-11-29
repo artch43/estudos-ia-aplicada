@@ -3,7 +3,7 @@ titulo: Métricas de retrieval
 etapa: 04 · Evals
 ordem: 4
 resumo: Recall@k, precision@k, MRR e nDCG medem se a busca trouxe o trecho certo e em que posição, separando o erro da busca do erro da geração.
-tempo_leitura: 10 min
+tempo_leitura: 14 min
 atualizado_em: 2026-11-28
 ---
 
@@ -13,22 +13,27 @@ Métricas de retrieval ("recuperação") avaliam só a etapa de busca de um RAG,
 
 ## Por que isso importa
 
-Num RAG, a IA primeiro busca trechos de documentos e depois escreve a resposta usando esses trechos. Quando a resposta sai errada, há duas suspeitas: a busca não trouxe o trecho certo, ou trouxe e o modelo respondeu mal.
+Num RAG (a técnica de buscar trechos de documentos e entregá-los ao modelo junto com a pergunta), a IA primeiro busca e depois escreve a resposta usando o que achou. Quando a resposta sai errada, há duas suspeitas: a busca não trouxe o trecho certo, ou trouxe e o modelo respondeu mal.
 
 Se você avalia só a resposta final, as duas se misturam. E se o trecho certo nem chegou ao modelo, nenhum prompt vai consertar. Medir a busca à parte mostra onde investir: no chunking (o jeito de picar os documentos), no embedding, na busca híbrida ou no reranker.
 
+Pense num aluno que entrega um trabalho ruim. Ele foi à biblioteca e voltou com os livros errados, ou voltou com os livros certos e escreveu mal? Você só sabe se conferir a pilha de livros separadamente do texto. Métricas de retrieval são essa conferência da pilha.
+
 Exemplo: a pergunta "qual o prazo de reembolso?" tem a resposta no trecho `politica-12`. A busca devolve cinco trechos, e `politica-12` aparece em quarto lugar. O modelo dá mais atenção ao primeiro e erra. O recall@5 diz "achou" (1,0), mas a posição importa, e é isso que MRR e nDCG capturam.
+
+![A busca e a geração de um RAG, cada uma com a sua régua. Na caixa Busca entra a pergunta "qual o prazo de reembolso?" e saem 5 trechos, com politica-12 em 4º lugar; sobre ela, a régua recall@5 = 1,0 e MRR = 0,25. Na caixa Geração entram os 5 trechos e a pergunta e sai a resposta do modelo; sobre ela, a régua "correta? sim ou não". Uma seta liga a busca à geração.](./img/retrieval-vs-geracao.png)
 
 ## Como funciona
 
 ### O que você precisa
 
-Para cada pergunta do [golden set](01-golden-set.md), os IDs dos trechos (ou documentos) que contêm a resposta: o gabarito. Depois você roda só a busca e compara os IDs devolvidos com o gabarito. Não precisa de IA para corrigir.
+Para cada pergunta do [golden set](01-golden-set.md), os IDs dos trechos (ou documentos) que contêm a resposta: o gabarito. Depois você roda só a busca e compara os IDs devolvidos com o gabarito. Não precisa de IA para corrigir, nem de gastar chamadas ao modelo de linguagem: é a parte mais barata de toda a avaliação.
 
 ### Vocabulário
 
 - **k:** quantos resultados você considera (o "top k", os k primeiros).
 - **Relevante:** um trecho que ajuda a responder a pergunta, segundo o gabarito.
+- **Binária ou graduada:** relevância binária é "ajuda" ou "não ajuda". Relevância graduada dá notas (por exemplo 0 a 3: "essencial", "ajuda", "pouco", "nada").
 
 ### Recall@k: "achei o que precisava?"
 
@@ -38,7 +43,7 @@ Para cada pergunta do [golden set](01-golden-set.md), os IDs dos trechos (ou doc
 Recall@k = (relevantes nos top k) / (total de relevantes)
 ```
 
-Não liga para a ordem dentro do top k.
+Não liga para a ordem dentro do top k: um relevante em 1º ou em 4º conta igual [1]. Tem também uma armadilha: dá para chegar a 100% de recall simplesmente devolvendo tudo, então um recall alto com k enorme não prova nada [1][5].
 
 ### Precision@k: "quanto lixo veio junto?"
 
@@ -48,6 +53,8 @@ Não liga para a ordem dentro do top k.
 Precision@k = (relevantes nos top k) / k
 ```
 
+O denominador é sempre k. Se a pergunta tem só um trecho relevante e você olha k = 5, a precision@5 máxima possível é 0,2, mesmo com busca perfeita. Por isso ela é mais útil para comparar duas buscas do que para dar uma "nota de aprovação".
+
 ### MRR: "o primeiro bom resultado está no topo?"
 
 MRR (Mean Reciprocal Rank, ou posição recíproca média) olha, para cada pergunta, a posição do primeiro resultado relevante e usa o inverso dela: posição 1 vale 1, posição 2 vale 1/2, posição 5 vale 1/5. Depois tira a média entre as perguntas [1]:
@@ -56,18 +63,24 @@ MRR (Mean Reciprocal Rank, ou posição recíproca média) olha, para cada pergu
 MRR = média de ( 1 / posição do primeiro relevante )
 ```
 
-É útil quando basta um bom trecho. Se nenhum relevante aparece no top k, conta 0 (convenção usual).
+É útil quando basta um bom trecho (perguntas com uma resposta só). O ponto fraco: só o primeiro relevante conta. Se a pergunta precisa de três trechos, o MRR não diz se os outros dois vieram [1]. Se nenhum relevante aparece no top k, a pergunta vale 0 (convenção usual).
 
 ### nDCG@k: "os mais relevantes estão mais acima?"
 
-Aqui os trechos têm graus de relevância (por exemplo, 0 a 3), e os melhores precisam aparecer primeiro. Cada ganho é dividido por um desconto que cresce com a posição, então acertar lá embaixo vale menos [1]:
+Aqui os trechos têm graus de relevância, e os melhores precisam aparecer primeiro. Cada ganho é dividido por um desconto que cresce com a posição, então acertar lá embaixo vale menos [1]:
 
 ```
 DCG@k  = soma, de i=1 até k, de  relevância_i / log2(1 + i)
 nDCG@k = DCG@k / IDCG@k
 ```
 
-`IDCG` é o DCG da ordem ideal (maiores relevâncias primeiro). Por isso, o nDCG vai de 0 a 1, e 1,0 é um ranking perfeito.
+Leia assim: a posição 1 divide por log2(2) = 1 (sem desconto), a posição 2 divide por log2(3) = 1,585, a posição 3 por 2, e assim por diante. `IDCG` é o DCG da ordem ideal (maiores relevâncias primeiro). Dividir por ele deixa o resultado entre 0 e 1, e 1,0 é um ranking perfeito [1]. O nDCG exige notas graduadas, o que dá mais trabalho de rotulagem [1][5].
+
+![Cálculo do nDCG@3 com desconto por posição. Os divisores das posições 1, 2 e 3 são 1,00, 1,58 e 2,00. Ordem ideal, com notas 3, 2 e 1: 3÷1,00 = 3,00, 2÷1,58 = 1,26 e 1÷2,00 = 0,50, somando DCG = 4,76. Ordem devolvida pela busca, com notas 1, 3 e 2: 1÷1,00 = 1,00, 3÷1,58 = 1,89 e 2÷2,00 = 1,00, somando DCG = 3,89. Resultado: nDCG@3 = 3,89 / 4,76 = 0,82.](./img/ndcg-desconto.png)
+
+### E o MAP?
+
+Você vai ver também o MAP (Mean Average Precision). Para cada pergunta, ele tira a média das precision@k medidas nas posições em que aparecem relevantes, e depois faz a média entre as perguntas. Ele considera a ordem e serve a perguntas com vários relevantes, mas só aceita relevância binária [1][5]. O Ragas usa uma fórmula desse tipo em `ContextPrecision` [4].
 
 ### Exemplo calculado à mão
 
@@ -103,13 +116,25 @@ Três perguntas, k = 3. As letras são IDs de trechos; os relevantes que a busca
 **Um caso com graus.** O gabarito dá notas 3, 2 e 1 a três trechos, e a busca os devolve na ordem de notas 1, 3, 2.
 - DCG = 1/1 + 3/1,585 + 2/2 = 1 + 1,893 + 1 = 3,893
 - IDCG (ordem 3, 2, 1) = 3/1 + 2/1,585 + 1/2 = 3 + 1,262 + 0,5 = 4,762
-- nDCG@3 = 3,893 / 4,762 = **0,818**
+- nDCG@3 = 3,893 / 4,762 = **0,817**
 
-Leitura do exemplo: recall médio de 0,5 significa que metade dos trechos certos nem chega ao modelo. É o primeiro problema a atacar.
+Leitura do exemplo: recall médio de 0,5 significa que metade dos trechos certos nem chega ao modelo. É o primeiro problema a atacar. Já o MRR de 0,5 diz que, quando acerta, o acerto está em média na 2ª posição.
+
+### Voltando ao exemplo do reembolso
+
+Com `politica-12` em 4º lugar entre 5 resultados, calculei com o código abaixo: recall@5 = 1,0, precision@5 = 0,2, MRR = 0,25 e nDCG@5 = 0,431. Quando um reranker sobe o trecho certo para 1º, o recall continua 1,0, mas MRR e nDCG passam a 1,0. Repare que o recall nem se mexeu: ele não enxerga posição. É por isso que olhar uma métrica só engana.
+
+### Mas e se a pergunta não tem resposta nos documentos?
+
+Essas perguntas não têm "relevante" para achar, então recall e MRR ficam indefinidos (divisão por zero). Separe-as do cálculo e avalie à parte se o sistema responde "não sei" em vez de inventar. Esse é um caso para o [golden set](01-golden-set.md) e para a rubrica, não para a métrica de busca.
+
+### Mas e o que vale como "bom"?
+
+Não existe número mágico. O que vale é a comparação com a sua linha de base: recall@5 de 0,62 antes e 0,78 depois de trocar o chunking é um fato; "0,78 é bom" depende da tarefa. Para dar contexto, o benchmark BEIR compara modelos de busca em 18 conjuntos de dados públicos e mostra que os modelos não vão igualmente bem em todos [6]. Por isso, meça no seu corpus, com as suas perguntas.
 
 ## Na prática
 
-O código abaixo calcula as quatro métricas em Python puro, sem bibliotecas. No final, roda o exemplo da tabela e imprime recall@3 e MRR, que devem dar 0.5 e 0.5, como na conta à mão.
+O código abaixo calcula as quatro métricas em Python puro, sem bibliotecas. No final, roda o exemplo da tabela e imprime recall@3 e MRR. Rodei este código; a saída está logo abaixo.
 
 ```python
 import math
@@ -141,19 +166,52 @@ casos = [  # (relevantes, devolvidos): o exemplo da tabela
     ({"H", "I"}, ["J", "K", "L"]),
 ]
 k = 3
-print("recall@3", sum(recall_at_k(r, x, k) for r, x in casos) / len(casos))      # 0.5
-print("MRR     ", sum(reciprocal_rank(r, x, k) for r, x in casos) / len(casos))  # 0.5
+media = lambda f: sum(f(r, x, k) for r, x in casos) / len(casos)
+print("recall@3   ", round(media(recall_at_k), 3))
+print("precision@3", round(media(precision_at_k), 3))
+print("MRR        ", round(media(reciprocal_rank), 3))
+print("nDCG@3 Q1  ", round(ndcg_at_k({"A": 1, "B": 1}, ["C", "A", "D"], 3), 3))
 ```
 
-O Ragas, biblioteca de avaliação de RAG, oferece versões prontas. `IDBasedContextRecall` compara os IDs recuperados (`retrieved_context_ids`) com os esperados (`reference_context_ids`), sem ler o conteúdo. `ContextRecall` (com LLM) quebra a resposta de referência em afirmações e confere quantas são sustentadas pelo contexto recuperado [2][3]. `ContextPrecision` mede se os trechos relevantes vêm antes dos irrelevantes, com fórmula parecida com a do MAP, uma média de precisões [4]. A API em `ragas.metrics.collections` é a atual; a antiga será descontinuada [4]. Confira a versão instalada antes de copiar exemplos.
+Saída real:
+
+```
+recall@3    0.5
+precision@3 0.222
+MRR         0.5
+nDCG@3 Q1   0.387
+```
+
+Bate com a conta à mão. Rodando o caso graduado (`{"X": 3, "Y": 2, "Z": 1}` com a busca devolvendo `["Z", "X", "Y"]`) deu 0.817, e o exemplo do reembolso deu os números da seção anterior. Também testei o efeito de aumentar k numa lista de 10 resultados com dois relevantes nas posições 8 e 10: o recall foi 0,0 com k = 3 e 5, 0,5 com k = 8 e 1,0 com k = 10, enquanto a precision ficou entre 0 e 0,2. Um k grande "melhora" o recall, mas manda mais lixo ao modelo.
+
+### Bibliotecas prontas: Ragas
+
+O Ragas, biblioteca de avaliação de RAG, oferece versões prontas. Não executei estes trechos (a instalação e as chaves de API ficaram fora do meu teste); a sintaxe vem da documentação oficial em nov/2026 [2][3][4].
+
+Sem LLM, comparando IDs (`IDBasedContextRecall`, entradas `retrieved_context_ids` e `reference_context_ids`; a documentação mostra o valor 0,25 para 1 de 4 IDs achados) [3]:
+
+```python
+from ragas.dataset_schema import SingleTurnSample
+from ragas.metrics import IDBasedContextRecall
+
+sample = SingleTurnSample(
+    retrieved_context_ids=["doc_1", "doc_2", "doc_3"],
+    reference_context_ids=["doc_1", "doc_4", "doc_5", "doc_6"],
+)
+print(await IDBasedContextRecall().single_turn_ascore(sample))  # 0.25 (exemplo da doc)
+```
+
+Com LLM, `ContextRecall` quebra a resposta de referência em afirmações e confere quantas são sustentadas pelo contexto recuperado. Ele vem de `ragas.metrics.collections` e recebe `llm`, criado com `llm_factory` [3]. `ContextPrecision` mede se os trechos relevantes vêm antes dos irrelevantes, com fórmula parecida com a do MAP (média de precisões); existe também `IDBasedContextPrecision`, que divide os IDs recuperados achados no gabarito pelo total recuperado [4]. A API de `ragas.metrics.collections` é a atual, e a antiga (`LLMContextRecall` em `ragas.metrics`) está marcada como descontinuada na documentação [3]. Confira a versão instalada antes de copiar exemplos.
 
 ## Decisões e trade-offs
 
 - **Qual k usar.** O k da avaliação deve ser o k que você realmente manda ao modelo. Se o contexto leva 5 trechos, olhe recall@5. É comum medir também um k maior (20 a 50) para avaliar a busca antes do reranker.
-- **Qual métrica olhar primeiro.** Recall@k para saber se a informação chegou; MRR e nDCG para ver se está bem posicionada. Recall alto com MRR baixo sugere que um [reranker](../02-rag/03-reranking.md) (modelo que reordena os resultados) ajuda.
+- **Qual métrica olhar primeiro.** Recall@k para saber se a informação chegou; MRR e nDCG para ver se está bem posicionada. Recall alto com MRR baixo sugere que um [reranker](../02-rag/03-reranking.md) (modelo que reordena os resultados) ajuda. Os benchmarks de busca costumam reportar nDCG como métrica principal da tarefa de retrieval [5], e o recall@k continua útil para saber se a informação chegou.
 - **Gabarito por ID ou por LLM.** IDs são baratos, determinísticos e cabem no CI. Métricas com LLM não exigem gabarito de trechos, mas são ruidosas e custam chamadas. Prefira IDs quando der.
-- **Sim/não ou graus.** O nDCG só compensa se você tem graus de relevância; com sim/não, MRR e MAP bastam.
+- **Sim/não ou graus.** O nDCG só compensa se você tem graus de relevância; com sim/não, MRR e MAP bastam [5].
 - **Limites do recall@k.** Ele e o precision@k ignoram a ordem dentro do top k, e um k grande pode inflar o recall [1].
+- **Do trecho ao documento.** Se o chunking muda, IDs de trechos quebram. Rotular o documento de origem (não só o trecho) mantém o gabarito válido; a métrica fica mais "frouxa", mas sobrevive a mudanças.
+- **Quantas perguntas.** Com poucos casos o número oscila muito. Para decidir entre duas versões, compare as duas nas mesmas perguntas e olhe por pergunta quais melhoraram e quais pioraram, não só a média.
 
 ## Erros comuns
 
@@ -161,14 +219,34 @@ O Ragas, biblioteca de avaliação de RAG, oferece versões prontas. `IDBasedCon
 - Montar o gabarito a partir da própria busca atual: você mede se ela concorda consigo mesma.
 - Mudar o chunking e esquecer que os IDs dos trechos mudaram, invalidando o gabarito. Anote também o documento de origem.
 - Comparar métricas calculadas com k diferentes.
+- Olhar só o recall e ignorar a posição (o exemplo do reembolso).
 - Ignorar perguntas sem resposta no corpus: a busca não "acerta" nelas, trate-as à parte.
 - Tirar conclusões de poucas perguntas: com 10 casos, uma única pergunta muda a média em 10 pontos.
+- Usar nDCG com rótulos binários e achar que ele diz algo a mais que o MRR.
+
+## Resumo para fixar
+
+- Meça a busca separada da geração: assim você sabe onde está o erro.
+- Recall@k diz se o trecho certo veio; precision@k diz quanto lixo veio junto; nenhum dos dois enxerga a ordem.
+- MRR mede a posição do primeiro relevante (1, 1/2, 1/3...); nDCG mede a ordem de vários relevantes com notas.
+- O k da avaliação deve ser o k que vai ao modelo.
+- Gabarito por IDs é barato e determinístico: ótimo para o CI.
+- Compare sempre com uma linha de base sua: não existe nota "boa" universal.
 
 ## Como estudar
 
 1. Leia o artigo da Pinecone sobre medidas offline [1] e refaça as contas acima.
 2. Pegue 20 perguntas do seu RAG, marque à mão os trechos relevantes e rode o código.
 3. Mude o tamanho do chunk ou ative a busca híbrida e veja recall@5 e MRR mudarem.
+4. Resultado esperado: o recall dirá se a informação chega; se ele subir e o MRR não, acrescente um reranker e veja o MRR subir.
+
+## Vídeos para estudar
+
+Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da busca do YouTube quando indicadas. As descrições se baseiam em título e canal.
+
+- **"Every Ranking Metric : MRR, MAP, NDCG"**, canal ritvikmath, cerca de 21 minutos, em inglês. Trata das métricas de ranking MRR, MAP e nDCG. Para quem quer entender as três a fundo. https://www.youtube.com/watch?v=2XegvMul_mE
+- **"RAG Retrieval Metrics Explained: Recall, Precision, MRR & NDCG"**, canal KodeKloud, em inglês. Apresenta as quatro métricas no contexto de RAG. Porta de entrada direta ao assunto desta página. https://www.youtube.com/watch?v=1M24UHWL41A
+- **"How to debug Retrieval for RAG"**, canal Hamel Husain, cerca de 41 minutos, em inglês. Sobre como depurar a etapa de busca de um RAG. Para ligar métricas à prática de diagnóstico. https://www.youtube.com/watch?v=N9SZ9o2gReE
 
 ## Conecta com
 
@@ -177,6 +255,7 @@ O Ragas, biblioteca de avaliação de RAG, oferece versões prontas. `IDBasedCon
 - [Reranking](../02-rag/03-reranking.md): melhora MRR e nDCG.
 - [Evals no CI](03-evals-no-ci.md): recall@k é uma métrica barata para bloquear PR.
 - [Busca vetorial](../02-rag/05-busca-vetorial.md): a etapa que estas métricas avaliam.
+- [Busca híbrida (BM25)](../02-rag/06-busca-hibrida-bm25.md): costuma subir o recall em perguntas com siglas e códigos.
 
 ## Fontes
 
@@ -184,3 +263,5 @@ O Ragas, biblioteca de avaliação de RAG, oferece versões prontas. `IDBasedCon
 2. Ragas. Documentação. https://docs.ragas.io/en/stable/ (roadmap)
 3. Ragas. "Context Recall". https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/
 4. Ragas. "Context Precision". https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/
+5. Leonie Monigatti (Weaviate). "Evaluation Metrics for Search and Recommendation Systems". https://weaviate.io/blog/retrieval-evaluation-metrics
+6. Thakur et al. "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models". https://arxiv.org/abs/2104.08663

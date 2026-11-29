@@ -3,7 +3,7 @@ titulo: Workflows
 etapa: 03 · Agentes
 ordem: 5
 resumo: Quando os passos já são conhecidos, um fluxo fixo com o modelo em pontos específicos é mais barato, testável e confiável que um agente, e ganha estado durável e retry por passo.
-tempo_leitura: 10 min
+tempo_leitura: 15 min
 atualizado_em: 2026-11-28
 ---
 
@@ -15,57 +15,108 @@ Pense numa linha de montagem. Cada estação faz uma tarefa fixa, na ordem, e um
 
 ## Por que isso importa
 
-Muita gente começa direto por um agente porque parece mais "inteligente". Só que a maioria das aplicações reais tem passos que você já conhece: receber um e-mail, classificar, buscar dados, redigir resposta, enviar. Nesses casos, deixar o modelo improvisar o caminho adiciona custo, demora e erros sem ganho.
+Muita gente começa direto por um agente porque parece mais "inteligente". Só que a maioria das aplicações reais tem passos que você já conhece. Veja o atendimento de suporte por e-mail: receber a mensagem, classificar o assunto, buscar o pedido do cliente, redigir a resposta, enviar. Esse caminho é sempre o mesmo. Deixar o modelo improvisar a ordem só adiciona custo, demora e chance de erro.
 
-O texto "Building effective agents" da Anthropic resume: workflows servem para tarefas bem definidas que pedem previsibilidade; agentes, para problemas abertos em que o número de passos não dá para prever. E aconselha começar pelo mais simples, só aumentando a complexidade quando isso melhora o resultado de forma demonstrável.
+O texto "Building effective agents", da Anthropic, define a diferença assim: **workflows** orquestram modelos e ferramentas por caminhos de código predefinidos; **agentes** são sistemas em que o modelo dirige dinamicamente o próprio processo e o uso de ferramentas [1]. O conselho é buscar a solução mais simples possível e só aumentar a complexidade quando necessário, porque sistemas com agentes costumam trocar latência e custo por desempenho na tarefa. Workflows servem para tarefas bem definidas que pedem previsibilidade; agentes, para problemas abertos em que o número de passos não dá para prever [1].
+
+Há uma segunda razão, mais "de engenharia". Fluxos de IA costumam ser longos: chamam várias APIs, esperam uma pessoa, enfrentam falhas. Se o servidor cai no passo 4 de 6, você não quer recomeçar do zero (e muito menos repetir uma cobrança). É por isso que a segunda metade deste tópico trata de execução durável.
 
 ## Como funciona
 
 ### Cinco padrões de workflow
 
-A Anthropic descreve cinco desenhos que cobrem a maior parte dos casos:
+A Anthropic descreve cinco desenhos que cobrem a maior parte dos casos [1]. Para cada um, veja o exemplo do e-mail de suporte:
 
-1. **Prompt chaining (encadeamento).** Cada chamada ao modelo processa a saída da anterior, com checagens em código no meio. Exemplo: gerar um roteiro, verificar se atende a regras, depois escrever o texto. Troca um pouco de tempo por mais precisão.
-2. **Routing (roteamento).** Uma primeira chamada classifica a entrada e a envia para o caminho certo. Exemplo: perguntas simples vão para um modelo pequeno e barato, as difíceis para um modelo maior.
-3. **Parallelization (paralelização).** Chamadas independentes rodam ao mesmo tempo e o código junta o resultado. Variações: dividir em partes independentes, ou rodar a mesma tarefa várias vezes e votar.
-4. **Orchestrator-workers.** Um modelo central divide a tarefa e delega a modelos auxiliares, mas as subtarefas não são definidas de antemão. É a ponte para o multi-agente.
-5. **Evaluator-optimizer.** Um modelo gera, outro avalia e dá feedback, em ciclo. Serve quando há critério claro de qualidade, como numa tradução literária refinada por críticas.
+1. **Prompt chaining (encadeamento).** Cada chamada ao modelo processa a saída da anterior, com checagens em código no meio. Serve quando a tarefa se divide limpamente em subtarefas fixas, e troca um pouco de tempo por mais precisão. No suporte: 1) extrair os fatos do e-mail; 2) escrever a resposta usando só esses fatos.
+2. **Routing (roteamento).** Uma primeira chamada classifica a entrada e a envia ao caminho certo. Exemplo da própria Anthropic: perguntas fáceis vão para um modelo menor, e as difíceis para um mais capaz [1]. No suporte: "que horas abrem?" vai para o modelo pequeno; uma reclamação complexa vai para o grande.
+3. **Parallelization (paralelização).** Subtarefas independentes rodam ao mesmo tempo e o código junta o resultado. Há duas variações: dividir em partes (sectioning) ou rodar a mesma tarefa várias vezes e votar [1]. No suporte: analisar o sentimento e o tópico do e-mail ao mesmo tempo.
+4. **Orchestrator-workers.** Um modelo central divide a tarefa e delega a auxiliares, mas as subtarefas **não** são definidas de antemão. Serve quando você não consegue prever quais serão [1]. É a ponte para o [multi-agente](03-multi-agente.md).
+5. **Evaluator-optimizer.** Um modelo gera, outro avalia e dá feedback, em ciclo. Serve quando há critério claro de qualidade e o feedback melhora a saída, como numa tradução literária refinada por críticas [1].
+
+A documentação do LangGraph mostra os mesmos cinco padrões como código, o que ajuda a ver que são só formas de ligar caixas [5].
+
+![Cinco padrões de workflow aplicados ao e-mail de suporte "cobraram duas vezes meu pedido 10482". 1, encadeamento: extrair fatos e depois redigir resposta. 2, roteamento: um classificador envia "que horas abrem?" ao modelo pequeno e a reclamação complexa ao modelo grande. 3, paralelização: sentimento e tópico rodam juntos e são juntados em uma caixa. 4, orquestrador: distribui o trabalho a vários auxiliares. 5, gerador e avaliador em ciclo, até passar.](./img/workflows-cinco-padroes.png)
+
+### Passo a passo: um workflow de suporte rodando de verdade
+
+Vamos montar o encadeamento com **LangGraph**, uma biblioteca em que você descreve o fluxo como um **grafo**: **nós** (funções) ligados por **arestas** (a ordem). Um **estado** compartilhado carrega os dados de um nó para o seguinte [5].
+
+1. **Defina o estado.** Os campos que o fluxo precisa: `texto`, `pontos`, `resumo`.
+2. **Escreva os nós.** `extrair` lê `texto` e grava `pontos`; `resumir` lê `pontos` e grava `resumo`.
+3. **Ligue com arestas.** `START → extrair → resumir → END`.
+4. **Compile e invoque.** O LangGraph roda os nós na ordem e devolve o estado final.
+
+Para rodar sem chave de API, troquei o modelo por uma função de mentira que devolve texto fixo (explico o código em "Na prática"). A saída real, com `langgraph` 1.2.24:
+
+```
+resumo: MCP e um padrao aberto em que um servidor atende varios clientes via JSON-RPC.
+ordem das chamadas: ['Liste 3 pontos principais:', 'Resuma em uma frase:']
+```
+
+O que importa aqui é o **controle**: a ordem das duas chamadas foi decidida por você, não pelo modelo. Se o resultado sair ruim, você sabe qual passo olhar.
+
+Os outros padrões saem do mesmo molde. No **roteamento**, uma função devolve o nome do próximo nó (`add_conditional_edges`) [5]. Na **paralelização**, dois nós saem do mesmo ponto e um campo do estado (aqui, uma lista) junta o que cada ramo devolveu. Rodei os dois (o classificador de rota é uma regra de brinquedo, no lugar de uma chamada ao modelo):
+
+```
+[modelo pequeno] Que horas abrem?
+[modelo grande] Compare três estratégias de cache para uma API com picos
+['sentimento: negativo', 'tópico: cobrança']
+```
 
 ### Estado durável: lições de sistemas distribuídos
 
-Fluxos de IA costumam ser longos: chamam várias APIs, esperam uma pessoa, passam por falhas. Se o servidor cai no passo 4 de 6, você não quer recomeçar do zero (e repetir uma cobrança!). Daí vêm duas ideias:
+Agora a parte que separa um script de um sistema de produção. Duas ideias:
 
-- **Estado durável:** o progresso é gravado em disco, e o fluxo retoma de onde parou.
-- **Retry por passo:** se um passo falha, só ele é repetido, com espera crescente entre tentativas.
+- **Estado durável:** o progresso é gravado, e o fluxo retoma de onde parou, mesmo depois de uma queda.
+- **Retry por passo:** se um passo falha, só ele é repetido, com espera crescente entre as tentativas (backoff).
 
-Ferramentas que entregam isso:
+Veja o problema com um exemplo pequeno, que também rodei. O fluxo de um pedido tem dois nós: `cobrar` (cobra R$ 50) e `enviar_email`. Fiz o segundo falhar de propósito ("servidor de e-mail fora do ar"), com um **checkpointer** (o componente que grava o estado depois de cada nó) ligado:
+
+```
+falhou: servidor de e-mail fora do ar
+próximo nó pendente: ('enviar_email',)
+resultado: {'pedido': '10482', 'cobranca': 'cobrado R$ 50', 'email': 'enviado'}
+execuções: ['cobrar', 'enviar_email', 'enviar_email']
+```
+
+Leia a última linha: `cobrar` rodou **uma vez**, e `enviar_email` rodou duas (uma que falhou, uma que deu certo). Ao chamar o grafo de novo com `invoke(None, config)`, ele continuou do último checkpoint, sem cobrar de novo. Sem estado gravado, a segunda tentativa recomeçaria do início, e o cliente seria cobrado duas vezes.
+
+![Dois cenários do pedido 10482. Sem checkpoint: cobrar R$ 50, enviar_email falha, o fluxo recomeça e cobrar roda de novo, causando cobrança dupla de R$ 100; execuções: cobrar, enviar_email, cobrar, enviar_email. Com checkpoint: cobrar R$ 50 fica gravado, enviar_email falha e a retomada acontece só em enviar_email, então cobrar roda uma vez; execuções: cobrar, enviar_email, enviar_email.](./img/workflow-falha-e-retomada.png)
+
+Repare que isso só funciona porque o estado do passo anterior foi gravado. Mesmo assim, o passo que falhou **roda de novo**. Por isso existe a regra de ouro: passos com efeito no mundo (cobrar, enviar, publicar) precisam ser **idempotentes**, ou seja, rodar duas vezes deve ter o mesmo efeito de rodar uma (por exemplo, usando uma chave de idempotência na API de pagamento).
+
+O retry automático também existe no LangGraph. No teste abaixo, um nó levanta `ConnectionError` nas duas primeiras tentativas, e a política `RetryPolicy(max_attempts=4, ...)` o repete:
+
+```
+funcionou na tentativa 3
+```
+
+### Ferramentas que entregam durabilidade
 
 | Ferramenta | Ideia |
 | --- | --- |
-| LangGraph | Você descreve o fluxo como um grafo de nós (funções) e arestas (ordem); guarda estado e permite pausar |
-| Cloudflare Workflows | Execução durável em Workers; cada `step.do` tem retry automático e o estado persiste por minutos, horas ou semanas |
-| Temporal | Plataforma de "durable execution": se o processo morre, outro reconstrói o estado a partir do histórico e continua |
+| **LangGraph** | Grafo de nós e arestas com estado; checkpointers gravam o progresso e permitem pausar. Em memória (`InMemorySaver`) para estudo, SQLite para desenvolvimento e Postgres para produção [8] |
+| **Cloudflare Workflows** | Execução durável em Workers; cada `step.do` tem retry automático, e o estado persiste por minutos, horas ou semanas [3] |
+| **Temporal** | Plataforma de "durable execution": se o processo morre, outro reconstrói o estado e continua. Um Workflow roda até o fim, "seja em um segundo ou em um ano" [6] |
 
-No Temporal há uma regra importante: o código do workflow precisa ser determinístico (dar sempre o mesmo resultado), porque é reexecutado para reconstruir o estado. Tudo que fala com o mundo de fora, como chamar uma API de modelo, vai em uma "Activity", que tem retry e timeout configuráveis.
+Detalhes que valem conhecer:
+
+- **Cloudflare Workflows.** Em nov/2026, a documentação informa que, sem configuração, um `step.do` tenta até 5 vezes, espera 10 segundos entre tentativas, com backoff exponencial, e dá timeout de 10 minutos por tentativa. O limite de retries é configurável, até 10.000 por passo [7]. Há também `step.sleep` (esperar horas ou dias sem ocupar servidor) e `step.waitForEvent` (esperar um sinal externo, como a aprovação de alguém) [3][7].
+- **Temporal.** O código do Workflow é reexecutado para reconstruir o estado, então precisa ser **determinístico** (dar sempre o mesmo resultado). Tudo que fala com o mundo de fora, como chamar uma API de modelo, vai numa **Activity**, que ganha retries e timeouts por configuração [6].
 
 ## Na prática
 
-O código abaixo monta um workflow de duas etapas com LangGraph: primeiro o modelo extrai os pontos principais de um texto, depois escreve um resumo de uma frase. Você vai ver o resumo impresso. Instalação: `pip install langgraph anthropic`.
+O código abaixo monta o workflow de duas etapas do exemplo. A função `perguntar` é a única que fala com o modelo, e aqui está uma versão de brinquedo para você rodar sem chave. Você vai ver o resumo impresso. Instalação: `pip install langgraph`.
 
 ```python
 from typing_extensions import TypedDict
 from langgraph.graph import StateGraph, START, END
-import anthropic
-
-client = anthropic.Anthropic()
 
 def perguntar(prompt: str) -> str:
-    r = client.messages.create(
-        model="claude-haiku-5-5",  # modelo pequeno: etapas simples
-        max_tokens=500,
-        messages=[{"role": "user", "content": prompt}],
-    )
-    return r.content[0].text
+    # Stub: no lugar do modelo, devolve texto fixo (rodei assim, sem chave de API)
+    if prompt.startswith("Liste"):
+        return "1) MCP e um padrao aberto. 2) Um servidor serve varios clientes. 3) Usa JSON-RPC."
+    return "MCP e um padrao aberto em que um servidor atende varios clientes via JSON-RPC."
 
 # O "estado" é o que passa de um nó para o outro
 class Estado(TypedDict):
@@ -84,15 +135,30 @@ def resumir(estado: Estado):
 g = StateGraph(Estado)
 g.add_node("extrair", extrair)
 g.add_node("resumir", resumir)
-g.add_edge(START, "extrair")     # começo -> extrair
-g.add_edge("extrair", "resumir") # extrair -> resumir
-g.add_edge("resumir", END)       # resumir -> fim
+g.add_edge(START, "extrair")      # começo -> extrair
+g.add_edge("extrair", "resumir")  # extrair -> resumir
+g.add_edge("resumir", END)        # resumir -> fim
 fluxo = g.compile()
 
 print(fluxo.invoke({"texto": "MCP é um padrão aberto..."})["resumo"])
 ```
 
-Para durabilidade, veja como fica no Cloudflare Workflows (TypeScript, exemplo da documentação). Cada `step.do` é um passo com retry; o fluxo pode esperar um evento por até 24 horas sem consumir recursos de um servidor ligado:
+Para usar o Claude de verdade, troque só o corpo de `perguntar` (instalação: `pip install anthropic`). Esta versão **não foi executada**, porque exige chave de API; o formato segue o do tópico de [tool use](01-tool-use.md):
+
+```python
+import anthropic
+client = anthropic.Anthropic()  # lê ANTHROPIC_API_KEY do ambiente
+
+def perguntar(prompt: str) -> str:
+    r = client.messages.create(
+        model="claude-haiku-5-5",  # modelo pequeno: etapas simples
+        max_tokens=500,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return r.content[0].text
+```
+
+Para durabilidade em outro ecossistema, veja o exemplo da documentação do Cloudflare Workflows (TypeScript, não executado). Cada `step.do` é um passo com retry, e o fluxo pode esperar um evento por até 24 horas sem manter um servidor ligado [3]:
 
 ```ts
 export class ImageProcessingWorkflow extends WorkflowEntrypoint {
@@ -105,28 +171,58 @@ export class ImageProcessingWorkflow extends WorkflowEntrypoint {
 }
 ```
 
+E a configuração de retry de um passo, na sintaxe da documentação [7]:
+
+```ts
+await step.do("call an API",
+  { retries: { limit: 10, delay: "10 seconds", backoff: "exponential" }, timeout: "30 minutes" },
+  async () => { /* código do passo */ });
+```
+
 ## Decisões e trade-offs
 
-- **Passos conhecidos: workflow.** Passos desconhecidos: agente. Muitos sistemas bons são híbridos, com um agente dentro de um passo do fluxo.
-- **Modelo por etapa.** Num workflow é fácil usar modelo pequeno onde basta e grande só onde precisa, e medir cada etapa separadamente.
-- **LangGraph, Cloudflare ou Temporal?** LangGraph quando o foco é orquestrar chamadas de modelo e agentes. Cloudflare Workflows se você já está no ecossistema Workers. Temporal quando o processo é crítico e longo, com necessidade forte de confiabilidade.
+- **Passos conhecidos: workflow. Passos desconhecidos: agente.** Muitos sistemas bons são híbridos, com um agente dentro de um passo do fluxo.
+- **Comece direto pela API.** A Anthropic alerta que frameworks escondem prompts e respostas e dificultam a depuração. O conselho é começar chamando a API diretamente e, se usar um framework, entender o código por baixo [1].
+- **Um modelo por etapa.** Num workflow é fácil usar modelo pequeno onde basta e grande só onde precisa, e medir cada etapa separadamente (veja [escolha de modelo](../05-custo-e-latencia/01-escolha-de-modelo.md)).
 - **Testes.** Cada passo tem entrada e saída conhecidas, então dá para testar e avaliar separadamente, o que é bem mais difícil num agente.
-- **Valores e limites mudam.** Consulte as páginas de preços e limites de cada plataforma, que a documentação consultada não detalha.
+- **Qual ferramenta?** LangGraph quando o foco é orquestrar chamadas de modelo e agentes. Cloudflare Workflows se você já está no ecossistema Workers. Temporal quando o processo é crítico e longo e exige confiabilidade forte.
+- **Checkpoints crescem.** Em conversas longas, os checkpoints se acumulam e podem aumentar latência e armazenamento, então planeje poda ou retenção [8].
+- **Preços e limites mudam.** Confira as páginas de limites e preços de cada plataforma antes de dimensionar; a documentação consultada não detalha valores de custo.
 
 ## Erros comuns
 
 - Usar agente para algo que um fluxo de três passos resolveria.
-- Passos que não são idempotentes (rodar duas vezes causa efeito duplo, como cobrar duas vezes) combinados com retry automático.
-- Colocar chamadas de rede dentro de código determinístico de workflow no Temporal, em vez de em Activities.
+- Passos que não são idempotentes combinados com retry automático (cobrar duas vezes).
+- Colocar chamadas de rede dentro do código determinístico de um Workflow do Temporal, em vez de numa Activity [6].
 - Não guardar o estado: um erro no último passo obriga a refazer (e pagar) tudo.
-- Passar texto livre entre passos quando um formato estruturado evitaria erros.
+- Usar `InMemorySaver` em produção: o estado some quando o processo reinicia [8].
+- Passar texto livre entre passos quando um formato estruturado evitaria erros (veja [structured output](../01-fundamentos/07-structured-output.md)).
 - Esquecer um limite de tentativas no retry.
+
+## Resumo para fixar
+
+- Workflow é um caminho de código fixo, com o modelo em pontos escolhidos. Agente é o modelo decidindo o caminho.
+- Cinco padrões: encadeamento, roteamento, paralelização, orquestrador-auxiliares e avaliador-otimizador.
+- Em workflows você ganha previsibilidade, testes por passo e escolha de modelo por etapa.
+- Estado durável + retry por passo evitam recomeçar do zero depois de uma falha.
+- O passo que falhou roda de novo: passos com efeito colateral precisam ser idempotentes.
+- Comece simples: chamada única, depois workflow, e só então agente.
 
 ## Como estudar
 
-1. Releia a seção de workflows em "Building effective agents" e identifique qual dos cinco padrões cada app que você usa segue.
-2. Faça o exemplo de encadeamento do LangGraph acima e adicione um nó de roteamento.
-3. Exercício: leia a página de Cloudflare Workflows e o conceito de durable execution do Temporal e escreva em três frases o que cada um resolve.
+1. Releia a seção de workflows em "Building effective agents" [1] e identifique qual dos cinco padrões cada app que você usa segue.
+2. Rode o exemplo de encadeamento acima, depois adicione um nó de roteamento com `add_conditional_edges` [5].
+3. Exercício: reproduza o experimento de durabilidade. Crie dois nós, faça o segundo falhar na primeira vez, ligue um `InMemorySaver` e retome com `invoke(None, config)`. Resultado esperado: o primeiro nó roda uma vez só.
+4. Leia a página de Cloudflare Workflows [3] e o conceito de durable execution do Temporal [6] e escreva em três frases o que cada um resolve.
+
+## Vídeos para estudar
+
+Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da busca do YouTube. As descrições se baseiam em título, canal e duração.
+
+- **"How We Build Effective Agents: Barry Zhang, Anthropic"**, canal AI Engineer, cerca de 15 minutos, em inglês. Palestra de um autor do texto da Anthropic sobre construir agentes de forma eficaz. Serve de complemento ao artigo [1]. https://www.youtube.com/watch?v=D7_ipDqhtwk
+- **"Agentes de IA vs Workflows: Qual Gera RESULTADO HOJE? (4 Exemplos práticos)"**, canal Ronnald Hawk | Engenharia de IA, cerca de 25 minutos, em português. Compara agentes e workflows com exemplos, para decidir qual usar. https://www.youtube.com/watch?v=1B1KHOeEpAQ
+- **"What Is a Workflow in Temporal? A Clear Explanation"**, canal Temporal, cerca de 3 minutos, em inglês. Explicação curta do conceito de Workflow no Temporal. https://www.youtube.com/watch?v=zLjhNrOKphE
+- **"Cloudflare Workflows: The Newest Developer Platform Primitive at Cloudflare"**, canal Cloudflare Developers, cerca de 8 minutos, em inglês. Apresentação do Cloudflare Workflows pelo próprio canal da empresa. https://www.youtube.com/watch?v=slS4RBV0SBk
 
 ## Conecta com
 
@@ -135,12 +231,15 @@ export class ImageProcessingWorkflow extends WorkflowEntrypoint {
 - [Human-in-the-loop](06-human-in-the-loop.md): pausar o fluxo e esperar aprovação.
 - [Escolha de modelo](../05-custo-e-latencia/01-escolha-de-modelo.md): modelo certo por etapa.
 - [Filas e picos](../07-producao/04-filas-e-picos.md): rodar trabalho pesado fora da requisição.
+- [Retries e fallbacks](../07-producao/02-retries-e-fallbacks.md): a mesma ideia de tentar de novo, no nível da chamada de API.
 
 ## Fontes
 
-1. Building effective agents (roadmap). Anthropic. https://www.anthropic.com/research/building-effective-agents
-2. LangGraph (roadmap). LangChain. https://langchain-ai.github.io/langgraph/
-3. Cloudflare Workflows (roadmap). Cloudflare. https://developers.cloudflare.com/workflows/
-4. Temporal Docs (roadmap). Temporal. https://docs.temporal.io/
+1. Building effective agents. Anthropic. https://www.anthropic.com/research/building-effective-agents (roadmap)
+2. LangGraph. LangChain. https://langchain-ai.github.io/langgraph/ (roadmap)
+3. Cloudflare Workflows. Cloudflare. https://developers.cloudflare.com/workflows/ (roadmap)
+4. Temporal Docs. Temporal. https://docs.temporal.io/ (roadmap)
 5. LangGraph, Workflows and agents. LangChain. https://docs.langchain.com/oss/python/langgraph/workflows-agents
 6. Understanding Temporal. Temporal. https://docs.temporal.io/evaluate/understanding-temporal
+7. Sleeping and retrying (Workflows). Cloudflare. https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/
+8. LangGraph, Persistence. LangChain. https://docs.langchain.com/oss/python/langgraph/persistence

@@ -3,7 +3,7 @@ titulo: Vector database
 etapa: 02 · RAG
 ordem: 2
 resumo: Um vector database é o arquivo onde ficam os vetores dos seus textos, com etiquetas para filtrar, e que acha rápido os mais parecidos com a pergunta.
-tempo_leitura: 9 min
+tempo_leitura: 14 min
 atualizado_em: 2026-11-28
 ---
 
@@ -15,45 +15,138 @@ Pense numa biblioteca enorme em que os livros não estão em ordem alfabética, 
 
 ## Por que isso importa
 
-Lembre: um embedding é uma lista de números que funciona como o "endereço" de um texto num mapa de significados. Depois do chunking, você tem milhares ou milhões desses endereços.
+Lembre: um embedding é uma lista de números que funciona como o "endereço" de um texto num mapa de significados (veja [Embeddings](../01-fundamentos/08-embeddings.md)). Depois do chunking, você tem milhares ou milhões desses endereços.
 
-Comparar a pergunta com todos, um por um, funciona para mil pedaços, mas fica lento demais com dez milhões. Além disso, você precisa guardar de onde cada vetor veio (arquivo, página, texto original) e restringir a busca: "só documentos do cliente X", "só de 2026".
+Comparar a pergunta com todos, um por um, funciona para mil pedaços, mas fica lento demais com dez milhões. Além disso, um banco que só guarda números não ajuda muito: você precisa guardar de onde cada vetor veio (arquivo, página, texto original) e restringir a busca: "só documentos do cliente X", "só de 2026".
 
 Exemplo sério: um sistema atende várias empresas e indexa o manual de cada uma. A busca da empresa A nunca pode devolver um trecho da empresa B. Isso é filtro por metadado, e errar aqui vaza dados entre clientes.
 
+"Mas eu preciso mesmo de um banco novo?" Nem sempre. Com poucos milhares de pedaços, uma lista de vetores na memória e uma conta de similaridade resolvem. O banco vetorial entra quando você precisa de persistência, filtros, atualização, escala e operação (backup, acesso, monitoramento). Este tópico mostra o que ele faz por dentro para você decidir.
+
 ## Como funciona
 
-Segundo o Pinecone, um banco vetorial junta duas coisas: o que um banco comum faz (criar, atualizar, apagar, fazer backup) e uma forma especial de indexar vetores. As partes principais:
+O Pinecone define um banco vetorial como o que indexa e guarda embeddings para busca rápida por similaridade [3]. Na prática, ele junta duas coisas: o que um banco comum faz (criar, atualizar, apagar, fazer backup, controlar acesso) e uma forma especial de indexar vetores.
 
-- **Índice:** a estrutura que acelera a busca (a "organização por estantes").
-- **Consulta:** compara o vetor da pergunta com os do índice por uma medida de proximidade (cosseno, produto interno ou distância euclidiana; veja [Busca vetorial](05-busca-vetorial.md)).
-- **Metadados:** campos extras de cada vetor, com seu próprio índice.
-- **Operação:** replicação, controle de acesso, monitoramento.
+### O que mora dentro: pontos, vetores e payload
 
-### Busca aproximada
+No Qdrant, a unidade de armazenamento se chama **ponto** (point): "um registro formado por um vetor e um payload opcional" [4]. O payload é um conjunto de pares chave-valor, como `{"color": "red"}`. Os pontos moram numa **coleção** (collection), que o Qdrant define como um conjunto nomeado de pontos entre os quais você pode buscar. Todos os vetores de uma coleção têm a mesma dimensão e são comparados com uma única métrica, e as métricas aceitas são `Dot`, `Cosine`, `Euclid` e `Manhattan` [5]. O pgvector chama a mesma ideia de linha de uma tabela, com uma coluna do tipo `vector` [2].
 
-Comparar com todos é exato, mas lento. Por isso os bancos fazem busca aproximada (ANN, approximate nearest neighbor): em vez de olhar cada livro, olham só as estantes mais promissoras. Ganham muita velocidade e aceitam errar de vez em quando.
+Resumindo: um registro de banco vetorial tem sempre três partes.
 
-Entre as técnicas citadas pelo Pinecone está o HNSW, que constrói um grafo em camadas (como um mapa com vista de satélite, de cidade e de rua) e navega de cima para baixo. É o mais usado hoje. O artigo original é de Malkov e Yashunin.
+| Parte | Para que serve | Exemplo |
+|---|---|---|
+| ID | Identificar e atualizar o registro | `42` ou um UUID |
+| Vetor | O que a busca compara | 1024 números decimais |
+| Payload / metadados | Filtrar e mostrar | `{"cliente": "A", "doc": "manual.pdf", "pagina": 7, "texto": "..."}` |
 
-### Filtrar antes ou depois?
+![Cartão de um registro do banco vetorial com três partes: ID 42; vetor [0,63; -0,12; ...] com 1024 números; e payload com cliente "A", doc "manual.pdf", página 7 e texto "O reembolso do plano anual vai até 7 dias.". Setas indicam que a busca compara só o vetor, enquanto o filtro (cliente = "A") usa o payload.](./img/vectordb-registro.png)
 
-O Pinecone descreve duas formas. No pré-filtro, você filtra e depois busca (pode perder bons resultados). No pós-filtro, busca e depois filtra (gera retrabalho).
+### O ciclo de vida de uma busca
 
-O pgvector é explícito sobre o próprio comportamento: com índice aproximado, o filtro `WHERE` é aplicado depois da varredura. Com a configuração padrão (`hnsw.ef_search` = 40) e um filtro que aceita só 10% das linhas, você recebe em média cerca de 4 resultados, não 40. A solução é o scan iterativo (`hnsw.iterative_scan`), que continua procurando até completar.
+O Pinecone descreve três etapas [3]:
+
+1. **Indexação.** Os vetores são organizados numa estrutura feita para busca rápida, com algoritmos como PQ, LSH ou HNSW.
+2. **Consulta.** O vetor da pergunta é comparado com os do índice por uma medida de proximidade (cosseno, produto interno ou distância euclidiana; veja [Busca vetorial](05-busca-vetorial.md)).
+3. **Pós-processamento.** O resultado pode ser reordenado com outra medida antes de voltar (é onde entra o [Reranking](03-reranking.md)).
+
+Como a busca é aproximada (ANN, approximate nearest neighbor), o acordo central é entre precisão e velocidade [3]. Em vez de olhar cada livro, o banco olha só as estantes mais promissoras e aceita errar de vez em quando.
+
+Entre as técnicas de índice, o HNSW constrói um grafo em camadas (como um mapa com vista de satélite, de cidade e de rua) e navega de cima para baixo. Foi proposto por Malkov e Yashunin [6] e o mecanismo está detalhado em [Busca vetorial](05-busca-vetorial.md).
+
+### Filtrar antes ou depois? A parte mais traiçoeira
+
+O Pinecone descreve duas formas [3]. No **pré-filtro**, você filtra e depois busca: estreita o espaço de busca, mas pode perder bons resultados e dá trabalho extra. No **pós-filtro**, busca e depois filtra: não perde bons candidatos no início, mas gasta esforço com resultados que serão descartados.
+
+O pgvector é explícito sobre o próprio comportamento: com índice aproximado, o filtro `WHERE` é aplicado depois da varredura do índice, então a consulta filtrada pode devolver menos linhas que o `LIMIT`. O README dá um exemplo: com `hnsw.ef_search` = 40 (o padrão) e um filtro que aceita 10% das linhas, você recebe em média cerca de 4 resultados, não 40 [2].
+
+As saídas documentadas no pgvector [2]:
+
+- **Scan iterativo:** `SET hnsw.iterative_scan = strict_order;` (mantém a ordem exata de distância) ou `relaxed_order` (melhor recall, ordem levemente fora). O banco continua varrendo o índice até achar resultados suficientes, limitado por `hnsw.max_scan_tuples` (padrão 20.000).
+- **Índice parcial**, quando o filtro tem poucos valores distintos: `CREATE INDEX ... USING hnsw (...) WHERE (category_id = 123);`
+- **Particionamento por lista**, quando há muitos valores distintos.
+- **Índice comum na coluna do filtro**, quando o filtro é muito seletivo: o banco usa o índice comum e a busca é exata.
+
+O Qdrant resolve de outro jeito: recomenda criar **índices de payload** nos campos que você filtra, e antes de ingerir os dados, para melhor desempenho [7]. A documentação do índice HNSW do Qdrant explica que, para campos indexados, ele cria arestas extras no grafo, para a busca filtrada continuar bem conectada [8].
+
+### Multitenancy: um índice para todos os clientes?
+
+Multitenancy é atender vários clientes (tenants) com o mesmo sistema. O README do pgvector avisa que, num índice aproximado compartilhado, os vetores de um cliente podem afetar o recall dos outros, e sugere particionamento por lista ou tabelas separadas para isolar [2]. O Pinecone aponta os namespaces como mecanismo de multitenancy [3]. O Qdrant tem uma página inteira sobre o tema [1].
+
+Regra prática: o filtro de cliente é a linha mais importante de segurança do seu RAG. Coloque-o numa única função de busca, para ninguém esquecer.
+
+### Operação: o que vem junto de um banco "de verdade"
+
+O Pinecone lista o que um banco vetorial adiciona ao índice [3]: operações de criar, atualizar e apagar (CRUD), backups, controle de acesso, monitoramento. Ele também explica *sharding* (particionar os dados em nós, com a consulta indo a todos os shards e juntando os resultados) e *replicação* (cópias em vários nós, com consistência eventual ou forte). Também descreve a diferença entre bancos de primeira geração, que juntam armazenamento e computação (rápidos, porém caros), e os serverless, que os separam para usar computação só quando preciso e tratam multitenancy e atualização rápida dos dados [3].
 
 ### As opções
 
 | Opção | Perfil |
 |---|---|
-| **pgvector** (extensão do Postgres) | Vetores no mesmo banco dos seus dados; você usa SQL e os backups que já tem |
-| **Qdrant** | Banco dedicado, open source, com filtros e buscas híbridas |
-| **Pinecone** | Serviço gerenciado (você não opera servidor) |
-| **Cloudflare Vectorize** | Índice integrado aos Workers da Cloudflare |
+| **pgvector** (extensão do Postgres) | Vetores no mesmo banco dos seus dados; você usa SQL e os backups que já tem [2] |
+| **Qdrant** | Banco dedicado, open source, com coleções, payload, índices de filtro e buscas híbridas [1][7] |
+| **Pinecone** | Serviço gerenciado: você não opera servidor [3] |
+| **Cloudflare Vectorize** | Índice integrado aos Workers da Cloudflare (roadmap) |
+
+Os limites do pgvector em nov/2026 [2]: o tipo `vector` guarda até 16.000 dimensões, mas os índices HNSW e IVFFlat aceitam até 2.000; o `halfvec` (meia precisão) indexa até 4.000; o `bit` indexa até 64.000; o `sparsevec` guarda até 16.000 elementos não nulos e o índice HNSW aceita até 1.000.
 
 ## Na prática
 
-Primeiro, criamos a tabela no Postgres com pgvector. O vetor mora ao lado do texto e dos metadados. Depois criamos um índice HNSW e um índice comum para o filtro.
+### 1. Um banco vetorial de verdade, rodando sem servidor (Qdrant em memória)
+
+O cliente Python do Qdrant tem um modo local em memória (`QdrantClient(":memory:")`), que dispensa servidor. Rodei o experimento abaixo com `qdrant-client` 1.20.0 e o modelo multilíngue `paraphrase-multilingual-MiniLM-L12-v2` (384 dimensões, do `sentence-transformers` 6.3.0). O cenário é o de multitenancy: cinco pedaços de dois clientes, A e B, e a mesma pergunta feita com filtro de cada cliente.
+
+```python
+# pip install qdrant-client sentence-transformers
+from qdrant_client import QdrantClient, models
+from sentence_transformers import SentenceTransformer
+
+m = SentenceTransformer("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
+c = QdrantClient(":memory:")          # banco em memória, sem servidor
+
+# coleção: vetores de 384 números, comparados por cosseno
+c.create_collection("chunks",
+    vectors_config=models.VectorParams(size=384, distance=models.Distance.COSINE))
+
+linhas = [(1, "A", "O reembolso do plano anual vai até 7 dias."),
+          (2, "A", "Para trocar a senha, abra Configurações."),
+          (3, "B", "Reembolso: 30 dias para qualquer plano."),
+          (4, "B", "O suporte atende por chat 24 horas."),
+          (5, "A", "O link de exportação expira em 48 horas.")]
+
+# upsert: insere (ou atualiza, se o id já existe) pontos com vetor + payload
+c.upsert("chunks", points=[
+    models.PointStruct(id=i, vector=m.encode(t).tolist(),
+                       payload={"cliente": cl, "texto": t})
+    for i, cl, t in linhas])
+
+# índice de payload no campo que vamos filtrar (nesse modo local não tem efeito)
+c.create_payload_index("chunks", "cliente", models.PayloadSchemaType.KEYWORD)
+
+q = m.encode("Qual o prazo de reembolso?").tolist()
+for cliente in ("A", "B"):
+    r = c.query_points("chunks", query=q, limit=2,
+        query_filter=models.Filter(must=[   # must = AND: todas as condições
+            models.FieldCondition(key="cliente",
+                                  match=models.MatchValue(value=cliente))]))
+    print("cliente", cliente, [(p.id, round(p.score, 3), p.payload["texto"]) for p in r.points])
+
+r = c.query_points("chunks", query=q, limit=2)   # sem filtro
+print("sem filtro", [(p.id, p.payload["cliente"]) for p in r.points])
+```
+
+Saída real:
+
+```
+cliente A [(1, 0.63, 'O reembolso do plano anual vai até 7 dias.'), (5, 0.227, 'O link de exportação expira em 48 horas.')]
+cliente B [(3, 0.777, 'Reembolso: 30 dias para qualquer plano.'), (4, 0.286, 'O suporte atende por chat 24 horas.')]
+sem filtro [(3, 'B'), (1, 'A')]
+```
+
+Leia assim: cada cliente recebeu só o próprio prazo (7 dias para A, 30 dias para B). Sem filtro, o pedaço do cliente B apareceu em primeiro lugar numa consulta que poderia ser da empresa A. É exatamente o vazamento de dados do exemplo do início. A biblioteca imprimiu um aviso de que `create_payload_index` não faz efeito no modo local; num servidor Qdrant ele acelera o filtro. A cláusula `must` equivale a um AND; o Qdrant também tem `should` (OR) e `must_not` [7].
+
+### 2. O mesmo desenho no Postgres com pgvector
+
+**Este trecho não foi executado:** não havia Postgres com pgvector na minha máquina. A sintaxe segue o README do pgvector [2]. Criamos a tabela, um índice HNSW e um índice comum para o filtro.
 
 ```sql
 CREATE EXTENSION vector;     -- liga o pgvector no banco
@@ -74,7 +167,7 @@ CREATE INDEX ON chunks USING hnsw (embedding vector_cosine_ops);
 CREATE INDEX ON chunks (cliente_id);
 ```
 
-Agora o código Python: `indexar` transforma textos em vetores e grava; `buscar` transforma a pergunta em vetor e traz os 20 pedaços mais próximos do cliente certo. O modelo é o `voyage-4` (dimensão padrão 1024, segundo a documentação da Voyage). Você verá uma lista de linhas com id, documento, página e texto.
+Agora o código Python: `indexar` transforma textos em vetores e grava; `buscar` transforma a pergunta em vetor e traz os 20 pedaços mais próximos do cliente certo. O modelo é o `voyage-4` (dimensão padrão 1024, segundo a documentação da Voyage [9]). Também não foi executado (exige chave da Voyage e um Postgres).
 
 ```python
 # pip install psycopg[binary] pgvector voyageai
@@ -103,31 +196,51 @@ def buscar(cliente_id, pergunta, k=20):
         (cliente_id, q, k)).fetchall()
 ```
 
-Se o filtro por cliente deixar poucos resultados, rode `SET hnsw.iterative_scan = relaxed_order;` na sessão.
+Se o filtro por cliente deixar poucos resultados, rode `SET hnsw.iterative_scan = relaxed_order;` na sessão [2].
 
 ## Decisões e trade-offs
 
-- **Comece com pgvector** se já usa Postgres e tem de poucos milhares a alguns milhões de pedaços. É uma peça a menos para cuidar, e vetor e metadados ficam consistentes.
+- **Comece com pgvector** se já usa Postgres e tem de poucos milhares a alguns milhões de pedaços. É uma peça a menos para cuidar, e vetor e metadados ficam no mesmo lugar, com as mesmas transações e backups. O "alguns milhões" é uma regra prática minha, não um limite documentado: meça.
 - **Banco dedicado** entra quando escala, latência ou recursos específicos (vetores esparsos, quantização, fusão de rankings no servidor) justificam operar mais um sistema.
-- **Espaço em disco:** o pgvector tem `halfvec` (meia precisão), que indexa até 4.000 dimensões. A Voyage documenta quantização e dimensões menores (256, 512, 1024 ou 2048 no `voyage-4`), com economia e possível perda de qualidade.
-- **Métrica:** use a que o modelo recomenda. Os embeddings da Voyage são normalizados, então produto interno e cosseno dão o mesmo ranking.
-- **Botões do HNSW:** `m` (padrão 16) e `ef_construction` (64) valem na construção; `ef_search` (40) vale na consulta e troca recall por velocidade.
+- **Serviço gerenciado** (como o Pinecone) tira a operação das suas costas, em troca de custo e de depender do provedor [3].
+- **Espaço em disco:** o `halfvec` do pgvector usa meia precisão [2]. A Voyage documenta quantização (`output_dtype`: `float`, `int8`/`uint8`, `binary`/`ubinary`, com redução de armazenamento de 4x e 32x) e dimensões menores (256, 512, 1024 ou 2048 no `voyage-4`), com economia e possível perda de qualidade [9].
+- **Métrica:** use a que o modelo recomenda. Os embeddings da Voyage são normalizados, então produto interno e cosseno dão o mesmo ranking [9].
+- **Botões do HNSW:** `m` (padrão 16) e `ef_construction` (64) valem na construção; `ef_search` (40) vale na consulta e troca recall por velocidade [2].
+- **Mantenha o texto original ao lado do vetor.** Sem ele, você precisa de outro lugar para buscar o texto que vai para o prompt.
 
 ## Erros comuns
 
-- Criar a coluna com dimensão diferente da do modelo.
+- Criar a coluna (ou coleção) com dimensão diferente da do modelo.
 - Misturar vetores de modelos diferentes no mesmo índice.
-- Esquecer o filtro de cliente em alguma consulta.
-- Escrever a consulta sem `ORDER BY ... LIMIT` e achar que o índice está ativo.
+- Esquecer o filtro de cliente em alguma consulta: o experimento acima mostra o vazamento acontecendo.
+- Escrever a consulta sem `ORDER BY ... LIMIT` (no pgvector) e achar que o índice está ativo.
 - Filtrar demais e receber menos resultados que o `LIMIT`.
 - Guardar só o vetor, sem o texto e a posição na fonte.
+- Trocar o modelo de embedding sem reindexar tudo.
 - Contratar banco dedicado "por escala" antes de ter escala.
+
+## Resumo para fixar
+
+- Um banco vetorial guarda, para cada pedaço: um ID, o vetor e metadados (payload), e acha os vetores mais próximos da pergunta.
+- A busca é aproximada: o acordo é entre precisão (recall) e velocidade.
+- Filtrar com índice aproximado é traiçoeiro: o filtro pode rodar depois da busca e devolver menos que o `LIMIT`. Use scan iterativo, índice parcial ou particionamento.
+- O filtro por cliente (multitenancy) é segurança, não detalhe: um teste mostrou o pedaço do cliente errado em primeiro lugar sem filtro.
+- Com Postgres e escala moderada, pgvector costuma bastar; banco dedicado entra com necessidade específica.
+- A dimensão e o modelo de embedding precisam ser os mesmos na indexação e na consulta.
 
 ## Como estudar
 
-1. Leia a parte de HNSW, filtros e operadores no README do pgvector.
-2. Suba um Postgres local com pgvector e indexe 1.000 pedaços de algum conteúdo seu.
-3. Compare o tempo da consulta com e sem o índice HNSW. Depois teste uma consulta com filtro e veja quantos resultados volta com e sem o scan iterativo.
+1. Leia o artigo do Pinecone sobre o que é um banco vetorial [3] e a seção de filtros do README do pgvector [2].
+2. Rode o código do Qdrant em memória acima. Resultado esperado: a saída idêntica à mostrada, com cada cliente vendo o próprio prazo.
+3. Acrescente um terceiro cliente e uma pergunta sem filtro, e veja quem vaza.
+4. Opcional: suba um Postgres com pgvector (por exemplo em Docker), indexe 1.000 pedaços e compare o tempo da consulta com e sem o índice HNSW. Depois teste uma consulta com filtro e veja quantos resultados volta com e sem o scan iterativo.
+
+## Vídeos para estudar
+
+Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da busca do YouTube. Não encontrei um vídeo em português confirmado e bom sobre o tema, então os dois abaixo são em inglês. As descrições se baseiam em título e duração.
+
+- **"What is a Vector Database? Powering Semantic Search & AI Applications"**, canal IBM Technology, cerca de 10 minutos, em inglês. Apresenta o que é um banco vetorial e para que serve. Porta de entrada. https://www.youtube.com/watch?v=gl1r1XV0SLw
+- **"Vector Databases simply explained! (Embeddings & Indexes)"**, canal AssemblyAI, cerca de 4 minutos, em inglês. Explica de forma curta embeddings e índices em bancos vetoriais. Para fixar a ideia rápido. https://www.youtube.com/watch?v=dN0lsF2cvm4
 
 ## Conecta com
 
@@ -135,11 +248,17 @@ Se o filtro por cliente deixar poucos resultados, rode `SET hnsw.iterative_scan 
 - [Chunking](01-chunking.md)
 - [Busca vetorial](05-busca-vetorial.md)
 - [Busca híbrida (BM25)](06-busca-hibrida-bm25.md)
+- [Reranking](03-reranking.md)
+- [Citações](07-citacoes.md)
 
 ## Fontes
 
-1. Qdrant. "Qdrant Documentation". https://qdrant.tech/documentation/ (roadmap)
+1. Qdrant. "Qdrant Documentation" (inclui a seção de multitenancy). https://qdrant.tech/documentation/ (roadmap)
 2. pgvector. README do projeto. https://github.com/pgvector/pgvector (roadmap)
 3. Pinecone. "What is a Vector Database & How Does it Work?". https://www.pinecone.io/learn/vector-database/
-4. Malkov, Yu. A.; Yashunin, D. A. "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs". https://arxiv.org/abs/1603.09320
-5. Claude Docs. "Embeddings" (modelos Voyage, input_type, quantização). https://platform.claude.com/docs/en/build-with-claude/embeddings
+4. Qdrant. "Points". https://qdrant.tech/documentation/manage-data/points/
+5. Qdrant. "Collections". https://qdrant.tech/documentation/manage-data/collections/
+6. Malkov, Yu. A.; Yashunin, D. A. "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs". https://arxiv.org/abs/1603.09320
+7. Qdrant. "Filtering". https://qdrant.tech/documentation/concepts/filtering/
+8. Qdrant. "Indexing". https://qdrant.tech/documentation/concepts/indexing/
+9. Claude Docs. "Embeddings" (modelos Voyage, input_type, normalização, quantização, dimensões). https://platform.claude.com/docs/en/build-with-claude/embeddings

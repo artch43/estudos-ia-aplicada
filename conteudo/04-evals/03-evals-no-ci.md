@@ -3,7 +3,7 @@ titulo: Evals no CI
 etapa: 04 · Evals
 ordem: 3
 resumo: Rodar o golden set automaticamente a cada pull request e barrar a mudança quando a qualidade cair.
-tempo_leitura: 8 min
+tempo_leitura: 14 min
 atualizado_em: 2026-11-28
 ---
 
@@ -19,34 +19,71 @@ Agora imagine uma avaliação que só roda "quando alguém lembra". Numa sexta �
 
 Hamel Husain descreve o primeiro nível de avaliação como testes rápidos e baratos, rodados a cada mudança de código [1]. É esse nível que cabe no CI: poucos minutos, custo previsível, resposta clara (passou ou não passou).
 
+Num sistema de IA, o que "muda o código" é mais amplo que no software comum. Trocar uma frase do prompt, subir a versão do modelo, mudar o tamanho dos chunks ou o `k` da busca são todos mudanças que podem piorar as respostas sem quebrar nenhum teste tradicional.
+
 ## Como funciona
 
-### O ciclo
+### O ciclo, passo a passo
+
+1. **Alguém abre um PR** que mexe em prompt, modelo, busca ou configuração.
+2. **O CI detecta a mudança** (por um filtro de caminhos) e prepara o ambiente: instala o Node, restaura o cache, lê as chaves de API dos *secrets* (cofre de segredos do repositório).
+3. **Roda o golden set**: cada caso vira uma chamada ao modelo, e cada resposta passa pelas verificações (código e, quando houver, juiz LLM).
+4. **Calcula a taxa de aprovação** e compara com o limite combinado.
+5. **Decide**: se a taxa está acima do limite, o job termina com código 0 e o merge é liberado; se não, termina com código diferente de zero e o PR fica bloqueado.
+6. **Publica o resumo** como comentário no PR, para o revisor ver quais casos falharam sem abrir logs.
+
+![Fluxo do portão de qualidade no CI. Um PR altera o arquivo prompts/suporte.txt; o CI roda o golden set de 20 casos; uma decisão pergunta se a aprovação é maior ou igual a 90%. Ramo sim: 18 de 20 casos passam, 90%, o programa termina com código 0 e o merge é liberado. Ramo não: 15 de 20, 75%, o programa termina com código 100, o PR fica bloqueado e um comentário lista os casos c15 a c19.](./img/evals-ci-fluxo.png)
+
+### Exemplo trabalhado: o portão de qualidade
+
+O "portão" é só uma comparação entre a taxa de aprovação e um limite. Para ver a mecânica sem gastar API, escrevi um script de 8 linhas que lê uma lista de resultados (`passou: true/false` por caso), calcula a taxa e termina com o código 100 quando fica abaixo do limite (o mesmo código que o Promptfoo usa [3]). Rodei com dois resultados de 20 casos e `echo $?` para ver o código de saída:
 
 ```
-PR aberto -> o CI prepara o ambiente -> roda o golden set
-          -> compara com o limite     -> passa (merge liberado) ou falha (bloqueia)
-                                      -> posta o resumo como comentário no PR
+$ python3 gate.py r90.json; echo "saida=$?"
+aprovação: 90.0% (limite 90%) | falhas: ['c18', 'c19']
+saida=0
+
+$ python3 gate.py r75.json; echo "saida=$?"
+aprovação: 75.0% (limite 90%) | falhas: ['c15', 'c16', 'c17', 'c18', 'c19']
+saida=100
+
+$ LIMITE_APROVACAO=70 python3 gate.py r75.json; echo "saida=$?"
+aprovação: 75.0% (limite 70%) | falhas: ['c15', 'c16', 'c17', 'c18', 'c19']
+saida=0
 ```
+
+O CI não entende de IA: ele só olha o código de saída. Zero é sucesso, qualquer outro número é falha. Todo o "portão" é fazer o seu comando de avaliação terminar com um código diferente de zero quando a qualidade cai. O mesmo resultado (75%) passa ou falha dependendo do limite, o que mostra que **o limite é uma decisão sua**, não da ferramenta.
 
 ### O que dispara a execução
 
 Rodar evals custa dinheiro: cada caso chama o modelo, e o juiz chama de novo. Por isso, dispare só quando algo relevante mudar. O exemplo oficial do Promptfoo usa um filtro de caminhos: o workflow só roda se arquivos em `prompts/**` mudarem [2]. Num RAG, inclua também a configuração de chunking, o código de busca e a escolha do modelo.
 
-### Como o job falha
+### Como o Promptfoo falha o job
 
-O comando `promptfoo eval` termina com o código 100 quando pelo menos um caso falha, ou quando a taxa de aprovação fica abaixo do valor de `PROMPTFOO_PASS_RATE_THRESHOLD`. Qualquer outro erro termina com código 1. O limite padrão é 100%, ou seja, nenhuma falha é tolerada [3]. Como o CI trata qualquer código diferente de zero como falha, o job quebra sozinho.
+O comando `promptfoo eval` termina com o código 100 quando pelo menos um caso falha, ou quando a taxa de aprovação fica abaixo do valor de `PROMPTFOO_PASS_RATE_THRESHOLD`. Qualquer outro erro termina com código 1. O limite padrão é 100%, ou seja, nenhuma falha é tolerada, e o código de saída das falhas pode ser trocado com `PROMPTFOO_FAILED_TEST_EXIT_CODE` [3]. Como o CI trata qualquer código diferente de zero como falha, o job quebra sozinho.
 
 Como avaliações com LLM têm um pouco de ruído (a mesma pergunta pode render respostas ligeiramente diferentes), exigir 100% costuma ser rígido. Um limite como 90% (`PROMPTFOO_PASS_RATE_THRESHOLD=90`) tolera casos instáveis [3]. Onde pôr esse limite é uma decisão de produto [1].
+
+### Mas e o ruído? "Passou ontem, falhou hoje"
+
+Esta é a maior dor de quem coloca evals no CI. Três fontes de ruído:
+
+- **O sistema:** a mesma pergunta pode gerar respostas diferentes em duas execuções.
+- **O juiz:** se você usa um [juiz LLM](02-llm-as-judge.md), ele também varia.
+- **O tamanho do conjunto:** com poucos casos, um único caso instável mexe muito na taxa. Com 20 casos, cada caso vale 5 pontos percentuais.
+
+Defesas práticas: usar um limite abaixo de 100% (para tolerar casos instáveis [3]); preferir verificações por código nos casos críticos; e, quando um caso falhar, reexecutar antes de concluir. O Promptfoo tem a opção `--repeat <número>`, que roda cada teste várias vezes, e `--filter-sample <número>`, que roda só uma amostra aleatória dos casos (com `--filter-sample-seed` para repetir a mesma amostra) [3]. A diferença entre "piorou de verdade" e "foi ruído" é a mesma da seção de intervalos de confiança do [golden set](01-golden-set.md): com poucos casos, mudanças pequenas não são conclusivas.
 
 ### Duas camadas de verificação
 
 - **Barata e determinística:** formato válido, fatos obrigatórios, recusa em perguntas fora do escopo. Roda em todo PR.
 - **Com juiz LLM e métricas de busca:** mais cara. Pode rodar só quando prompts ou busca mudam, ou à noite.
 
+O cache também ajuda: o Promptfoo guarda requisições e respostas num cache em disco, e a documentação da action sugere guardá-lo entre execuções do CI para reduzir custo [2][3]. Mas atenção ao efeito colateral: se o cache devolve a resposta antiga, uma mudança que não alterou o texto enviado ao modelo não é reavaliada. A opção `--no-cache` desliga o cache numa execução [3].
+
 ## Na prática
 
-Primeiro, a configuração do Promptfoo (`promptfooconfig.yaml`). Ela diz qual prompt usar, qual modelo responde, qual modelo julga e quais casos testar. Cada caso tem verificações em `assert`. O formato do provider Anthropic é `anthropic:messages:<modelo>`, e a chave vem da variável `ANTHROPIC_API_KEY` [4]:
+Primeiro, a configuração do Promptfoo (`promptfooconfig.yaml`). Ela diz qual prompt usar, qual modelo responde, qual modelo julga e quais casos testar. Cada caso tem verificações em `assert`. O formato do provider Anthropic é `anthropic:messages:<modelo>`, e a chave vem da variável `ANTHROPIC_API_KEY` [4]. Esta configuração **não foi executada por mim** (exige chave de API); a sintaxe foi conferida na documentação [4][5]:
 
 ```yaml
 # promptfooconfig.yaml
@@ -76,7 +113,7 @@ tests:
         value: Recusa educadamente ou diz que está fora do escopo
 ```
 
-Os tipos `icontains` e `llm-rubric` constam na lista de verificações do Promptfoo [5]. Agora o workflow do GitHub Actions (o CI do GitHub), baseado no exemplo oficial [2]. Ele roda a avaliação em PRs que mexem nos prompts ou na configuração e publica o resultado como comentário:
+Os tipos `icontains` e `llm-rubric` constam na lista de verificações do Promptfoo [5]. Agora o workflow do GitHub Actions (o CI do GitHub), baseado no exemplo oficial [2]. Ele roda a avaliação em PRs que mexem nos prompts ou na configuração e publica o resultado como comentário. Também não foi executado:
 
 ```yaml
 # .github/workflows/evals.yml
@@ -111,17 +148,22 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
-Pelo README do repositório da action, só `config` e `github-token` são obrigatórios; `prompts` e as chaves de provedores (como `openai-api-key` e `anthropic-api-key`) são opcionais [8]. O README diz que todas as variáveis de ambiente do workflow são repassadas ao Promptfoo [8], por isso `ANTHROPIC_API_KEY` em `env` funciona. A entrada `anthropic-api-key` é a alternativa, e o README informa que as entradas da action têm precedência sobre as variáveis de ambiente correspondentes [8]. Ele não deixa claro se o job falha por padrão quando um teste falha. Para garantir o bloqueio, defina `fail-on-threshold`, descrita no README como a porcentagem mínima de aprovação da suíte, de 0 a 100 [8], e teste num PR de brincadeira.
+Pelo README do repositório da action, só `config` e `github-token` são obrigatórios; `prompts` e as chaves de provedores (como `openai-api-key` e `anthropic-api-key`) são opcionais [6]. O README diz que todas as variáveis de ambiente do workflow são repassadas ao Promptfoo [6], por isso `ANTHROPIC_API_KEY` em `env` funciona. A entrada `anthropic-api-key` é a alternativa, e o README informa que as entradas da action têm precedência sobre as variáveis de ambiente correspondentes [6]. Nem a página de documentação [2] nem o README deixam claro se o job falha por padrão quando um teste falha. Para garantir o bloqueio, defina `fail-on-threshold`, descrita no README como a porcentagem mínima de aprovação da suíte, de 0 a 100 [6], e teste num PR de brincadeira.
 
-Uma alternativa sem a action é rodar o comando direto num passo do workflow: `npx promptfoo@latest eval -o results.junit.xml`. O código de saída derruba o job, e o formato `junit.xml` é um dos formatos de saída aceitos [3].
+Uma alternativa sem a action é rodar o comando direto num passo do workflow: `npx promptfoo@latest eval -o results.junit.xml`. O código de saída derruba o job, e o formato `junit.xml` é um dos formatos de saída aceitos [3]. Para o limite de 90%, defina `PROMPTFOO_PASS_RATE_THRESHOLD: 90` em `env` do passo.
+
+### Para deixar o bloqueio "de verdade"
+
+Um workflow que falha só é um portão se o GitHub o tratar como obrigatório. No repositório, use a proteção de branch (*branch protection rules*) e marque o job `evaluate` como verificação obrigatória; sem isso, o PR fica vermelho mas o botão de merge continua clicável. Essa configuração é do GitHub, não do Promptfoo, e fica em Settings do repositório.
 
 ## Decisões e trade-offs
 
 - **Custo.** Cada PR gasta chamadas de API. Use um modelo menor para responder quando der, filtre por caminhos, mantenha o cache e considere a API de batch para execuções grandes (veja [Batch](../05-custo-e-latencia/05-batch.md)).
-- **Tamanho do conjunto no CI.** Um padrão comum: 20 casos críticos no PR e o conjunto completo à noite.
-- **Ruído.** Respostas de LLM variam. Use um limite de aprovação abaixo de 100%, repita casos instáveis e prefira verificações por código quando possível.
+- **Tamanho do conjunto no CI.** Um padrão comum: 20 casos críticos no PR e o conjunto completo à noite. Quanto menor o conjunto, mais ruidosa a taxa.
+- **Ruído.** Respostas de LLM variam. Use um limite de aprovação abaixo de 100%, repita casos instáveis (`--repeat`) e prefira verificações por código quando possível.
+- **Bloquear ou só avisar.** No começo, rode o eval em modo "só avisar" (comentário no PR sem bloquear) por algumas semanas, para aprender o ruído natural, e só depois ative o bloqueio.
 - **Chaves em PRs de fork.** No GitHub Actions, os segredos do repositório não ficam disponíveis para forks por padrão. Pense nisso antes de aceitar contribuições externas.
-- **Alternativas.** Braintrust, DeepEval (rodando no pytest) e scripts próprios também funcionam no CI [6][7].
+- **Alternativas.** Braintrust, DeepEval (rodando no pytest) e scripts próprios também funcionam no CI [7][8].
 
 ## Erros comuns
 
@@ -131,18 +173,41 @@ Uma alternativa sem a action é rodar o comando direto num passo do workflow: `n
 - Disparar em todo PR, até em mudança de README, e estourar o orçamento.
 - Não guardar os resultados: sem histórico, não dá para ver a tendência.
 - Colocar a chave de API no repositório em vez de nos secrets.
+- Esquecer a proteção de branch: o job falha, mas o merge continua liberado.
+- Deixar o cache mascarar uma mudança, e achar que a nova versão foi testada.
+- Mudar o golden set e o prompt no mesmo PR: a comparação com o histórico perde o sentido.
+
+## Resumo para fixar
+
+- Evals no CI rodam o golden set a cada PR relevante e bloqueiam a mudança quando a taxa de aprovação cai abaixo de um limite.
+- O CI só olha o código de saída: o `promptfoo eval` sai com 100 quando há falha ou quando a taxa fica abaixo de `PROMPTFOO_PASS_RATE_THRESHOLD`.
+- O limite (90%? 95%?) é uma decisão de produto; 100% com juiz LLM costuma gerar alarme falso.
+- Controle custo e ruído: filtro de caminhos, cache, conjunto menor no PR, completo à noite, repetição de casos instáveis.
+- Marque o job como obrigatório na proteção de branch, senão o bloqueio é só visual.
+- Guarde os resultados de cada execução para enxergar a tendência.
 
 ## Como estudar
 
 1. Leia a página da GitHub Action do Promptfoo [2] e a de linha de comando [3].
-2. Crie um `promptfooconfig.yaml` com 5 casos, rode `npx promptfoo@latest eval` no seu computador e confira o código de saída com `echo $?`.
-3. Leve para um repositório de teste, abra um PR que piora o prompt de propósito e veja o job falhar.
+2. Crie um `promptfooconfig.yaml` com 5 casos, rode `npx promptfoo@latest eval` no seu computador e confira o código de saída com `echo $?`. Resultado esperado: 0 se tudo passou, 100 se algum caso falhou.
+3. Rode de novo com `PROMPTFOO_PASS_RATE_THRESHOLD=80` e veja o código mudar para 0 quando a taxa fica entre 80% e 100%.
+4. Leve para um repositório de teste, abra um PR que piora o prompt de propósito e veja o job falhar.
+5. Assista a um dos vídeos abaixo.
+
+## Vídeos para estudar
+
+Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do YouTube. As descrições se baseiam apenas no título e na duração. Não encontrei um bom vídeo específico sobre evals no CI em português.
+
+- **"Start with PromptFoo in under 10 min. | Jason Koo"**, canal Jason Koo, cerca de 9 minutos, em inglês. Introdução rápida ao Promptfoo. Para quem quer ver a ferramenta rodando antes de ler a documentação. https://www.youtube.com/watch?v=7Z6_7XkXwj0
+- **"PromptFoo Tutorial - How to Test AI"**, canal Codemify, cerca de 18 minutos, em inglês. Tutorial sobre como testar IA com o Promptfoo. Para aprofundar na configuração. https://www.youtube.com/watch?v=29EH2nryuAQ
+- **"How to Systematically Setup LLM Evals (Metrics, Unit Tests, LLM-as-a-Judge)"**, canal Dave Ebbelaar, cerca de 55 minutos, em inglês. Visão geral de como montar evals; o pedaço que automatiza a execução se conecta a este tópico. https://www.youtube.com/watch?v=a3SMraZWNNs
 
 ## Conecta com
 
 - [Golden set](01-golden-set.md): o que roda no CI.
 - [LLM-as-judge](02-llm-as-judge.md): o juiz calibrado dentro do pipeline.
 - [Métricas de retrieval](04-metricas-de-retrieval.md): recall@k também pode bloquear PR.
+- [Rubricas](05-rubricas.md): critérios claros tornam o juiz do CI menos ruidoso.
 - [Batch](../05-custo-e-latencia/05-batch.md): reduz o custo de execuções grandes.
 - [Observabilidade](../07-producao/01-observabilidade.md): a produção alimenta o golden set.
 
@@ -153,6 +218,6 @@ Uma alternativa sem a action é rodar o comando direto num passo do workflow: `n
 3. Promptfoo. "Command line". https://www.promptfoo.dev/docs/usage/command-line/
 4. Promptfoo. "Anthropic provider". https://www.promptfoo.dev/docs/providers/anthropic/
 5. Promptfoo. "Assertions and metrics". https://www.promptfoo.dev/docs/configuration/expected-outputs/
-6. Promptfoo. "Intro". https://www.promptfoo.dev/docs/intro/ (roadmap)
-7. DeepEval. "Getting started". https://deepeval.com/docs/getting-started
-8. promptfoo/promptfoo-action. README do repositório (fonte extra, não está no roadmap). https://github.com/promptfoo/promptfoo-action
+6. promptfoo/promptfoo-action. README do repositório (fonte extra, não está no roadmap). https://github.com/promptfoo/promptfoo-action
+7. Promptfoo. "Intro". https://www.promptfoo.dev/docs/intro/ (roadmap)
+8. DeepEval. "Getting started". https://deepeval.com/docs/getting-started

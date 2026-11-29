@@ -104,7 +104,7 @@ camada 0: 100000 pontos | camada 1: 6374 | camada 2: 371 | camada 3: 20 | camada
 
 Cada camada tem cerca de 1/16 dos pontos da anterior, e no topo sobra um único ponto de entrada. O artigo da Pinecone mostra a mesma forma num conjunto de 1 milhão de vetores [2].
 
-<!-- diagrama: hnsw-camadas — três camadas empilhadas (topo com poucos pontos e arestas longas; meio; base com todos os pontos e arestas curtas), com um caminho colorido em zigue-zague descendo do ponto de entrada no topo até o vizinho mais próximo da pergunta na base. -->
+![Cinco camadas empilhadas do índice HNSW, com os pontos de uma execução real de 100.000 vetores: camada 4 com 1 ponto (a entrada), camada 3 com 20, camada 2 com 371, camada 1 com 6374 e camada 0 com todos os 100000. Um caminho dourado em zigue-zague desce do ponto de entrada no topo, com saltos longos nas camadas altas e curtos na de baixo, até o vizinho mais próximo da pergunta na camada 0. Desenho ilustrativo: mostra poucos pontos por camada.](./img/hnsw-camadas.png)
 
 ### Os botões do HNSW
 

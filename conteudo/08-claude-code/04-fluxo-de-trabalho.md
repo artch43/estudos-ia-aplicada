@@ -2,123 +2,226 @@
 titulo: Fluxo de trabalho com o Claude Code
 etapa: 08 · Claude Code
 ordem: 4
-resumo: O ciclo explorar, planejar, implementar, verificar e commitar, mais como manter o contexto enxuto e escolher modelo e esforço.
-tempo_leitura: 10 min
+resumo: O ciclo explorar, planejar, implementar, verificar e commitar; como dar ao agente um jeito de conferir o próprio trabalho; e como controlar contexto, modelo, esforço e permissões.
+tempo_leitura: 15 min
 atualizado_em: 2026-11-28
 ---
 
 ## Em uma frase
 
-Trabalhe em ciclos curtos: entenda, planeje, construa, **confira** e só então guarde (commit). O mais importante é dar ao agente um jeito de conferir o próprio trabalho.
+Trabalhe em ciclos curtos (entender, planejar, construir, conferir, guardar) e, acima de tudo, dê ao agente algo que ele possa rodar para saber se o trabalho está mesmo pronto.
 
 ## Por que isso importa
 
-Um pedreiro que levanta a parede sem prumo nem nível só descobre o desvio quando a casa já está torta. O prumo é barato e avisa na hora.
+Um pedreiro que levanta a parede sem prumo nem nível só descobre o desvio quando a casa está torta. O prumo é barato e avisa na hora. Para o agente de código, o prumo é um teste, um build ou um linter.
 
-O agente é igual. A documentação oficial resume: o Claude para quando o trabalho "parece pronto"; se ele não tem nada para rodar que diga se está pronto de verdade, "parece pronto" é tudo o que ele tem [1]. Na prática, você vira o conjunto de testes.
+A documentação oficial resume o problema em poucas linhas: o Claude para quando o trabalho "parece pronto"; se ele não tem nada para rodar que diga se está pronto de verdade, "parece pronto" é tudo o que ele tem, e na prática você vira o conjunto de testes [1]. Quase toda reclamação do tipo "ele disse que terminou e não funcionava" vem daí.
+
+Este tópico é o "como se trabalha" depois que a estrutura está montada ([tópico 03](03-estrutura-do-projeto.md)) e antes de automatizar com skills e hooks ([tópico 05](05-skills-subagentes-e-hooks.md)).
 
 ## Como funciona
 
-### O ciclo recomendado
+### O ciclo: explorar, planejar, implementar, verificar, commitar
 
-1. **Explorar.** Peça para o Claude ler e explicar antes de mexer ("como a autenticação funciona aqui?"). Para pesquisas grandes, delegue a um subagente, para que só o resumo volte à sua conversa [2].
-2. **Planejar.** Use o **plan mode**: o Claude lê arquivos e propõe um plano, mas não edita nada até você aprovar. Ative com `Shift+Tab` (até aparecer "plan mode on") ou iniciando com `claude --permission-mode plan` [2]. Isso separa pensar de agir e evita que o agente resolva o problema errado antes de você notar (comentário meu, não citação da documentação).
-3. **Implementar.** Com o plano aprovado, deixe o Claude codar. Se estiver fora do rumo, `Esc` interrompe sem perder o que foi feito [1].
-4. **Verificar.** Rode testes, build, linter, ou compare uma captura de tela com o mockup [1].
-5. **Commitar.** Peça um commit com mensagem descritiva (e um PR, se for o caso) [2].
+O ciclo é este, com um exemplo ao lado de cada passo (a funcionalidade "marcar tarefa como concluída" da lista de tarefas):
 
-Para tarefas pequenas e claras (corrigir um typo), pule o plano. A documentação oficial também diz que, em muitos casos, o primeiro prompt simples já funciona [1].
+1. **Explorar.** Antes de mexer, peça para o Claude ler e explicar: "como as tarefas são salvas hoje?". Explorar um repositório grande enche o contexto de leituras de arquivos; para isso a documentação sugere delegar a um subagente, e só o resumo volta à sua conversa [2].
+2. **Planejar.** Peça um plano antes do código. O **plan mode** (modo de planejamento) deixa o Claude ler arquivos, rodar comandos de exploração e escrever um plano, mas ele não edita seus arquivos de código até você aprovar [3].
+3. **Implementar.** Com o plano aprovado, o Claude escreve o código. Se ele sair do rumo, `Esc` interrompe e mantém tudo que foi feito até ali [1].
+4. **Verificar.** Rodar testes, typecheck, linter, ou comparar uma captura de tela com o mockup [1].
+5. **Commitar.** Pedir um commit com mensagem descritiva e, se for o caso, um PR ("create a pr" funciona direto, segundo a documentação) [2].
+
+![Diagrama do ciclo de trabalho para a funcionalidade "marcar tarefa como concluída", em cinco caixas em círculo. 1, explorar: "como as tarefas são salvas?". 2, planejar: plan mode, com plano em 3 etapas. 3, implementar: etapa 1 do plano. 4, verificar: pnpm test e pnpm tsc --noEmit, com saída vermelha ou verde. Se a saída for vermelha, uma seta volta para implementar para corrigir. Se for verde, segue para 5, commitar. Depois do commit, o comando /clear leva a uma próxima tarefa, em sessão limpa.](./img/ciclo-de-trabalho.png)
+
+**Mas e se a tarefa for pequena?** Pule o plano. Corrigir um typo não precisa de plano, e a documentação lembra que, na maioria dos casos, o primeiro prompt simples já faz a coisa certa [1]. Plano compensa em mudanças que tocam vários arquivos ou em código que você não conhece. Esta regra de bolso é minha, não da documentação.
+
+### Plan mode: como entrar e sair
+
+Por padrão, `Shift+Tab` percorre os modos de permissão durante a sessão [3]. Para entrar direto no plan mode:
+
+- Digite `/plan` antes de um prompt (vale para aquele prompt).
+- Inicie com `claude --permission-mode plan`.
+- Ou faça `Shift+Tab` até a barra de status mostrar "plan mode on" [3][4].
+
+Quando o plano fica pronto, o Claude o apresenta e pergunta como seguir. As opções incluem aprovar e executar em modo automático, aprovar e revisar cada edição manualmente, ou "No, keep planning" para pedir ajustes [3]. Com `Ctrl+G` você abre o plano no seu editor de texto para editá-lo antes de aprovar [3]. Os arquivos de plano ficam em `~/.claude/plans/` (ou na pasta definida em `plansDirectory`) [3]; essa pasta é interna do Claude Code, então, se quiser o plano no repositório, peça: "salve o plano aprovado em `docs/plans/`". Salvar o plano no projeto é um hábito meu, não uma exigência da documentação: o contexto da conversa não dura para sempre, e o arquivo sim.
+
+### Permissões: o que o Claude pode fazer sem perguntar
+
+Cada sessão tem um **modo de permissão**. Os nomes de configuração e o que cada um libera sem perguntar [3]:
+
+| Modo | O que roda sem perguntar |
+|---|---|
+| `default` (Manual) | Leituras dentro das pastas de trabalho; o resto pede aprovação |
+| `acceptEdits` | Leituras, edições de arquivo e comandos simples de arquivos (`mkdir`, `mv`, `cp`...) |
+| `plan` | Leituras e exploração; sem editar código |
+| `auto` | Tudo, com um modelo classificador checando a segurança de cada ação |
+| `dontAsk` | Só leituras e ferramentas pré-aprovadas; o que pediria permissão é negado |
+| `bypassPermissions` | Tudo; só para containers isolados |
+
+Em nov/2026, a documentação diz que terminal e extensão do VS Code começam em `auto` com o Claude Code v2.1.283 ou mais novo; no modo não interativo (`claude -p`) o padrão é `default` [3]. Regras `deny` valem em todos os modos, inclusive `bypassPermissions` [3]. Por isso, o que **nunca** pode acontecer (ler o `.env`, por exemplo) vai em `deny` ou em hook, não numa frase pedindo cuidado [1].
 
 ### Dar uma forma de verificação
 
-O que o agente pode rodar e que responde "passou" ou "falhou": um arquivo de teste, o código de saída do build, um linter, um script que compara saídas, uma captura de tela do navegador ao lado do mockup [1]. A linha mais útil do seu `CLAUDE.md` costuma ser o comando que roda essa verificação [1].
+O "prumo" do agente é qualquer coisa que ele rode e que dê "passou" ou "falhou": um arquivo de teste, o código de saída do build, um linter, um script que compara saídas, uma captura de tela ao lado do mockup [1]. Se o repositório já tem uma dessas coisas, a linha mais útil do `CLAUDE.md` é o comando que a roda [1].
 
-Quatro níveis de rigor, do mais solto ao mais firme [1]:
+A documentação descreve quatro níveis de rigor, do mais solto ao mais firme [1]:
 
-- **No prompt:** "rode os testes de autenticação e continue até passarem".
-- **`/goal`:** define uma condição que um modelo separado confere a cada turno.
-- **Hook `Stop`:** o Claude Code roda seu script quando o agente tenta terminar e, se o script sair com código 2, o agente volta ao trabalho. É imposto pelo programa, não pedido por texto.
-- **Revisão por quem não escreveu:** `/code-review` revisa o diff num subagente que não viu a conversa.
+1. **No prompt:** "rode os testes de autenticação e continue até passarem". O Claude decide sozinho quando está satisfeito. Funciona hoje, sem configurar nada.
+2. **`/goal`:** define uma condição (por exemplo, `/goal all tests in tests/auth pass and lint is clean`) que um modelo separado confere depois de cada turno; o Claude continua até ela valer. É mais útil em execuções longas sem supervisão.
+3. **Hook `Stop`:** o Claude Code roda o seu script quando o agente tenta terminar. Se o script sai com código 2, o agente volta a trabalhar. É imposto pelo programa, não pedido por texto. Se o hook bloquear oito vezes seguidas sem nenhuma chamada de ferramenta no meio, o Claude Code encerra o turno mesmo assim; o limite pode ser mudado com `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` [1].
+4. **Revisão por quem não escreveu:** `/code-review` revisa o diff num subagente que não viu a conversa [1].
 
-Peça sempre **evidência**: o comando que rodou e a saída dele, não um "tudo passou" solto [1]. Dois praticantes reconhecidos reforçam: Simon Willison abre sessões em projetos existentes com "first run the tests" ("primeiro rode os testes"), o que faz o agente descobrir a suíte de testes e tender a rodá-la de novo depois [4]. Armin Ronacher recomenda deixar comandos críticos num `Makefile` e logs que o agente consiga ler, para ele diagnosticar problemas sozinho [5]. Ambos são opiniões de prática, não regras da Anthropic.
+O exemplo do hook `Stop` que a documentação dá para exigir typecheck verde, e que eu validei só quanto à sintaxe (não o rodei dentro do Claude Code) [1]:
 
-### Contexto enxuto: /clear, /compact e retomada
+```json
+{
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "pnpm tsc --noEmit 1>&2 || exit 2" } ] }
+    ]
+  }
+}
+```
 
-O **contexto** é tudo que o agente "tem na cabeça" na sessão: conversa, arquivos lidos, saídas de comandos. A cada resposta, a conversa inteira é reenviada, então sessões que misturam tarefas custam mais [1].
+Por que `1>&2`? Porque o que vai para o stderr volta ao Claude como motivo para não terminar. O comando simulado `sh -c 'false 1>&2 || exit 2'` saiu com `exit=2` no meu teste local.
 
-- `/clear`: recomeça do zero. Use entre tarefas sem relação. Se você corrigiu a mesma coisa duas vezes e continua errado, limpe e escreva um prompt melhor, em vez de uma terceira correção [1].
+Em todos os níveis, **peça evidência**: o comando que rodou e a saída dele, não um "tudo passou" solto [1].
+
+Dois praticantes reconhecidos reforçam. Simon Willison começa sessões em projetos existentes com "First run the tests": isso obriga o agente a descobrir como rodar a suíte e o deixa propenso a rodá-la de novo depois, além de dar uma ideia do tamanho do projeto pelo número de testes [5]. Armin Ronacher recomenda deixar comandos críticos num `Makefile` e logs que o agente consiga ler [6]. São práticas da comunidade, não regras da Anthropic.
+
+### Contexto: o que o agente "tem na cabeça"
+
+**Contexto** é tudo que o modelo vê na sessão: conversa, arquivos lidos, saídas de comandos. A cada pedido, a conversa inteira é reenviada, então uma sessão que acumulou três tarefas diferentes relê as três a cada turno [1]. Isso custa tokens e atenção (pense na janela de contexto do [tópico 05 de Fundamentos](../01-fundamentos/05-janela-de-contexto.md)).
+
+Os controles que você tem:
+
+- `/clear`: recomeça do zero. Use entre tarefas sem relação. A documentação diz que custa nada e evita pagar pelo histórico da tarefa anterior; `/clear nome` identifica a sessão que você está deixando, para voltar depois [1].
 - `/compact`: resume a conversa. Dá para dizer o foco: `/compact keep the API changes and the test commands` [1]. O Claude Code também compacta sozinho antes de a janela encher [1].
-- `/rewind` (ou `Esc` duas vezes): volta código e/ou conversa a um ponto anterior. Os checkpoints não substituem o git [1].
-- `claude --continue` retoma a última sessão; `claude --resume` deixa escolher [2].
+- `Esc`: para o Claude no meio de uma ação sem perder nada.
+- `/rewind` (ou `Esc` duas vezes com o prompt vazio): volta código, conversa ou ambos a um ponto anterior. Os checkpoints cobrem arquivos editados pelas ferramentas de edição do Claude, não os alterados por comandos Bash, e não substituem o git [1].
+- `claude --continue` retoma a sessão mais recente do diretório; `claude --resume` deixa escolher; `/rename nome` e depois `claude --resume nome` retomam uma sessão nomeada [1][2].
 
-### Subagentes: quando usar
+Há uma regra de ouro da documentação para correções: se você corrigiu a mesma coisa duas vezes e continua errado, **não faça uma terceira correção**: rode `/clear` e escreva um prompt melhor que incorpore o que aprendeu [1]. A conversa com duas tentativas fracassadas tem justamente isso para o Claude reler.
 
-Subagentes valem a pena para trabalho em paralelo, para manter saídas longas fora da conversa e para ter um revisor que não viu seu raciocínio. Custam mais tokens e não dão, sozinhos, uma resposta melhor [1]. Detalhes no [tópico 05](05-skills-subagentes-e-hooks.md).
+### Prompts melhores: dizer o que ele não enxerga
+
+A documentação defende escrever só o que o Claude não descobre lendo o código, e dar prompts específicos [1]:
+
+| Em vez de | Tente |
+|---|---|
+| "fix the login bug" | "users report login fails after the session times out. look at token refresh in src/auth/, write a failing test that reproduces it, then fix it" |
+| "add a calendar widget" | "follow the pattern in HotDogWidget.php and build a calendar widget that lets you pick a month and page between years. no new libraries" |
+
+Use `@arquivo` para incluir o conteúdo de um arquivo na mensagem e cole imagens (capturas de tela de erros ou de designs) direto no prompt [1][2]. Quando você ainda não sabe o que quer, a documentação sugere pedir uma entrevista: "Interview me until you could write the spec, then write it to SPEC.md", e depois abrir uma sessão nova para construir a partir do arquivo [1]. É a ponte para o [tópico 02](02-design-md.md).
 
 ### Modelo e esforço
 
-**Esforço** é o quanto o modelo "pensa" antes de responder. No Claude Code, Opus 5.5, Sonnet 5.5 e Haiku 5.5 (e o Fable 5.2) vêm no nível `medium`, suficiente para trabalho do dia a dia [1]. Ajuste com `/effort`:
+**Esforço** é o quanto o modelo "pensa" antes de responder. Em nov/2026 a documentação diz que Fable 5.2, Opus 5.5, Sonnet 5.5 e Haiku 5.5 vêm no nível `medium`, suficiente para trabalho do dia a dia de escopo claro [1]. Ajuste com `/effort`:
 
-- `/effort high` ou `xhigh` para bugs sutis, testes instáveis, mudanças que tocam muitos lugares.
-- `/effort low` para idas e vindas rápidas.
-- `max` só para problemas difíceis que você deixa rodando sozinho; em tarefas comuns tende a pensar demais [1].
+- `high` ou `xhigh` para bugs em código que você não escreveu, testes instáveis, mudanças em muitos lugares.
+- `low` para idas e vindas rápidas em que você revisa cada resultado.
+- `max` só para problemas difíceis que você deixa rodando sem você; em tarefas comuns tende a pensar demais [1].
+- A palavra `ultrathink` num prompt dá raciocínio profundo só para aquela mensagem [1].
 
-Troque de modelo com `/model`; Sonnet custa menos em trabalho rotineiro e Haiku serve para subagentes simples [1]. Cada modelo tem seu próprio cache, então o primeiro pedido após a troca relê a conversa inteira sem desconto [3].
+A troca de modelo é com `/model` (por exemplo `/model fable`). Sonnet custa menos em trabalho de rotina e Haiku serve para subagentes simples [1]. Cada modelo tem seu próprio cache, então o primeiro pedido depois de uma troca relê a conversa inteira sem desconto: troque em momentos naturais de pausa, de preferência com `/compact` antes. Quanto ao cache em si, a documentação diz que dura cerca de uma hora em assinatura e cinco minutos com chave de API [1].
+
+### Subagentes e sessões em paralelo
+
+Subagentes valem a pena para trabalho independente em paralelo, para manter saídas longas fora da conversa e para ter um revisor que não viu seu raciocínio. O custo é mais tokens, e por padrão eles usam o mesmo modelo (ou menor) na mesma tarefa: dão paralelismo ou olhar novo, não uma resposta mais inteligente [1]. Detalhes no [tópico 05](05-skills-subagentes-e-hooks.md).
+
+Para duas tarefas ao mesmo tempo sem colisão, use worktrees: `claude --worktree feature-auth` (ou `claude -w feature-auth`) cria uma cópia isolada do repositório numa branch própria, e o repositório precisa ter pelo menos um commit [1][2]. Arquivos ignorados pelo git, como `.env`, não vêm junto, a menos que você os liste num arquivo `.worktreeinclude` na raiz [1].
 
 ## Na prática
 
-Sessão típica para a spec `docs/specs/lista-tarefas.md`, como uma sequência de prompts:
+Uma sessão completa para a spec `docs/specs/lista-tarefas.md`, como sequência de prompts. Nada aqui roda sem o Claude Code em execução e uma conta, então eu não executei esta sessão; os prompts seguem os padrões da documentação [1][2][3].
 
 ```text
 # 1. Explorar (sessão nova)
 Leia @docs/specs/lista-tarefas.md e @CLAUDE.md e me diga o que falta para começar.
 
-# 2. Planejar (Shift+Tab até "plan mode on")
-Proponha um plano de implementação em etapas pequenas, com os testes de cada etapa.
+# 2. Planejar (Shift+Tab até "plan mode on", ou /plan antes do prompt)
+Proponha um plano de implementação em etapas pequenas, com o teste de cada etapa.
+Quando eu aprovar, salve o plano em docs/plans/lista-tarefas.md.
 
 # 3. Implementar (depois de aprovar o plano)
 Implemente a etapa 1. Rode "pnpm test" e "pnpm tsc --noEmit" e mostre a saída.
 
 # 4. Verificar
-Use um subagente para revisar o diff contra a spec; aponte só falhas de corretude, ignore estilo.
+Use um subagente para revisar o diff contra @docs/specs/lista-tarefas.md.
+Confira se cada requisito foi implementado e se os casos de borda têm teste;
+aponte só falhas de corretude e ignore estilo.
 
 # 5. Commitar
 Faça um commit com mensagem descritiva.
+
+# Entre tarefas sem relação
+/clear
 ```
 
-O pedido de revisão "ignore estilo" vem da documentação: um revisor sempre acha *alguma coisa* e, se você corrige tudo, acaba com abstrações e testes desnecessários [1].
+O pedido "ignore estilo" não é detalhe: a documentação avisa que um revisor sempre acha *alguma coisa*, e se você corrige tudo acaba com camadas de abstração e testes para casos que não existem [1].
+
+Para a mesma sessão em modo não interativo (CI, scripts), a documentação mostra `claude -p "prompt"` com `--allowedTools`, `--permission-mode dontAsk` e `--max-turns` para limitar o que roda e quantos turnos [1]. Deixe uma execução longa solta só depois de responder cinco perguntas: ela sabe o que é "pronto"? Consegue conferir o próprio trabalho? O que pode tocar? O que a para (turnos, orçamento)? Quem aprova o resultado? [1]
 
 ## Decisões e trade-offs
 
-- **Plano sempre?** Não. Use para mudanças em vários arquivos ou território desconhecido; dispense em correções de uma linha.
-- **Verificação automática:** quanto mais firme (hook), menos você vigia, mas mais configuração.
-- **Sessões paralelas:** com `claude --worktree nome`, cada sessão trabalha numa cópia isolada do repositório, sem colisão [2].
+- **Plano sempre?** Não. Plano em mudanças de vários arquivos ou território desconhecido; dispense em correções de uma linha.
+- **Nível de verificação:** quanto mais firme (hook `Stop`), menos você vigia, mas mais configuração e mais manutenção. A documentação aconselha manter pequeno o conjunto de regras impostas: se você chegar a quarenta, a maioria provavelmente são preferências que o Claude poderia ponderar sozinho [1].
+- **Modo de permissão:** Manual é seguro, mas depois do décimo pedido você aprova sem ler; `bypassPermissions` só em ambiente descartável. `auto` fica no meio, com um classificador, que é um julgamento de modelo e pode errar: regras que não podem falhar vão em `deny` ou hook [1].
+- **Sessão longa ou várias curtas?** Várias curtas, uma por tarefa, com `/clear` entre elas. Com janela de 1M de tokens e compactação automática, ficar sem espaço é raro, mas contexto focado dá respostas melhores e custa menos [1].
+- **Subagente ou conversa principal?** Subagente para saída longa ou revisor independente; para tarefa curta, é mais lento e caro [1].
 
 ## Erros comuns
 
 - Aceitar "está pronto" sem ver a saída dos testes.
 - Uma sessão longa para dez tarefas diferentes.
-- Insistir numa terceira correção em vez de `/clear`.
+- Insistir numa terceira correção em vez de `/clear` com um prompt melhor.
 - Subir o esforço ao máximo por reflexo: mais esforço não dá conhecimento que o modelo não tem.
-- Commits gigantes. Commite a cada etapa verde.
+- Esperar que checkpoints/`/rewind` substituam o git (eles não rastreiam mudanças feitas por Bash).
+- Confiar numa frase do `CLAUDE.md` ("nunca leia .env") em vez de uma regra `deny`.
+- Deixar um agente rodando de madrugada sem limite de turnos nem critério de "pronto".
+
+## Resumo para fixar
+
+- O ciclo é explorar, planejar, implementar, verificar, commitar; pule o plano em tarefas pequenas.
+- O ponto mais importante: dar ao agente algo que ele rode e responda passou/falhou, e pedir evidência.
+- Quatro níveis de verificação: pedir no prompt, `/goal`, hook `Stop`, revisão por quem não escreveu.
+- Contexto é caro: `/clear` entre tarefas, `/compact` com foco, e depois de duas correções erradas, recomece com um prompt melhor.
+- Esforço `medium` basta no dia a dia; suba para `high`/`xhigh` em casos sutis; reserve `max` para trabalho autônomo difícil.
+- Regras que não admitem exceção vão em hooks ou `deny`, não em texto.
 
 ## Como estudar
 
-1. Escolha uma tarefa pequena e faça o ciclo completo, com plano e evidência.
-2. Repita com um hook `Stop` rodando seu typecheck (veja o [tópico 05](05-skills-subagentes-e-hooks.md)).
-3. Compare o tempo e o número de correções com e sem plano.
+1. Leia a seção "Give Claude a check to run" das boas práticas [1] e o texto curto do Simon Willison [5].
+2. Escolha uma tarefa pequena de um projeto seu e faça o ciclo completo: explorar, plan mode, implementar, verificar com a evidência colada, commitar. Resultado esperado: você consegue apontar no histórico a saída real dos testes.
+3. Repita a mesma tarefa com um hook `Stop` rodando seu typecheck (veja o [tópico 05](05-skills-subagentes-e-hooks.md)). Resultado esperado: se você pedir uma mudança que quebra um tipo, o Claude recebe os erros do compilador e continua até o `tsc` passar.
+4. Compare tempo e número de correções com e sem plano, e anote em que tipo de tarefa o plano valeu a pena.
+
+## Vídeos para estudar
+
+Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026. Não confirmei as durações; as descrições se baseiam só no título e no canal.
+
+- **"The Explore → Plan → Code → Commit workflow in Claude Code"**, canal Claude (oficial), em inglês. Do canal da Anthropic, sobre o ciclo que esta página descreve. Para ver o ciclo aplicado por quem faz o produto. https://www.youtube.com/watch?v=xJQuF02NAK8
+- **"Rethinking Claude Code Best Practices — Lydia Hallie, Anthropic"**, canal AI Engineer, em inglês. Palestra sobre boas práticas, apresentada por uma pessoa da Anthropic. Para quem já usa e quer revisar hábitos. https://www.youtube.com/watch?v=vlfCjWuv4es
+- **"A Própria Anthropic Explica Como Usar o Claude Code"**, canal Augusto Galego, em português. Pelo título, apresenta recomendações de uso da própria Anthropic. Opção em português para o tema. https://www.youtube.com/watch?v=iMso7WbhUr0
 
 ## Conecta com
 
 - [Visão geral](00-visao-geral.md)
-- [DESIGN.md e specs](02-design-md.md)
+- [CLAUDE.md e AGENTS.md](01-claude-md-e-agents-md.md)
+- [DESIGN.md e specs](02-design-md.md): a spec que alimenta o passo de explorar e a revisão.
 - [Estrutura do projeto](03-estrutura-do-projeto.md)
 - [Skills, subagentes e hooks](05-skills-subagentes-e-hooks.md)
+- [Janela de contexto](../01-fundamentos/05-janela-de-contexto.md): por que contexto enxuto importa.
+- [Escolha de modelo](../05-custo-e-latencia/01-escolha-de-modelo.md): critérios para trocar de modelo.
+- [Permissões de tools](../06-seguranca/02-permissoes-de-tools.md)
 
 ## Fontes
 
-1. Best practices for Claude Code — Anthropic (sucessora do post "Claude Code: Best practices for agentic coding"). https://code.claude.com/docs/en/best-practices
-2. Common workflows — Anthropic. https://code.claude.com/docs/en/common-workflows
-3. Settings files and precedence — Anthropic (sobre troca de modelo e cache). https://code.claude.com/docs/en/settings
-4. First run the tests — Simon Willison, Agentic Engineering Patterns. https://simonwillison.net/guides/agentic-engineering-patterns/first-run-the-tests/
-5. Agentic Coding Recommendations — Armin Ronacher. https://lucumr.pocoo.org/2025/6/12/agentic-coding/
+O roadmap original não traz links para este tópico. As fontes abaixo foram lidas em 28/11/2026.
+
+1. Anthropic. "Best practices for Claude Code" (sucessora do post "Claude Code: Best practices for agentic coding"). https://code.claude.com/docs/en/best-practices
+2. Anthropic. "Common workflows". https://code.claude.com/docs/en/common-workflows
+3. Anthropic. "Permission modes" (plan mode, modos de permissão, modo inicial). https://code.claude.com/docs/en/permission-modes
+4. Anthropic. "Automate actions with hooks". https://code.claude.com/docs/en/hooks-guide
+5. Simon Willison. "First run the tests" (Agentic Engineering Patterns). https://simonwillison.net/guides/agentic-engineering-patterns/first-run-the-tests/ (prática da comunidade)
+6. Armin Ronacher. "Agentic Coding Recommendations". https://lucumr.pocoo.org/2025/6/12/agentic-coding/ (prática da comunidade)

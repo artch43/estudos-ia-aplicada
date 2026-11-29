@@ -3,7 +3,7 @@ titulo: Prompting
 etapa: 01 · Fundamentos
 ordem: 3
 resumo: O prompt é a especificação da tarefa; escrevê-lo com clareza, exemplos e formato definido, e medir cada mudança, é a alavanca mais barata para melhorar um sistema com IA.
-tempo_leitura: 9 min
+tempo_leitura: 14 min
 atualizado_em: 2026-11-28
 ---
 
@@ -19,48 +19,96 @@ Antes de pensar em técnicas mais caras, como RAG (dar documentos ao modelo) ou 
 
 ## Como funciona
 
-O modelo só enxerga o texto que você manda. O que não está lá, ele precisa adivinhar. Por isso os guias oficiais repetem poucas técnicas simples [2].
+### A ideia central: o modelo só enxerga o que está no texto
+
+O modelo não conhece a sua empresa, o seu cliente nem o que você pensou ao escrever. Ele só tem o texto que você manda. O que não está lá, ele precisa adivinhar, e um bom palpite ainda é um palpite.
+
+Imagine entregar a um freelancer este bilhete: "Resuma esse ticket." Ele pode escrever uma linha, um parágrafo ou uma lista. Agora imagine este: "Resuma em até 3 frases, para um gerente que não conhece o produto, destacando o impacto no cliente." A segunda versão não é mais "inteligente", é só mais completa. Os guias oficiais repetem poucas técnicas simples, que formam o resto desta seção [2].
+
+### As partes de um bom prompt
+
+Um prompt de produção costuma ter cinco pedaços, nesta ordem lógica:
+
+1. **Papel e contexto** (no *system prompt*, a instrução geral que vale para toda a conversa): quem o modelo é e o que ele precisa saber.
+2. **Documentos ou dados** longos, se houver.
+3. **Instruções:** o que fazer, com que critério, para quem.
+4. **Exemplos** do resultado esperado.
+5. **A entrada atual** (o ticket, a pergunta do usuário), separada do resto.
+
+![Pilha de quatro blocos que formam o prompt do classificador de tickets de suporte. Bloco 1, system: "Você classifica tickets de suporte de uma empresa de software. Responda apenas com uma das categorias: cobranca, bug, duvida, cancelamento." Bloco 2, exemplos: três exemplos (cobrado duas vezes = cobranca, encerrar o plano = cancelamento, botão de exportar = bug). Bloco 3, instrução: "Classifique o ticket abaixo. Responda só com a categoria." Esses três blocos são fixos em toda chamada. Bloco 4, entrada, em dourado: o ticket "Como troco a senha?", o único que muda a cada chamada. Uma seta leva à resposta do modelo: "duvida".](./img/anatomia-do-prompt.png)
 
 ### 1. Seja claro e direto
 
-Diga exatamente o que quer, para quem é a resposta e por que importa. Os modelos Claude 4 e posteriores têm um estilo mais direto e precisam de instruções explícitas [2][3]. "Resuma" é vago. "Resuma em até 3 frases, para um gerente que não conhece o produto, destacando o impacto no cliente" é claro.
+Diga exatamente o que quer, para quem é a resposta e por que importa. A documentação diz que os modelos Claude respondem bem a instruções claras e explícitas, e que, se você quer que o modelo faça mais do que a tarefa estritamente pede, deve pedir isso explicitamente em vez de esperar que ele deduza [2]. O mesmo guia observa que explicar o motivo de uma instrução ajuda o modelo a entender o seu objetivo e a dar respostas mais direcionadas [2].
+
+Compare:
+
+- Vago: "Resuma."
+- Claro: "Resuma em até 3 frases, para um gerente que não conhece o produto, destacando o impacto no cliente. O resumo vai aparecer no topo de um relatório semanal."
 
 ### 2. Mostre exemplos (few-shot)
 
-Se você quer um formato, mostre um. A documentação diz que exemplos são uma das formas mais confiáveis de controlar formato, tom e estrutura. O guia recomenda de 3 a 5 exemplos, relevantes e variados, dentro de tags `<example>` (vários juntos dentro de `<examples>`) para o modelo separá-los das instruções [2]. Isso funciona porque os modelos aprendem a tarefa só olhando demonstrações no texto, sem treino adicional, como mostrou o artigo do GPT-3 [5].
+Se você quer um formato, mostre um. A documentação diz que exemplos são uma das formas mais confiáveis de controlar formato, tom e estrutura. O guia recomenda incluir de 3 a 5 exemplos, relevantes e variados, dentro de tags `<example>` (vários juntos dentro de `<examples>`) para o modelo separá-los das instruções [2].
+
+Isso funciona porque os modelos aprendem a tarefa só olhando demonstrações no texto, sem treino adicional, como mostrou o artigo do GPT-3, que chama isso de *few-shot learning* ("aprender com poucos exemplos") [5]. Os nomes vêm da quantidade de exemplos: *zero-shot* é sem exemplo nenhum, *one-shot* é com um, *few-shot* é com alguns.
+
+Mas e se os exemplos forem todos parecidos? Aí o modelo copia o padrão. Por isso o guia pede exemplos variados [2]. Uma sugestão minha, não do guia: inclua um caso fácil, um difícil e pelo menos um que pareça de uma categoria mas seja de outra.
 
 ### 3. Separe as partes com tags
 
-Quando o prompt mistura instruções, contexto, exemplos e a entrada do usuário, envolva cada parte numa tag (`<instructions>`, `<context>`, `<input>`). É como colocar etiquetas em pastas: o modelo não confunde uma coisa com outra [2].
+Quando o prompt mistura instruções, contexto, exemplos e a entrada do usuário, envolva cada parte numa tag (`<instructions>`, `<context>`, `<input>`). É como colocar etiquetas em pastas: o modelo não confunde uma coisa com outra [2]. Isso também ajuda a segurança: uma tag em volta da entrada do usuário deixa claro onde começa o dado e termina a instrução, embora não seja uma proteção completa contra *prompt injection* (texto malicioso escondido na entrada, assunto da etapa de segurança).
 
 ### 4. Dê um papel e contexto
 
-Um system prompt (a instrução geral, que vale para toda a conversa) pode dizer quem o modelo é ("você é analista de suporte da empresa X") e o que ele precisa saber. Isso orienta tom e escopo [2].
+Um system prompt pode dizer quem o modelo é ("você é analista de suporte da empresa X") e o que ele precisa saber. A documentação afirma que definir um papel no system prompt orienta o comportamento e o tom, e que até uma única frase já faz diferença [2].
 
 ### 5. Documentos longos primeiro
 
-Para textos grandes, a recomendação oficial é pôr os documentos no começo do prompt, antes da pergunta, das instruções e dos exemplos. Isso melhora o resultado em todos os modelos [2].
+Para textos grandes, a recomendação oficial é pôr os documentos e entradas longas no começo do prompt, acima da pergunta, das instruções e dos exemplos. A documentação diz que isso melhora o desempenho em todos os modelos [2].
 
 ### 6. Defina o formato da resposta
 
-Diga como quer a saída: lista, JSON, tags. Um detalhe curioso: o estilo do seu prompt contagia a resposta, e prompts sem markdown tendem a gerar respostas com menos markdown [2]. Quando o seu código precisa ler a resposta, prefira [structured output](07-structured-output.md).
+Diga como quer a saída: lista, JSON, tags. Um detalhe curioso: o estilo do seu prompt contagia a resposta, e prompts sem markdown tendem a gerar respostas com menos markdown [2]. Quando o seu código precisa ler a resposta, prefira [structured output](07-structured-output.md), que garante o formato em vez de só pedi-lo.
 
 ### 7. Deixe o modelo "pensar" quando a tarefa é difícil
 
-Em problemas de várias etapas, raciocinar antes de responder ajuda. Nos modelos atuais da Anthropic isso é um recurso chamado thinking, controlado pelo parâmetro `effort`; o guia também descreve pedir o raciocínio passo a passo no próprio prompt quando o thinking está desligado [2]. Alguns modelos, como o Haiku 5.5, podem recusar prompts que pedem para escrever o raciocínio dentro da resposta; nesses, confie no thinking do próprio modelo [3].
+Em problemas de várias etapas, raciocinar antes de responder ajuda. Nos modelos atuais da Anthropic isso é um recurso chamado *thinking*, controlado pelo parâmetro `effort`; o guia também descreve pedir o raciocínio passo a passo no próprio prompt quando o thinking está desligado [2]. Alguns modelos, como o Haiku 5.5, podem recusar prompts que pedem para escrever o raciocínio dentro da resposta; nesses, confie no thinking do próprio modelo [3].
+
+### Um exemplo de melhoria, do zero
+
+Veja uma evolução típica para a tarefa "classificar tickets":
+
+1. **Versão 1:** "Classifique este ticket." A resposta vem como "Este ticket parece ser sobre cobrança, pois o cliente...". Útil para um humano, inútil para o seu código.
+2. **Versão 2:** "Classifique o ticket em uma destas categorias: cobranca, bug, duvida, cancelamento. Responda só com a categoria." Melhor, mas casos de fronteira ("a fatura veio errada e quero cancelar") ficam inconsistentes.
+3. **Versão 3:** a versão 2 mais três exemplos, incluindo um caso de fronteira com a regra de desempate ("se o cliente quer cancelar, é cancelamento, mesmo que fale de cobrança").
+
+Cada versão resolve uma falha que você viu nos dados. Essa é a regra: o prompt cresce a partir dos erros observados, não de um palpite.
 
 ### Medir, não sentir
 
-Um prompt é como uma receita: só dá para saber se melhorou provando várias vezes. O ciclo é: definir o que é "bom", montar casos de teste, rodar, mudar uma coisa e rodar de novo. A OpenAI descreve o mesmo ciclo (avaliar, ajustar o prompt, e só depois considerar fine-tuning) [6]. A etapa de Evals deste roadmap aprofunda isso.
+Um prompt é como uma receita: só dá para saber se melhorou provando várias vezes. O ciclo é: definir o que é "bom", montar casos de teste, rodar, mudar **uma** coisa e rodar de novo. A OpenAI descreve o mesmo ciclo: escrever *evals* (testes automáticos) para ter uma linha de base, ajustar o prompt, rodar os testes de novo, e só depois considerar fine-tuning [6]. A etapa de [Evals](../04-evals/01-golden-set.md) deste roadmap aprofunda isso.
+
+Rodei uma versão em miniatura do ciclo, em Python, sem API: um "modelo" simulado por regras (apenas para mostrar o mecanismo de medição), duas versões dele e 8 tickets com a categoria certa:
+
+```
+v1: 50% (4/8)
+   erro: ('O botão de exportar não faz nada.', 'bug', 'duvida')
+   erro: ('A fatura veio com valor errado.', 'cobranca', 'duvida')
+   erro: ('O app fecha sozinho ao abrir.', 'bug', 'duvida')
+   erro: ('Cancelem minha conta, por favor.', 'cancelamento', 'duvida')
+v2: 100% (8/8)
+```
+
+O valor aqui não é o número, que é de brinquedo, e sim a lista de erros: ela diz exatamente o que a versão seguinte precisa corrigir. Com um modelo de verdade, o procedimento é idêntico, e cada chamada ao modelo troca a função `classificar`.
 
 ## Na prática
 
-O código abaixo classifica um ticket de suporte numa categoria. Ele usa papel (system), três exemplos e tags. Você vai ver a categoria impressa, por exemplo `duvida`.
+O código abaixo classifica um ticket de suporte numa categoria. Ele usa papel (system), três exemplos e tags. Você vai ver a categoria impressa, por exemplo `duvida`. Não executei este trecho, porque exige chave de API; a sintaxe segue a documentação da Anthropic e os guias de migração [2][3][4].
 
 ```python
 import anthropic
 
-client = anthropic.Anthropic()
+client = anthropic.Anthropic()  # lê a chave ANTHROPIC_API_KEY do ambiente
 
 # Instrução geral: papel e formato da resposta
 SYSTEM = """Você classifica tickets de suporte de uma empresa de software.
@@ -98,14 +146,15 @@ texto = next(b.text for b in resposta.content if b.type == "text")
 print(texto)
 ```
 
-Dois cuidados vindos da documentação de migração: não envie `temperature` nem `top_p` ao Sonnet 5.5, pois retornam erro [4]; e não termine `messages` com uma fala do assistente (técnica chamada prefill), que também é rejeitada em modelos recentes [3]. Para forçar formato, use structured outputs [3].
+Dois cuidados vindos da documentação de migração. Primeiro, não envie `temperature` nem `top_p` ao Sonnet 5.5, pois retornam erro [4] (veja [Temperatura e top-p](02-temperatura-e-top-p.md)). Segundo, não termine `messages` com uma fala do assistente (técnica chamada *prefill*, que pré-escreve o começo da resposta): o guia do Sonnet 5.5 diz que isso retorna erro 400, com a mensagem de que a conversa deve terminar com uma mensagem do usuário [4]. Para forçar formato, use structured outputs [3].
 
 Exercício de medição: guarde 20 tickets reais com a categoria certa, rode o prompt e conte os acertos. Mude uma coisa (mais um exemplo, outra instrução) e conte de novo.
 
 ## Decisões e trade-offs
 
-- **Sem exemplos ou com exemplos?** Comece sem. Se formato ou critério ficarem inconsistentes, adicione de 3 a 5 exemplos variados [2]. Cada exemplo custa tokens em toda chamada.
+- **Sem exemplos ou com exemplos?** Comece sem. Se formato ou critério ficarem inconsistentes, adicione de 3 a 5 exemplos variados [2]. Cada exemplo custa tokens em toda chamada (veja [Tokens](01-tokens.md)).
 - **Prompt longo ou curto?** Detalhe ajuda até certo ponto; instruções contraditórias ou repetidas confundem. Corte o que não muda o resultado.
+- **Tom das instruções.** Gritar ("CRITICAL: você DEVE...") costuma ser desnecessário em modelos recentes; o guia observa que modelos mais responsivos ao system prompt podem passar do ponto com linguagem agressiva, e recomenda usar linguagem normal [2].
 - **Prompt, RAG ou fine-tuning?** A ordem comum é prompt, depois RAG (se faltar conhecimento) e só depois fine-tuning. Veja [Fine-tuning](04-fine-tuning.md).
 - **Sem rascunho inicial?** A Anthropic oferece um notebook "metaprompt" que gera um primeiro prompt para você [1].
 - **Trocou de modelo?** Teste de novo: o mesmo prompt pode render diferente [2].
@@ -118,21 +167,42 @@ Exercício de medição: guarde 20 tickets reais com a categoria certa, rode o p
 - Exemplos todos iguais: o modelo copia o padrão em vez de generalizar.
 - Misturar a entrada do usuário com as instruções, sem delimitar, o que confunde o modelo e facilita ataques de prompt injection.
 - Deixar a regra importante implícita em vez de escrevê-la.
+- Pedir algo vago esperando que o modelo "adivinhe o que você quis dizer".
 - Seguir um tutorial antigo sem checar o guia atual. O tutorial interativo da Anthropic avisa que foi escrito para modelos Claude 3 [7].
+
+## Resumo para fixar
+
+- O modelo só vê o texto do prompt. O que não está escrito, ele adivinha.
+- Seja específico: tarefa, público, formato, critério de decisão e o motivo.
+- Exemplos (3 a 5, variados) são a forma mais confiável de fixar formato e tom.
+- Separe instruções, documentos, exemplos e entrada com tags; coloque documentos longos no topo.
+- Meça sempre: um conjunto de casos de teste, uma mudança por vez, e olhe os erros, não só a nota.
+- Confira a documentação do modelo atual: `temperature` e prefill, por exemplo, não funcionam em `claude-sonnet-5-5`.
 
 ## Como estudar
 
 1. Leia o overview de prompt engineering [1] e depois o "Prompting best practices" [2].
 2. Faça o tutorial interativo da Anthropic [7]; ele é antigo, então onde divergir, siga o guia atual. O repositório de cursos [8] tem ainda trilhas de uso real e de avaliação de prompts, e está arquivado (somente leitura).
-3. Exercício: escolha uma tarefa (classificar, extrair, resumir). Escreva um prompt simples, monte 20 casos de teste e melhore o prompt em 3 rodadas, anotando a nota de cada versão.
+3. Assista a um dos vídeos abaixo.
+4. Exercício: escolha uma tarefa (classificar, extrair, resumir). Escreva um prompt simples, monte 20 casos de teste e melhore o prompt em 3 rodadas, anotando a nota de cada versão. Resultado esperado: a nota sobe nas primeiras rodadas e estaciona; a lista de erros restantes mostra se o problema é o prompt ou se você precisa de outra técnica.
+
+## Vídeos para estudar
+
+Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do vídeo. As descrições se baseiam apenas em título, canal e duração.
+
+- **"Explicando Zero, One Few shot | Engenharia de Prompt | Curso Gratuito Aula 3"**, canal Bruno Lobo Pinheiro, cerca de 15 minutos, em português. Aula sobre zero-shot, one-shot e few-shot. Serve para quem quer ver a diferença entre dar ou não exemplos. https://www.youtube.com/watch?v=FylvYZ-_McA
+- **"Prompting 101 | Code w/ Claude"**, canal Anthropic, cerca de 25 minutos, em inglês. Palestra do canal oficial da Anthropic sobre como escrever prompts. Serve para ver a abordagem de quem faz o modelo. https://www.youtube.com/watch?v=ysPbXH0LpIE
+- **"Engenharia de Prompt: O Guia Definitivo"**, canal Bruno Picinini, cerca de 87 minutos, em português. Curso longo sobre o tema. Serve para quem quer uma imersão completa em português depois da leitura. https://www.youtube.com/watch?v=1VDcke66TRE
 
 ## Conecta com
 
 - [Tokens](01-tokens.md): cada palavra do prompt custa tokens.
+- [Temperatura e top-p](02-temperatura-e-top-p.md): o que controla a variação entre chamadas.
 - [Janela de contexto](05-janela-de-contexto.md): prompt e exemplos disputam espaço.
 - [Structured output](07-structured-output.md): garante o formato que o prompt só pede.
 - [Alucinação](06-alucinacao.md): reduzida dando a fonte no contexto e permitindo "não sei".
 - [Fine-tuning](04-fine-tuning.md): para quando o prompt não basta.
+- [Golden set](../04-evals/01-golden-set.md): o conjunto de casos de teste para medir o prompt.
 
 ## Fontes
 

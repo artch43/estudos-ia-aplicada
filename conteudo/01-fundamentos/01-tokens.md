@@ -90,7 +90,7 @@ pugs -> ['p', 'ug', 's']
 
 Um tokenizador real faz o mesmo, com muito mais texto e muito mais rodadas, até o vocabulário atingir o tamanho desejado. O tokenizador `o200k_base`, usado pelo GPT-4o, tem cerca de 200 mil entradas (o `tiktoken` informa 200.019); o `cl100k_base`, da geração anterior, tem 100.277 [2].
 
-<!-- diagrama: bpe-juntando-pares — três quadros em sequência mostrando as palavras hug, pug, pun, bun, hugs em letras; no quadro 1 o par u+g é destacado ("20x") e vira "ug"; no quadro 2 u+n ("16x") vira "un"; no quadro 3 h+ug ("15x") vira "hug"; vocabulário crescendo ao lado. -->
+![Três quadros em sequência mostram o BPE juntando pares no exemplo de brinquedo com as palavras hug (10 vezes), pug (5), pun (12), bun (4) e hugs (5), todas cortadas em letras. No passo 1, o par u + g aparece 20 vezes e vira o pedaço "ug". No passo 2, o par u + n aparece 16 vezes e vira "un". No passo 3, o par h + ug aparece 15 vezes e vira "hug". Em cada quadro, o vocabulário (inicialmente b, g, h, n, p, s, u) ganha um pedaço novo: ug, depois un, depois hug.](./img/bpe-juntando-pares.png)
 
 ### Mas e se aparecer uma letra que o tokenizador nunca viu?
 
