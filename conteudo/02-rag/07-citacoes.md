@@ -7,11 +7,9 @@ tempo_leitura: 11 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Citação é a resposta apontar de onde tirou cada informação (o documento, a página ou o minuto do vídeo), para que qualquer pessoa possa conferir.
-
-Pense num trabalho escolar com referências. "A fotossíntese produz oxigênio" sem fonte é só uma afirmação; com "(Livro X, p. 42)" você pode ir lá e verificar. Com IA isso é ainda mais importante, porque ela escreve com a mesma segurança quando acerta e quando erra.
+Citação é a resposta apontar de onde tirou cada informação (o documento, a página ou o minuto do vídeo), para que qualquer pessoa possa conferir. Pense num trabalho escolar com referências. "A fotossíntese produz oxigênio" sem fonte é só uma afirmação; com "(Livro X, p. 42)" você pode ir lá e verificar. Com IA isso é ainda mais importante, porque ela escreve com a mesma segurança quando acerta e quando erra.
 
 ## Por que isso importa
 

@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 O `CLAUDE.md` é o bilhete que você deixa na porta para o agente ler no começo de toda sessão, com o que ele não consegue descobrir sozinho olhando o código. O `AGENTS.md` é a mesma ideia num formato aberto, que várias ferramentas entendem.
 

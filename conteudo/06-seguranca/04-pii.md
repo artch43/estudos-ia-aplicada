@@ -7,11 +7,9 @@ tempo_leitura: 17 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-PII (do inglês *personally identifiable information*, "informação que identifica uma pessoa") é qualquer dado que aponta para alguém, como nome, CPF, e-mail e telefone. Pense numa folha de papel com seus dados que passa de mão em mão: cada fotocópia é mais um lugar de onde ela pode vazar.
-
-Em sistemas com IA, esses dados se espalham por prompts, logs, caches e bancos de busca. O caminho seguro é detectar e mascarar (trocar por um rótulo) antes de enviar ao modelo e antes de gravar.
+PII (do inglês *personally identifiable information*, "informação que identifica uma pessoa") é qualquer dado que aponta para alguém, como nome, CPF, e-mail e telefone. Pense numa folha de papel com seus dados que passa de mão em mão: cada fotocópia é mais um lugar de onde ela pode vazar. Em sistemas com IA, esses dados se espalham por prompts, logs, caches e bancos de busca. O caminho seguro é detectar e mascarar (trocar por um rótulo) antes de enviar ao modelo e antes de gravar.
 
 ## Por que isso importa
 

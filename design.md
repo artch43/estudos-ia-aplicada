@@ -77,7 +77,7 @@ Tokens                                          (H1)
 Resumo em uma linha · 8 min de leitura          (muted)
 
 ┌───────────────────────────────────────────────┐
-│ EM UMA FRASE                                  │  (rótulo mono)
+│ EM UM PARÁGRAFO                                 │  (rótulo mono)
 │ texto…                                        │
 └───────────────────────────────────────────────┘
 ┌───────────────────────────────────────────────┐

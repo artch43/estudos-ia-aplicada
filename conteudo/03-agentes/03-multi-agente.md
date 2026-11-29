@@ -7,11 +7,9 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Em um sistema multi-agente, um agente líder (o orquestrador) divide uma tarefa grande em partes, entrega cada parte a um subagente com contexto próprio e junta as respostas no final.
-
-Imagine um editor de jornal que precisa de uma reportagem sobre dez empresas. Em vez de apurar tudo sozinho, ele manda dez repórteres, cada um investigando uma empresa. Cada repórter volta com um resumo de uma página, e o editor escreve a matéria. O editor nunca lê as milhares de páginas que os repórteres leram.
+Em um sistema multi-agente, um agente líder (o orquestrador) divide uma tarefa grande em partes, entrega cada parte a um subagente com contexto próprio e junta as respostas no final. Imagine um editor de jornal que precisa de uma reportagem sobre dez empresas. Em vez de apurar tudo sozinho, ele manda dez repórteres, cada um investigando uma empresa. Cada repórter volta com um resumo de uma página, e o editor escreve a matéria. O editor nunca lê as milhares de páginas que os repórteres leram.
 
 ## Por que isso importa
 

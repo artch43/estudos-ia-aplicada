@@ -7,11 +7,9 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Pense num estagiário novo: você não entrega a ele a chave-mestra do prédio no primeiro dia. Dá a chave da sala em que ele trabalha e pede que consulte alguém antes de qualquer coisa grave.
-
-Com agentes de IA é igual: dê a cada tool só o acesso de que ela precisa, na identidade de quem está pedindo, e exija confirmação humana para o que não tem volta. E quem aplica essas regras é o seu código, nunca o modelo.
+Pense num estagiário novo: você não entrega a ele a chave-mestra do prédio no primeiro dia. Dá a chave da sala em que ele trabalha e pede que consulte alguém antes de qualquer coisa grave. Com agentes de IA é igual: dê a cada tool só o acesso de que ela precisa, na identidade de quem está pedindo, e exija confirmação humana para o que não tem volta. E quem aplica essas regras é o seu código, nunca o modelo.
 
 ## Por que isso importa
 

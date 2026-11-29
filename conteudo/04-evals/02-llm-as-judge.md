@@ -7,7 +7,7 @@ tempo_leitura: 15 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 LLM-as-judge ("modelo de linguagem como juiz") é pedir a uma IA que corrija as respostas de outra, seguindo critérios escritos, como um professor-assistente que corrige provas, mas só dá para confiar nele depois de conferir se concorda com o professor de verdade.
 

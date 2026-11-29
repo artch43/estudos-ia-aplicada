@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Uma fila é a senha da padaria: em vez de o cliente esperar no balcão enquanto o pão assa, ele pega um número, e a cozinha chama cada um na sua vez, no ritmo que consegue.
 

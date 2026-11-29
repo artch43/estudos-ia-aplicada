@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Embedding é o endereço de um texto num mapa de significados: frases que querem dizer coisas parecidas ficam em endereços próximos, mesmo usando palavras diferentes. É isso que permite buscar por sentido, e não só por palavra exata.
 

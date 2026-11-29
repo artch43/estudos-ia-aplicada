@@ -7,11 +7,9 @@ tempo_leitura: 13 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Chunking é cortar um documento grande em pedaços menores (chamados de chunks, que em inglês quer dizer "pedaço") para que cada um possa ser guardado e encontrado separadamente.
-
-Pense num livro de receitas. Se você quer saber como fazer brigadeiro, não quer ler o livro todo: quer ir direto à página certa. O chunking é o que cria essas "páginas" para o computador. E, como numa página de livro, o corte precisa fazer sentido: uma receita cortada ao meio, com os ingredientes numa página e o modo de preparo na outra, atrapalha mais do que ajuda.
+Chunking é cortar um documento grande em pedaços menores (chamados de chunks, que em inglês quer dizer "pedaço") para que cada um possa ser guardado e encontrado separadamente. Pense num livro de receitas. Se você quer saber como fazer brigadeiro, não quer ler o livro todo: quer ir direto à página certa. O chunking é o que cria essas "páginas" para o computador. E, como numa página de livro, o corte precisa fazer sentido: uma receita cortada ao meio, com os ingredientes numa página e o modo de preparo na outra, atrapalha mais do que ajuda.
 
 ## Por que isso importa
 

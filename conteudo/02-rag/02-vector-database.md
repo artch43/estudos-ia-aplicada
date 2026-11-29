@@ -7,11 +7,9 @@ tempo_leitura: 13 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Um vector database (banco de dados vetorial) guarda os embeddings dos seus textos junto de informações extras e consegue achar rapidamente os mais parecidos com uma pergunta.
-
-Pense numa biblioteca enorme em que os livros não estão em ordem alfabética, mas agrupados por assunto: livros parecidos ficam na mesma estante. Um bibliotecário muito rápido leva você até a estante certa em segundos. O banco vetorial é essa biblioteca, e as etiquetas nos livros (autor, ano, seção) são os metadados.
+Um vector database (banco de dados vetorial) guarda os embeddings dos seus textos junto de informações extras e consegue achar rapidamente os mais parecidos com uma pergunta. Pense numa biblioteca enorme em que os livros não estão em ordem alfabética, mas agrupados por assunto: livros parecidos ficam na mesma estante. Um bibliotecário muito rápido leva você até a estante certa em segundos. O banco vetorial é essa biblioteca, e as etiquetas nos livros (autor, ano, seção) são os metadados.
 
 ## Por que isso importa
 

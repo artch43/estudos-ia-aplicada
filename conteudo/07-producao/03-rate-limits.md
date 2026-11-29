@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Rate limit é a catraca do provedor: só deixa passar um certo volume por minuto. Sua aplicação precisa respeitar essa catraca e, por dentro, repartir a cota entre os usuários para ninguém furar a fila.
 

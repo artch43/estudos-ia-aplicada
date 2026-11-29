@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 É como ler um manual de 50 páginas uma vez e deixar um marcador onde parou: nas próximas perguntas, você não relê tudo, só vai até o marcador. O modelo faz o mesmo com a parte repetida do seu prompt, e a API cobra bem menos por essa parte.
 

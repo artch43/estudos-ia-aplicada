@@ -7,11 +7,9 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Agente é um sistema em que o modelo dirige o próprio trabalho: a cada volta ele escolhe qual ferramenta usar, olha o resultado e decide se continua ou se já terminou.
-
-Compare com uma receita e um cozinheiro experiente. Uma receita diz cada passo na ordem (isso é um workflow, assunto do tópico 5). Um cozinheiro experiente prova, ajusta o tempero e decide o próximo passo sozinho. O agente é o cozinheiro: mais flexível, porém menos previsível.
+Agente é um sistema em que o modelo dirige o próprio trabalho: a cada volta ele escolhe qual ferramenta usar, olha o resultado e decide se continua ou se já terminou. Compare com uma receita e um cozinheiro experiente. Uma receita diz cada passo na ordem (isso é um workflow, assunto do tópico 5). Um cozinheiro experiente prova, ajusta o tempero e decide o próximo passo sozinho. O agente é o cozinheiro: mais flexível, porém menos previsível.
 
 ## Por que isso importa
 

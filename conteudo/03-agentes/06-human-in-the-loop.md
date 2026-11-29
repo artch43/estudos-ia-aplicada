@@ -7,11 +7,9 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Human-in-the-loop ("humano no circuito") é desenhar o agente para parar antes de ações importantes, mostrar o que pretende fazer e só seguir depois que uma pessoa disser sim.
-
-É como o estagiário que prepara uma transferência bancária, mas deixa o botão "confirmar" para o gerente. O trabalho pesado é automático; a decisão final, em casos de risco, é humana.
+Human-in-the-loop ("humano no circuito") é desenhar o agente para parar antes de ações importantes, mostrar o que pretende fazer e só seguir depois que uma pessoa disser sim. É como o estagiário que prepara uma transferência bancária, mas deixa o botão "confirmar" para o gerente. O trabalho pesado é automático; a decisão final, em casos de risco, é humana.
 
 ## Por que isso importa
 

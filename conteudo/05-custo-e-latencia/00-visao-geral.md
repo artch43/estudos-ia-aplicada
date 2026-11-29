@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Imagine um restaurante que serve comida boa, mas cobra caro e demora. Você não resolveria isso trocando o cardápio inteiro: pediria ao dono que usasse o cozinheiro certo para cada prato, deixasse o molho base pronto de manhã, avisasse o cliente de que o prato já está saindo e preparasse as encomendas grandes de madrugada. Esta etapa é isso para sistemas de IA: fazer o mesmo prato custar menos e chegar mais rápido, sem piorar o sabor, medindo antes e depois.
 

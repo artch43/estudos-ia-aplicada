@@ -7,7 +7,7 @@ tempo_leitura: 13 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Prompt é o texto com que você pede algo ao modelo. Pense nele como o briefing que você daria a um estagiário muito rápido, mas que não sabe nada sobre a sua empresa: quanto mais claro o briefing, melhor o resultado.
 

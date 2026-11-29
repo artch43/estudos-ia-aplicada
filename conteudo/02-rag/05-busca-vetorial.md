@@ -7,11 +7,9 @@ tempo_leitura: 12 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Busca vetorial transforma a pergunta num embedding (uma lista de números que representa o significado) e devolve os k textos cujos embeddings estão mais próximos dele.
-
-Pense num mapa onde cada texto tem um endereço, e textos com assuntos parecidos ficam no mesmo bairro. Sua pergunta também ganha um endereço, e a busca devolve os vizinhos mais próximos. É por isso que "encerrar meu plano" encontra "cancelamento de assinatura": são vizinhos de bairro, mesmo sem nenhuma palavra em comum.
+Busca vetorial transforma a pergunta num embedding (uma lista de números que representa o significado) e devolve os k textos cujos embeddings estão mais próximos dele. Pense num mapa onde cada texto tem um endereço, e textos com assuntos parecidos ficam no mesmo bairro. Sua pergunta também ganha um endereço, e a busca devolve os vizinhos mais próximos. É por isso que "encerrar meu plano" encontra "cancelamento de assinatura": são vizinhos de bairro, mesmo sem nenhuma palavra em comum.
 
 ## Por que isso importa
 

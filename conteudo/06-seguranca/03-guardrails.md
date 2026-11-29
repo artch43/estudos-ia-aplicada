@@ -7,11 +7,9 @@ tempo_leitura: 16 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Guardrail é a grade de proteção de uma estrada: não dirige o carro, mas impede que ele saia da pista. Em IA, são verificações feitas pelo seu código antes e depois do modelo, que checam escopo, formato, política e segurança, e bloqueiam ou corrigem o que não passa.
-
-São uma camada útil, mas não perfeita. Ficam ao lado de permissões e limites de capacidade, nunca no lugar deles.
+Guardrail é a grade de proteção de uma estrada: não dirige o carro, mas impede que ele saia da pista. Em IA, são verificações feitas pelo seu código antes e depois do modelo, que checam escopo, formato, política e segurança, e bloqueiam ou corrigem o que não passa. São uma camada útil, mas não perfeita. Ficam ao lado de permissões e limites de capacidade, nunca no lugar deles.
 
 ## Por que isso importa
 

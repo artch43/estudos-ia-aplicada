@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Structured output é pedir ao modelo que preencha um formulário em vez de escrever uma carta. Você define os campos, e a resposta vem sempre no mesmo formato (JSON), pronta para o seu programa ler.
 

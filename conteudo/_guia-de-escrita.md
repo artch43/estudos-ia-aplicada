@@ -19,7 +19,7 @@ atualizado_em: 2026-11-28
 ```
 
 ## Estrutura da página (nesta ordem, com estes títulos)
-1. `## Em uma frase` — a ideia central em 1–2 frases.
+1. `## Em um parágrafo` — a ideia central em um parágrafo curto (definição + analogia).
 2. `## Por que isso importa` — o problema real que o tema resolve; um exemplo concreto.
 3. `## Como funciona` — a explicação de verdade, com subtítulos `###` quando ajudar. Pode ter diagrama em texto, tabela, fórmula simples.
 4. `## Na prática` — duas subseções: `### Sem código` (o que qualquer pessoa faz sem programar para ver o conceito, e o que observar) e `### Com código`: exemplo de código curto e funcional (Python ou TypeScript), comentado em português. Use APIs e nomes de modelo atuais (verifique na documentação oficial; ex.: Claude `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-opus-5-5`). Se o tema não tiver código natural, use um exemplo passo a passo.
@@ -34,7 +34,7 @@ atualizado_em: 2026-11-28
 
 ## Tom: didático e introdutório (pedido do usuário — prioridade máxima)
 - Escreva para **qualquer pessoa entender**, inclusive quem nunca programou com IA. Pressuponha só curiosidade, não conhecimento prévio.
-- Comece sempre pelo simples: uma **analogia do dia a dia** na seção "Em uma frase" ou "Por que isso importa" (ex.: tokens como "sílabas que o modelo lê"; embedding como "endereço num mapa de significados").
+- Comece sempre pelo simples: uma **analogia do dia a dia** na seção "Em um parágrafo" ou "Por que isso importa" (ex.: tokens como "sílabas que o modelo lê"; embedding como "endereço num mapa de significados").
 - Todo termo técnico é explicado em palavras simples **na primeira vez** que aparece. Nada de jargão sem explicação.
 - Uma ideia por parágrafo, parágrafos curtos (2–4 frases). Exemplos concretos antes de abstrações.
 - "Como funciona" vai do intuitivo para o técnico: primeiro a intuição, depois o detalhe. Fórmulas só se ajudarem, sempre explicadas em português.

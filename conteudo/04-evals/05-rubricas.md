@@ -7,7 +7,7 @@ tempo_leitura: 13 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Rubrica é a "ficha de correção" da prova: uma lista de critérios pequenos, cada um com resposta sim ou não e uma definição clara, que substitui a pergunta vaga "está boa?" e diz exatamente o que falhou.
 

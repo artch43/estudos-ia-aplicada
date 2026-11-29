@@ -7,7 +7,7 @@ tempo_leitura: 13 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Fine-tuning (ajuste fino) é continuar o treino de um modelo que já sabe muita coisa, usando exemplos seus. É como mandar um profissional experiente fazer um curso curto na sua empresa: ele não aprende o mundo de novo, só passa a trabalhar do seu jeito. Serve para mudar comportamento, não para manter conhecimento atualizado.
 

@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Organizar o projeto para o Claude Code é dar um lugar fixo a cada coisa (instruções, configuração, specs, planos), usando os nomes que o programa reconhece quando existe uma regra, e nomes combinados pelo time no resto.
 

@@ -7,7 +7,7 @@ tempo_leitura: 15 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Retry é ligar de novo quando a linha cai; fallback é ligar para outro número quando o primeiro continua fora do ar. Os dois juntos mantêm seu produto respondendo, desde que cada um seja usado no momento certo.
 

@@ -7,11 +7,9 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Um workflow é uma sequência de passos desenhada por você em código, em que o modelo entra só em pontos escolhidos, em vez de decidir sozinho o caminho todo.
-
-Pense numa linha de montagem. Cada estação faz uma tarefa fixa, na ordem, e uma delas pode usar um especialista (o modelo). Um agente seria um artesão que decide a cada momento o que fazer. A linha de montagem é menos flexível, mas muito mais previsível.
+Um workflow é uma sequência de passos desenhada por você em código, em que o modelo entra só em pontos escolhidos, em vez de decidir sozinho o caminho todo. Pense numa linha de montagem. Cada estação faz uma tarefa fixa, na ordem, e uma delas pode usar um especialista (o modelo). Um agente seria um artesão que decide a cada momento o que fazer. A linha de montagem é menos flexível, mas muito mais previsível.
 
 ## Por que isso importa
 

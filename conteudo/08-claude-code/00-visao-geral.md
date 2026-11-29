@@ -7,11 +7,9 @@ tempo_leitura: 12 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-O Claude Code é um assistente de IA que trabalha dentro do seu projeto: lê arquivos, escreve código, roda comandos e testes. Quanto mais organizado o projeto, melhor ele trabalha.
-
-Pense num estagiário muito rápido que chega todo dia sem lembrar de nada do dia anterior. Se a casa estiver arrumada e houver um bilhete na porta explicando as regras, ele rende. Se não, ele perde a manhã adivinhando.
+O Claude Code é um assistente de IA que trabalha dentro do seu projeto: lê arquivos, escreve código, roda comandos e testes. Quanto mais organizado o projeto, melhor ele trabalha. Pense num estagiário muito rápido que chega todo dia sem lembrar de nada do dia anterior. Se a casa estiver arrumada e houver um bilhete na porta explicando as regras, ele rende. Se não, ele perde a manhã adivinhando.
 
 ## Por que isso importa
 

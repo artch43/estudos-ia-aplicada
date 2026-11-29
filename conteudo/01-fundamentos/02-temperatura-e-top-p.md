@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 A cada passo, o modelo monta uma "roleta" em que cada palavra possível ocupa uma fatia maior ou menor, e sorteia uma. Temperatura e top-p mexem nessa roleta: deixam a resposta mais previsível (bom para tarefas objetivas) ou mais solta (bom para texto criativo). Em alguns modelos atuais, porém, esses botões nem podem mais ser usados.
 

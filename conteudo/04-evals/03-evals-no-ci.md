@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Evals no CI são o seu golden set rodando sozinho a cada mudança no projeto, como um segurança na porta que só deixa o código entrar se a qualidade não tiver caído.
 

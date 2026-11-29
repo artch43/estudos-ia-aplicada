@@ -7,7 +7,7 @@ tempo_leitura: 16 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 São cinco ferramentas para ensinar coisas novas ao agente ou impor regras a ele: **skills** (receitas), **subagentes** (ajudantes com contexto próprio), **comandos** (atalhos), **hooks** (gatilhos automáticos) e **MCP** (conexões com serviços externos).
 

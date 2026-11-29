@@ -7,7 +7,7 @@ tempo_leitura: 13 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Pense na mesa de trabalho de alguém: com só os papéis certos por cima, a pessoa rende; com 200 papéis espalhados, se perde. Context engineering é arrumar a mesa do modelo, deixando nela o menor conjunto possível de informação realmente útil.
 

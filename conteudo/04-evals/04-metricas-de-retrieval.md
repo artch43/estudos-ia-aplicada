@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Métricas de retrieval ("recuperação") avaliam só a etapa de busca de um RAG, como se você corrigisse separadamente a pesquisa na biblioteca e a redação do trabalho: elas contam quantos trechos certos vieram e em que posição.
 

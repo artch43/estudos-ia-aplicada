@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Observabilidade é a "caixa-preta de avião" do seu sistema de IA: um registro de tudo o que aconteceu em cada requisição, para você poder investigar depois, com calma, quando algo der errado.
 

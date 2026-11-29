@@ -7,11 +7,9 @@ tempo_leitura: 11 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-RAG multimodal é fazer a busca funcionar também com conteúdo que não é texto (áudio, vídeo, imagens, slides), convertendo-o em texto ou usando modelos que entendem mais de um tipo de mídia.
-
-"Multimodal" quer dizer "mais de um modo": texto, som, imagem. Pense numa pessoa que ouve uma gravação e escreve a ata da reunião: a gravação vira texto, e o texto você consegue procurar com Ctrl+F. Boa parte do RAG multimodal é exatamente isso. A outra parte é ensinar o índice a "olhar" para imagens sem precisar escrever a ata.
+RAG multimodal é fazer a busca funcionar também com conteúdo que não é texto (áudio, vídeo, imagens, slides), convertendo-o em texto ou usando modelos que entendem mais de um tipo de mídia. "Multimodal" quer dizer "mais de um modo": texto, som, imagem. Pense numa pessoa que ouve uma gravação e escreve a ata da reunião: a gravação vira texto, e o texto você consegue procurar com Ctrl+F. Boa parte do RAG multimodal é exatamente isso. A outra parte é ensinar o índice a "olhar" para imagens sem precisar escrever a ata.
 
 ## Por que isso importa
 

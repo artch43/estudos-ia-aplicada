@@ -7,7 +7,7 @@ tempo_leitura: 13 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Um token é um pedacinho de texto, parecido com uma sílaba, que o modelo de IA lê e escreve. Tudo o que importa na hora de usar a API (preço, limite de tamanho e corte da resposta) é medido em tokens, não em palavras.
 

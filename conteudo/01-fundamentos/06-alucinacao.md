@@ -7,7 +7,7 @@ tempo_leitura: 13 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Alucinação é quando o modelo afirma com segurança algo que parece certo mas é falso, ou que não está no material que você deu. Você a reduz dando a fonte, permitindo que ele diga "não sei" e pedindo que cite a evidência.
 

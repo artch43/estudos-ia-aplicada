@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Golden set é a sua "prova de vestibular" para o sistema de IA: uma lista fixa de perguntas com a resposta esperada, que você aplica toda vez que muda algo, para saber com números se melhorou ou piorou.
 

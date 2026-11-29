@@ -7,7 +7,7 @@ tempo_leitura: 12 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 É a diferença entre o correio expresso e o envio comum: se você não tem pressa, manda tudo junto no envio comum e paga a metade. A Message Batches API recebe milhares de pedidos de uma vez, processa depois e cobra 50% a menos [1].
 

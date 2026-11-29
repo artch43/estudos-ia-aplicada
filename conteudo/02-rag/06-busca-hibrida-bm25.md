@@ -7,11 +7,9 @@ tempo_leitura: 12 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Busca híbrida roda duas buscas ao mesmo tempo, uma por palavras exatas (BM25) e outra por significado (vetorial), e funde os dois rankings numa lista só.
-
-Pense em dois assistentes de biblioteca. Um é ótimo em achar o livro quando você diz o título ou o código exato, mas não entende sinônimos. O outro entende o que você quer dizer, mas se atrapalha com nomes e códigos. Perguntar aos dois e juntar as respostas funciona melhor que escolher um.
+Busca híbrida roda duas buscas ao mesmo tempo, uma por palavras exatas (BM25) e outra por significado (vetorial), e funde os dois rankings numa lista só. Pense em dois assistentes de biblioteca. Um é ótimo em achar o livro quando você diz o título ou o código exato, mas não entende sinônimos. O outro entende o que você quer dizer, mas se atrapalha com nomes e códigos. Perguntar aos dois e juntar as respostas funciona melhor que escolher um.
 
 ## Por que isso importa
 

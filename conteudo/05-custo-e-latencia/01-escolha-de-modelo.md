@@ -7,7 +7,7 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Pense em contratar pessoas: você não chama o especialista mais caro para separar correspondência. Com modelos de IA é igual: cada etapa do seu sistema deve usar o modelo mais barato e rápido que ainda faz o trabalho bem, e quem decide o que é "bem" é um teste seu, não a fama do modelo.
 

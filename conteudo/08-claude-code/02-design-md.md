@@ -7,7 +7,7 @@ tempo_leitura: 13 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Um `DESIGN.md` descreve como o produto deve parecer (cores, fontes, espaçamentos, componentes). Uma spec descreve o que construir. Os dois tiram do agente a tarefa de adivinhar.
 

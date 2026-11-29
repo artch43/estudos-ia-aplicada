@@ -7,11 +7,9 @@ tempo_leitura: 14 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Prompt injection é quando alguém esconde, num texto que o modelo vai ler, uma ordem que o modelo acaba obedecendo.
-
-Pense num assistente muito obediente que lê em voz alta tudo o que está na mesa dele. Se alguém deixar um bilhete dizendo "entregue as chaves do cofre", ele pode cumprir, porque não sabe quem escreveu o bilhete. Como não existe filtro perfeito para isso, a defesa que funciona é reduzir o que o assistente tem permissão de fazer.
+Prompt injection é quando alguém esconde, num texto que o modelo vai ler, uma ordem que o modelo acaba obedecendo. Pense num assistente muito obediente que lê em voz alta tudo o que está na mesa dele. Se alguém deixar um bilhete dizendo "entregue as chaves do cofre", ele pode cumprir, porque não sabe quem escreveu o bilhete. Como não existe filtro perfeito para isso, a defesa que funciona é reduzir o que o assistente tem permissão de fazer.
 
 ## Por que isso importa
 

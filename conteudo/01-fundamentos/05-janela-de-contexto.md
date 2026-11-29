@@ -7,7 +7,7 @@ tempo_leitura: 13 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 A janela de contexto é a mesa onde o modelo espalha tudo o que precisa para responder: suas instruções, a conversa até agora, os documentos que você mandou e a própria resposta. O que não está sobre a mesa, o modelo não enxerga, e a mesa tem tamanho fixo.
 

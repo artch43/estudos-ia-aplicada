@@ -7,7 +7,7 @@ tempo_leitura: 15 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Trabalhe em ciclos curtos (entender, planejar, construir, conferir, guardar) e, acima de tudo, dê ao agente algo que ele possa rodar para saber se o trabalho está mesmo pronto.
 

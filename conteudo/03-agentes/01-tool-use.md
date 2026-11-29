@@ -7,11 +7,9 @@ tempo_leitura: 13 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Tool use (também chamado de function calling, "chamada de função") é um combinado: você descreve funções para o modelo, ele responde "chame esta função com estes dados", seu código executa e devolve o resultado para a conversa continuar.
-
-Pense num cliente de restaurante e no garçom. O cliente (o modelo) não entra na cozinha: ele faz o pedido. Quem vai até a cozinha e traz o prato é o garçom (o seu código). O modelo só decide o que pedir.
+Tool use (também chamado de function calling, "chamada de função") é um combinado: você descreve funções para o modelo, ele responde "chame esta função com estes dados", seu código executa e devolve o resultado para a conversa continuar. Pense num cliente de restaurante e no garçom. O cliente (o modelo) não entra na cozinha: ele faz o pedido. Quem vai até a cozinha e traz o prato é o garçom (o seu código). O modelo só decide o que pedir.
 
 ## Por que isso importa
 

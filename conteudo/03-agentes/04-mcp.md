@@ -7,11 +7,9 @@ tempo_leitura: 15 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-MCP (Model Context Protocol) é um padrão aberto que define como aplicações de IA conversam com ferramentas e fontes de dados, para que cada integração seja escrita uma única vez.
-
-A analogia oficial é a porta USB-C: antes dela, cada aparelho tinha um carregador diferente. Com um conector padrão, qualquer cabo serve em qualquer aparelho [1][10]. O MCP faz isso entre aplicações de IA (Claude, ChatGPT, editores de código) e sistemas externos (arquivos, bancos, calendários).
+MCP (Model Context Protocol) é um padrão aberto que define como aplicações de IA conversam com ferramentas e fontes de dados, para que cada integração seja escrita uma única vez. A analogia oficial é a porta USB-C: antes dela, cada aparelho tinha um carregador diferente. Com um conector padrão, qualquer cabo serve em qualquer aparelho [1][10]. O MCP faz isso entre aplicações de IA (Claude, ChatGPT, editores de código) e sistemas externos (arquivos, bancos, calendários).
 
 ## Por que isso importa
 

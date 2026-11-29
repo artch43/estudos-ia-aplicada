@@ -7,11 +7,9 @@ tempo_leitura: 13 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
-Reranking (reordenação) é uma segunda passada: a busca rápida traz dezenas de candidatos, e um modelo mais preciso lê cada um junto com a pergunta e reordena, para que só os melhores sejam usados.
-
-Pense numa seleção de emprego. Primeiro, um filtro automático separa 50 currículos que parecem adequados (rápido, mas grosseiro). Depois, uma pessoa lê com atenção cada um desses 50 e escolhe os 5 melhores (lento, mas cuidadoso). O reranker é essa pessoa.
+Reranking (reordenação) é uma segunda passada: a busca rápida traz dezenas de candidatos, e um modelo mais preciso lê cada um junto com a pergunta e reordena, para que só os melhores sejam usados. Pense numa seleção de emprego. Primeiro, um filtro automático separa 50 currículos que parecem adequados (rápido, mas grosseiro). Depois, uma pessoa lê com atenção cada um desses 50 e escolhe os 5 melhores (lento, mas cuidadoso). O reranker é essa pessoa.
 
 ## Por que isso importa
 

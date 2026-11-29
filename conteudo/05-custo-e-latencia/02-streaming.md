@@ -7,7 +7,7 @@ tempo_leitura: 13 min
 atualizado_em: 2026-11-29
 ---
 
-## Em uma frase
+## Em um parágrafo
 
 Streaming é como uma conversa ao vivo em vez de uma carta: você recebe as palavras conforme são ditas, sem esperar o texto inteiro ficar pronto.
 
