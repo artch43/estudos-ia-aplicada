@@ -143,13 +143,6 @@ th { color: var(--ink); font-weight: 600; }
 .cabecalho-pagina .credito { margin-top: 8px; font-size: 14px; }
 
 /* Índice no topo do tópico */
-.indice { border: 1px solid var(--edge); border-radius: var(--radius); padding: 20px 24px; margin: 0 0 12px; }
-.indice h2 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 12px; }
-.indice ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 24px; font-size: 14px; line-height: 1.9; }
-.indice li { break-inside: avoid; }
-.indice a { color: var(--ink-soft); text-decoration: none; }
-.indice a:hover { color: var(--gold); }
-@media (max-width: 560px) { .indice ol { columns: 1; } }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .bloco > h2 { scroll-margin-top: 24px; }
