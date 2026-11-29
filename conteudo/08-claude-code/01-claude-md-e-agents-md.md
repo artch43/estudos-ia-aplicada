@@ -4,7 +4,7 @@ etapa: 08 · Claude Code
 ordem: 1
 resumo: O arquivo de instruções que o agente lê no início de toda sessão, onde ele fica, o que escrever nele e como conviver com o padrão AGENTS.md.
 tempo_leitura: 14 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -15,9 +15,9 @@ O `CLAUDE.md` é o bilhete que você deixa na porta para o agente ler no começo
 
 Imagine um professor substituto que chega todo dia sem saber nada da turma. Se houver uma folha na mesa dizendo "a prova é na sexta, a Ana precisa sentar na frente", o dia corre bem. Sem a folha, ele pergunta tudo de novo, ou pior: decide sozinho e erra.
 
-O Claude Code funciona assim. Cada sessão nova começa com a "memória" vazia (o Claude trabalha em um ciclo de juntar contexto, agir e verificar [5], mas não carrega a conversa de ontem), e o `CLAUDE.md` é lido no início de toda sessão [1]. Ele é o jeito de você escrever uma vez o que, senão, teria de repetir toda manhã. A documentação observa que a maioria das pessoas só edita o `CLAUDE.md` e o `settings.json`, e que o resto da pasta `.claude/` é opcional [4].
+O Claude Code funciona assim. Cada sessão nova começa com a "memória" vazia (o Claude trabalha em um ciclo de juntar contexto, agir e verificar, mas não carrega a conversa de ontem), e o `CLAUDE.md` é lido no início de toda sessão. Ele é o jeito de você escrever uma vez o que, senão, teria de repetir toda manhã. A documentação observa que a maioria das pessoas só edita o `CLAUDE.md` e o `settings.json`, e que o resto da pasta `.claude/` é opcional. [1][4][5]
 
-A documentação dá um critério simples para decidir quando escrever uma linha nele [1]. Adicione algo quando:
+A documentação dá um critério simples para decidir quando escrever uma linha nele. Adicione algo quando:
 
 - o Claude erra a mesma coisa pela segunda vez;
 - uma revisão de código pega algo que o Claude deveria saber sobre este projeto;
@@ -32,13 +32,13 @@ Exemplo: o seu projeto roda testes com `pnpm vitest run`, mas o agente tenta `np
 
 O `CLAUDE.md` é um arquivo de texto comum em Markdown (a formatação simples com `#` para títulos e `-` para listas), sem campos obrigatórios.
 
-O ponto mais importante da página inteira: **o `CLAUDE.md` é contexto, não trava**. A documentação explica que o conteúdo chega ao Claude como uma mensagem do usuário depois do prompt de sistema (o conjunto de instruções interno do Claude Code), e que "não há garantia de obediência estrita", principalmente para instruções vagas ou conflitantes [1]. O Claude lê, tenta seguir e, quase sempre, segue. Mas a decisão, a cada turno, continua sendo dele [2].
+O ponto mais importante da página inteira: **o `CLAUDE.md` é contexto, não trava**. A documentação explica que o conteúdo chega ao Claude como uma mensagem do usuário depois do prompt de sistema (o conjunto de instruções interno do Claude Code), e que "não há garantia de obediência estrita", principalmente para instruções vagas ou conflitantes. O Claude lê, tenta seguir e, quase sempre, segue. Mas a decisão, a cada turno, continua sendo dele. [1][2]
 
-Quando uma regra não admite exceção ("nunca editar a pasta `migrations/`"), o caminho certo é um **hook** (um comando que o Claude Code executa automaticamente em momentos fixos, como "antes de usar uma ferramenta") ou uma regra de permissão, que o programa aplica independentemente do que o modelo decida [1][2]. Se você já escreveu uma linha em maiúsculas e o Claude continua ignorando, a documentação diz que "IMPORTANTE" provavelmente não resolve: ou o arquivo ficou longo e a linha se perdeu, ou a regra é daquelas sem exceção e deveria ser um hook [2].
+Quando uma regra não admite exceção ("nunca editar a pasta `migrations/`"), o caminho certo é um **hook** (um comando que o Claude Code executa automaticamente em momentos fixos, como "antes de usar uma ferramenta") ou uma regra de permissão, que o programa aplica independentemente do que o modelo decida. Se você já escreveu uma linha em maiúsculas e o Claude continua ignorando, a documentação diz que "IMPORTANTE" provavelmente não resolve: ou o arquivo ficou longo e a linha se perdeu, ou a regra é daquelas sem exceção e deveria ser um hook. [1][2]
 
 ### Onde o arquivo pode ficar
 
-Os arquivos são lidos em camadas e **somados**: um não apaga o outro [1]. A tabela segue a ordem de carregamento, do escopo mais amplo ao mais específico:
+Os arquivos são lidos em camadas e **somados**: um não apaga o outro. A tabela segue a ordem de carregamento, do escopo mais amplo ao mais específico [1]:
 
 | Escopo | Caminho | Para quê |
 |---|---|---|
@@ -47,35 +47,35 @@ Os arquivos são lidos em camadas e **somados**: um não apaga o outro [1]. A ta
 | Projeto | `./CLAUDE.md` ou `./.claude/CLAUDE.md` | Regras do time, versionadas no git |
 | Local | `./CLAUDE.local.md` | Preferências suas neste projeto; vai no `.gitignore` |
 
-Quando o Claude Code abre, ele carrega o `CLAUDE.md` da pasta atual **e de todas as pastas acima dela** [1]. Se você iniciar em `foo/bar/`, ele lê `foo/CLAUDE.md` e depois `foo/bar/CLAUDE.md`: a ordem vai da raiz para a pasta atual, então o que está mais perto de você é lido por último. Dentro de cada pasta, o `CLAUDE.local.md` vem depois do `CLAUDE.md`, então suas notas pessoais são a última coisa lida naquele nível [1].
+Quando o Claude Code abre, ele carrega o `CLAUDE.md` da pasta atual **e de todas as pastas acima dela**. Se você iniciar em `foo/bar/`, ele lê `foo/CLAUDE.md` e depois `foo/bar/CLAUDE.md`: a ordem vai da raiz para a pasta atual, então o que está mais perto de você é lido por último. Dentro de cada pasta, o `CLAUDE.local.md` vem depois do `CLAUDE.md`, então suas notas pessoais são a última coisa lida naquele nível.
 
-Já os `CLAUDE.md` de **subpastas** abaixo de onde você começou não carregam na abertura. Cada um entra quando o Claude lê, escreve ou edita um arquivo daquela subpasta [1]. Em monorepos (um repositório com vários projetos), as regras de um app só pesam quando o trabalho chega lá.
+Já os `CLAUDE.md` de **subpastas** abaixo de onde você começou não carregam na abertura. Cada um entra quando o Claude lê, escreve ou edita um arquivo daquela subpasta. Em monorepos (um repositório com vários projetos), as regras de um app só pesam quando o trabalho chega lá.
 
 ![Diagrama das camadas de CLAUDE.md ao iniciar em lista-tarefas/app/, na ordem em que entram no contexto: 1, organização; 2, ~/.claude/CLAUDE.md; 3, lista-tarefas/CLAUDE.md; 4, lista-tarefas/CLAUDE.local.md; 5, lista-tarefas/app/CLAUDE.md, a pasta atual, lido por último. Ao lado, um quadro separado "sob demanda" com lista-tarefas/app/billing/CLAUDE.md, que não carrega ao iniciar e só entra quando o Claude edita um arquivo em billing/.](./img/claude-md-camadas-de-carregamento.png)
 
-Uma garantia útil: o `CLAUDE.md` da raiz sobrevive ao `/compact` (o comando que resume a conversa para liberar espaço), porque o Claude o relê do disco. Uma instrução dada só na conversa não sobrevive; se precisa persistir, escreva no arquivo [1].
+Uma garantia útil: o `CLAUDE.md` da raiz sobrevive ao `/compact` (o comando que resume a conversa para liberar espaço), porque o Claude o relê do disco. Uma instrução dada só na conversa não sobrevive; se precisa persistir, escreva no arquivo. [1]
 
 ### O que colocar e o que não colocar
 
-A regra de ouro da documentação: coloque no arquivo só o que o Claude **não consegue descobrir lendo o código** [2]. Cada linha custa um pouco da atenção do modelo em toda tarefa, seja relevante ou não [2].
+A regra de ouro da documentação: coloque no arquivo só o que o Claude **não consegue descobrir lendo o código**. Cada linha custa um pouco da atenção do modelo em toda tarefa, seja relevante ou não. [2]
 
 **Coloque:**
 
-- Como confirmar que o trabalho está certo: os comandos exatos de teste, checagem de tipos e lint, e como rodar um único arquivo de teste [2].
-- Lugares onde o código engana: um padrão antigo que aparece em todo canto e não deve ser copiado, ou uma pasta que parece abandonada mas não está [2].
-- Decisões que não estão no repositório: qual helper de erro o time escolheu, como é o deploy, o que exige revisão de migração [2].
-- Tudo que você já precisou corrigir duas vezes [2].
+- Como confirmar que o trabalho está certo: os comandos exatos de teste, checagem de tipos e lint, e como rodar um único arquivo de teste.
+- Lugares onde o código engana: um padrão antigo que aparece em todo canto e não deve ser copiado, ou uma pasta que parece abandonada mas não está.
+- Decisões que não estão no repositório: qual helper de erro o time escolheu, como é o deploy, o que exige revisão de migração.
+- Tudo que você já precisou corrigir duas vezes.
 
 **Não coloque:**
 
-- Descrição da arquitetura e da árvore de pastas. A própria documentação lista isso como conselho antigo que caiu: o Claude lê o repositório sozinho [2].
-- Procedimentos longos de várias etapas ou regras que só valem para uma parte do código. Esses vão para uma skill ou uma regra por caminho [1] (veja o [tópico 05](05-skills-subagentes-e-hooks.md)).
-- Regras sem exceção: essas viram hooks ou regras de permissão [1][2].
+- Descrição da arquitetura e da árvore de pastas. A própria documentação lista isso como conselho antigo que caiu: o Claude lê o repositório sozinho. [2]
+- Procedimentos longos de várias etapas ou regras que só valem para uma parte do código. Esses vão para uma skill ou uma regra por caminho (veja o [tópico 05](05-skills-subagentes-e-hooks.md)).
+- Regras sem exceção: essas viram hooks ou regras de permissão.
 - Segredos (senhas, chaves de API). O arquivo vai para o git. Isto é bom senso, não uma regra da documentação.
 
 ### Escreva instruções que dá para verificar
 
-A documentação pede instruções concretas o bastante para serem checadas [1]:
+A documentação pede instruções concretas o bastante para serem checadas:
 
 | Vago | Verificável |
 |---|---|
@@ -83,30 +83,29 @@ A documentação pede instruções concretas o bastante para serem checadas [1]:
 | "Teste suas mudanças" | "Rode `npm test` antes de commitar" |
 | "Mantenha os arquivos organizados" | "Os handlers da API ficam em `src/api/handlers/`" |
 
-Mais três cuidados [1]: agrupe por títulos e listas; evite contradições (se dois arquivos mandam coisas opostas, o Claude pode escolher qualquer um); e mire em **menos de 200 linhas por arquivo**, porque arquivos maiores gastam mais contexto e reduzem a obediência.
+Mais três cuidados: agrupe por títulos e listas; evite contradições (se dois arquivos mandam coisas opostas, o Claude pode escolher qualquer um); e mire em **menos de 200 linhas por arquivo**, porque arquivos maiores gastam mais contexto e reduzem a obediência. [1]
 
-Sobre ênfase: modelos mais antigos às vezes precisavam de caixa alta, mas os atuais seguem uma frase simples, e empilhar ênfase só faz o Claude aplicar a regra demais [2].
+Sobre ênfase: modelos mais antigos às vezes precisavam de caixa alta, mas os atuais seguem uma frase simples, e empilhar ênfase só faz o Claude aplicar a regra demais. [2]
 
 ### /init, imports com @ e comentários
 
-O comando `/init` analisa o seu código e gera um `CLAUDE.md` inicial com comandos de build, de teste e convenções que ele descobrir. Se o arquivo já existe, sugere melhorias em vez de sobrescrever [1]. Também lê arquivos de outras ferramentas (regras do Cursor em `.cursor/rules/` ou `.cursorrules`, e `.github/copilot-instructions.md` do Copilot) e aproveita o que for útil [1]. Depois do `/init`, o trabalho é principalmente **cortar linhas** [2].
+O comando `/init` analisa o seu código e gera um `CLAUDE.md` inicial com comandos de build, de teste e convenções que ele descobrir. Se o arquivo já existe, sugere melhorias em vez de sobrescrever. Também lê arquivos de outras ferramentas (regras do Cursor em `.cursor/rules/` ou `.cursorrules`, e `.github/copilot-instructions.md` do Copilot) e aproveita o que for útil. Depois do `/init`, o trabalho é principalmente **cortar linhas**. [1]
 
-Dentro do arquivo, `@caminho/do/arquivo` **importa** outro arquivo: o conteúdo é expandido e carregado junto com o `CLAUDE.md` que o cita [1]. As regras:
+Dentro do arquivo, `@caminho/do/arquivo` **importa** outro arquivo: o conteúdo é expandido e carregado junto com o `CLAUDE.md` que o cita. Os detalhes:
 
-- Caminhos relativos contam a partir do arquivo que importa, não da pasta de trabalho. Caminhos absolutos também valem [1].
-- Imports podem encadear outros imports, até no máximo quatro níveis [1].
-- Imports **organizam, mas não economizam contexto**: o arquivo importado entra junto [1].
-- Para mencionar um caminho sem importá-lo, escreva entre crases: `` `@README` `` fica literal, e `@README` solto importa [1].
+- Imports podem encadear outros imports (há um limite de níveis).
+- Imports **organizam, mas não economizam contexto**: o arquivo importado entra junto.
+- Para mencionar um caminho sem importá-lo, escreva entre crases: `` `@README` `` fica literal, e `@README` solto importa. [1]
 
-**Comentários HTML em bloco** (`<!-- ... -->`) são removidos antes de o texto chegar ao Claude. Servem para deixar notas para humanos sem gastar contexto. Dentro de blocos de código, os comentários são mantidos [1].
+**Comentários HTML em bloco** (`<!-- ... -->`) são removidos antes de o texto chegar ao Claude. Servem para deixar notas para humanos sem gastar contexto. Dentro de blocos de código, os comentários são mantidos.
 
 ### Como conferir o que foi carregado
 
-- `/context all` lista os "Memory files" carregados na sessão [1].
-- `/memory` abre e permite editar os arquivos [1].
-- `/doctor prompt-audit` (requer Claude Code v2.1.283 ou superior) procura instruções escritas para modelos antigos, referências a arquivos ou comandos que não existem e arquivos que se contradizem, e entrega um relatório sem alterar nada até você pedir [1].
+- `/context all` lista os "Memory files" carregados na sessão.
+- `/memory` abre e permite editar os arquivos.
+- `/doctor prompt-audit` procura instruções escritas para modelos antigos, referências a arquivos ou comandos que não existem e arquivos que se contradizem, e entrega um relatório sem alterar nada até você pedir. [1]
 
-Escrevi um script em Python que imita essas regras (remove comentários em bloco, ignora o que está entre crases, expande imports até quatro níveis, conta linhas) e o rodei no exemplo da seção "Na prática". Saída real:
+Veja um script em Python que imita essas regras (remove comentários em bloco, ignora o que está entre crases, expande imports, conta linhas), rodado no exemplo da seção "Na prática". Saída real:
 
 ```
 CLAUDE.md: 4 linhas
@@ -115,27 +114,27 @@ CLAUDE.md: 4 linhas
 total que entra no contexto: 65 linhas (meta da doc: menos de 200 por arquivo)
 ```
 
-É uma imitação minha das regras documentadas, não uma ferramenta oficial; para ver o que o Claude Code carregou de fato, use `/context all`.
+É uma imitação das regras documentadas, não uma ferramenta oficial; para ver o que o Claude Code carregou de fato, use `/context all`.
 
 ### CLAUDE.md não é a memória automática
 
-O Claude Code também tem a **memória automática**: notas que o próprio Claude escreve ao longo do trabalho. Em uma linha: o `CLAUDE.md` você escreve, com regras; a memória automática o Claude escreve, com aprendizados. Tudo é Markdown que você lê e apaga com `/memory` [1].
+O Claude Code também tem a **memória automática**: notas que o próprio Claude escreve ao longo do trabalho. Em uma linha: o `CLAUDE.md` você escreve, com regras; a memória automática o Claude escreve, com aprendizados. Tudo é Markdown que você lê e apaga com `/memory`. [1]
 
 ### AGENTS.md: o padrão aberto
 
-O [AGENTS.md](https://agents.md) é descrito como um "README para agentes": um lugar previsível para o contexto e as instruções que ajudam agentes de código a trabalhar no seu projeto [3]. O README segue sendo para humanos; o `AGENTS.md` guarda passos de build, testes e convenções que atrapalhariam o README [3].
+O [AGENTS.md](https://agents.md) é descrito como um "README para agentes": um lugar previsível para o contexto e as instruções que ajudam agentes de código a trabalhar no seu projeto. O README segue sendo para humanos; o `AGENTS.md` guarda passos de build, testes e convenções que atrapalhariam o README.
 
 Fatos do site oficial [3]:
 
 - É Markdown puro, sem campos obrigatórios; você usa os títulos que quiser.
 - Seções populares: visão do projeto, build e teste, estilo de código, segurança, commits e pull requests.
 - Em monorepos, pode haver um `AGENTS.md` por pacote. O agente lê o mais próximo do arquivo editado, e esse vence em caso de conflito; um pedido explícito seu no chat vence todos.
-- O site afirma ser usado por mais de 60 mil projetos de código aberto e ser compatível com ferramentas como Codex, Jules, Aider, Zed, Warp, VS Code, Devin, Junie, Cursor, Gemini CLI e o agente de código do GitHub Copilot, entre outras. (Número e lista são autodeclarados, na data em que li a página, em nov/2026.)
+- O site afirma ser usado por mais de 60 mil projetos de código aberto e ser compatível com muitas ferramentas (como Codex, Cursor e Gemini CLI). Número e lista são autodeclarados, em nov/2026.
 - Hoje é mantido pela Agentic AI Foundation, da Linux Foundation.
 
 ### Como o Claude Code lê o AGENTS.md
 
-Segundo a documentação do Claude Code, a leitura direta do `AGENTS.md` exige a versão 2.1.277 ou superior [1]. O comportamento padrão depende de quais arquivos existem:
+Segundo a documentação do Claude Code, a leitura direta do `AGENTS.md` exige uma versão recente (veja "Para ir além"). O comportamento padrão depende de quais arquivos existem [1]:
 
 | O repositório tem | O Claude lê |
 |---|---|
@@ -143,22 +142,21 @@ Segundo a documentação do Claude Code, a leitura direta do `AGENTS.md` exige a
 | `AGENTS.md` e também um `CLAUDE.md` ou `CLAUDE.local.md` | Só os `CLAUDE.md` |
 | Um `CLAUDE.md` que importa o `AGENTS.md` | O `CLAUDE.md`, com o `AGENTS.md` incluído pelo import |
 
-Dois detalhes que pegam as pessoas de surpresa [1]. Primeiro, o seu `~/.claude/CLAUDE.md` e os arquivos de `.claude/rules/` **não** contam nessa verificação: eles continuam carregando junto com o `AGENTS.md`. Segundo, um `CLAUDE.local.md` conta como `CLAUDE.md`, então criar um para guardar notas pessoais num projeto que usa só `AGENTS.md` faz o Claude parar de ler o `AGENTS.md`.
+Dois detalhes que pegam as pessoas de surpresa. Primeiro, o seu `~/.claude/CLAUDE.md` e os arquivos de `.claude/rules/` **não** contam nessa verificação: eles continuam carregando junto com o `AGENTS.md`. Segundo, um `CLAUDE.local.md` conta como `CLAUDE.md`, então criar um para guardar notas pessoais num projeto que usa só `AGENTS.md` faz o Claude parar de ler o `AGENTS.md`.
 
-Se você quiser mudar isso, digite `/config` e ajuste **Project instructions** [1]. Os valores são:
-
-- `claude-md-or-agents-md`: o padrão da tabela acima;
-- `claude-md-and-agents-md`: lê os dois, o `CLAUDE.md` de cada pasta primeiro e o `AGENTS.md` depois (sem ler duas vezes o que já foi importado);
-- `claude-md`: só `CLAUDE.md`;
-- `managed-only`: só o `CLAUDE.md` da organização e a memória automática no início.
-
-Atenção: `AGENTS.local.md`, `AGENTS.override.md` e pastas `.agents/` não são lidos [1].
+Se você quiser mudar isso, digite `/config` e ajuste **Project instructions**. Há opções para ler os dois arquivos, só o `CLAUDE.md` ou só o da organização (lista em "Para ir além").
 
 ![Diagrama com três caixas lado a lado para o projeto lista-tarefas. 1, só AGENTS.md: o Claude lê o AGENTS.md. 2, AGENTS.md e CLAUDE.md sem import: o Claude lê só o CLAUDE.md e o AGENTS.md fica de fora. 3, CLAUDE.md com a linha "@AGENTS.md" seguida de "## Claude Code": o Claude lê o CLAUDE.md com o AGENTS.md dentro, por causa do import.](./img/agents-md-e-claude-md-import.png)
 
 ## Na prática
 
-Vamos montar as regras do projeto "lista de tarefas" no formato que serve a várias ferramentas: o `AGENTS.md` guarda o que vale para qualquer agente, e o `CLAUDE.md` o importa e acrescenta o que é só do Claude Code. Arquivos de exemplo, com comandos de um projeto fictício em TypeScript. Eu os criei numa pasta temporária e usei no script da seção anterior.
+### Sem código
+
+Abra o Claude Code numa pasta de projeto qualquer e digite `/init`. Leia o `CLAUDE.md` que ele propõe: veja que comandos e convenções ele descobriu e o que está sobrando (descrição de pastas, por exemplo). Depois rode `/memory` para ver quais arquivos de memória estão carregados e `/context all` para conferir a lista "Memory files". Observe que tudo é texto comum, que você pode editar à mão.
+
+### Com código
+
+Vamos montar as regras do projeto "lista de tarefas" no formato que serve a várias ferramentas: o `AGENTS.md` guarda o que vale para qualquer agente, e o `CLAUDE.md` o importa e acrescenta o que é só do Claude Code. Arquivos de exemplo, com comandos de um projeto fictício em TypeScript. Eles são os mesmos usados no script da seção anterior.
 
 `AGENTS.md`:
 
@@ -186,29 +184,28 @@ Vamos montar as regras do projeto "lista de tarefas" no formato que serve a vár
 - Visual: siga o @DESIGN.md (cores e fontes).
 ```
 
-Repare: o `AGENTS.md` não descreve a arquitetura (o Claude lê o código), e os comandos são exatos, para o Claude conferir o próprio trabalho. O formato curto segue o exemplo da página de boas práticas [2], e o `@AGENTS.md` seguido de uma seção "Claude Code" é o padrão da documentação de memória [1].
+Repare: o `AGENTS.md` não descreve a arquitetura (o Claude lê o código), e os comandos são exatos, para o Claude conferir o próprio trabalho. O formato curto segue o exemplo da página de boas práticas, e o `@AGENTS.md` seguido de uma seção "Claude Code" é o padrão da documentação de memória. [1][2]
 
-Alternativa sem conteúdo específico do Claude: `ln -s AGENTS.md CLAUDE.md` cria um link simbólico (um "atalho" de arquivo). Mas a documentação lista duas ressalvas [1]: as ferramentas de edição do Claude se recusam a escrever através do link e mandam editar o alvo, `AGENTS.md`; e no Windows criar o link exige privilégios de administrador ou o Modo Desenvolvedor, e o Git pode baixar o link como um arquivo de texto de uma linha, deixando o `CLAUDE.md` vazio de instruções. Se alguém do time usa Windows, prefira o import.
+Alternativa sem conteúdo específico do Claude: `ln -s AGENTS.md CLAUDE.md` cria um link simbólico (um "atalho" de arquivo). Mas a documentação lista duas ressalvas: as ferramentas de edição do Claude se recusam a escrever através do link e mandam editar o alvo, `AGENTS.md`; e no Windows criar o link exige privilégios de administrador ou o Modo Desenvolvedor, e o Git pode baixar o link como um arquivo de texto de uma linha, deixando o `CLAUDE.md` vazio de instruções. Se alguém do time usa Windows, prefira o import. [1]
 
-Depois de criar, abra uma sessão nova e rode `/context all` para confirmar que o `CLAUDE.md` aparece em "Memory files" [1].
+Depois de criar, abra uma sessão nova e rode `/context all` para confirmar que o `CLAUDE.md` aparece em "Memory files".
 
 ## Decisões e trade-offs
 
-- **Um arquivo ou vários?** Comece com um. Quando crescer, divida em `.claude/rules/*.md`, um assunto por arquivo. Regras com `paths:` no cabeçalho (como `src/api/**/*.ts`) só entram quando o Claude mexe em arquivo que combina [1].
-- **Só usa Claude Code?** O `CLAUDE.md` basta. **Usa várias ferramentas?** `AGENTS.md` como fonte única e um `CLAUDE.md` que o importa (ou o ajuste `claude-md-and-agents-md`) [1].
-- **Preferências pessoais** vão em `CLAUDE.local.md` (no `.gitignore`) ou em `~/.claude/CLAUDE.md` [1].
-- **Regra que não pode falhar:** hook ou permissão, não `CLAUDE.md` [1][2].
-- **Procedimento longo e raro** (como "publicar uma versão"): skill, que pesa menos no contexto, pois só nome e descrição ficam sempre visíveis [2].
+- **Um arquivo ou vários?** Comece com um. Quando crescer, divida em `.claude/rules/*.md`, um assunto por arquivo. Regras com `paths:` no cabeçalho (como `src/api/**/*.ts`) só entram quando o Claude mexe em arquivo que combina. [1]
+- **Só usa Claude Code?** O `CLAUDE.md` basta. **Usa várias ferramentas?** `AGENTS.md` como fonte única e um `CLAUDE.md` que o importa (ou o ajuste `claude-md-and-agents-md`).
+- **Preferências pessoais** vão em `CLAUDE.local.md` (no `.gitignore`) ou em `~/.claude/CLAUDE.md`.
+- **Regra que não pode falhar:** hook ou permissão, não `CLAUDE.md`. [1][2]
+- **Procedimento longo e raro** (como "publicar uma versão"): skill, que pesa menos no contexto, pois só nome e descrição ficam sempre visíveis.
 - **Prática da comunidade, não regra oficial:** tratar o arquivo como um "diário de erros", com uma linha nova a cada falha do agente. Funciona, desde que você também apague linhas obsoletas.
 
 ## Erros comuns
 
-- Aceitar o arquivo do `/init` sem podar. Acima de 200 linhas a documentação avisa que a obediência cai [1].
+- Aceitar o arquivo do `/init` sem podar. Acima de 200 linhas a documentação avisa que a obediência cai. [1]
 - Instruções vagas ("escreva código limpo") em vez de verificáveis.
-- Contradições entre o arquivo global e o do projeto: o Claude pode seguir qualquer um [1].
-- Descrever o que o código já mostra (árvore de pastas, lista de dependências) [2].
-- Esperar que o `CLAUDE.md` bloqueie algo. É contexto [1].
-- Criar um `CLAUDE.md` ao lado de um `AGENTS.md` sem importá-lo e achar que o Claude leu os dois: ele lê só o `CLAUDE.md` [1].
+- Contradições entre o arquivo global e o do projeto: o Claude pode seguir qualquer um.
+- Descrever o que o código já mostra (árvore de pastas, lista de dependências).
+- Criar um `CLAUDE.md` ao lado de um `AGENTS.md` sem importá-lo e achar que o Claude leu os dois: ele lê só o `CLAUDE.md`.
 
 ## Resumo para fixar
 
@@ -219,15 +216,22 @@ Depois de criar, abra uma sessão nova e rode `/context all` para confirmar que 
 - `AGENTS.md` é o padrão aberto, usado por várias ferramentas. O Claude Code o lê sozinho só quando não há `CLAUDE.md`; para os dois conviverem, importe com `@AGENTS.md`.
 - Confira com `/context all` e pode com `/doctor prompt-audit`.
 
+## Para ir além
+
+- **Versões.** A leitura direta do `AGENTS.md` exige o Claude Code 2.1.277 ou superior; o `/doctor prompt-audit`, o 2.1.283 ou superior [1].
+- **Valores de Project instructions (`/config`).** `claude-md-or-agents-md` (o padrão da tabela), `claude-md-and-agents-md` (lê os dois, o `CLAUDE.md` de cada pasta primeiro), `claude-md` (só `CLAUDE.md`) e `managed-only` (só o `CLAUDE.md` da organização e a memória automática) [1].
+- **O que não é lido.** `AGENTS.local.md`, `AGENTS.override.md` e pastas `.agents/` [1].
+- **Regras de import.** Caminhos relativos contam a partir do arquivo que importa, não da pasta de trabalho; caminhos absolutos também valem; imports encadeiam até quatro níveis [1].
+- **Comentários.** Comentários HTML em bloco são removidos, mas dentro de blocos de código são mantidos [1].
+- **Quem usa o AGENTS.md.** O site cita Codex, Jules, Aider, Zed, Warp, VS Code, Devin, Junie, Cursor, Gemini CLI e o agente de código do GitHub Copilot, entre outras (lista autodeclarada) [3].
+
 ## Como estudar
 
-1. Leia a seção "How Claude remembers your project" [1] e a de "Keep CLAUDE.md short" na página de boas práticas [2]. Assista a um dos vídeos abaixo.
+1. Leia a seção "How Claude remembers your project" e a de "Keep CLAUDE.md short" na página de boas práticas. Assista a um dos vídeos abaixo.
 2. Exercício: rode `/init` num projeto seu e leia o resultado. Corte tudo que o Claude descobriria sozinho. O esperado: um arquivo bem abaixo de 200 linhas, só com comandos, armadilhas e decisões.
 3. Abra uma sessão nova, rode `/context all` e confirme que o arquivo aparece em "Memory files". Peça uma tarefa pequena e veja se o Claude usou os comandos certos sem você explicar.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da busca do YouTube. As descrições se baseiam apenas em título, canal e duração.
 
 - **"The CLAUDE.md file"**, canal Claude, cerca de 3 minutos, em inglês. Vídeo curto do canal oficial sobre o arquivo `CLAUDE.md`; serve como primeiro contato. https://www.youtube.com/watch?v=O0FGCxkHM-U
 - **"CLAUDE.md: o arquivo que faz o Claude Code trabalhar do seu jeito"**, canal Danki Code, cerca de 3 minutos, em português. Introdução rápida em português ao `CLAUDE.md`. https://www.youtube.com/watch?v=jyYQPFqxgnc

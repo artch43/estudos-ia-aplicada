@@ -3,8 +3,8 @@ titulo: Janela de contexto
 etapa: 01 · Fundamentos
 ordem: 5
 resumo: "A janela de contexto é a \"mesa de trabalho\" do modelo em cada chamada: tudo o que ele pode consultar cabe ali, o espaço é limitado e a qualidade cai antes do limite."
-tempo_leitura: 14 min
-atualizado_em: 2026-11-28
+tempo_leitura: 13 min
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -15,7 +15,7 @@ A janela de contexto é a mesa onde o modelo espalha tudo o que precisa para res
 
 Imagine um colega muito inteligente que, toda vez que você fala com ele, acorda sem lembrar de nada. Para ele ajudar, você entrega uma pasta com tudo: o que vocês combinaram antes, os documentos relevantes e a pergunta nova. A pasta tem um tamanho máximo.
 
-É exatamente assim que um modelo de linguagem (o "cérebro" por trás de chatbots como o Claude e o ChatGPT) funciona. Ele não guarda memória entre uma chamada e outra. A sensação de conversa vem de o programa reenviar o histórico inteiro a cada mensagem nova. A documentação da Anthropic descreve a janela como a "memória de trabalho" do modelo, diferente do enorme conjunto de textos com que ele foi treinado [1].
+É exatamente assim que um modelo de linguagem (o "cérebro" por trás de chatbots como o Claude e o ChatGPT) funciona. Ele não guarda memória entre uma chamada e outra. A sensação de conversa vem de o programa reenviar o histórico inteiro a cada mensagem nova. A documentação da Anthropic descreve a janela como a "memória de trabalho" do modelo, diferente do enorme conjunto de textos com que ele foi treinado.
 
 Isso traz três consequências práticas:
 
@@ -38,18 +38,18 @@ Segundo a documentação da Claude API, tudo na requisição conta [1]:
 - as definições de *tools* (as funções que o modelo pode pedir para executar);
 - a resposta gerada, incluindo o "raciocínio" interno do modelo (thinking), quando ativado.
 
-A medida de espaço é o *token*, um pedaço de texto parecido com uma sílaba (veja [Tokens](./01-tokens.md)). Cada resposta da API traz um campo `usage` dizendo quanto foi consumido. Se você usa prompt caching, a contagem de entrada é dividida em `input_tokens`, `cache_read_input_tokens` e `cache_creation_input_tokens`, e os três contam para a janela [1].
+A medida de espaço é o *token*, um pedaço de texto parecido com uma sílaba (veja [Tokens](./01-tokens.md)). Cada resposta da API traz um campo `usage` dizendo quanto foi consumido.
 
 ### O mecanismo, turno a turno
 
-O ponto mais importante: **a API não guarda a conversa**. Quem guarda é o seu código. A cada turno acontece o seguinte, segundo a documentação [1]:
+O ponto mais importante: **a API não guarda a conversa**. Quem guarda é o seu código. A cada turno acontece o seguinte:
 
 1. **Você monta a entrada.** System prompt + todas as mensagens anteriores (suas e do modelo) + a mensagem nova.
 2. **A API envia tudo ao modelo.** Os turnos anteriores são preservados por inteiro.
 3. **O modelo gera a resposta.** Ela é a "fase de saída" do turno.
 4. **Você anexa a resposta ao histórico.** No turno seguinte, ela vira parte da entrada.
 
-Vamos ver isso com números. Simulei um assistente de suporte: um system prompt curto, e em cada turno a mesma pergunta ("Como faço para trocar o endereço de entrega do meu pedido 4821 antes que ele seja enviado?") com a mesma resposta de 45 tokens. Contei os tokens com o `tiktoken` (tokenizador `o200k_base`, da OpenAI), que serve aqui só como régua aproximada; a contagem exata de um modelo Claude vem do endpoint de contagem da Anthropic. O que importa é a forma da curva:
+Vamos ver isso com números. Veja a simulação de um assistente de suporte: um system prompt curto, e em cada turno a mesma pergunta ("Como faço para trocar o endereço de entrega do meu pedido 4821 antes que ele seja enviado?") com a mesma resposta de 45 tokens. Os tokens foram contados com o `tiktoken` (tokenizador `o200k_base`, da OpenAI), que serve aqui só como régua aproximada; a contagem exata de um modelo Claude vem do endpoint de contagem da Anthropic. O que importa é a forma da curva:
 
 ```
 tokens do system: 25 | pergunta: 20 | resposta: 45
@@ -73,24 +73,18 @@ Repare em duas colunas. A do meio cresce em linha reta: cada turno reenvia 65 to
 
 ### Quanto cabe
 
-Em nov/2026, a documentação lista modelos com janela de 1 milhão de tokens, entre eles Claude Opus 5.5, Sonnet 5.5 e Haiku 5.5 (a lista também inclui Fable 5.2 e versões anteriores). Os demais modelos Claude têm 200 mil tokens [1]. Uma única requisição a um modelo de 1 milhão pode gerar até 128 mil tokens de saída, o limite que você controla com `max_tokens` [1].
-
-Detalhes que costumam surpreender, todos da mesma página [1]:
-
-- Nos modelos de 1 milhão, esse é o padrão: não precisa de cabeçalho beta. O preço é o padrão, exceto no Haiku 5.5, em que prompts acima de 100.000 tokens custam mais.
-- Uma requisição pode ter até 600 imagens ou páginas de PDF (100 nos modelos de 200 mil). Com muitas imagens ou documentos grandes, você pode bater no limite de tamanho da requisição antes do limite de tokens.
-- Prompt caching muda o que você paga pelos tokens repetidos, não se eles contam: "prefixos em cache ainda ocupam a janela".
+Em nov/2026, a documentação lista modelos com janela de 1 milhão de tokens, entre eles Claude Opus 5.5, Sonnet 5.5 e Haiku 5.5. Os demais modelos Claude têm 200 mil tokens. Uma única requisição a um modelo de 1 milhão pode gerar até 128 mil tokens de saída, o limite que você controla com `max_tokens` [1].
 
 Esses números mudam, então confira a tabela de modelos da documentação antes de planejar. Outros provedores (GPT, Gemini) têm janelas grandes, cada um com limites e preços próprios.
 
 ### Janela e raciocínio (thinking)
 
-Alguns modelos "pensam" antes de responder. Esses tokens de raciocínio fazem parte do `max_tokens`, são cobrados como saída e contam para a janela [1]. O que muda de modelo para modelo é o que acontece com o raciocínio dos turnos anteriores: nos modelos Opus 4.5 e posteriores, Sonnet 4.6 e posteriores e no Haiku 5.5, a API mantém os blocos de raciocínio antigos no histórico por padrão, e eles ocupam espaço como qualquer outro texto. Em modelos mais antigos, a API os remove sozinha ao receber o histórico de volta [1]. Se o seu orçamento de janela está apertado, isso faz diferença.
+Alguns modelos "pensam" antes de responder. Esses tokens de raciocínio fazem parte do `max_tokens`, são cobrados como saída e contam para a janela. O que muda de modelo para modelo é o que acontece com o raciocínio dos turnos anteriores: nos modelos mais recentes, a API mantém os blocos de raciocínio antigos no histórico por padrão, e eles ocupam espaço como qualquer outro texto. Em modelos mais antigos, a API os remove sozinha ao receber o histórico de volta [1]. Se o seu orçamento de janela está apertado, isso faz diferença.
 
 ### O que acontece quando passa do limite
 
-- Se só a sua entrada já é maior que a janela, a API devolve erro 400 do tipo `invalid_request_error` ("prompt is too long"), em qualquer modelo [1].
-- Nos modelos Claude 4.5 e mais novos, se entrada mais `max_tokens` passa do limite, a chamada é aceita, mas a geração para ao bater no teto, com `stop_reason: "model_context_window_exceeded"`. Em modelos anteriores, a API devolve um erro de validação [1].
+- Se só a sua entrada já é maior que a janela, a API devolve erro 400 ("prompt is too long"), em qualquer modelo [1].
+- Nos modelos mais novos, se entrada mais `max_tokens` passa do limite, a chamada é aceita, mas a geração para ao bater no teto, com `stop_reason: "model_context_window_exceeded"`. Em modelos anteriores, a API devolve um erro de validação.
 
 O `stop_reason` é o campo que diz por que a resposta terminou. A documentação de stop reasons recomenda tratar `max_tokens` e `model_context_window_exceeded` como resposta truncada: continuar a resposta ou marcá-la como incompleta [6]. Se o seu código ignora esse campo, ele entrega texto cortado como se estivesse completo.
 
@@ -100,18 +94,18 @@ Ter espaço não significa que o modelo vai usar bem tudo o que está ali. Um es
 
 ![Uma curva em forma de U, em desenho ilustrativo, mostra o acerto do modelo conforme a posição da informação entre 20 documentos: alto nas posições 1 a 3 e 18 a 20, baixo no meio. Abaixo, duas fileiras numeradas de 1 a 20 mostram o mesmo fato, 'reembolso em até 7 dias'. No cenário A ele está no documento 1 e a resposta sai certa. No cenário B está no documento 10 e a resposta sai errada.](./img/perdido-no-meio.png)
 
-Por que isso acontece? A Anthropic dá uma explicação intuitiva: nos modelos baseados em *transformers* (a arquitetura da maioria dos LLMs), cada token pode "olhar" para todos os outros, o que cria n² relações entre pares para n tokens. Quanto mais tokens, mais esse "orçamento de atenção" se espalha, e cada token novo gasta um pouco dele [3]. A conclusão prática do artigo: trate o contexto como recurso finito, com retorno decrescente, e procure o menor conjunto de tokens úteis que produz o resultado desejado [3].
+Por que isso acontece? A Anthropic dá uma explicação intuitiva: nos modelos baseados em *transformers* (a arquitetura da maioria dos LLMs), cada token pode "olhar" para todos os outros, o que cria n² relações entre pares para n tokens. Quanto mais tokens, mais esse "orçamento de atenção" se espalha, e cada token novo gasta um pouco dele. A conclusão prática do artigo: trate o contexto como recurso finito, com retorno decrescente, e procure o menor conjunto de tokens úteis que produz o resultado desejado [3].
 
 ### O que fazer quando a conversa cresce
 
 Quatro estratégias, em ordem do mais simples ao mais elaborado [1][3]:
 
-- **Limpar o que já foi usado.** Resultados antigos de tools raramente precisam ficar para sempre. Apagá-los libera espaço (a Claude API tem o recurso de *context editing* para isso) [1].
-- **Resumir (compaction).** Perto do limite, o histórico é resumido e a conversa continua com o resumo numa janela nova. A Claude API tem compaction no servidor, em beta, para os modelos Claude 4.6 e mais novos [1]. A Anthropic sugere começar maximizando a lembrança do resumo e só depois cortar para ganhar precisão [3].
-- **Anotar fora da janela.** O agente grava notas (uma lista de tarefas, um arquivo NOTES.md) e as relê depois, preservando progresso entre janelas [3].
-- **Buscar só na hora de precisar.** Em vez de colocar tudo na mesa, o sistema guarda referências (nomes de arquivo, consultas) e traz o conteúdo quando necessário [3]. É a ideia por trás do RAG (veja [RAG](../02-rag/00-visao-geral.md)).
+- **Limpar o que já foi usado.** Resultados antigos de tools raramente precisam ficar para sempre. Apagá-los libera espaço (a Claude API tem o recurso de *context editing* para isso).
+- **Resumir (compaction).** Perto do limite, o histórico é resumido e a conversa continua com o resumo numa janela nova. A Claude API tem compaction no servidor, em beta. A Anthropic sugere começar maximizando a lembrança do resumo e só depois cortar para ganhar precisão.
+- **Anotar fora da janela.** O agente grava notas (uma lista de tarefas, um arquivo NOTES.md) e as relê depois, preservando progresso entre janelas.
+- **Buscar só na hora de precisar.** Em vez de colocar tudo na mesa, o sistema guarda referências (nomes de arquivo, consultas) e traz o conteúdo quando necessário. É a ideia por trás do RAG (veja [RAG](../02-rag/00-visao-geral.md)).
 
-Para ver a compactação funcionando, repeti a simulação acima com uma janela de brinquedo de 1.000 tokens, trocando o histórico por um resumo de 23 tokens ao passar de 80% da janela:
+Veja a compactação funcionando: a mesma simulação, com uma janela de brinquedo de 1.000 tokens, trocando o histórico por um resumo de 23 tokens ao passar de 80% da janela:
 
 ```
 compactações (turno, tokens antes, tokens depois): [(13, 825, 68)]
@@ -123,7 +117,17 @@ Mais sobre isso em [Context engineering](../05-custo-e-latencia/03-context-engin
 
 ## Na prática
 
+### Sem código
+
+Faça uma conta de papel: some o tamanho do seu system prompt, das tools, do histórico médio e dos documentos. Se o histórico domina, você precisa de resumo. Se os documentos dominam, precisa de uma busca melhor.
+
+Depois, num chat (como o claude.ai), cole um texto longo seu e pergunte sobre um detalhe do começo e outro do meio. Em seguida, numa conversa bem comprida, peça ao assistente para listar o que você disse no início. Observe se ele ainda acerta tudo, e lembre que, por baixo, o programa reenvia o histórico a cada mensagem.
+
+### Com código
+
 O código abaixo conta quantos tokens uma mensagem usa antes de enviá-la, depois faz a chamada de verdade e mostra o consumo. Você vai ver um número de tokens, o uso real e um aviso se a resposta foi cortada. A contagem usa o endpoint de token counting, que é gratuito e só estima [4].
+
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
 ```python
 import anthropic
@@ -157,11 +161,9 @@ if resposta.stop_reason in ("max_tokens", "model_context_window_exceeded"):
     print("Resposta truncada: reduza a entrada ou aumente max_tokens.")
 ```
 
-Não executei este trecho, porque exige chave de API; os nomes de campo e de `stop_reason` foram conferidos na documentação [1][4][6]. A documentação avisa que a contagem é uma estimativa, e que modelos Claude mais novos (a partir do 4.7) usam um tokenizador que gera cerca de 30% mais tokens para o mesmo texto do que os anteriores. Por isso, conte sempre com o modelo que você vai usar de fato [4].
+A documentação avisa que a contagem é uma estimativa, e que modelos Claude mais novos (a partir do 4.7) usam um tokenizador que gera cerca de 30% mais tokens para o mesmo texto do que os anteriores. Por isso, conte sempre com o modelo que você vai usar de fato [4].
 
 Para acompanhar a conversa em código, o padrão é este: guardar a lista `mensagens` e, a cada turno, anexar a pergunta, chamar a API e anexar a resposta antes de repetir. Quando `usage` mostrar que a entrada passou de uma fração segura da janela (por exemplo, 70%), é hora de resumir ou limpar.
-
-Um exercício sem código: some o tamanho do seu system prompt, das tools, do histórico médio e dos documentos. Se o histórico domina, você precisa de resumo. Se os documentos dominam, precisa de uma busca melhor.
 
 ## Decisões e trade-offs
 
@@ -170,7 +172,7 @@ Um exercício sem código: some o tamanho do seu system prompt, das tools, do hi
 | Um documento que cabe com folga | Colocar inteiro no prompt, com a pergunta depois |
 | Base grande ou que muda | RAG: buscar só os trechos relevantes |
 | Conversa ou agente longo | Resumir, limpar resultados antigos, usar memória externa |
-| Mesmo prefixo repetido em toda chamada | [Prompt caching](../05-custo-e-latencia/04-prompt-caching.md): reduz custo e tempo, mas o espaço continua ocupado [1] |
+| Mesmo prefixo repetido em toda chamada | [Prompt caching](../05-custo-e-latencia/04-prompt-caching.md): reduz custo e tempo, mas o espaço continua ocupado |
 
 - **Janela grande não substitui busca.** Ela responde "cabe?", não "o modelo vai achar?" nem "quanto custa?".
 - **Se cabe, ainda pergunte se vale.** Colocar tudo "por garantia" gasta atenção do modelo e dinheiro. Um prompt enxuto costuma ser melhor e mais barato.
@@ -182,22 +184,29 @@ Um exercício sem código: some o tamanho do seu system prompt, das tools, do hi
 ## Erros comuns
 
 - Achar que o modelo "lembra" de chamadas anteriores sem você reenviar o histórico.
-- Encher o prompt "por garantia" e acabar com custo alto e resposta pior.
 - Esquecer que tools, imagens, resultados de tools e thinking também consomem espaço.
 - Ignorar o `stop_reason` e tratar uma resposta cortada como completa.
 - Achar que o limite divulgado é o limite de qualidade: a qualidade cai antes.
 - Deixar a informação decisiva enterrada no meio de um texto enorme.
 - Resumir o histórico sem testar se o resumo preserva o que a tarefa precisa (nomes, números, decisões já tomadas).
-- Achar que prompt caching libera espaço na janela: ele reduz o preço, não o espaço ocupado [1].
 
 ## Resumo para fixar
 
 - A janela de contexto é tudo o que o modelo consulta numa chamada: instruções, tools, histórico, documentos e a própria resposta.
 - O modelo não tem memória entre chamadas; seu código reenvia o histórico a cada turno, e por isso o custo acumulado cresce mais rápido que a conversa.
-- Em nov/2026, Opus 5.5, Sonnet 5.5 e Haiku 5.5 têm 1 milhão de tokens, com até 128 mil de saída [1].
-- A qualidade cai antes do limite (context rot) e piora quando o dado importante está no meio de muito texto [1][2].
+- Em nov/2026, Opus 5.5, Sonnet 5.5 e Haiku 5.5 têm 1 milhão de tokens, com até 128 mil de saída.
+- A qualidade cai antes do limite (context rot) e piora quando o dado importante está no meio de muito texto.
 - Passou do limite: erro 400 se só a entrada já não cabe; `stop_reason: "model_context_window_exceeded"` se a geração enche a janela.
 - Para conversas longas: limpar, resumir, anotar fora da janela e buscar só quando precisar.
+
+## Para ir além
+
+- **Contagem com cache.** Com prompt caching, a entrada é dividida em `input_tokens`, `cache_read_input_tokens` e `cache_creation_input_tokens`, e os três contam para a janela; "prefixos em cache ainda ocupam a janela" [1].
+- **Detalhes dos modelos de 1 milhão.** Esse é o padrão neles, sem cabeçalho beta, e o preço é o padrão, exceto no Haiku 5.5, em que prompts acima de 100.000 tokens custam mais. A lista inclui também o Fable 5.2 [1].
+- **Limite de imagens e PDFs.** Uma requisição pode ter até 600 imagens ou páginas de PDF (100 nos modelos de 200 mil), e você pode bater no limite de tamanho da requisição antes do de tokens [1].
+- **Raciocínio nos turnos antigos.** A API mantém os blocos de raciocínio antigos por padrão no Opus 4.5 e posteriores, no Sonnet 4.6 e posteriores e no Haiku 5.5 [1].
+- **Erros por versão.** O erro 400 de entrada grande demais é do tipo `invalid_request_error`; a parada com `model_context_window_exceeded` vale a partir dos modelos Claude 4.5 [1].
+- **Compaction no servidor.** Está em beta e é voltada aos modelos Claude 4.6 e mais novos [1].
 
 ## Como estudar
 
@@ -206,8 +215,6 @@ Um exercício sem código: some o tamanho do seu system prompt, das tools, do hi
 3. Exercício: pegue um texto longo seu (um relatório de 10 páginas, por exemplo) e faça a mesma pergunta com o trecho relevante no começo, no meio e no fim do prompt. Compare as respostas e anote os tokens usados em cada caso. Resultado esperado: o custo é praticamente igual nas três, mas a qualidade pode variar; se não variar, ótimo, o seu modelo e o seu texto não sofrem desse efeito.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; durações vêm da página do YouTube. As descrições se baseiam em título, canal e duração.
 
 - **"ENTENDENDO A JANELA DE CONTEXTO - Conceito fundamental de IA!"**, canal Lex Máquina, cerca de 12 minutos, em português. Apresenta o conceito de janela de contexto em português; bom para o primeiro contato. https://www.youtube.com/watch?v=A--kJwf71bo
 - **"What is a Context Window? Unlocking LLM Secrets"**, canal IBM Technology, cerca de 11 minutos, em inglês. Explicação curta do que é uma janela de contexto, para quem quer um panorama rápido. https://www.youtube.com/watch?v=-QVoIxEpFkM

@@ -3,8 +3,8 @@ titulo: Fine-tuning
 etapa: 01 · Fundamentos
 ordem: 4
 resumo: Fine-tuning treina o modelo com seus exemplos para mudar comportamento e formato; não é o caminho certo para ensinar fatos que mudam, e quase sempre vem depois de prompt e RAG.
-tempo_leitura: 14 min
-atualizado_em: 2026-11-28
+tempo_leitura: 13 min
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -47,15 +47,14 @@ O que fica no modelo depois disso é uma tendência de comportamento, não uma b
 
 ### Tipos de fine-tuning
 
-Segundo o guia da OpenAI [1], existem três jeitos principais:
+Segundo o guia da OpenAI [1], os dois jeitos mais usados são:
 
 | Método | Como funciona | Bom para |
 |---|---|---|
 | Supervised fine-tuning (SFT) | Treina com exemplos de respostas corretas | Classificação, formatos específicos, corrigir falhas de seguir instrução |
-| Vision fine-tuning | SFT com imagens na entrada | Classificação de imagens |
 | Direct preference optimization (DPO) | Treina com uma resposta boa e uma ruim para o mesmo prompt | Tom e estilo, foco de um resumo |
 
-Os dados vão num arquivo JSONL (um exemplo por linha) enviado ao provedor, que cria o "job" de treino; depois você avalia o resultado [1].
+Os dados vão num arquivo JSONL (um exemplo por linha) enviado ao provedor, que cria o "job" de treino; depois você avalia o resultado.
 
 ### Prompt versus fine-tuning, em números e em custo
 
@@ -69,9 +68,9 @@ Um modelo grande tem bilhões de "botões" internos (os parâmetros). Treinar to
 
 ### LoRA: o "adesivo" sobre o modelo
 
-O método mais usado é o **LoRA** (low-rank adaptation). A intuição: em vez de mexer nos botões originais (os pesos, chamados W), você os congela e adiciona um "adesivo" pequeno por cima, formado por duas tabelas de números pequenas, B e A. O resultado é W' = W + B·A: o original mais a correção [3].
+O método mais usado é o **LoRA** (low-rank adaptation). A intuição: em vez de mexer nos botões originais (os pesos, chamados W), você os congela e adiciona um "adesivo" pequeno por cima, formado por duas tabelas de números pequenas, B e A. O resultado é W' = W + B·A: o original mais a correção.
 
-Vamos fazer a conta para uma tabela de pesos de 4096 x 4096 (um tamanho típico de camada). Rodei o cálculo em Python:
+Vamos fazer a conta para uma tabela de pesos de 4096 x 4096 (um tamanho típico de camada). Veja o cálculo em Python:
 
 ```
 cheia: 16,777,216  LoRA r=8: 65,536  (0.39%)
@@ -86,17 +85,25 @@ Por que sai tão barato? Uma atualização completa mexeria nos 4096 x 4096 = 16
 
 ![Diagrama do LoRA como um adesivo sobre o modelo. Uma tabela grande W, de 4096 x 4096 números (16.777.216), aparece congelada em cinza. Ao lado, duas tabelas finas em dourado, B (4096 x 8) e A (8 x 4096), são as únicas treináveis. Uma soma mostra W' = W + B·A, o modelo ajustado. Legenda: com r = 8 são 65.536 números treináveis, cerca de 0,39% do total. O desenho está fora de escala.](./img/lora-adesivo.png)
 
-O paper original reporta, no GPT-3 175B, redução de cerca de 10.000 vezes nos parâmetros treináveis e de cerca de 3 vezes na memória de GPU, sem latência extra na inferência [5]. O **QLoRA** vai além (quantização é guardar os números com menos precisão, para ocupar menos memória): mantém o modelo base quantizado em 4 bits e treina adaptadores LoRA sobre ele, o que permite ajustar um modelo de 65 bilhões de parâmetros em uma única GPU de 48 GB [6]. Depois do treino, o adaptador pode ser fundido nos pesos base, sem custo extra de inferência [3].
+O LoRA reduz muito os parâmetros treináveis e a memória de GPU necessária. Existe ainda o **QLoRA**, que guarda o modelo base com menos precisão (quantização) para caber em GPUs menores. Depois do treino, o adaptador pode ser fundido nos pesos base, sem custo extra de inferência [3].
 
-Mas e se eu quiser vários comportamentos? Como o adaptador é pequeno, dá para guardar um por tarefa e trocá-los sobre o mesmo modelo base, em vez de manter cópias inteiras do modelo. Isso é uma consequência direta do tamanho, não um recurso que eu tenha testado aqui.
+Mas e se eu quiser vários comportamentos? Como o adaptador é pequeno, dá para guardar um por tarefa e trocá-los sobre o mesmo modelo base, em vez de manter cópias inteiras do modelo. Isso é uma consequência direta do tamanho do adaptador.
 
 ### Disponibilidade muda
 
-O que você pode ajustar depende do provedor e muda rápido. Em nov/2026, a página de otimização de modelos da OpenAI lista como ajustáveis, para SFT e DPO, os modelos gpt-4.1, gpt-4.1-mini e gpt-4.1-nano (e o gpt-4o-2024-08-06 para vision fine-tuning), e informa que a plataforma de fine-tuning está sendo descontinuada: não aceita novos usuários, e quem já usa pode criar jobs por mais alguns meses; os modelos ajustados continuam disponíveis para inferência até a descontinuação do modelo base [1]. Com modelos de pesos abertos e PEFT, você controla o processo, mas precisa de GPU e de operação própria. Para modelos Claude, a documentação consultada neste material não descreve fine-tuning na API; verifique a documentação do provedor (por exemplo, a plataforma de nuvem que você usa) antes de planejar.
+O que você pode ajustar depende do provedor e muda rápido. Em nov/2026, a OpenAI lista alguns modelos da família GPT-4.1 como ajustáveis e informa que sua plataforma de fine-tuning está sendo descontinuada: não aceita novos usuários [1]. Com modelos de pesos abertos e PEFT, você controla o processo, mas precisa de GPU e de operação própria. Para modelos Claude, a API da Anthropic não oferece fine-tuning; quando existe, ele vem por plataformas de nuvem parceiras (o Amazon Bedrock já ofereceu para o Claude 3 Haiku). Confira a documentação do provedor antes de planejar.
 
 ## Na prática
 
-Antes de treinar qualquer coisa, a parte que mais decide o resultado é o dado. O script abaixo, que eu executei (Python 3.14, sem bibliotecas externas), faz o trabalho de preparação: remove exemplos duplicados, separa treino e avaliação antes de treinar, confere que não há vazamento e escreve o JSONL.
+### Sem código
+
+Teste o que o fine-tuning tenta conseguir só com prompt. Num chat (como o claude.ai), peça a classificação de tickets como "cobranca", "bug", "duvida" ou "cancelamento" sem exemplos e veja se o formato da resposta varia. Depois repita colando cinco exemplos já classificados antes do ticket novo e compare a consistência.
+
+Se o prompt com exemplos já dá o formato e o tom que você quer, você não precisa de fine-tuning. Para a pergunta "o modelo sabe a política da minha empresa?", cole o trecho da política na conversa e pergunte de novo: isso é o que o RAG automatiza, e é o caminho certo para fatos.
+
+### Com código
+
+Antes de treinar qualquer coisa, a parte que mais decide o resultado é o dado. O script abaixo (Python, sem bibliotecas externas) faz o trabalho de preparação: remove exemplos duplicados, separa treino e avaliação antes de treinar, confere que não há vazamento e escreve o JSONL.
 
 ```python
 import json, random
@@ -137,7 +144,7 @@ for l in open("treino.jsonl"):
 print(open("treino.jsonl").readline().strip())
 ```
 
-Saída real:
+Saída:
 
 ```
 exemplos: 10 -> sem duplicados: 9
@@ -147,7 +154,9 @@ treino: 6 avaliação: 3
 
 Atenção: a terceira linha acima mostra o formato típico de SFT para chat (a pergunta do usuário e a resposta que você quer ensinar). O formato exato muda por provedor, então confira o schema do seu. Com 9 exemplos isso é só uma demonstração do mecanismo; um treino de verdade usa centenas de exemplos [4].
 
-Agora o treino de um LoRA em um modelo aberto, com a biblioteca PEFT da Hugging Face. O trecho segue a documentação oficial [3]; não o executei, porque `peft` e `torch` não estavam instalados no ambiente e o treino exige GPU. Ele mostra quantos parâmetros serão treinados (uma fração minúscula do total):
+Agora o treino de um LoRA em um modelo aberto, com a biblioteca PEFT da Hugging Face. O trecho segue a documentação oficial [3]. Ele mostra quantos parâmetros serão treinados (uma fração minúscula do total).
+
+> ⚠ Precisa de GPU e das bibliotecas `peft` e `torch`. Código conferido com a documentação oficial, mas não executado.
 
 ```python
 from transformers import AutoModelForCausalLM
@@ -180,19 +189,15 @@ Um roteiro mínimo e honesto: (1) tenha um conjunto de avaliação fixo; (2) me�
 - **Quando faz sentido:** formato ou tom que o prompt não segura; tarefa repetitiva em alto volume em que um modelo menor ajustado substitui um maior; prompts muito longos que podem ser "absorvidos" pelo modelo [4].
 - **Quando não faz:** conhecimento que muda (use RAG); poucos exemplos; sem avaliação para provar ganho; requisito que muda toda semana.
 - **Qualidade dos dados** pesa mais que a quantidade: exemplos ruins ensinam comportamento ruim.
-- **Custo total:** inclui montar e revisar dados, treinar, avaliar e re-treinar quando o modelo base mudar. O modelo ajustado fica preso à versão do modelo base e à vida útil dela [1].
-- **SFT ou DPO?** SFT quando você tem a resposta certa; DPO quando é mais fácil dizer "esta é melhor que aquela" do que escrever a resposta ideal (tom, foco) [1].
-- **Pesos abertos ou API?** Pesos abertos dão controle e privacidade, mas exigem GPU e operação; API é mais simples, mas depende da política e do calendário do provedor [1].
-- **Alternativas:** prompt com exemplos ([Prompting](03-prompting.md)), RAG, structured output para formato, destilação (ajustar um modelo pequeno para imitar um grande) [4].
+- **Custo total:** inclui montar e revisar dados, treinar, avaliar e re-treinar quando o modelo base mudar. O modelo ajustado fica preso à versão do modelo base e à vida útil dela.
+- **SFT ou DPO?** SFT quando você tem a resposta certa; DPO quando é mais fácil dizer "esta é melhor que aquela" do que escrever a resposta ideal (tom, foco).
+- **Pesos abertos ou API?** Pesos abertos dão controle e privacidade, mas exigem GPU e operação; API é mais simples, mas depende da política e do calendário do provedor.
+- **Alternativas:** prompt com exemplos ([Prompting](03-prompting.md)), RAG, structured output para formato, destilação (ajustar um modelo pequeno para imitar um grande).
 
 ## Erros comuns
 
-- Usar fine-tuning para "ensinar" documentos da empresa.
-- Treinar sem ter um conjunto de teste, e não saber se melhorou.
 - Dados inconsistentes (anotadores com critérios diferentes).
-- Pular a etapa de prompt e RAG.
 - Vazamento de dados: exemplos de teste presentes no treino (inclusive duplicados) inflam a nota.
-- Esquecer da manutenção: o modelo ou o provedor é descontinuado e o ajuste se perde [1].
 - Treinar com dados sensíveis sem checar a política de privacidade.
 - Escolher um `r` enorme "para garantir": mais parâmetros custam mais e não garantem melhora; comece pequeno e compare.
 
@@ -202,19 +207,24 @@ Um roteiro mínimo e honesto: (1) tenha um conjunto de avaliação fixo; (2) me�
 - A ordem é: avaliação, prompt, RAG, e só então fine-tuning quando volume e custo justificam.
 - Dados de qualidade e um conjunto de avaliação separado importam mais que o algoritmo.
 - LoRA congela o modelo e treina um "adesivo" pequeno (W' = W + B·A): para uma camada 4096 x 4096 com r = 8, cerca de 0,39% dos parâmetros.
-- A disponibilidade depende do provedor: em nov/2026 a plataforma de fine-tuning da OpenAI está sendo descontinuada [1], e a documentação consultada não descreve fine-tuning de modelos Claude pela API.
+- A disponibilidade depende do provedor: em nov/2026 a plataforma de fine-tuning da OpenAI está sendo descontinuada, e a API da Anthropic não oferece fine-tuning de modelos Claude.
+
+## Para ir além
+
+- **Vision fine-tuning.** É o SFT com imagens na entrada, indicado para classificação de imagens [1].
+- **Modelos ajustáveis e prazos.** A OpenAI lista gpt-4.1, gpt-4.1-mini e gpt-4.1-nano para SFT e DPO (e o gpt-4o-2024-08-06 para vision); quem já usa a plataforma pode criar jobs por mais alguns meses, e os modelos ajustados seguem disponíveis para inferência até o modelo base ser descontinuado [1].
+- **Resultados do paper do LoRA.** No GPT-3 175B, a redução foi de cerca de 10.000 vezes nos parâmetros treináveis e de cerca de 3 vezes na memória de GPU, sem latência extra na inferência [5].
+- **QLoRA.** Mantém o modelo base quantizado em 4 bits e treina adaptadores LoRA sobre ele, o que permite ajustar um modelo de 65 bilhões de parâmetros em uma única GPU de 48 GB [6].
 
 ## Como estudar
 
-1. Leia o guia de otimização de modelos da OpenAI [1] para a visão do ciclo.
-2. Leia o conceito de LoRA na documentação do PEFT [3] e o resumo do paper [5].
-3. Leia o texto de Chip Huyen [4] sobre prompt versus fine-tuning; o livro "AI Engineering" (O'Reilly), indicado no roadmap, aprofunda o tema [7].
+1. Leia o guia de otimização de modelos da OpenAI para a visão do ciclo [1].
+2. Leia o conceito de LoRA na documentação do PEFT e o resumo do paper [3][5].
+3. Leia o texto de Chip Huyen sobre prompt versus fine-tuning; o livro "AI Engineering" (O'Reilly), indicado no roadmap, aprofunda o tema [4][7].
 4. Assista a um dos vídeos abaixo.
 5. Exercício: pegue uma tarefa de classificação com 200 exemplos rotulados. Meça a acurácia com prompt zero-shot, depois com 5 exemplos no prompt. Só então, se tiver GPU, treine um LoRA pequeno e compare as três notas. Resultado esperado: o ganho do segundo passo costuma ser o maior por esforço; se o LoRA só melhora um pouco, o prompt era suficiente.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do vídeo. As descrições se baseiam apenas em título, canal e duração.
 
 - **"Fine Tuning, RAG e Prompt Engineering: Qual é melhor? e Quando Usar?"**, canal tech mumus, cerca de 24 minutos, em português. Compara as três técnicas da escada. Serve para decidir o degrau certo. https://www.youtube.com/watch?v=SFpzAWu_qs0
 - **"RAG vs Fine-Tuning vs Prompt Engineering: Optimizing AI Models"**, canal IBM Technology, cerca de 13 minutos, em inglês. Visão curta das três abordagens. Serve como revisão rápida. https://www.youtube.com/watch?v=zYGDpG-pTho

@@ -3,8 +3,8 @@ titulo: Structured output
 etapa: 01 · Fundamentos
 ordem: 7
 resumo: Structured output obriga o modelo a responder em um formato fixo (JSON), para que seu programa consiga usar a resposta sem adivinhar.
-tempo_leitura: 15 min
-atualizado_em: 2026-11-28
+tempo_leitura: 14 min
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -25,9 +25,9 @@ Com structured output, o formato é imposto enquanto o texto é gerado. Isso per
 
 JSON é um formato de texto para dados organizados em campos, por exemplo `{"nome": "João", "quer_demo": true}`. Quase toda linguagem de programação sabe ler.
 
-O *JSON Schema* é a descrição do formulário: quais campos existem, de que tipo são (texto, número, verdadeiro/falso), quais são obrigatórios e quais valores são permitidos [1]. Escrever schema na mão é trabalhoso, então se usa uma biblioteca: em Python, a Pydantic gera o schema a partir de uma classe; em TypeScript, a Zod faz o mesmo. O SDK da Anthropic aceita as duas diretamente [2].
+O *JSON Schema* é a descrição do formulário: quais campos existem, de que tipo são (texto, número, verdadeiro/falso), quais são obrigatórios e quais valores são permitidos [1]. Escrever schema na mão é trabalhoso, então se usa uma biblioteca: em Python, a Pydantic gera o schema a partir de uma classe; em TypeScript, a Zod faz o mesmo. O SDK da Anthropic aceita as duas diretamente.
 
-Veja o schema que o Pydantic gera para a classe `Contato` do exemplo mais abaixo (rodei com Pydantic 2.14.4, sem API). Já inclui um campo restrito a três valores, escrito como `Literal` em Python:
+Veja o schema que o Pydantic gera para a classe `Contato` do exemplo mais abaixo (gerado com Pydantic 2.14.4, sem API). Já inclui um campo restrito a três valores, escrito como `Literal` em Python:
 
 ```
 {
@@ -43,20 +43,20 @@ Veja o schema que o Pydantic gera para a classe `Contato` do exemplo mais abaixo
 }
 ```
 
-(Reformatei a saída para caber; o conteúdo é o mesmo.) O `enum` é a lista de valores permitidos e o `required` lista os campos obrigatórios. A API da Claude exige ainda `additionalProperties: false` nos objetos [2]; os helpers do SDK acrescentam isso por você.
+O `enum` é a lista de valores permitidos e o `required` lista os campos obrigatórios.
 
 ### Como o modelo é obrigado a seguir, passo a passo
 
 Para entender, lembre como o modelo escreve: um token de cada vez, escolhendo o próximo entre milhares de possibilidades (veja [Temperatura e top-p](./02-temperatura-e-top-p.md)). Sem restrição, qualquer token pode vir, inclusive o "Claro!" que quebra o seu JSON.
 
-Pense num teclado que só deixa digitar as teclas permitidas naquele ponto do formulário. É o que a documentação da Claude API descreve: o schema é compilado numa *gramática* (um conjunto de regras sobre o que pode vir em cada posição), e isso restringe a saída, de modo que tokens que violariam o schema não podem ser escolhidos [2]. O nome técnico dessa ideia é *constrained decoding* (decodificação restrita), e existem várias implementações de código aberto e comerciais; o benchmark JSONSchemaBench compara seis delas (Guidance, Outlines, Llamacpp, XGrammar, OpenAI e Gemini) [4]. Os passos, em linhas gerais:
+Pense num teclado que só deixa digitar as teclas permitidas naquele ponto do formulário. É o que a documentação da Claude API descreve: o schema é compilado numa *gramática* (um conjunto de regras sobre o que pode vir em cada posição), e isso restringe a saída, de modo que tokens que violariam o schema não podem ser escolhidos [2]. O nome técnico dessa ideia é *constrained decoding* (decodificação restrita). Os passos, em linhas gerais:
 
 1. **Você envia o schema** junto com a pergunta.
-2. **A API compila o schema numa gramática.** Isso toma tempo na primeira vez; depois, a gramática fica em cache por 24 horas desde o último uso [2].
+2. **A API compila o schema numa gramática.** Isso toma tempo na primeira vez; depois, a gramática fica em cache.
 3. **A cada token gerado**, a gramática diz quais tokens são válidos naquele ponto. Os inválidos ficam de fora da escolha.
 4. **O resultado é JSON válido**, no bloco de texto da resposta.
 
-Vale ver o efeito com um brinquedo. Escrevi um "modelo" que sorteia tokens ao acaso de um vocabulário de 14 tokens (chaves, aspas, `nome`, `João`, `Claro`, `true`...), 15 posições por saída. Sem restrição, nenhuma de 1.000 saídas foi um JSON válido com os campos certos. Com a máscara de gramática (em cada posição, só os tokens permitidos), todas as 1.000 foram válidas:
+Vale ver o efeito com um brinquedo. Veja um "modelo" de brinquedo que sorteia tokens ao acaso de um vocabulário de 14 tokens (chaves, aspas, `nome`, `João`, `Claro`, `true`...), 15 posições por saída. Sem restrição, nenhuma de 1.000 saídas foi um JSON válido com os campos certos. Com a máscara de gramática (em cada posição, só os tokens permitidos), todas as 1.000 foram válidas:
 
 ```
 restrito=False: 0/1000 saídas válidas
@@ -68,12 +68,12 @@ exemplo restrito: {"nome":"João","quer_demo":false}
 
 ![À esquerda, o formulário do schema Contato com quatro campos: nome (texto), email (texto), plano_de_interesse (Starter, Pro ou Enterprise) e quer_demo (verdadeiro ou falso), este último destacado. À direita, a saída do e-mail de João Silva já gerada até a linha quer_demo. Abaixo, quatro candidatos para o próximo token: true e false, permitidos, e Claro e null, riscados pela gramática por não serem válidos para um campo verdadeiro ou falso.](./img/mascara-de-tokens.png)
 
-Duas consequências práticas [2]:
+Duas consequências práticas:
 
 - A primeira chamada com um schema novo é mais lenta (compilação da gramática).
 - Schemas complexos geram gramáticas grandes, e a API impõe limites de complexidade (veja Decisões e trade-offs).
 
-Um detalhe tranquilizador: a gramática vale só para a resposta direta do Claude, não para chamadas de tools, resultados de tools ou o raciocínio (thinking). O modelo pode "pensar" livremente e só a resposta final é forçada ao formato [2].
+Um detalhe tranquilizador: a gramática vale só para a resposta direta do Claude, não para chamadas de tools, resultados de tools ou o raciocínio (thinking). O modelo pode "pensar" livremente e só a resposta final é forçada ao formato.
 
 ### Dois recursos, dois objetivos
 
@@ -88,21 +88,29 @@ A API da Claude oferece dois recursos, que podem ser usados juntos na mesma cham
 
 Quando usar cada um: se você quer que o **resultado final** seja um objeto (extrair dados de um e-mail, classificar um ticket), use JSON outputs. Se o modelo vai **chamar uma função** sua e os argumentos precisam ser válidos (por exemplo, `search_flights(destination, date)`), use `strict: true` na tool.
 
-Em nov/2026, a documentação marca o recurso como estável, sem cabeçalho beta, e o lista como disponível em todos os modelos, incluindo `claude-opus-5-5`, `claude-sonnet-5-5` e `claude-haiku-5-5` [2]. O antigo parâmetro `output_format` está obsoleto e foi substituído por `output_config.format`; os helpers do SDK com Pydantic continuam funcionando sem mudança, porque o SDK envia como `output_config` por baixo [2]. Outros provedores têm recursos equivalentes, com parâmetros próprios; leia a documentação do que você usa.
+Em nov/2026, a documentação marca o recurso como estável e o lista como disponível em todos os modelos, incluindo `claude-opus-5-5`, `claude-sonnet-5-5` e `claude-haiku-5-5` [2]. Outros provedores têm recursos equivalentes, com parâmetros próprios; leia a documentação do que você usa.
 
 ### O que o schema aceita
 
-Suportado, segundo a documentação [2]: tipos básicos (objeto, lista, texto, inteiro, número, booleano, nulo), `enum` e `const`, `anyOf`, `allOf` (com restrições), `$ref`/`$defs`, `required`, `default`, `additionalProperties: false`, `minItems` de 0 ou 1 em listas, e formatos de texto como `date-time`, `date`, `email`, `uri` e `uuid`.
-
-Não suportado [2]: schemas recursivos, `oneOf` (use `anyOf`), `not`, limites numéricos (`minimum`, `maximum`, `multipleOf`), limites de tamanho de texto (`minLength`, `maxLength`) e `additionalProperties` diferente de `false`. Usar algo não suportado devolve erro 400. O SDK tem a função `transform_schema()` (Python), que move restrições não suportadas para a descrição do campo; a validação final fica com o seu código [2].
+O schema aceita o essencial: tipos básicos (objeto, lista, texto, número, booleano), `enum`, campos obrigatórios e formatos de texto como data e e-mail. Não aceita tudo: limites numéricos (`minimum`, `maximum`), limites de tamanho de texto (`minLength`, `maxLength`) e `oneOf` devolvem erro 400. Valide esses limites no seu código [2].
 
 ### Mas o modelo fica pior quando é forçado a um formato?
 
-Pergunta justa. O estudo "Let Me Speak Freely?" (Tam e colegas, 2024) relatou que restringir a saída a formatos como JSON ou XML pode prejudicar o raciocínio do modelo em comparação com respostas livres, e que regras de formato mais rígidas tendem a piorar mais [5]. O estudo é de 2024 e testou outros modelos e métodos, então não dá para transferir o resultado direto para a API atual. A lição prática é segura mesmo assim: quando a tarefa exige raciocínio longo, deixe o modelo pensar primeiro (por exemplo, com thinking, que fica fora da gramática [2]) ou peça uma justificativa curta num campo próprio, e force o formato só na parte final. Compare com o seu caso, medindo.
+Pergunta justa. O estudo "Let Me Speak Freely?" (Tam e colegas, 2024) relatou que restringir a saída a formatos como JSON ou XML pode prejudicar o raciocínio do modelo em comparação com respostas livres, e que regras de formato mais rígidas tendem a piorar mais [5]. O estudo é de 2024 e testou outros modelos e métodos, então não dá para transferir o resultado direto para a API atual. A lição prática é segura mesmo assim: quando a tarefa exige raciocínio longo, deixe o modelo pensar primeiro (por exemplo, com thinking, que fica fora da gramática) ou peça uma justificativa curta num campo próprio, e force o formato só na parte final. Compare com o seu caso, medindo.
 
 ## Na prática
 
+### Sem código
+
+Teste a diferença num chat, como o claude.ai. Cole um e-mail de cliente e peça "Extraia nome, e-mail, plano de interesse e se quer demo". Veja que a resposta vem em prosa, e que o formato muda entre conversas.
+
+Agora peça de novo: "Responda apenas com um JSON com os campos nome, email, plano_de_interesse e quer_demo (verdadeiro ou falso)". Copie a resposta e cole num validador de JSON online. Observe se vem texto extra antes do JSON ou se o JSON é válido, e repita algumas vezes para ver se o formato se mantém.
+
+### Com código
+
 O código abaixo recebe um e-mail de cliente e devolve os dados em campos. Você vai ver um objeto `Contato` já preenchido e validado, em vez de texto solto. Ele segue o exemplo da documentação oficial [2].
+
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
 ```python
 from typing import Literal
@@ -139,9 +147,9 @@ resposta = client.messages.parse(
 print(resposta.parsed_output)
 ```
 
-Não executei esta chamada, porque exige chave de API; sintaxe conferida na documentação [2]. A saída esperada é algo como `nome='João Silva' email='joao@exemplo.com' plano_de_interesse='Enterprise' quer_demo=True`.
+A saída esperada é algo como `nome='João Silva' email='joao@exemplo.com' plano_de_interesse='Enterprise' quer_demo=True`.
 
-O que sei por execução própria é o lado de validação. Rodei o Pydantic localmente contra quatro saídas "soltas", do tipo que um prompt "responda em JSON" pode produzir:
+O lado de validação dá para ver sem API. Veja o Pydantic validando localmente quatro saídas "soltas", do tipo que um prompt "responda em JSON" pode produzir:
 
 ```
 ok                     -> OK: nome='João Silva' email='joao@exemplo.com' plano_de_interesse='Enterprise' quer_demo=True
@@ -153,7 +161,9 @@ valor fora do enum     -> FALHA (literal_error)
 
 São as quatro falhas que a abordagem antiga obriga você a tratar com tentativas repetidas: texto extra, JSON quebrado, tipo errado e valor fora da lista. Com structured output, as duas primeiras deixam de acontecer, e as duas últimas são cobertas por schema e enum.
 
-Em TypeScript, o equivalente usa Zod [2]. O que muda é só a forma de descrever os campos:
+Em TypeScript, o equivalente usa Zod. O que muda é só a forma de descrever os campos.
+
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
 ```typescript
 import Anthropic from "@anthropic-ai/sdk";
@@ -181,9 +191,9 @@ const resposta = await client.messages.parse({
 console.log(resposta.parsed_output);
 ```
 
-Se preferir não usar helpers, você envia o schema "cru" em `output_config={"format": {"type": "json_schema", "schema": {...}}}` e faz `json.loads` do texto da resposta [2]. Nesse caso, a documentação mostra extrair o texto do primeiro bloco do tipo `text` [2].
+Se preferir não usar helpers, você envia o schema "cru" em `output_config={"format": {"type": "json_schema", "schema": {...}}}` e faz `json.loads` do texto da resposta. Nesse caso, a documentação mostra extrair o texto do primeiro bloco do tipo `text` [2].
 
-Para uma tool com argumentos garantidos, basta acrescentar `strict: true` na definição, como na documentação [2]:
+Para uma tool com argumentos garantidos, basta acrescentar `strict: true` na definição, como na documentação:
 
 ```json
 {
@@ -214,44 +224,48 @@ O padrão de código é um `if` antes de ler `parsed_output`: confira o `stop_re
 
 - **Quando usar:** extração de dados, classificação, roteamento, qualquer saída que outro código vai consumir. Para texto livre feito para pessoas, não precisa.
 - **O formato certo não garante o conteúdo certo.** O JSON pode ser perfeito e ter o e-mail errado. Estrutura não impede [alucinação](./06-alucinacao.md); valide o conteúdo.
-- **Mantenha o schema simples.** Limites da API [2]: até 20 tools `strict` por requisição, 24 parâmetros opcionais e 16 parâmetros com tipos alternativos (união, `anyOf`), somando todos os schemas da requisição. Cada parâmetro opcional dobra, aproximadamente, uma parte do espaço de estados da gramática. Prefira campos obrigatórios, estruturas rasas e `enum`. Passar dos limites internos devolve erro 400 ("Schema is too complex for compilation"), e há um tempo máximo de compilação de 180 segundos [2].
-- **Dicionários com chaves livres não funcionam** com `additionalProperties: false`: o modelo só poderia devolver `{}`. Use uma lista de pares `key` e `value` [2].
-- **Ordem dos campos:** os obrigatórios saem antes dos opcionais. Se a ordem importa, marque todos como obrigatórios [2].
-- **Custo:** a API adiciona um prompt de sistema descrevendo o formato (mais tokens de entrada), e mudar `output_config.format` invalida o cache de prompt daquela conversa [2]. Funciona com batch (50% de desconto, segundo a documentação), streaming e contagem de tokens [2].
+- **Mantenha o schema simples.** A API impõe limites de complexidade (tools `strict`, parâmetros opcionais e uniões). Prefira campos obrigatórios, estruturas rasas e `enum`. Passar dos limites devolve erro 400 [2].
+- **Dicionários com chaves livres não funcionam** com `additionalProperties: false`: o modelo só poderia devolver `{}`. Use uma lista de pares `key` e `value`.
+- **Ordem dos campos:** os obrigatórios saem antes dos opcionais. Se a ordem importa, marque todos como obrigatórios.
+- **Custo:** a API adiciona um prompt de sistema descrevendo o formato (mais tokens de entrada), e mudar `output_config.format` invalida o cache de prompt daquela conversa. Funciona com batch (50% de desconto, segundo a documentação), streaming e contagem de tokens [2].
 - **Alternativas:** pedir JSON no prompt e validar com Pydantic ou Zod, tentando de novo se falhar (funciona em qualquer provedor, mas sem garantia); ou usar uma tool cujo schema é a saída desejada.
-- **Incompatibilidades:** o recurso de citações (a API devolve 400 se as duas coisas forem ativadas) e o "prefill" (começar a resposta do modelo por você) não funcionam junto com `output_config.format` [2]. Para dados estruturados com citação, a documentação indica um padrão próprio na página de Citations [3].
+- **Incompatibilidades:** o recurso de citações (a API devolve 400 se as duas coisas forem ativadas) e o "prefill" (começar a resposta do modelo por você) não funcionam junto com `output_config.format`. Para dados estruturados com citação, a documentação indica um padrão próprio na página de Citations [3].
 - **Modelo menor costuma bastar.** Extração e classificação com schema são tarefas bem definidas; teste um modelo mais barato antes de usar o maior.
 
 ## Erros comuns
 
-- Achar que schema válido significa dado correto.
-- Não olhar o `stop_reason`. Com `"max_tokens"`, o JSON pode vir cortado e inválido. Com `"refusal"`, a saída pode não seguir o schema [2]. Trate os dois casos.
+- Não olhar o `stop_reason`. Com `"max_tokens"`, o JSON pode vir cortado e inválido. Com `"refusal"`, a saída pode não seguir o schema. Trate os dois casos.
 - Pedir o "raciocínio passo a passo" dentro de um campo do JSON. A documentação avisa que isso pode causar uma recusa do tipo `reasoning_extraction`; peça uma explicação curta [2].
-- Usar `minimum`, `maxLength` ou `oneOf` e receber erro 400. Valide esses limites no seu código.
-- Comparar valores de `enum` exigindo igualdade exata: o modelo pode devolver o valor com capitalização diferente (a documentação cita um caso em que "Conversation Topic 3" vem com "T" maiúsculo). Compare ignorando maiúsculas e minúsculas e evite valores que diferem só na capitalização [2].
+- Comparar valores de `enum` exigindo igualdade exata: o modelo pode devolver o valor com capitalização diferente (a documentação cita um caso em que "Conversation Topic 3" vem com "T" maiúsculo). Compare ignorando maiúsculas e minúsculas e evite valores que diferem só na capitalização.
 - Colocar dados sensíveis (como informações de saúde) em nomes de campos, `enum` ou `pattern`, porque o schema é guardado em cache separado das mensagens [2].
 - Mudar o schema a cada chamada e pagar a compilação toda vez.
-- Declarar um campo como dicionário (`dict`) e receber sempre `{}` [2].
 
 ## Resumo para fixar
 
 - Structured output = você define o "formulário" (JSON Schema) e a resposta vem sempre nesse formato.
-- Por baixo, o schema vira uma gramática que impede a escolha de tokens inválidos durante a geração [2].
+- Por baixo, o schema vira uma gramática que impede a escolha de tokens inválidos durante a geração.
 - Na Claude API: `output_config.format` para a resposta final e `strict: true` para argumentos de tools; em Python, `client.messages.parse` com uma classe Pydantic devolve `parsed_output`.
 - Formato válido não é conteúdo correto: valide o conteúdo e olhe o `stop_reason` (`max_tokens` e `refusal` podem quebrar o schema).
 - Mantenha o schema simples: poucos opcionais, poucas uniões, sem `minimum`, `maxLength` ou `oneOf`.
 - Para tarefas que exigem raciocínio, deixe o modelo pensar antes e force o formato só na resposta final.
 
+## Para ir além
+
+- **Implementações de constrained decoding.** O benchmark JSONSchemaBench compara seis delas: Guidance, Outlines, Llamacpp, XGrammar, OpenAI e Gemini [4].
+- **Cache da gramática.** A gramática compilada fica em cache por 24 horas desde o último uso [2].
+- **`additionalProperties: false`.** A API da Claude exige essa propriedade nos objetos; os helpers do SDK a acrescentam por você [2].
+- **Parâmetro antigo.** `output_format` está obsoleto e foi substituído por `output_config.format`; os helpers do SDK com Pydantic continuam funcionando, porque enviam `output_config` por baixo [2].
+- **Recursos de schema.** São aceitos `enum`, `const`, `anyOf`, `allOf` (com restrições), `$ref`/`$defs`, `default` e formatos como `date-time`, `uri` e `uuid`. Não são aceitos schemas recursivos, `oneOf`, `not` e `multipleOf`. A função `transform_schema()` do SDK (Python) move restrições não suportadas para a descrição do campo [2].
+- **Limites de complexidade.** Até 20 tools `strict` por requisição, 24 parâmetros opcionais e 16 com tipos alternativos (`anyOf`), somando todos os schemas; passar disso dá erro 400 ("Schema is too complex for compilation"), e há tempo máximo de compilação de 180 segundos [2].
+
 ## Como estudar
 
-1. Leia uma introdução ao JSON Schema [1] e depois a página Structured outputs da Claude [2].
+1. Leia uma introdução ao JSON Schema e depois a página Structured outputs da Claude [1][2].
 2. Exercício: escreva um schema para classificar tickets de suporte (categoria como `enum`, urgência, resumo curto). Rode em 20 tickets reais e conte em quantos o conteúdo, e não o formato, está errado. Resultado esperado: erros de formato zero; erros de conteúdo (categoria errada) aparecem em alguns casos.
 3. Depois, remova o structured output, peça "responda em JSON" no prompt e compare quantas vezes o parsing falha.
 4. Opcional: rode o schema do Pydantic localmente com `Contato.model_json_schema()` e veja o JSON gerado antes de enviá-lo.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; durações vêm da página do YouTube. Não encontrei um bom vídeo em português sobre o tema, então os três são em inglês. As descrições se baseiam em título, canal e duração.
 
 - **"Get LLM to respond in JSON - OpenAI API Structured Outputs Explained"**, canal Breakpoint, cerca de 11 minutos, em inglês. Introdução prática a respostas JSON estruturadas na API da OpenAI; os conceitos de schema e validação se aplicam a outros provedores. https://www.youtube.com/watch?v=JII7cloPjXc
 - **"Structured Output from LLMs: Grammars, Regex, and State Machines"**, canal Efficient NLP, cerca de 17 minutos, em inglês. Para quem quer entender o mecanismo de gramáticas por baixo da saída estruturada. https://www.youtube.com/watch?v=xpvFinvqRCA

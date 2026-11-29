@@ -3,8 +3,8 @@ titulo: Embeddings
 etapa: 01 · Fundamentos
 ordem: 8
 resumo: Um embedding é o "endereço" de um texto num mapa de significados; textos parecidos ficam vizinhos, e isso permite buscar por sentido.
-tempo_leitura: 15 min
-atualizado_em: 2026-11-28
+tempo_leitura: 14 min
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -25,7 +25,7 @@ Essa é a peça que viabiliza o RAG (quando o sistema busca trechos de documento
 
 Imagine que cada texto recebe coordenadas, como um ponto num mapa. Num mapa de papel, duas coordenadas (latitude e longitude) bastam. Para "significado", os modelos usam centenas ou milhares por texto. Você não consegue desenhar um mapa assim, mas a ideia é a mesma: quem está perto tem sentido parecido.
 
-A ideia não é nova. Em 2013, Mikolov e colegas propuseram o word2vec, um modo de aprender vetores para palavras a partir de grandes quantidades de texto, de forma que palavras usadas em contextos parecidos recebam vetores parecidos [6]. Jay Alammar mostra um exemplo famoso: pegar o vetor de "king", subtrair o de "man" e somar o de "woman" resulta num vetor cujo vizinho mais próximo, entre cerca de 400 mil palavras, é "queen" [7]. Os modelos de hoje embutem frases e parágrafos inteiros, não só palavras, mas o princípio continua o mesmo.
+A ideia não é nova. Em 2013, Mikolov e colegas propuseram o word2vec, um modo de aprender vetores para palavras a partir de grandes quantidades de texto, de forma que palavras usadas em contextos parecidos recebam vetores parecidos. Um exemplo famoso: pegar o vetor de "king", subtrair o de "man" e somar o de "woman" resulta num vetor cujo vizinho mais próximo é "queen". Os modelos de hoje embutem frases e parágrafos inteiros, não só palavras, mas o princípio continua o mesmo [6][7].
 
 ### Do texto ao vetor, passo a passo
 
@@ -36,7 +36,7 @@ Um *modelo de embedding* é um programa que recebe um texto e devolve uma lista 
 3. **Processar com uma rede neural.** O modelo, treinado para que textos de sentido próximo gerem números próximos, transforma os tokens em uma única lista de números.
 4. **Devolver o vetor.** Sempre do mesmo tamanho, não importa se o texto tem 3 palavras ou 300.
 
-Rodei isso de verdade, localmente, com o modelo aberto `paraphrase-multilingual-MiniLM-L12-v2` (que entende português), pela biblioteca `fastembed`. Não é o modelo dos exemplos de API mais adiante, mas mostra o mecanismo. A saída para a pergunta:
+Veja isso funcionando localmente, com o modelo aberto `paraphrase-multilingual-MiniLM-L12-v2` (que entende português), pela biblioteca `fastembed`. Não é o modelo dos exemplos de API mais adiante, mas mostra o mecanismo. A saída para a pergunta:
 
 ```
 formato dos vetores dos 4 documentos: (4, 384)
@@ -62,7 +62,7 @@ Um exemplo pequeno, com vetores de só duas dimensões, para você conferir na c
 - O produto escalar de `a` e `b` é 3x4 + 4x3 = 24. O tamanho de cada um é 5 (raiz de 9 + 16). O cosseno é 24 / (5 x 5) = **0,96**: apontam quase para o mesmo lado.
 - O produto escalar de `a` e `c` é 3x(-4) + 4x3 = 0. O cosseno é **0**: apontam em direções sem relação, como duas ruas perpendiculares.
 
-Em um modelo real, a mesma conta é feita com centenas de números. Na minha execução, comparando a pergunta com os quatro documentos:
+Em um modelo real, a mesma conta é feita com centenas de números. Comparando a pergunta com os quatro documentos:
 
 ```
 cosseno pergunta x documento:
@@ -74,43 +74,45 @@ cosseno pergunta x documento:
 
 O documento certo ficou em primeiro, e o da receita de bolo, em último. Duas observações honestas. Primeiro, o corpo do artigo "Como encerrar seu plano" tem a palavra "Assinatura" (no caminho do menu), então uma busca por palavras também o acharia neste exemplo; os outros três não têm nenhuma palavra em comum com a pergunta. Segundo, os valores absolutos dependem do modelo e não têm "corte mágico": o que vale é a ordem.
 
-A regra prática do Pinecone é usar a mesma medida com a qual o modelo foi treinado [2]. E um detalhe que costuma confundir: se os vetores já têm tamanho 1 (são *normalizados*), cosseno e produto escalar dão o mesmo número, e o produto escalar é mais rápido. A documentação da Claude informa que os embeddings da Voyage AI são normalizados [1]. Nem todo modelo é assim: no meu teste, o vetor do primeiro documento tinha tamanho 3,107, então usar o produto escalar direto, sem dividir pelos tamanhos, daria um ranking diferente do cosseno em outros casos.
+A regra prática do Pinecone é usar a mesma medida com a qual o modelo foi treinado. E um detalhe que costuma confundir: se os vetores já têm tamanho 1 (são *normalizados*), cosseno e produto escalar dão o mesmo número, e o produto escalar é mais rápido. A documentação da Claude informa que os embeddings da Voyage AI são normalizados [1]. Nem todo modelo é assim: no modelo local deste exemplo, o vetor do primeiro documento tinha tamanho 3,107, então usar o produto escalar direto, sem dividir pelos tamanhos, daria um ranking diferente do cosseno em outros casos.
 
 ### Mas e se eu cortar o vetor?
 
-Alguns modelos produzem vetores em que as primeiras posições guardam o essencial e as seguintes acrescentam detalhe (a documentação chama de *Matryoshka*, como as bonecas russas). Nesses modelos você pode pedir um vetor menor. A Voyage aceita o parâmetro `output_dimension` e a OpenAI aceita `dimensions` [1][3]. Se você cortar o vetor por conta própria, precisa *renormalizar* (dividir pelo tamanho para voltar a ter tamanho 1), como as duas documentações mandam [1][3].
+Alguns modelos produzem vetores em que as primeiras posições guardam o essencial e as seguintes acrescentam detalhe (a documentação chama de *Matryoshka*, como as bonecas russas). Nesses modelos você pode pedir um vetor menor ao próprio provedor. Se você cortar o vetor por conta própria, precisa *renormalizar* (dividir pelo tamanho para voltar a ter tamanho 1), como as documentações mandam [1][3].
 
-Como demonstração, cortei o meu vetor para 64 dos 384 números: a norma caiu para 1,468 e, depois de renormalizar, o ranking dos quatro documentos ficou idêntico. O meu modelo não foi feito para ser cortado assim; em modelos feitos para isso, use o parâmetro oficial.
+Como demonstração, cortando o vetor do modelo local para 64 dos 384 números, a norma caiu para 1,468 e, depois de renormalizar, o ranking dos quatro documentos ficou idêntico. Esse modelo não foi feito para ser cortado assim; em modelos feitos para isso, use o parâmetro oficial.
 
 ### Quantização: guardar com menos precisão
 
-Cada número do vetor costuma ocupar 4 bytes (um *float* de 32 bits). A Voyage oferece o parâmetro `output_dtype`: `int8` e `uint8` guardam cada número em 1 byte, e `binary`/`ubinary` guardam 1 bit por número, o que reduz armazenamento e custo em 4 e 32 vezes, respectivamente [1]. É um trade-off clássico: menos espaço, um pouco menos de precisão.
+Cada número do vetor costuma ocupar 4 bytes (um *float* de 32 bits). Dá para guardá-lo com menos precisão (quantização), o que reduz armazenamento e custo em 4 a 32 vezes na Voyage [1]. É um trade-off clássico: menos espaço, um pouco menos de precisão.
 
 ### Quem fornece os modelos
 
-A Anthropic não tem modelo de embedding próprio. A documentação indica a Voyage AI como um provedor com vários modelos e recomenda avaliar outros fornecedores [1]. Em nov/2026, a página lista, por exemplo [1]:
+A Anthropic não tem modelo de embedding próprio. A documentação indica a Voyage AI como um provedor com vários modelos e recomenda avaliar outros fornecedores. Em nov/2026, a página lista modelos de uso geral (do mais preciso ao mais barato), para código, e um de pesos abertos que você baixa e roda por conta própria [1]. Para preços, a página manda consultar a documentação da MongoDB.
 
-- `voyage-4-large`: melhor qualidade geral e multilíngue.
-- `voyage-4`: equilíbrio entre qualidade e eficiência.
-- `voyage-4-lite`: menor latência e custo.
-- `voyage-code-4`: para busca em código.
-- `voyage-4-nano`: pesos abertos (Apache 2.0), que você baixa do Hugging Face e roda por conta própria.
+A OpenAI oferece `text-embedding-3-small` e `text-embedding-3-large`. A Cloudflare Workers AI roda modelos de IA na rede da Cloudflare e se integra ao Vectorize, o banco de vetores deles. Consulte o catálogo da plataforma para ver quais modelos de embedding estão disponíveis.
 
-Todos aceitam 32.000 tokens de contexto. O vetor tem dimensão padrão 1024 (2048 no `nano`), com opções 256, 512, 1024 e 2048. Há também modelos para finanças, direito e multimodais [1]. Para preços, a página da Claude manda consultar a documentação da MongoDB [1].
-
-A OpenAI oferece `text-embedding-3-small` (1.536 dimensões) e `text-embedding-3-large` (3.072), ambos com entrada máxima de 8.192 tokens e um parâmetro `dimensions` para encurtar o vetor [3]. A Cloudflare Workers AI roda modelos de IA na rede da Cloudflare e se integra ao Vectorize, o banco de vetores deles [4]. Consulte o catálogo da plataforma para ver quais modelos de embedding estão disponíveis.
-
-Para comparar modelos existe o benchmark MTEB, que cobre 8 tarefas, 58 conjuntos de dados e 112 idiomas. A conclusão dos autores é que nenhum método de embedding é o melhor em todas as tarefas [5]. Na prática: teste com os seus dados, em português se for o seu caso.
+Para comparar modelos existe o benchmark MTEB. A conclusão dos autores é que nenhum método de embedding é o melhor em todas as tarefas [5]. Na prática: teste com os seus dados, em português se for o seu caso.
 
 ### Documento e pergunta: dois papéis
 
-O vetor do documento é calculado uma vez e guardado; o da pergunta, a cada pergunta. Na Voyage, o parâmetro `input_type` aceita `"query"` ou `"document"`, e por baixo dos panos o modelo acrescenta um prompt curto antes do texto para dizer qual é o papel dele ("Represent the query for retrieving supporting documents: " para perguntas, "Represent the document for retrieval: " para documentos). A documentação manda usar `input_type` em tarefas de busca e não omiti-lo [1].
+O vetor do documento é calculado uma vez e guardado; o da pergunta, a cada pergunta. Na Voyage, o parâmetro `input_type` aceita `"query"` ou `"document"`, para avisar o modelo do papel do texto. A documentação manda usar `input_type` em tarefas de busca e não omiti-lo [1].
 
 ![Dois trilhos. Em cima, indexar uma vez: três documentos do centro de ajuda passam pelo modelo de embedding com input_type=document e viram três vetores guardados. Embaixo, a cada pergunta: "quero cancelar minha assinatura" passa pelo mesmo modelo com input_type=query e vira um vetor, que é comparado por cosseno com os três vetores guardados; o vencedor, "Como encerrar seu plano", fica destacado.](./img/fluxo-busca-semantica.png)
 
 ## Na prática
 
-O código abaixo é uma mini busca semântica com a API da Voyage, seguindo o exemplo da documentação da Claude [1]. Ele transforma os textos em vetores, transforma a pergunta do cliente em vetor e mostra qual texto está mais perto. Você deve ver o artigo sobre encerrar plano. **Não executei este trecho, porque exige chave de API** (chave de modelo criada no MongoDB Atlas, em `VOYAGE_API_KEY`); a sintaxe foi conferida na documentação [1].
+### Sem código
+
+Monte a sua mini busca semântica num chat, como o claude.ai. Escreva quatro títulos de artigos de ajuda (por exemplo: "Como encerrar seu plano", "Como trocar a senha", "Política de reembolso", "Receita de bolo") e pergunte: "Qual destes títulos tem o sentido mais próximo de 'quero cancelar minha assinatura'? Ordene do mais perto ao mais longe". Repare que o modelo acerta mesmo sem palavras em comum.
+
+Compare com a busca por palavras: cole os quatro títulos num documento e use Ctrl+F (ou Cmd+F) para procurar "cancelar". Ela só acha o texto que contém a palavra exata. Essa diferença entre buscar por sentido e buscar por palavra é o que os embeddings entregam.
+
+### Com código
+
+O código abaixo é uma mini busca semântica com a API da Voyage, seguindo o exemplo da documentação da Claude [1]. Ele transforma os textos em vetores, transforma a pergunta do cliente em vetor e mostra qual texto está mais perto. Você deve ver o artigo sobre encerrar plano. A chave de modelo é criada no MongoDB Atlas e fica em `VOYAGE_API_KEY`.
+
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
 ```python
 import numpy as np
@@ -142,11 +144,11 @@ melhor = int(np.argmax(scores))
 print(documentos[melhor], scores[melhor])
 ```
 
-Com a OpenAI, gerar o vetor é `client.embeddings.create(input=texto, model="text-embedding-3-small")`, e o vetor fica em `response.data[0].embedding` [3] (também não executei).
+Com a OpenAI, gerar o vetor é `client.embeddings.create(input=texto, model="text-embedding-3-small")`, e o vetor fica em `response.data[0].embedding` [3]. Também precisa de chave de API.
 
 ### Versão que você roda de graça, no seu computador
 
-Se não tem chave, dá para fazer a mesma coisa com um modelo aberto rodando local. Este foi o código que executei (Python 3.14, `fastembed` 0.9.1; o primeiro uso baixa o modelo, que o catálogo do `fastembed` lista com 0,22 GB):
+Se não tem chave, dá para fazer a mesma coisa com um modelo aberto rodando local. Este código gera os números acima (Python 3.14, `fastembed` 0.9.1; o primeiro uso baixa o modelo, que o catálogo do `fastembed` lista com 0,22 GB):
 
 ```python
 import numpy as np
@@ -174,21 +176,21 @@ for d, v in sorted(zip(docs, vd), key=lambda x: -cos(vq, x[1])):
     print(f"{cos(vq, v):.3f}  {d[:55]}")
 ```
 
-A saída é a lista de cossenos que você viu acima. Um último teste mostra um ponto fraco real. Comparei três frases:
+A saída é a lista de cossenos que você viu acima. Um último teste mostra um ponto fraco real. Veja a comparação entre três frases:
 
 ```
 cos('Eu quero cancelar a assinatura.', 'Eu não quero cancelar a assinatura.') = 0.715
 cos('Eu quero cancelar a assinatura.', 'Vou encerrar meu plano.') = 0.591
 ```
 
-A frase com sentido oposto ("não quero cancelar") ficou mais perto da original do que a paráfrase ("vou encerrar meu plano"). Isso vale para este modelo pequeno, em três frases minhas, e não é um benchmark. Mas ilustra que embeddings capturam o assunto bem, e a negação, mal.
+A frase com sentido oposto ("não quero cancelar") ficou mais perto da original do que a paráfrase ("vou encerrar meu plano"). Isso vale para este modelo pequeno, em poucas frases, e não é um benchmark. Mas ilustra que embeddings capturam o assunto bem, e a negação, mal.
 
 Com milhares de textos você não compara um por um na mão: usa um banco de vetores (veja [Busca vetorial](../02-rag/05-busca-vetorial.md)).
 
 ## Decisões e trade-offs
 
 - **Embedding ou palavra-chave?** Embeddings acham sinônimos e paráfrases, mas tropeçam em nomes próprios, códigos e siglas, onde a busca por palavras (como o BM25) acerta. Em produção, combinar as duas costuma ser o melhor (busca híbrida, em [Busca híbrida](../02-rag/06-busca-hibrida-bm25.md)).
-- **Qualidade, custo e velocidade.** Modelos "lite" ou "small" são mais baratos e rápidos. Os "large" costumam render mais. A documentação da Claude resume essa escolha assim para a Voyage [1]. Decida com um conjunto de testes seu.
+- **Qualidade, custo e velocidade.** Modelos "lite" ou "small" são mais baratos e rápidos. Os "large" costumam render mais. A documentação da Claude resume essa escolha assim para a Voyage. Decida com um conjunto de testes seu.
 - **API ou modelo local?** API dá menos trabalho, mas o texto sai da sua infraestrutura. Modelo aberto local dá controle dos dados, mas você cuida do hardware.
 - **Dimensão menor** economiza espaço e acelera a busca, geralmente com perda pequena de qualidade. Meça no seu caso. A OpenAI afirma, por exemplo, que o `text-embedding-3-large` reduzido a 256 dimensões ainda supera o `ada-002` de 1.536 no MTEB [3].
 - **Use sempre o mesmo modelo.** Documentos e perguntas precisam ser transformados pelo mesmo modelo (e a mesma versão). Trocar de modelo exige refazer todos os vetores.
@@ -197,14 +199,11 @@ Com milhares de textos você não compara um por um na mão: usa um banco de vet
 
 ## Erros comuns
 
-- Misturar modelos de embedding diferentes no mesmo índice: os "mapas" são diferentes, e distâncias entre eles não fazem sentido.
-- Omitir o `input_type` na Voyage: a documentação manda usá-lo em tarefas de busca, sem deixá-lo vazio [1].
-- Comparar vetores com uma medida diferente da usada no treino do modelo [2].
+- Omitir o `input_type` na Voyage: a documentação manda usá-lo em tarefas de busca, sem deixá-lo vazio.
+- Comparar vetores com uma medida diferente da usada no treino do modelo.
 - Usar produto escalar em vetores que não estão normalizados, achando que é cosseno.
-- Cortar vetores sem renormalizar [1][3].
+- Cortar vetores sem renormalizar.
 - Achar que embeddings entendem tudo. Negações, números e termos raros do seu domínio costumam ser pontos fracos.
-- Escolher o modelo pelo ranking geral, sem testar em português e no seu assunto [5].
-- Esquecer de refazer os vetores depois de trocar de modelo.
 
 ## Resumo para fixar
 
@@ -215,15 +214,22 @@ Com milhares de textos você não compara um por um na mão: usa um banco de vet
 - Embeddings são ótimos para sinônimos e paráfrases, e fracos em nomes exatos, códigos e negação. Por isso a busca híbrida é comum.
 - Escolha o modelo testando com os seus textos e o seu idioma, não só pelo ranking geral.
 
+## Para ir além
+
+- **Parâmetros de dimensão.** A Voyage aceita `output_dimension` e a OpenAI aceita `dimensions` para pedir vetores menores [1][3].
+- **Quantização na Voyage.** O parâmetro `output_dtype` aceita `int8` e `uint8` (1 byte por número) e `binary`/`ubinary` (1 bit por número), reduzindo armazenamento em 4 e 32 vezes [1].
+- **Modelos da Voyage.** Há `voyage-4-large`, `voyage-4`, `voyage-4-lite`, `voyage-code-4` e `voyage-4-nano` (pesos abertos, Apache 2.0); todos aceitam 32.000 tokens e têm vetor de dimensão padrão 1024 (2048 no `nano`) [1].
+- **Modelos da OpenAI.** `text-embedding-3-small` (1.536 dimensões) e `text-embedding-3-large` (3.072), ambos com entrada máxima de 8.192 tokens [3].
+- **MTEB.** O benchmark cobre 8 tarefas, 58 conjuntos de dados e 112 idiomas [5].
+- **Prompts de `input_type`.** Por baixo, a Voyage acrescenta "Represent the query for retrieving supporting documents: " para perguntas e "Represent the document for retrieval: " para documentos [1].
+
 ## Como estudar
 
-1. Assista a um dos vídeos em português da seção abaixo e leia a página Embeddings da documentação da Claude [1] e o guia de embeddings da OpenAI [3].
-2. Leia o guia de similaridade vetorial do Pinecone [2] para entender cosseno, produto escalar e distância euclidiana com figuras, e "The Illustrated Word2vec" [7] para a intuição do mapa de palavras.
+1. Assista a um dos vídeos em português da seção abaixo e leia a página Embeddings da documentação da Claude e o guia de embeddings da OpenAI [1][3].
+2. Leia o guia de similaridade vetorial do Pinecone para entender cosseno, produto escalar e distância euclidiana com figuras, e "The Illustrated Word2vec" para a intuição do mapa de palavras [2][7].
 3. Exercício: escreva 20 frases suas, formando 10 pares de paráfrases. Gere os embeddings (o código local acima serve) e calcule a similaridade entre todas. Confira se a vizinha mais próxima de cada frase é a sua paráfrase. Resultado esperado: a maioria dos pares acerta, e os erros costumam envolver negação ou números. Depois repita com um modelo menor e compare.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026. As descrições se baseiam em título e canal; não informo duração porque não pude verificá-la.
 
 - **"Embeddings e Vector Search para IA Generativa - O que são, como gerar e usar"**, canal DataStax Developers (Samuel Matioli), em português. Cobre o que são embeddings, como gerá-los e usá-los em busca vetorial; serve para quem quer ligar o conceito ao uso em IA generativa. https://www.youtube.com/watch?v=ygRurMXa5uw
 - **"Como a IA entende o significado das palavras? (Embeddings)"**, canal Alex Barros - Inteligência Artificial, em português. Introdução ao conceito de embedding para o primeiro contato. https://www.youtube.com/watch?v=SQ8BMisrn3I

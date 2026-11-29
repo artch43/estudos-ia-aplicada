@@ -4,7 +4,7 @@ etapa: 02 · RAG
 ordem: 0
 resumo: "Como fazer a IA responder com base nos seus documentos: dividir, indexar, buscar, reordenar e citar a fonte."
 tempo_leitura: 10 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## O que é RAG, em palavras simples
@@ -109,8 +109,6 @@ O número de 80% é uma meta de partida sugerida, não um padrão da indústria;
 Este projeto é a base das próximas etapas: servir a busca como ferramenta de um agente, medir com evals e colocar em produção. Guarde suas perguntas de teste: elas viram o golden set da etapa de Evals.
 
 ## Vídeos para estudar
-
-Título e canal foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do vídeo. As descrições se baseiam só em título e duração.
 
 - **"RAG explicado em 10 minutos"**, canal Edu - AI Engineer Brasil, cerca de 10 minutos, em português. Explica o RAG em formato curto. Para ter o panorama antes de começar a etapa. https://www.youtube.com/watch?v=SDWS2e4Bdvk
 - **"RAG (Retrieval-Augmented Generation) // Dicionário do Programador"**, canal Código Fonte TV, cerca de 15 minutos, em português. Apresenta o conceito de RAG no formato "dicionário". Para quem prefere uma explicação conceitual. https://www.youtube.com/watch?v=CuPKOGdA46Q

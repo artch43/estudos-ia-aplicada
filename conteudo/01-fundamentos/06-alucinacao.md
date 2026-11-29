@@ -3,8 +3,8 @@ titulo: Alucinação
 etapa: 01 · Fundamentos
 ordem: 6
 resumo: O modelo escreve o que parece certo, não o que é verdadeiro; entender por que isso acontece mostra como reduzir invenções, mesmo sem eliminá-las.
-tempo_leitura: 14 min
-atualizado_em: 2026-11-28
+tempo_leitura: 13 min
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -27,12 +27,12 @@ Um modelo de linguagem aprende lendo uma quantidade enorme de texto e praticando
 
 O artigo da OpenAI "Why language models hallucinate" e o paper que o acompanha (Kalai, Nachum, Vempala e Zhang) apontam duas causas que se somam [1][2]:
 
-1. **O treino.** Regularidades, como ortografia e parênteses fechados, o modelo aprende e deixa de errar. Mas fatos soltos e raros, como o aniversário de uma pessoa pouco conhecida, não seguem padrão nenhum. Não há como "deduzir"; o modelo gera algo com cara de resposta [1]. Os autores descrevem isso como um problema de classificação: se o modelo não consegue separar com segurança o que é correto do que é incorreto, os erros aparecem naturalmente [2].
-2. **A prova.** A maioria dos testes (benchmarks) usados para comparar modelos só conta acertos. Errar e deixar em branco valem o mesmo, como numa prova de múltipla escolha sem desconto por erro. Nesse jogo, chutar sempre compensa, e o modelo aprende a ser um bom "candidato a prova" [1][2].
+1. **O treino.** Regularidades, como ortografia e parênteses fechados, o modelo aprende e deixa de errar. Mas fatos soltos e raros, como o aniversário de uma pessoa pouco conhecida, não seguem padrão nenhum. Não há como "deduzir"; o modelo gera algo com cara de resposta.
+2. **A prova.** A maioria dos testes (benchmarks) usados para comparar modelos só conta acertos. Errar e deixar em branco valem o mesmo, como numa prova de múltipla escolha sem desconto por erro. Nesse jogo, chutar sempre compensa, e o modelo aprende a ser um bom "candidato a prova".
 
 ### A prova que premia o chute, com números
 
-Vale fazer a conta, porque ela mostra por que a segunda causa é tão forte. Suponha uma pergunta que o modelo não sabe, em que chutar dá 25% de chance de acerto. Rodei este cálculo em Python (aritmética simples, sem API):
+Vale fazer a conta, porque ela mostra por que a segunda causa é tão forte. Suponha uma pergunta que o modelo não sabe, em que chutar dá 25% de chance de acerto. Veja este cálculo em Python (aritmética simples, sem API):
 
 ```
 Prova só com acertos (acerto +1, erro 0, branco 0): {'chutar': 0.25, 'dizer não sei': 0}
@@ -55,13 +55,13 @@ O artigo traz um exemplo real, no teste SimpleQA (dados do system card do GPT-5)
 | gpt-5-thinking-mini | 52% | 22% | 26% |
 | o4-mini (mais antigo) | 1% | 24% | 75% |
 
-O o4-mini acerta um pouco mais, mas só porque quase nunca se abstém, e paga com uma taxa de erro muito maior [1]. Dos casos em que cada um efetivamente respondeu, cerca de 54% estavam errados no primeiro modelo e cerca de 76% no segundo (conta minha, a partir da tabela). Se você escolhe modelo só olhando o acerto, esconde exatamente esse custo.
+O o4-mini acerta um pouco mais, mas só porque quase nunca se abstém, e paga com uma taxa de erro muito maior [1]. Dos casos em que cada um efetivamente respondeu, cerca de 54% estavam errados no primeiro modelo e cerca de 76% no segundo (conta feita a partir da tabela). Se você escolhe modelo só olhando o acerto, esconde exatamente esse custo.
 
-Os autores concluem que alucinações não são inevitáveis, porque o modelo pode se abster quando não sabe. Também dizem que a acurácia nunca chegará a 100%, pois algumas perguntas não têm resposta possível [1]. Ou seja: o objetivo realista não é "zero erros", é "saber quando dizer que não sabe".
+Os autores concluem que alucinações não são inevitáveis, porque o modelo pode se abster quando não sabe. Também dizem que a acurácia nunca chegará a 100%, pois algumas perguntas não têm resposta possível. Ou seja: o objetivo realista não é "zero erros", é "saber quando dizer que não sabe".
 
 ### Dois tipos que vale distinguir
 
-A literatura de pesquisa trata alucinação há anos; o levantamento de Ji e colegas cobre o fenômeno em resumo, tradução, diálogo e perguntas e respostas, e mostra que o problema não é exclusivo de LLMs modernos [3]. Na prática de quem constrói produtos, é útil separar dois casos (a nomenclatura abaixo é minha, para ensinar):
+A literatura de pesquisa trata alucinação há anos, e o problema não é exclusivo de LLMs modernos. Na prática de quem constrói produtos, é útil separar dois casos (a nomenclatura abaixo é só didática):
 
 - **Contra o mundo:** o fato é falso (data errada, citação de artigo inventada). O modelo estava usando a memória dele.
 - **Contra o contexto:** o modelo contradiz ou extrapola o documento que você forneceu. É o tipo mais importante em sistemas de RAG (quando o modelo responde com base em documentos buscados) e o que você mais consegue controlar, porque você tem o documento para comparar.
@@ -89,12 +89,12 @@ Essa sequência é a essência de todas as técnicas abaixo: dar a fonte, dar um
 A documentação da Claude, na página "Reduce hallucinations", lista técnicas práticas [4]:
 
 - **Permitir "não sei".** Dar permissão explícita para admitir incerteza pode reduzir bastante a informação falsa. A página dá o exemplo de pedir ao modelo que diga "I don't have enough information to confidently assess this" quando o material não bastar.
-- **Citar trechos literais primeiro.** Em documentos longos (a página indica mais de 20 mil tokens), pedir que o modelo extraia trechos palavra por palavra antes de executar a tarefa ancora a resposta no texto.
-- **Verificar com citações.** Pedir que cada afirmação traga um trecho que a sustente, e que afirmações sem apoio sejam retiradas (a página sugere marcá-las com colchetes vazios `[]`).
+- **Citar trechos literais primeiro.** Em documentos longos, pedir que o modelo extraia trechos palavra por palavra antes de executar a tarefa ancora a resposta no texto.
+- **Verificar com citações.** Pedir que cada afirmação traga um trecho que a sustente,, e que afirmações sem apoio sejam retiradas.
 - **Limitar o conhecimento externo.** Instruir o modelo a usar só os documentos fornecidos.
 - **Comparar várias respostas (best-of-N).** Rodar o mesmo prompt várias vezes; se as respostas divergem, desconfie.
 - **Refinamento iterativo.** Usar a primeira resposta como entrada de um segundo prompt que a confere ou expande.
-- **Revisar o raciocínio.** Com thinking ativo e `display: "summarized"`, ler o raciocínio resumido quando uma resposta parece errada pode revelar uma premissa falha.
+- **Revisar o raciocínio.** Com thinking ativo, ler o raciocínio resumido quando uma resposta parece errada pode revelar uma premissa falha.
 
 A própria página lembra que essas técnicas reduzem muito, mas não eliminam, e que decisões de alto risco exigem validação [4].
 
@@ -104,7 +104,17 @@ Acontece. Pode ser que a busca trouxe o trecho errado, que o trecho certo ficou 
 
 ## Na prática
 
+### Sem código
+
+Teste a receita num chat, como o claude.ai. Cole dois trechos de uma política (invente: "reembolso em até 7 dias" e "planos anuais não têm reembolso proporcional") e pergunte "Posso cancelar meu plano anual depois de 30 dias e receber o dinheiro de volta?". Faça a pergunta de duas formas: só a pergunta, e depois "Responda apenas com base nos trechos, cite o trecho usado e, se não houver base, diga que não encontrou".
+
+Em seguida, pergunte algo que os trechos não cobrem ("Vocês aceitam Pix?"). Observe se o modelo inventa ou admite que não sabe, e se a resposta cita o trecho que a sustenta.
+
+### Com código
+
 O código abaixo monta um prompt que aplica as três ideias do roadmap: dar a fonte, permitir "não sei" e exigir citação. Ele envia dois trechos de uma política e uma pergunta, e você deve ver uma resposta que cita o trecho usado ou diz que não encontrou a informação.
+
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
 ```python
 import anthropic
@@ -142,7 +152,7 @@ resposta = client.messages.create(
 print(resposta.content[0].text)
 ```
 
-Não executei este trecho, porque exige chave de API. O padrão (system prompt restritivo, documentos dentro de tags, instrução de abstenção) segue os exemplos da página "Reduce hallucinations" [4]. A saída esperada é uma resposta negativa citando `[2]`; o texto exato varia a cada execução.
+O padrão (system prompt restritivo, documentos dentro de tags, instrução de abstenção) segue os exemplos da página "Reduce hallucinations" [4]. A saída esperada é uma resposta negativa citando `[2]`; o texto exato varia a cada execução.
 
 Para testar de verdade, faça uma pergunta que os trechos não cobrem (por exemplo, "Vocês aceitam Pix?") e veja se o modelo diz que não encontrou. Perguntas assim devem entrar no seu conjunto de testes (veja [Evals](../04-evals/00-visao-geral.md)).
 
@@ -163,32 +173,35 @@ Se você precisar de citações verificáveis de verdade, a Claude API tem um re
 ## Erros comuns
 
 - Escrever "não invente nada" no prompt e achar que resolveu, sem medir.
-- Não colocar a informação no contexto e esperar que o modelo a saiba.
-- Não oferecer uma saída para a incerteza: sem permissão para dizer "não sei", o modelo preenche o vazio.
 - Confiar em citações sem conferir se o trecho existe e sustenta a afirmação.
 - Testar só perguntas fáceis, sem casos cuja resposta não está nos documentos.
 - Confundir texto bem escrito com texto correto.
 - Culpar o modelo quando a falha foi da busca (trecho errado ou ausente).
-- Medir só a taxa de acerto e ignorar a taxa de erro e a de abstenção.
 
 ## Resumo para fixar
 
-- O modelo é treinado para gerar texto provável, não verdadeiro; fatos raros e soltos não têm padrão para ele aprender [1].
-- Muitos testes premiam o chute: errar e deixar em branco valem o mesmo, então chutar compensa [1][2].
+- O modelo é treinado para gerar texto provável, não verdadeiro; fatos raros e soltos não têm padrão para ele aprender.
+- Muitos testes premiam o chute: errar e deixar em branco valem o mesmo, então chutar compensa.
 - Alucinação contra o contexto (contradizer o documento que você deu) é a que você mais controla.
-- Receita básica: dar a fonte, permitir "não sei" e exigir citação [4].
-- Estas técnicas reduzem, não eliminam; para alto risco, valide com código ou com uma pessoa [4].
+- Receita básica: dar a fonte, permitir "não sei" e exigir citação.
+- Estas técnicas reduzem, não eliminam; para alto risco, valide com código ou com uma pessoa.
 - Meça acerto, erro e abstenção juntos, com perguntas que o material não responde.
+
+## Para ir além
+
+- **Alucinação como problema de classificação.** Os autores do paper descrevem o erro assim: se o modelo não consegue separar com segurança o que é correto do que é incorreto, os erros aparecem naturalmente [2].
+- **Levantamento de pesquisa.** O survey de Ji e colegas cobre alucinação em resumo, tradução, diálogo e perguntas e respostas [3].
+- **Trechos literais em documentos longos.** A página da Claude indica essa técnica a partir de documentos com mais de 20 mil tokens [4].
+- **Afirmações sem apoio.** A página sugere marcá-las com colchetes vazios `[]` para serem retiradas [4].
+- **Raciocínio resumido.** Com thinking ativo e `display: "summarized"`, é possível ler o raciocínio resumido para achar premissas falhas [4].
 
 ## Como estudar
 
-1. Leia o artigo da OpenAI [1], que é curto, e depois a página da Claude [4].
+1. Leia o artigo da OpenAI, que é curto, e depois a página da Claude [1][4].
 2. Se quiser a base teórica, leia o paper [2].
 3. Exercício: escreva 10 perguntas, 5 que o seu texto responde e 5 que não. Rode com um prompt simples ("responda a pergunta") e com o prompt da seção anterior. Conte quantas respostas inventadas aparecem em cada versão. Resultado esperado: o prompt com fonte, citação e permissão de abstenção deve inventar bem menos nas 5 perguntas sem resposta; se também começar a recusar perguntas que o texto responde, ajuste a instrução.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; durações vêm da página do YouTube. As descrições se baseiam em título, canal e duração.
 
 - **"Por que a IA inventa mentiras? Entenda o mistério por trás da Alucinação"**, canal Sandeco, cerca de 12 minutos, em português. Aborda por que modelos de IA inventam informações; bom ponto de partida em português. https://www.youtube.com/watch?v=1OG5LJ8iA80
 - **"Why Large Language Models Hallucinate"**, canal IBM Technology, cerca de 10 minutos, em inglês. Introdução curta às causas da alucinação em LLMs. https://www.youtube.com/watch?v=cfqtFvWOfg0

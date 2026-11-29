@@ -3,8 +3,8 @@ titulo: Agentes
 etapa: 03 · Agentes
 ordem: 2
 resumo: Um agente é o modelo decidindo o próximo passo em loop até terminar a tarefa; ganha flexibilidade e paga em previsibilidade, custo e latência.
-tempo_leitura: 15 min
-atualizado_em: 2026-11-28
+tempo_leitura: 14 min
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -17,7 +17,7 @@ Compare com uma receita e um cozinheiro experiente. Uma receita diz cada passo n
 
 Algumas tarefas não têm roteiro fixo. "Descubra por que o teste X falha e corrija" pode exigir ler três arquivos ou trinta, rodar comandos, mudar de hipótese no meio. Não dá para escrever esse caminho antes em `if/else`. Um agente resolve isso deixando o modelo escolher os passos.
 
-Mas liberdade custa caro. O texto "Building effective agents", da Anthropic, separa os dois conceitos: em **workflows**, modelos e tools seguem caminhos de código definidos de antemão; em **agentes**, o próprio modelo controla o processo e o uso das tools [1]. E dá um conselho que vale ouro: use a solução mais simples que funcione. Muitas vezes, uma única chamada bem feita, com busca de contexto e alguns exemplos, já basta [1].
+Mas liberdade custa caro. O texto "Building effective agents", da Anthropic, separa os dois conceitos: em **workflows**, modelos e tools seguem caminhos de código definidos de antemão; em **agentes**, o próprio modelo controla o processo e o uso das tools. E dá um conselho que vale ouro: use a solução mais simples que funcione. Muitas vezes, uma única chamada bem feita, com busca de contexto e alguns exemplos, já basta [1].
 
 O artigo também avisa que os agentes, por serem autônomos, custam mais e podem acumular erros, e por isso recomenda testes extensos em ambiente isolado (sandbox) e guardrails (regras de proteção) [1].
 
@@ -35,15 +35,15 @@ O documento do Agent SDK descreve o ciclo em cinco passos [4]:
 4. **Repetir:** os resultados voltam ao modelo para a próxima decisão, até ele produzir uma resposta sem nenhum pedido de tool.
 5. **Devolver o resultado final.**
 
-Cada passada pelo ciclo é chamada de **turno** (turn). Uma pergunta simples pode levar dois ou três turnos; uma tarefa complexa encadeia dezenas [4].
+Cada passada pelo ciclo é chamada de **turno** (turn). Uma pergunta simples pode levar dois ou três turnos; uma tarefa complexa encadeia dezenas.
 
-Essa ideia vem do paper ReAct (Yao et al., 2022), que propõe alternar raciocínio e ação: o modelo "pensa" no que fazer, age consultando uma fonte externa, observa e pensa de novo. Segundo o resumo do artigo, isso reduziu invenções (alucinações) e a propagação de erros em comparação com só raciocinar passo a passo sem consultar nada, e em dois testes de ambientes interativos (ALFWorld e WebShop) superou métodos de aprendizado por imitação e reforço em 34% e 10% de taxa de sucesso, respectivamente [5].
+Essa ideia vem do paper ReAct (Yao et al., 2022), que propõe alternar raciocínio e ação: o modelo "pensa" no que fazer, age consultando uma fonte externa, observa e pensa de novo. Segundo o resumo do artigo, isso reduziu invenções (alucinações) e a propagação de erros em comparação com só raciocinar passo a passo sem consultar nada [5].
 
 ### Passo a passo, com um exemplo trabalhado
 
 Imagine a tarefa: "Descubra por que o teste de desconto falha e corrija". Há um arquivo `desconto.py` com uma função `desconto(p)` que deveria devolver o preço com 10% de desconto, mas devolve só o desconto. O agente tem três tools: `run_tests`, `read_file` e `edit_file`.
 
-Rodei um agente de brinquedo, com regras fixas no lugar do modelo (não chama nenhuma API), só para mostrar o desenho do loop e como o contexto cresce a cada volta:
+Veja um agente de brinquedo, com regras fixas no lugar do modelo (não chama nenhuma API), só para mostrar o desenho do loop e como o contexto cresce a cada volta:
 
 ```
 turno 1: run_tests({}) -> FALHOU: desconto(100) devolveu 10.0, esperado 90  (contexto: 53 caracteres)
@@ -68,7 +68,7 @@ Note como o caminho foi decidido no meio da execução, a partir do que cada res
 
 ### Mas e se o agente nunca terminar?
 
-Este é o risco central. Rodei o mesmo agente de brinquedo com um limite de apenas 3 turnos:
+Este é o risco central. Veja o mesmo agente de brinquedo com um limite de apenas 3 turnos:
 
 ```
 turno 1: run_tests({}) -> FALHOU: desconto(100) devolveu 10.0, esperado 90  (contexto: 53 caracteres)
@@ -77,18 +77,18 @@ turno 3: edit_file({"path": "desconto.py", "old": "p * 0.1   # BUG: deveria dev)
 resultado: error_max_turns
 ```
 
-O agente foi cortado depois de editar, antes de verificar: ficou com o trabalho pela metade. No Agent SDK, isso é exatamente o que acontece: se o limite de turnos (`max_turns`) é atingido, a execução termina com um resultado de subtipo `error_max_turns`, sem resposta final. Existe também `max_budget_usd`, que corta quando o gasto estimado atinge o teto (subtipo `error_max_budget_usd`) [4]. O número de turnos conta cada turno com tools mais um para a resposta final em texto, então escolha o limite com folga.
+O agente foi cortado depois de editar, antes de verificar: ficou com o trabalho pela metade. No Agent SDK, isso é exatamente o que acontece: se o limite de turnos (`max_turns`) é atingido, a execução termina com um resultado de subtipo `error_max_turns`, sem resposta final. Existe também um limite de gasto, que corta a execução quando o custo estimado atinge o teto [4]. O número de turnos conta cada turno com tools mais um para a resposta final em texto, então escolha o limite com folga.
 
 ### O que faz um agente funcionar bem
 
-1. **Boas ferramentas.** A Anthropic chama isso de "interface agente-computador" (ACI) e recomenda dar a ela o mesmo cuidado que se dá a uma interface para humanos: descrições claras, exemplos de uso, limites bem marcados entre tools parecidas, e muitos testes para ver onde o modelo erra [1][8]. Um caso citado: no benchmark SWE-bench, o modelo errava caminhos relativos de arquivo depois de sair do diretório raiz; passar a exigir caminhos absolutos resolveu. É o princípio japonês de poka-yoke: tornar o erro difícil de cometer [1].
+1. **Boas ferramentas.** A Anthropic recomenda dar às ferramentas o mesmo cuidado que se dá a uma interface para humanos: descrições claras, exemplos de uso, limites bem marcados entre tools parecidas, e muitos testes para ver onde o modelo erra. A boa ferramenta torna o erro difícil de cometer [1][8].
 2. **Sinais de que está avançando.** O agente precisa de retorno do ambiente (testes passando, erro de compilação) para saber se está no caminho. Tarefas com critério de sucesso claro, como programação e suporte ao cliente, funcionam bem. No exemplo acima, o `run_tests` do turno 4 é esse sinal.
-3. **Limites.** Máximo de voltas ou de gasto, e uma pessoa supervisionando os pontos de risco [1][4].
+3. **Limites.** Máximo de voltas ou de gasto, e uma pessoa supervisionando os pontos de risco.
 4. **Contexto sob controle.** Cada volta aumenta o histórico (e os tokens cobrados). No Agent SDK, o contexto não zera entre turnos: tudo se acumula, e quando se aproxima do limite o SDK resume o histórico antigo (compactação automática) [4]. Em tarefas longas, outra saída é delegar a subagentes (próximo tópico).
 
 ### Os cinco padrões de workflow (para comparar)
 
-Antes de escolher um agente, vale conhecer o que a Anthropic descreve como alternativa mais simples. São cinco padrões de workflow, em que o código decide o caminho [1]:
+Antes de escolher um agente, vale conhecer o que a Anthropic descreve como alternativa mais simples. São cinco padrões de workflow, em que o código decide o caminho:
 
 | Padrão | Ideia em uma linha |
 | --- | --- |
@@ -106,8 +106,8 @@ Um SDK é um kit de programação pronto. Algumas opções:
 
 | Opção | Ideia |
 | --- | --- |
-| Claude Agent SDK | O mesmo loop, ferramentas e gestão de contexto do Claude Code, programáveis em Python e TypeScript [2] |
-| OpenAI Agents SDK | Poucas abstrações: agentes com instruções e tools, passagem de tarefa entre agentes (handoffs), guardrails, sessões e tracing [3] |
+| Claude Agent SDK | O mesmo loop, ferramentas e gestão de contexto do Claude Code, programáveis em Python e TypeScript |
+| OpenAI Agents SDK | Poucas abstrações: agentes com instruções e tools, passagem de tarefa entre agentes (handoffs) e guardrails |
 | Tool runner da SDK da Claude | Só automatiza o loop de tool use, sem ferramentas prontas |
 | Loop próprio | Controle total, mais código para manter |
 
@@ -115,11 +115,19 @@ O artigo da Anthropic faz um alerta: frameworks podem esconder os prompts e as r
 
 ## Na prática
 
+### Sem código
+
+Você pode ver o loop de um agente num chat comum, fazendo o papel das ferramentas. No claude.ai, escreva: "Quero planejar um jantar para 6 pessoas com R$ 200. Você pode me pedir informações, uma por vez. Depois de cada resposta minha, diga o que aprendeu e qual será o próximo passo." Responda às perguntas do modelo e observe o ciclo: ele pede um dado, você responde, ele decide o passo seguinte.
+
+Depois repita o experimento com um limite: "Você tem só 2 perguntas antes de dar a resposta final." Compare. Com poucos turnos, o modelo precisa decidir o que é mais importante perguntar, e a resposta fica menos completa. É o mesmo efeito de um limite de turnos em um agente de verdade.
+
+### Com código
+
 O código abaixo cria um agente com o Claude Agent SDK que lê um arquivo `utils.py`, procura bugs e corrige. As ferramentas de leitura e edição já vêm prontas no SDK, que roda o loop inteiro por você. Você vai ver no terminal o raciocínio do modelo, cada ferramenta que ele chama e, no fim, a palavra `success`.
 
-Instalação: `pip install claude-agent-sdk` (Python 3.10 ou mais novo). Para TypeScript: `npm install @anthropic-ai/claude-agent-sdk`. Defina `ANTHROPIC_API_KEY` no ambiente [6].
+Instalação: `pip install claude-agent-sdk` (Python 3.10 ou mais novo). Para TypeScript: `npm install @anthropic-ai/claude-agent-sdk`. Defina `ANTHROPIC_API_KEY` no ambiente.
 
-Não executei este código, porque exige chave de API. Conferi os nomes das opções (`allowed_tools`, `permission_mode`, `max_turns`, `max_budget_usd`, `ResultMessage` e seus subtipos) na documentação oficial do SDK [4][6].
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
 ```python
 import asyncio
@@ -160,18 +168,14 @@ Quatro avisos tirados da documentação do SDK [4][6]. Primeiro, ele não carreg
 
 - **Workflow ou agente?** Se você consegue desenhar os passos antes, use workflow: é mais barato, testável e previsível. Agente é para quando o número de passos não dá para prever [1].
 - **Custo e latência.** Cada volta é uma chamada de API com o histórico crescendo. A Anthropic mediu que, no seu sistema de pesquisa, agentes usam cerca de 4 vezes os tokens de uma conversa comum [7].
-- **Erros que se acumulam.** Um erro numa volta contamina as seguintes. Por isso: teste em sandbox, use guardrails e, para tarefas longas, grave checkpoints para retomar do meio em vez de reiniciar [1][7].
-- **Escolha de modelo.** Modelos maiores planejam melhor; os menores servem para etapas simples. No Agent SDK, a opção `effort` ajusta quanto o modelo raciocina por turno ("low" para listar arquivos, "high" para depurar) [4]. Valide com evals.
-- **Permissões.** Comece com o mínimo (só leitura) e libere escrita e execução aos poucos. O SDK tem modos de permissão (`default`, `acceptEdits`, `plan`, `dontAsk`, `auto`, `bypassPermissions`); `bypassPermissions` só em ambiente isolado, como contêiner ou CI [4].
-- **Observabilidade.** Os resultados trazem `total_cost_usd` e `num_turns`, úteis para acompanhar custo e tamanho das execuções [4].
+- **Erros que se acumulam.** Um erro numa volta contamina as seguintes. Por isso: teste em sandbox, use guardrails e, para tarefas longas, grave checkpoints para retomar do meio em vez de reiniciar.
+- **Escolha de modelo.** Modelos maiores planejam melhor; os menores servem para etapas simples. No Agent SDK, também dá para ajustar quanto o modelo raciocina por turno. Valide com evals.
+- **Permissões.** Comece com o mínimo (só leitura) e libere escrita e execução aos poucos. O SDK tem modos de permissão: comece pelo mais restrito, e use o mais permissivo só em ambiente isolado, como contêiner ou CI [4].
+- **Observabilidade.** Acompanhe o custo e o número de turnos de cada execução; o SDK devolve esses dados no resultado.
 
 ## Erros comuns
 
-- Usar agente onde um workflow ou uma chamada única resolvia.
 - Não limitar voltas nem gasto, e descobrir o custo na fatura.
-- Escolher `max_turns` baixo demais: o agente é cortado antes da resposta final e o resultado vem como `error_max_turns`, sem texto [4].
-- Dar acesso amplo demais (um shell com permissão total) sem sandbox.
-- Ter tools que se sobrepõem e confundem o modelo [1].
 - Não registrar o passo a passo (trace); sem isso, depurar um agente é adivinhação.
 - Avaliar só "no olho", sem um conjunto fixo de tarefas de teste.
 - Tratar o texto que o agente lê (páginas, e-mails, arquivos) como se fosse ordem do usuário.
@@ -186,6 +190,14 @@ Quatro avisos tirados da documentação do SDK [4][6]. Primeiro, ele não carreg
 - Cada volta aumenta o contexto e o custo; erros se acumulam.
 - Comece pela solução mais simples: uma chamada, um workflow, e só então um agente.
 
+## Para ir além
+
+- **Números do ReAct.** Em dois testes de ambientes interativos (ALFWorld e WebShop), o método superou aprendizado por imitação e por reforço em 34% e 10% de taxa de sucesso, respectivamente [5].
+- **ACI e poka-yoke.** A "interface agente-computador" (ACI) é o desenho das ferramentas pensando no modelo. Um caso citado: no benchmark SWE-bench (tarefas reais de programação), o modelo errava caminhos relativos de arquivo; exigir caminhos absolutos resolveu. É o princípio japonês de poka-yoke: tornar o erro difícil de cometer [1].
+- **Limite de gasto no SDK.** Além de `max_turns` (resultado `error_max_turns`), existe `max_budget_usd`, que gera o subtipo `error_max_budget_usd` quando o teto é atingido [4].
+- **Modos de permissão.** O Agent SDK oferece `default`, `acceptEdits`, `plan`, `dontAsk`, `auto` e `bypassPermissions`; este último só deve ser usado em ambiente isolado [4].
+- **Esforço e métricas.** A opção `effort` ajusta o raciocínio por turno ("low" para listar arquivos, "high" para depurar), e o resultado traz `total_cost_usd` e `num_turns` [4].
+
 ## Como estudar
 
 1. Leia "Building effective agents" inteiro. É curto e é a base do resto da etapa [1].
@@ -194,8 +206,6 @@ Quatro avisos tirados da documentação do SDK [4][6]. Primeiro, ele não carreg
 4. Opcional: leia o paper ReAct e compare com o loop do SDK [5].
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da busca do YouTube e as descrições se baseiam apenas em título, canal e duração.
 
 - **"Como Funciona o Loop de um Agente de IA"**, canal Erro de Overflow, cerca de 7 minutos, em português. Explica o loop do agente, ideal como primeira introdução em português. https://www.youtube.com/watch?v=6kb8jF0Vz_g
 - **"How We Build Effective Agents: Barry Zhang, Anthropic"**, canal AI Engineer, cerca de 15 minutos, em inglês. Palestra de um autor do artigo "Building effective agents" sobre como a Anthropic constrói agentes. Serve para quem já leu o artigo e quer ouvir o raciocínio por trás dele. https://www.youtube.com/watch?v=D7_ipDqhtwk

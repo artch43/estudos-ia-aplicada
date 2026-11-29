@@ -22,10 +22,11 @@ atualizado_em: 2026-11-28
 1. `## Em uma frase` — a ideia central em 1–2 frases.
 2. `## Por que isso importa` — o problema real que o tema resolve; um exemplo concreto.
 3. `## Como funciona` — a explicação de verdade, com subtítulos `###` quando ajudar. Pode ter diagrama em texto, tabela, fórmula simples.
-4. `## Na prática` — exemplo de código curto e funcional (Python ou TypeScript), comentado em português. Use APIs e nomes de modelo atuais (verifique na documentação oficial; ex.: Claude `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-opus-5-5`). Se o tema não tiver código natural, use um exemplo passo a passo.
+4. `## Na prática` — duas subseções: `### Sem código` (o que qualquer pessoa faz sem programar para ver o conceito, e o que observar) e `### Com código`: exemplo de código curto e funcional (Python ou TypeScript), comentado em português. Use APIs e nomes de modelo atuais (verifique na documentação oficial; ex.: Claude `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-opus-5-5`). Se o tema não tiver código natural, use um exemplo passo a passo.
 5. `## Decisões e trade-offs` — quando usar, quando não usar, valores típicos (tamanho de chunk, k, temperatura…), alternativas.
 6. `## Erros comuns` — lista de armadilhas reais.
-7. `## Resumo para fixar` — 4–6 bullets com as ideias que o leitor precisa lembrar.
+7. `## Resumo para fixar` — 4–6 bullets com as ideias que o leitor precisa lembrar (sem repetir Erros comuns).
+7b. `## Para ir além` — 3–6 itens com os detalhes avançados (números de benchmarks, siglas de nicho, listas exaustivas de opções) que ficaram fora do texto principal.
 8. `## Como estudar` — sequência curta: o que ler primeiro, um exercício pequeno para fazer (com o resultado esperado).
 9. `## Vídeos para estudar` — 2–4 vídeos, cada um com: título exato, canal, duração aproximada (se souber), idioma, e uma frase dizendo o que o vídeo explica e para quem serve. Prefira vídeos em português quando houver um bom; senão, os melhores em inglês. **Todo vídeo precisa ser verificado**: confirme título e canal via `https://www.youtube.com/oembed?url=<URL>&format=json`. Vídeo não verificado não entra.
 10. `## Conecta com` — links relativos para tópicos relacionados do roadmap (ex.: `[Embeddings](../01-fundamentos/08-embeddings.md)`).
@@ -54,3 +55,8 @@ atualizado_em: 2026-11-28
 - Português claro e direto, frases curtas. Termos técnicos consagrados ficam em inglês (token, embedding, chunk), explicados na primeira vez.
 - Não copie trechos longos de fontes; explique com suas palavras.
 - Sem emojis.
+
+## Leitura leve (revisão de 2026-11-29)
+- Citações `[n]`: no máximo uma por parágrafo, no fim, só para números, citações literais, afirmações surpreendentes ou recomendações oficiais.
+- Nada de notas de bastidor ("rodei", "não executei", "verificado via oEmbed"). Código que precisa de chave de API leva antes a linha: `> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.`
+- Decisões, Erros comuns e Resumo não repetem as mesmas ideias.

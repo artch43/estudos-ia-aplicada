@@ -4,7 +4,7 @@ etapa: 05 · Custo e latência
 ordem: 2
 resumo: Mostrar a resposta aos poucos, conforme o modelo escreve, faz o usuário começar a ler em menos de um segundo em vez de olhar para uma tela parada.
 tempo_leitura: 13 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -25,13 +25,13 @@ Uma analogia: pedir uma pizza e esperar 30 minutos sem notícia é diferente de 
 
 ### A ideia: uma conexão que fica aberta
 
-Normalmente, uma requisição HTTP funciona assim: você pergunta, espera, recebe tudo de uma vez. No streaming, o servidor mantém a conexão aberta e vai mandando mensagens pequenas conforme tem novidade. O formato usado se chama **SSE** (server-sent events, "eventos enviados pelo servidor"). Ele é texto puro: a resposta HTTP tem o tipo `text/event-stream`, e cada mensagem é um bloco de linhas `campo: valor` terminado por uma linha em branco. Os campos mais usados são `event:` (o nome do evento) e `data:` (o conteúdo). Uma linha que começa com dois-pontos é só um comentário, útil para manter a conexão viva [4].
+Normalmente, uma requisição HTTP funciona assim: você pergunta, espera, recebe tudo de uma vez. No streaming, o servidor mantém a conexão aberta e vai mandando mensagens pequenas conforme tem novidade. O formato usado se chama **SSE** (server-sent events, "eventos enviados pelo servidor"). Ele é texto puro: cada mensagem é um bloco de linhas `campo: valor` terminado por uma linha em branco, e os campos mais usados são `event:` (o nome do evento) e `data:` (o conteúdo). O formato exato está em "Para ir além".
 
-Na API da Anthropic, basta ligar `"stream": true`, e o SDK (a biblioteca oficial) cuida dos detalhes [1].
+Na API da Anthropic, basta ligar `"stream": true`, e o SDK (a biblioteca oficial) cuida dos detalhes.
 
 ### Passo a passo: o que chega, e em que ordem
 
-Segundo a documentação [1], uma resposta em streaming é uma sequência de eventos nesta ordem:
+Segundo a documentação, uma resposta em streaming é uma sequência de eventos nesta ordem:
 
 1. **`message_start`:** a mensagem começou, ainda com `content` vazio.
 2. **Para cada bloco de conteúdo** (um texto, um raciocínio, uma chamada de ferramenta): um `content_block_start`, vários `content_block_delta` (cada um com um pedacinho novo) e um `content_block_stop`. Cada bloco tem um `index`, que é a posição dele na lista `content` da mensagem final.
@@ -71,11 +71,11 @@ Repare no `stop_reason: "end_turn"` chegando só no `message_delta`: enquanto o 
 
 ### Os tipos de pedaço (delta)
 
-Cada `content_block_delta` tem um tipo de `delta` que depende do bloco [1]:
+Cada `content_block_delta` tem um tipo de `delta` que depende do bloco:
 
 - **`text_delta`:** um pedaço de texto da resposta.
-- **`thinking_delta`:** um pedaço do raciocínio interno do modelo (quando o raciocínio está ligado). Pouco antes do `content_block_stop` de um bloco de raciocínio, chega um `signature_delta`, usado para verificar a integridade do bloco.
-- **`input_json_delta`:** os argumentos de uma ferramenta que o modelo quer chamar. Eles chegam como **JSON incompleto** (por exemplo, `{"location": "San Fra`), e só viram um objeto válido no fim do bloco. Você acumula os pedaços e só interpreta o JSON ao receber o `content_block_stop`. Por padrão, a API espera cada chave e valor ficarem completos antes de mandar, então pode haver pausas entre eventos enquanto o modelo escreve um valor longo [1].
+- **`thinking_delta`:** um pedaço do raciocínio interno do modelo (quando o raciocínio está ligado).
+- **`input_json_delta`:** os argumentos de uma ferramenta que o modelo quer chamar. Eles chegam como **JSON incompleto** (por exemplo, `{"location": "San Fra`), e só viram um objeto válido no fim do bloco. Você acumula os pedaços e só interpreta o JSON ao receber o `content_block_stop`.
 
 Por que isso importa? Se você mostra "buscando documentos..." ao ver o início de um bloco de ferramenta, ganha uma interface viva. Se você tenta executar a ferramenta antes do `content_block_stop`, vai executá-la com argumentos pela metade.
 
@@ -90,7 +90,7 @@ Uma pegadinha com modelos que raciocinam: o primeiro *evento* pode chegar cedo (
 ### Quando streaming ajuda mais
 
 - **Chats e telas de leitura:** o ganho de percepção é óbvio.
-- **Respostas longas:** com `max_tokens` muito alto, o SDK exige streaming para evitar que a conexão estoure o tempo limite [1]. Nesse caso, dá para usar streaming por dentro e receber só a mensagem final (`get_final_message()` em Python). A doc de esforço recomenda streaming para agentes de código com `max_tokens` de 128.000 no Sonnet 5.5 [2].
+- **Respostas longas:** com `max_tokens` muito alto, o SDK exige streaming para evitar que a conexão estoure o tempo limite. Nesse caso, dá para usar streaming por dentro e receber só a mensagem final (`get_final_message()` em Python).
 - **Agentes:** você pode mostrar "buscando documentos..." assim que a ferramenta começa a ser chamada.
 
 ### Como medir
@@ -99,13 +99,21 @@ Em produção, guarde dois tempos por requisição: o TTFT (do envio até o prim
 
 ### E se a conexão cair no meio?
 
-Streaming tem um modo de falha novo: o HTTP já respondeu "200 ok" e a resposta ainda pode quebrar depois. A API pode mandar um evento `error` no meio do fluxo, por exemplo `overloaded_error` em períodos de uso alto (o equivalente ao HTTP 529 de uma chamada normal) [1]. Com o SDK, você não recebe o evento: o SDK encerra o stream e o seu código recebe uma exceção, que você precisa tratar.
+Streaming tem um modo de falha novo: o HTTP já respondeu "200 ok" e a resposta ainda pode quebrar depois. A API pode mandar um evento `error` no meio do fluxo, por exemplo quando está sobrecarregada. Com o SDK, você não recebe o evento: o SDK encerra o stream e o seu código recebe uma exceção, que você precisa tratar.
 
-Para retomar, a documentação descreve a estratégia: guarde o que já chegou, monte uma nova requisição pedindo a continuação e siga em streaming. Para Claude 4.6 e posteriores, em vez de pôr o texto parcial numa mensagem do assistente, você manda uma mensagem do usuário com o trecho parcial e a instrução de continuar de onde parou. Blocos de ferramenta e de raciocínio não podem ser recuperados pela metade: retome a partir do último bloco de texto [1].
+Para retomar, guarde o que já chegou, monte uma nova requisição pedindo a continuação e siga em streaming. Blocos de ferramenta e de raciocínio não podem ser recuperados pela metade: retome a partir do último bloco de texto. A documentação detalha o formato dessa requisição [1].
 
 ## Na prática
 
+### Sem código
+
+Abra o chat do Claude (claude.ai ou o app) e faça duas perguntas. Primeiro, uma que gere uma resposta longa, como "Explique em cinco parágrafos como funciona um motor de carro". Observe: o texto começa a aparecer quase de imediato e vai crescendo, em vez de surgir pronto. Isso é streaming. Depois, peça algo curto, como "Responda só sim ou não: o céu é azul?". Compare quanto tempo leva até a primeira palavra nos dois casos: costuma ser parecido, enquanto o tempo até o fim muda bastante. Em qualquer aplicativo de chat que você usa, repare também se existe um botão "parar": ele é o cancelamento que a seção de decisões descreve.
+
+### Com código
+
 O código abaixo pede uma explicação em streaming, imprime cada pedaço assim que chega e mostra no final o TTFT e o tempo total. Com chave de API, você verá o texto "digitando" no terminal.
+
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
 ```python
 import time
@@ -132,11 +140,11 @@ print(f"\nTTFT: {ttft:.2f}s | total: {total:.2f}s")
 print("tokens:", mensagem.usage.input_tokens, "->", mensagem.usage.output_tokens)
 ```
 
-Esse padrão (`client.messages.stream(...)`, `stream.text_stream` e `get_final_message()`) é o da documentação oficial [1]. `get_final_message()` junta todos os pedaços no mesmo objeto que uma chamada normal devolveria, então você ainda lê o `usage` para calcular o custo [1].
+Esse padrão (`client.messages.stream(...)`, `stream.text_stream` e `get_final_message()`) é o da documentação oficial. `get_final_message()` junta todos os pedaços no mesmo objeto que uma chamada normal devolveria, então você ainda lê o `usage` para calcular o custo [1].
 
-### Rodei o código contra um servidor de mentira
+### O mesmo código contra um servidor de mentira
 
-Como eu não tinha chave de API, rodei **o mesmo código** (SDK oficial `anthropic` 2.14.0, em Python 3.14) contra um servidor local que imita o SSE da API. Ele envia a sequência de eventos da documentação e eu programei os tempos: 0,6 s de espera antes do primeiro evento e 0,25 s entre pedaços. **Não é a API real**: os números de tempo são os que eu programei (o TTFT medido, 0,86 s, inclui a conexão e o SDK), e servem só para mostrar o mecanismo. A saída:
+Para ver o mecanismo sem chave de API, o **mesmo código** (SDK oficial `anthropic` 2.14.0, em Python 3.14) roda contra um servidor local que imita o SSE da API. Ele envia a sequência de eventos da documentação, com tempos programados: 0,6 s de espera antes do primeiro evento e 0,25 s entre pedaços. **Não é a API real**: os números de tempo são os programados (o TTFT medido, 0,86 s, inclui a conexão e o SDK) e servem só para mostrar o mecanismo. A saída:
 
 ```
 [0.86s] 'Prompt '
@@ -155,7 +163,7 @@ stop_reason: end_turn | tokens: 25 -> 15
 
 Sem streaming, o usuário veria a tela vazia por 2,90 s e depois a frase inteira. Com streaming, a primeira palavra aparece em 0,86 s. O tempo total é o mesmo.
 
-Para ver os eventos crus, basta percorrer o próprio `stream` em vez de `text_stream`. Na mesma execução, o SDK entregou:
+Para ver os eventos crus, basta percorrer o próprio `stream` em vez de `text_stream`. Nessa execução, o SDK entregou:
 
 ```
 message_start  content_block_start  content_block_delta  text  content_block_delta  text  ...  content_block_stop  message_delta  message_stop
@@ -165,7 +173,9 @@ message_start  content_block_start  content_block_delta  text  content_block_del
 
 ### No front-end
 
-O AI SDK da Vercel é um kit em TypeScript para criar apps com IA em React, Next.js, Vue, Svelte e Node, com uma API única para vários provedores e ganchos prontos para interfaces de chat [3]. No servidor, `streamText` (do pacote `ai`) chama o modelo e devolve o resultado imediatamente, sem `await`; você lê o texto aos poucos em `textStream` ou devolve uma resposta HTTP de streaming com `toUIMessageStreamResponse()`, que casa com o gancho `useChat` do lado da tela [7]. Ele aceita um `abortSignal` para cancelar a chamada [5]. Um exemplo no estilo da documentação (não executado):
+O AI SDK da Vercel é um kit em TypeScript para criar apps com IA em React, Next.js, Vue, Svelte e Node, com uma API única para vários provedores e ganchos prontos para interfaces de chat. No servidor, `streamText` (do pacote `ai`) chama o modelo e devolve o resultado imediatamente, sem `await`; você lê o texto aos poucos em `textStream` ou devolve uma resposta HTTP de streaming com `toUIMessageStreamResponse()`, que casa com o gancho `useChat` do lado da tela [3]. Ele aceita um `abortSignal` para cancelar a chamada. Um exemplo no estilo da documentação:
+
+> ⚠ Precisa de chave de API (ou de acesso a um gateway de modelos). Código conferido com a documentação oficial, mas não executado.
 
 ```ts
 import { streamText } from 'ai';
@@ -183,39 +193,41 @@ for await (const pedaco of result.textStream) {
 }
 ```
 
-Os nomes e as opções mudam entre versões (por exemplo, a doc lista `onFinish` como alias antigo de `onEnd`), então confira a documentação da versão que você instalar [5].
-
-Um detalhe de infraestrutura do SSE no navegador: com HTTP/1.1, o limite é de 6 conexões abertas por navegador e por domínio, compartilhado entre abas; com HTTP/2, o número é negociado e o padrão é 100 [4]. Se muitos usuários abrem várias abas com streaming, isso pode virar gargalo.
+Os nomes e as opções mudam entre versões, então confira a documentação da versão que você instalar [5][7].
 
 ## Decisões e trade-offs
 
 - **Use streaming** sempre que uma pessoa espera a resposta na tela.
 - **Dispense** quando só código lê a resposta no final (extração, classificação): não há ganho. Se precisar de streaming só por causa do tempo limite, use `get_final_message`.
 - **Proxies e CDNs** que seguram a resposta num buffer anulam o efeito: o usuário continua vendo tudo de uma vez. Desligue o buffer nessa rota. Um sinal clássico é o stream "chegar de uma vez só" em produção, mas fluir bem no seu computador.
-- **Ferramentas:** como o JSON dos argumentos chega em pedaços, só execute a ferramenta depois do `content_block_stop` [1].
-- **Velocidade de escrita:** o fast mode entrega até 2,5 vezes mais tokens por segundo, a preço premium, em modelos selecionados (em nov/2026, inclui Opus 5.5 e Fable 5.2) [6]. Ele aumenta a velocidade depois do primeiro token e combina com streaming.
-- **Cancelamento:** quando o usuário fecha a aba ou clica em "parar", encerre a requisição. Senão você continua pagando pela geração que ninguém lê (no AI SDK, use o `abortSignal`; no SDK Python, feche o stream e confira na documentação do SDK como cancelar).
+- **Ferramentas:** como o JSON dos argumentos chega em pedaços, só execute a ferramenta depois do `content_block_stop`.
+- **Velocidade de escrita:** existe um modo rápido, a preço premium, que aumenta a velocidade depois do primeiro token e combina com streaming (detalhes em "Para ir além").
+- **Cancelamento:** quando o usuário fecha a aba ou clica em "parar", encerre a requisição. Senão você continua pagando pela geração que ninguém lê (no AI SDK, use o `abortSignal`; no SDK Python, feche o stream; confira na documentação do SDK como cancelar).
 - **Markdown pela metade:** durante o stream, um bloco de código ou uma lista ainda não fechou. Renderizar com cuidado (ou esperar fechar) evita a tela piscando.
 
 ## Erros comuns
 
 - Medir só o tempo total e concluir que streaming "não ajudou". Meça o TTFT.
-- Esperar que streaming reduza custo: ele não reduz.
-- Tentar ler o JSON de uma ferramenta antes de ele estar completo.
 - Ignorar o evento `error` no meio do stream: a resposta pode vir cortada mesmo com o HTTP já tendo dito "ok".
-- Não cancelar quando o usuário fecha a aba: o modelo continua gerando, e você continua pagando.
 - Fixar `max_tokens` baixo em modelos com raciocínio: o raciocínio consome o limite e a resposta pode vir curta ou vazia [2].
 - Medir o TTFT pelo primeiro evento de qualquer tipo, em vez do primeiro texto visível.
-- Esquecer o buffer do proxy ou da CDN e achar que o streaming "não funciona em produção".
 
 ## Resumo para fixar
 
 - Streaming entrega a resposta em pedaços por SSE: o tempo total e o custo não mudam, mas a espera até a primeira palavra (TTFT) cai.
-- A sequência é `message_start`, blocos (`content_block_start`, vários `content_block_delta`, `content_block_stop`), `message_delta` e `message_stop`, com `ping` no meio.
-- Os pedaços têm tipos: `text_delta`, `thinking_delta` e `input_json_delta` (JSON incompleto, só interprete no fim do bloco).
+- A sequência é `message_start`, blocos de conteúdo com vários pedaços (`content_block_delta`), `message_delta` e `message_stop`. Os pedaços têm tipos: texto, raciocínio e argumentos de ferramenta (JSON incompleto, só interprete no fim do bloco).
 - Meça TTFT e tempo total, em percentis. Com raciocínio ligado, meça até o primeiro texto.
 - Trate o evento `error`, cancele quando o usuário sair e desligue o buffer de proxies.
 - Para respostas muito longas, o SDK exige streaming; `get_final_message()` entrega o objeto completo.
+
+## Para ir além
+
+- **Formato do SSE:** a resposta HTTP tem o tipo `text/event-stream`, e uma linha que começa com dois-pontos é só um comentário, útil para manter a conexão viva [4].
+- **`signature_delta`:** pouco antes do `content_block_stop` de um bloco de raciocínio, chega esse evento, usado para verificar a integridade do bloco [1].
+- **Pausas no JSON de ferramenta:** por padrão, a API espera cada chave e valor ficarem completos antes de mandar, então pode haver pausas entre eventos quando o modelo escreve um valor longo [1].
+- **Erro no meio do fluxo:** `overloaded_error` aparece em períodos de uso alto e equivale ao HTTP 529 de uma chamada normal. Para Claude 4.6 e posteriores, ao retomar, em vez de pôr o texto parcial numa mensagem do assistente, mande uma mensagem do usuário com o trecho parcial e a instrução de continuar [1].
+- **Limite de conexões SSE no navegador:** com HTTP/1.1, são 6 conexões abertas por navegador e por domínio, compartilhadas entre abas; com HTTP/2, o número é negociado e o padrão é 100 [4].
+- **Fast mode:** até 2,5 vezes mais tokens por segundo, a preço premium, em modelos selecionados (em nov/2026, inclui Opus 5.5 e Fable 5.2) [6]. A doc de esforço também recomenda streaming para agentes de código com `max_tokens` de 128.000 no Sonnet 5.5 [2].
 
 ## Como estudar
 
@@ -224,8 +236,6 @@ Um detalhe de infraestrutura do SSE no navegador: com HTTP/1.1, o limite é de 6
 3. Sem chave: copie o servidor-de-mentira da seção "Na prática" (um `http.server` que escreve os eventos de `text/event-stream`), mude o atraso entre pedaços e observe o SDK lendo o stream. Depois ligue `stream=True` no `create` e imprima os eventos crus, de `message_start` até `message_stop`.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da busca do YouTube. As descrições se baseiam só em título, canal e duração.
 
 - **"Server-Sent Events: como funciona o streaming de LLM"**, canal JohnnyDev, cerca de 5 minutos, em português. Explica o SSE por trás do streaming de LLMs; bom primeiro contato antes de ler a documentação. https://www.youtube.com/watch?v=nT47xyKkrIQ
 - **"Streaming LLM Responses with FastAPI"**, canal Irtiza Hafiz, cerca de 10 minutos e 38 segundos, em inglês. Mostra como servir respostas de LLM em streaming com FastAPI (Python); serve para quem vai construir o lado do servidor. https://www.youtube.com/watch?v=xTTtqwGWemw

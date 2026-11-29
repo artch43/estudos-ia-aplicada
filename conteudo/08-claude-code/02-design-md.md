@@ -4,7 +4,7 @@ etapa: 08 · Claude Code
 ordem: 2
 resumo: Como descrever por escrito o visual (DESIGN.md) e o que construir (specs) para que o agente não precise adivinhar.
 tempo_leitura: 13 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -15,9 +15,9 @@ Um `DESIGN.md` descreve como o produto deve parecer (cores, fontes, espaçamento
 
 Se você pede a um pintor "pinte a sala de um tom bonito", cada tentativa sai diferente. Se entrega a paleta com o código de cada tinta, o resultado se repete, mesmo que quem pinta mude.
 
-Com agentes é igual. Sem um guia visual, cada tela nova sai com um azul ligeiramente diferente, e o botão da página de login não combina com o da lista. Sem spec, o agente "entende" o pedido do jeito mais conservador: a documentação do Claude Code observa que o Claude tende a ler um pedido de forma conservadora e a construir o menor que o satisfaça, porque não sabe o quanto você esperava [3]. Quem escreve "adicione tarefas" pode receber só um campo de texto, sem validação, sem tratamento de lista vazia e sem testes.
+Com agentes é igual. Sem um guia visual, cada tela nova sai com um azul ligeiramente diferente, e o botão da página de login não combina com o da lista. Sem spec, o agente "entende" o pedido do jeito mais conservador: a documentação do Claude Code observa que o Claude tende a ler um pedido de forma conservadora e a construir o menor que o satisfaça, porque não sabe o quanto você esperava. Quem escreve "adicione tarefas" pode receber só um campo de texto, sem validação, sem tratamento de lista vazia e sem testes. [3]
 
-Um aviso de honestidade: **nada disso é recurso oficial do Claude Code**. O Claude Code lê arquivos que você aponta; ele não conhece a palavra "DESIGN.md". O formato `DESIGN.md` é um projeto aberto do Google Labs, em versão alpha [1][2]. A técnica de gerar uma spec pedindo ao Claude que entreviste você, essa sim, está na documentação oficial [3]. Cada trecho abaixo diz de qual lado está.
+Um aviso de honestidade: **nada disso é recurso oficial do Claude Code**. O Claude Code lê arquivos que você aponta; ele não conhece a palavra "DESIGN.md". O formato `DESIGN.md` é um projeto aberto do Google Labs, em versão alpha. A técnica de gerar uma spec pedindo ao Claude que entreviste você, essa sim, está na documentação oficial. Cada trecho abaixo diz de qual lado está. [1][2]
 
 ## Como funciona
 
@@ -27,10 +27,10 @@ Um aviso de honestidade: **nada disso é recurso oficial do Claude Code**. O Cla
 
 Segundo a especificação, um `DESIGN.md` é uma representação em texto simples de um sistema de design, pensada para que as escolhas visuais sejam seguidas entre sessões e entre agentes e ferramentas diferentes [1]. Ele tem duas camadas:
 
-1. **Tokens** em YAML. Um "token de design" é um valor com nome, como `primary: "#2F5D50"`. YAML é um formato de texto para listas e pares nome-valor, indentado com espaços. Os tokens são os valores **normativos**: se prosa e token discordam, vale o token [1].
-2. **Prosa** em Markdown. Explica o porquê e como aplicar, em seções. A prosa pode usar nomes descritivos ("verde-floresta") que correspondem aos nomes dos tokens (`primary`) [1].
+1. **Tokens** em YAML. Um "token de design" é um valor com nome, como `primary: "#2F5D50"`. YAML é um formato de texto para listas e pares nome-valor, indentado com espaços. Os tokens são os valores **normativos**: se prosa e token discordam, vale o token.
+2. **Prosa** em Markdown. Explica o porquê e como aplicar, em seções. A prosa pode usar nomes descritivos ("verde-floresta") que correspondem aos nomes dos tokens (`primary`).
 
-Resumindo: os tokens dão ao agente o valor exato, e a prosa dá o julgamento para os casos que nenhum token cobre [2].
+Resumindo: os tokens dão ao agente o valor exato, e a prosa dá o julgamento para os casos que nenhum token cobre. [2]
 
 ![Diagrama de um DESIGN.md do app Lista de Tarefas em duas faixas. A faixa de cima traz os tokens em YAML: primary "#2F5D50", on-primary "#FFFFFF", danger "#B8422E" e o componente button-primary com backgroundColor referenciando {colors.primary}. A faixa de baixo traz a prosa: "Um único tom de destaque. O vermelho aparece só em erros". Uma seta leva as duas faixas ao agente, que as lê e gera um botão verde com texto branco e cantos de 8px.](./img/design-md-tokens-e-prosa.png)
 
@@ -41,7 +41,7 @@ Os tokens podem entrar de duas maneiras, e você pode combinar as duas [1]:
 - **Front matter:** um bloco no começo do arquivo, entre duas linhas contendo exatamente `---`.
 - **Blocos YAML intercalados:** blocos de código ```` ```yaml ```` dentro da seção que descrevem.
 
-Cada chave de nível superior (`colors`, `typography`...) só pode ser definida **uma vez** no documento todo: repetir é erro [1].
+Cada chave de nível superior (`colors`, `typography`...) só pode ser definida **uma vez** no documento todo: repetir é erro.
 
 #### Os grupos de tokens
 
@@ -56,27 +56,27 @@ O esquema da especificação tem estes grupos [1]:
 | `motion` | Animações (`duration`, `delay`, `timingFunction`) | `duration: 100ms` |
 | `components` | Combinações dos anteriores por componente | `button-primary` |
 
-Dimensões usam `px`, `em` ou `rem`; durações usam `ms` [1]. Um token pode apontar para outro com chaves e caminho: `{colors.primary}`. No grupo `components`, a referência pode apontar até para um conjunto inteiro, como `{typography.body}` [1].
+Um token pode apontar para outro com chaves e caminho: `{colors.primary}`.
 
-As propriedades válidas de um componente são `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height` e `width`. Variantes (passar o mouse, pressionado) são entradas separadas com nome parecido, como `button-primary-hover` [1].
+Variantes de um componente (passar o mouse, pressionado) são entradas separadas com nome parecido, como `button-primary-hover`.
 
 #### As seções de prosa
 
-As seções usam títulos `##`, todas opcionais, mas as que existirem devem seguir esta ordem [1]: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion, Voice & Content Strategy, Components, Do's and Don'ts. Um título duplicado (duas seções `## Colors`) faz a especificação rejeitar o arquivo. Já uma seção desconhecida (`## Iconography`, por exemplo) é preservada sem erro [1].
+As seções usam títulos `##`, todas opcionais, mas as que existirem devem seguir uma ordem fixa (Overview, Colors, Typography e assim por diante). Um título duplicado (duas seções `## Colors`) faz a especificação rejeitar o arquivo. [1]
 
-A seção "Do's and Don'ts" funciona como cerca de proteção. A especificação dá exemplos como "use a cor primária só na ação mais importante de cada tela" e "mantenha contraste WCAG AA (4,5:1 para texto normal)" [1].
+A seção "Do's and Don'ts" funciona como cerca de proteção. A especificação dá exemplos como "use a cor primária só na ação mais importante de cada tela" e "mantenha contraste WCAG AA (4,5:1 para texto normal)".
 
 #### Referências a outros arquivos
 
-Na prosa, um trecho de código no formato `` `@components/button.html` `` é uma **referência externa** para um arquivo que detalha o componente [1]. Duas pegadinhas: o caminho conta sempre a partir da pasta do `DESIGN.md`, nunca do arquivo onde a referência aparece; e uma barra inicial ou um caminho que saia da pasta é erro [1]. Isso é diferente do `@import` do `CLAUDE.md` (que conta a partir do arquivo que importa, veja o [tópico 01](01-claude-md-e-agents-md.md)). São dois mecanismos parecidos com regras diferentes.
+Na prosa, um trecho de código no formato `` `@components/button.html` `` é uma **referência externa** para um arquivo que detalha o componente. Pegadinha: o caminho conta sempre a partir da pasta do `DESIGN.md`, nunca do arquivo onde a referência aparece. Isso é diferente do `@import` do `CLAUDE.md` (que conta a partir do arquivo que importa, veja o [tópico 01](01-claude-md-e-agents-md.md)). São dois mecanismos parecidos com regras diferentes. [1]
 
 #### Como o agente usa o arquivo
 
 O Claude Code não procura o `DESIGN.md` sozinho. Há três jeitos de ele chegar ao arquivo:
 
 1. **Pelo prompt:** "crie a tela de login seguindo `DESIGN.md`". Barato, mas você precisa lembrar.
-2. **Por um import no `CLAUDE.md`:** a linha `@DESIGN.md` carrega o arquivo inteiro em toda sessão [4]. Bom se o arquivo é curto e quase toda tarefa mexe na interface. Ruim se ele é longo: o import organiza, mas não economiza contexto [4].
-3. **Por uma regra com escopo:** um arquivo em `.claude/rules/` com `paths: ["src/**/*.tsx"]` no cabeçalho só carrega quando o Claude abre arquivos que combinam [4], e pode dizer "leia o `DESIGN.md` antes de criar telas".
+2. **Por um import no `CLAUDE.md`:** a linha `@DESIGN.md` carrega o arquivo inteiro em toda sessão. Bom se o arquivo é curto e quase toda tarefa mexe na interface. Ruim se ele é longo: o import organiza, mas não economiza contexto. [4]
+3. **Por uma regra com escopo:** um arquivo em `.claude/rules/` com `paths: ["src/**/*.tsx"]` no cabeçalho só carrega quando o Claude abre arquivos que combinam, e pode dizer "leia o `DESIGN.md` antes de criar telas".
 
 Guias da comunidade (não oficiais) costumam pôr o arquivo na raiz, ao lado do `CLAUDE.md`. Se o seu projeto já tem tokens em código (Tailwind, variáveis CSS), a opção mais simples é um `DESIGN.md` curto, que aponta para esses arquivos em vez de duplicar valores.
 
@@ -84,13 +84,13 @@ Guias da comunidade (não oficiais) costumam pôr o arquivo na raiz, ao lado do 
 
 Uma **spec** (especificação) é um documento curto com o problema, o comportamento esperado e o que está fora do escopo. Não existe formato oficial. O que a documentação do Claude Code oferece é um processo [3]:
 
-1. **Entrevista.** Quando você não sabe exatamente o que quer, em vez de decidir tudo antes, peça: "Quero adicionar limite de requisições à API pública, mas ainda não pensei direito. Me entreviste até você conseguir escrever a spec, depois grave em `SPEC.md`". O Claude volta com perguntas de múltipla escolha sobre o que você não definiu (limite por usuário ou por chave, o que acontece com requisições acima do limite, o que fica de fora) e só para quando as respostas formam uma spec [3].
-2. **Sessão nova.** Com a spec escrita, comece uma sessão limpa para construir a partir dela, de modo que o trabalho começa com o contexto limpo e uma definição escrita de pronto [3].
-3. **Revisão contra a spec.** O arquivo é também o que você aponta ao revisor. A documentação mostra um prompt em que um subagente (um segundo Claude, com contexto próprio) revisa a mudança contra o `SPEC.md`, confere se todo requisito foi implementado e se os casos de borda listados têm teste, e relata só as lacunas que afetam a correção [3].
+1. **Entrevista.** Quando você não sabe exatamente o que quer, em vez de decidir tudo antes, peça: "Quero adicionar limite de requisições à API pública, mas ainda não pensei direito. Me entreviste até você conseguir escrever a spec, depois grave em `SPEC.md`". O Claude volta com perguntas de múltipla escolha sobre o que você não definiu (limite por usuário ou por chave, o que acontece com requisições acima do limite, o que fica de fora) e só para quando as respostas formam uma spec.
+2. **Sessão nova.** Com a spec escrita, comece uma sessão limpa para construir a partir dela, de modo que o trabalho começa com o contexto limpo e uma definição escrita de pronto.
+3. **Revisão contra a spec.** O arquivo é também o que você aponta ao revisor. A documentação mostra um prompt em que um subagente (um segundo Claude, com contexto próprio) revisa a mudança contra o `SPEC.md`, confere se todo requisito foi implementado e se os casos de borda listados têm teste, e relata só as lacunas que afetam a correção.
 
 ![Diagrama em três etapas para o app Lista de Tarefas. Etapa 1, sessão A: o Claude faz a entrevista, perguntando "título máximo de quantos caracteres?" e "o que fazer com título vazio?", e grava docs/specs/lista-tarefas.md. Depois do comando /clear, etapa 2, sessão B: com o contexto limpo, lê a spec e escreve o código. Etapa 3: um subagente revisor compara o código com os requisitos numerados da spec e devolve a lista de lacunas.](./img/spec-entrevista-ao-codigo.png)
 
-Estrutura que funciona bem para uma spec (sugestão minha, prática da comunidade e não regra oficial):
+Estrutura que funciona bem para uma spec (sugestão, prática da comunidade e não regra oficial):
 
 1. **Objetivo** em uma frase.
 2. **Quem usa** e em que situação.
@@ -103,7 +103,13 @@ A numeração dos requisitos ajuda a revisar: "o requisito 3 não tem teste" é 
 
 ## Na prática
 
-Vamos escrever um `DESIGN.md` completo para o app de tarefas e validá-lo com um script. O arquivo segue o formato do Google Labs [1]; os valores são exemplos meus.
+### Sem código
+
+Faça o experimento no claude.ai. Primeiro, peça duas vezes, em conversas separadas: "Descreva a tela de login de um app de lista de tarefas, com cores e fontes". Compare: as cores e fontes mudam de uma resposta para outra. Agora peça de novo informando um guia: "Use a cor principal #2F5D50, texto branco nos botões, fonte Inter e cantos de 8px". Repita em outra conversa e veja que o resultado agora se parece. Para a spec, tente: "Quero um app de lista de tarefas. Me entreviste até você conseguir escrever a especificação" e responda às perguntas que ele fizer.
+
+### Com código
+
+Vamos escrever um `DESIGN.md` completo para o app de tarefas e validá-lo com um script. O arquivo segue o formato do Google Labs; os valores são exemplos. [1]
 
 ```markdown
 ---
@@ -159,9 +165,11 @@ Botão principal: fundo primary, texto branco, cantos md.
 - Não faça: criar cores novas sem atualizar este arquivo.
 ```
 
-O projeto do Google Labs traz uma CLI própria (`npx @google/design.md lint DESIGN.md`) que valida o arquivo, aponta referências quebradas e checa contraste WCAG, e outro comando, `diff`, que compara duas versões [2]. **Não executei essa CLI** (ela exige instalar pacotes npm, o que a pesquisa deste texto evitou); confira o README antes de usar.
+O projeto do Google Labs traz uma CLI própria (`npx @google/design.md lint DESIGN.md`) que valida o arquivo, aponta referências quebradas e checa contraste WCAG, e outro comando, `diff`, que compara duas versões. [2]
 
-Para ver o mecanismo, escrevi um validador minúsculo em Python (com a biblioteca `pyyaml`) que faz três coisas: separa o front matter do corpo, confere se toda referência `{caminho.do.token}` existe e calcula o contraste entre texto e fundo de cada componente com a fórmula do W3C [5]. É uma imitação minha, bem menor que a CLI oficial.
+> ⚠ Precisa instalar pacotes npm. Comando conferido com o README oficial, mas não executado.
+
+Para ver o mecanismo, use um validador minúsculo em Python (com a biblioteca `pyyaml`) que faz três coisas: separa o front matter do corpo, confere se toda referência `{caminho.do.token}` existe e calcula o contraste entre texto e fundo de cada componente com a fórmula do W3C. É uma imitação, bem menor que a CLI oficial.
 
 ```python
 import re, sys
@@ -205,7 +213,7 @@ for comp, props in tokens["components"].items():
         print(f"{comp}: contraste {razao:.2f}:1 -> {'passa' if razao >= 4.5 else 'FALHA'} no AA")
 ```
 
-(Na versão que rodei, havia uma proteção extra para não parar quando a referência quebrada é justamente a cor; o trecho acima é a versão enxuta.) Saída real no arquivo acima:
+(O trecho acima é a versão enxuta: não tem proteção para o caso de a referência quebrada ser justamente a cor.) Saída real no arquivo acima:
 
 ```
 seções (##): ['Overview', 'Colors', 'Components', "Do's and Don'ts"]
@@ -213,7 +221,7 @@ button-primary: contraste 7.49:1 -> passa no AA (mínimo 4,5:1)
 button-danger: contraste 5.44:1 -> passa no AA (mínimo 4,5:1)
 ```
 
-Para provocar um erro, troquei `{colors.danger}` por `{colors.perigo}` (um token que não existe). O validador respondeu:
+Para provocar um erro, troque `{colors.danger}` por `{colors.perigo}` (um token que não existe). O validador responde:
 
 ```
 REFERÊNCIA QUEBRADA: button-danger backgroundColor {colors.perigo}
@@ -241,25 +249,25 @@ Permitir criar, concluir e apagar tarefas.
 - `pnpm test` passa e a tela segue o DESIGN.md.
 ```
 
-E o pedido que junta tudo, numa sessão nova: `Implemente docs/specs/lista-tarefas.md seguindo o DESIGN.md. Rode os testes e mostre a saída.` Não executei esse pedido (ele depende de uma sessão do Claude Code), mas é o padrão "spec em arquivo, sessão limpa" descrito na documentação [3].
+E o pedido que junta tudo, numa sessão nova: `Implemente docs/specs/lista-tarefas.md seguindo o DESIGN.md. Rode os testes e mostre a saída.` Esse é o padrão "spec em arquivo, sessão limpa" descrito na documentação.
 
 ## Decisões e trade-offs
 
 - **Vale a pena?** Em projeto com interface, quase sempre, e custa pouco. Em script ou API sem tela, o `DESIGN.md` não ajuda; a spec continua útil.
-- **Formato oficial ou o seu?** O formato do Google Labs está em alpha e pode mudar [1]. Se mudar, o que fica é a ideia: valores exatos num lugar só, mais a razão deles em prosa. Use o formato se valorizar a CLI de validação; senão, um arquivo próprio e curto serve.
-- **Import ou menção no prompt?** Import (`@DESIGN.md` no `CLAUDE.md`) garante que o agente sempre sabe, mas gasta contexto em toda sessão [4]. Para arquivos grandes, prefira regra com `paths` ou um pedido explícito.
+- **Formato oficial ou o seu?** O formato do Google Labs está em alpha e pode mudar. Se mudar, o que fica é a ideia: valores exatos num lugar só, mais a razão deles em prosa. Use o formato se valorizar a CLI de validação; senão, um arquivo próprio e curto serve. [1]
+- **Import ou menção no prompt?** Import (`@DESIGN.md` no `CLAUDE.md`) garante que o agente sempre sabe, mas gasta contexto em toda sessão. Para arquivos grandes, prefira regra com `paths` ou um pedido explícito.
 - **Spec grande ou pequena?** Uma por funcionalidade. Spec de 20 páginas ninguém lê, nem o agente.
-- **Onde fica a verdade?** Se o código e o `DESIGN.md` divergirem, corrija um dos dois: um arquivo desatualizado é pior que nenhum, porque o agente confia nele. O `/doctor prompt-audit` aponta, entre outras coisas, referências a arquivos que não existem [4].
-- **Spec não é trava.** Ela vira contexto, como o `CLAUDE.md`. O que precisa ser garantido (testes passando, build verde) deve ser verificado por comando [3].
+- **Onde fica a verdade?** Se o código e o `DESIGN.md` divergirem, corrija um dos dois: um arquivo desatualizado é pior que nenhum, porque o agente confia nele. O `/doctor prompt-audit` aponta, entre outras coisas, referências a arquivos que não existem.
+- **Spec não é trava.** Ela vira contexto, como o `CLAUDE.md`. O que precisa ser garantido (testes passando, build verde) deve ser verificado por comando. [3]
 
 ## Erros comuns
 
 - Guia visual com adjetivos ("moderno, limpo") e sem valores. Adjetivos vão na prosa; valores vão nos tokens.
-- Declarar a mesma chave de nível superior duas vezes (dois blocos `colors`) ou dois títulos `## Colors`: a especificação rejeita o arquivo [1].
+- Declarar a mesma chave de nível superior duas vezes (dois blocos `colors`) ou dois títulos `## Colors`: a especificação rejeita o arquivo.
 - Referência de token quebrada, como a `{colors.perigo}` do exemplo.
-- Cores com contraste insuficiente: verifique o 4,5:1 do WCAG para texto normal [5].
+- Cores com contraste insuficiente: verifique o 4,5:1 do WCAG para texto normal.
 - Spec sem casos de borda e sem "fora do escopo": o agente amplia ou encurta por conta própria.
-- Pedir para construir na mesma sessão da entrevista. A documentação recomenda sessão nova, com contexto limpo, para construir a partir da spec [3].
+- Pedir para construir na mesma sessão da entrevista. A documentação recomenda sessão nova, com contexto limpo, para construir a partir da spec.
 - Esquecer de apontar o arquivo no `CLAUDE.md` ou no prompt: se ninguém referencia, o agente pode nem ler.
 - Deixar o `DESIGN.md` envelhecer quando o visual muda.
 
@@ -272,16 +280,23 @@ E o pedido que junta tudo, numa sessão nova: `Implemente docs/specs/lista-taref
 - Processo oficial: o Claude entrevista você e grava a spec; uma sessão nova constrói; um revisor compara com a spec.
 - Valide o que dá para validar (referências, contraste, testes) em vez de confiar na leitura.
 
+## Para ir além
+
+- **Unidades e referências.** Dimensões usam `px`, `em` ou `rem`; durações usam `ms`. No grupo `components`, uma referência pode apontar para um conjunto inteiro, como `{typography.body}` [1].
+- **Propriedades de componente.** As válidas são `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height` e `width` [1].
+- **Ordem das seções.** Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion, Voice & Content Strategy, Components, Do's and Don'ts. Uma seção desconhecida (`## Iconography`) é preservada sem erro [1].
+- **Referências externas.** Uma barra inicial ou um caminho que saia da pasta do `DESIGN.md` é erro [1].
+- **Exemplos de "Do's and Don'ts".** A especificação cita "use a cor primária só na ação mais importante de cada tela" e "mantenha contraste WCAG AA (4,5:1 para texto normal)" [1][5].
+- **CLI oficial.** `npx @google/design.md lint DESIGN.md` valida o arquivo, aponta referências quebradas e checa contraste; `diff` compara duas versões [2].
+
 ## Como estudar
 
-1. Leia a especificação do formato [1] e o README [2].
+1. Leia a especificação do formato e o README.
 2. Escreva um `DESIGN.md` para um projeto seu, com pelo menos `colors`, `typography`, `rounded` e `components`. Rode `npx @google/design.md lint DESIGN.md` ou o validador acima. Esperado: nenhum erro de referência e contraste acima de 4,5:1.
 3. Peça ao Claude: "crie uma tela de login seguindo o DESIGN.md" e depois, numa sessão limpa, peça a mesma tela sem o arquivo. Compare cores e fontes.
-4. Use a técnica da entrevista [3] para gerar uma spec de uma funcionalidade pequena e construa a partir dela numa sessão nova.
+4. Use a técnica da entrevista para gerar uma spec de uma funcionalidade pequena e construa a partir dela numa sessão nova.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026 (os títulos abaixo são os devolvidos pelo oEmbed); as durações vêm da busca do YouTube. Não assisti aos vídeos: as descrições se baseiam só em título, canal e duração. Há poucos vídeos sobre `DESIGN.md`, e o formato é novo e está em alpha, então confira se o conteúdo ainda bate com a especificação [1].
 
 - **"design.md GitHub Install: Google Labs Standard for AI Design Systems MCP and Tailwind"**, canal Alex Hitt, cerca de 8 minutos, em inglês. Pelo título, mostra a instalação do projeto `design.md` do Google Labs e o uso com MCP e Tailwind. https://www.youtube.com/watch?v=UM6blERUnO8
 - **"DESIGN.md vs. MCP: Which One Your Agent Actually Needs"**, canal Headway, cerca de 40 minutos, em inglês. Pelo título, compara o `DESIGN.md` com MCP como formas de dar contexto de design a um agente; serve para quem quer entender quando cada um se aplica. https://www.youtube.com/watch?v=lNAG_ezUzAI

@@ -4,7 +4,7 @@ etapa: 02 · RAG
 ordem: 4
 resumo: RAG multimodal permite buscar também em áudio, vídeo e imagem, transformando esse conteúdo em algo que o índice entende.
 tempo_leitura: 11 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -27,14 +27,14 @@ Há três abordagens, que podem ser combinadas. Vá da mais simples para a mais 
 
 ### 1. Converter para texto antes de indexar
 
-É a abordagem mais simples e a que eu recomendo como ponto de partida: você transforma tudo em texto, e o resto do pipeline (chunking, embeddings, busca, reranking) continua exatamente igual. Passo a passo, com o episódio 87:
+É a abordagem mais simples e a recomendada como ponto de partida: você transforma tudo em texto, e o resto do pipeline (chunking, embeddings, busca, reranking) continua exatamente igual. Passo a passo, com o episódio 87:
 
-1. **Transcrever o áudio.** Um modelo de reconhecimento de fala ouve o arquivo e devolve texto. O Whisper, da OpenAI, é um modelo de código aberto (licença MIT, no código e nos pesos) feito para isso [1]. Ele lê o áudio em janelas deslizantes de 30 segundos e devolve uma lista de trechos curtos, cada um com `start`, `end` (em segundos) e `text` [1][2].
+1. **Transcrever o áudio.** Um modelo de reconhecimento de fala ouve o arquivo e devolve texto. O Whisper, da OpenAI, é um modelo de código aberto (licença MIT, no código e nos pesos) feito para isso. Ele lê o áudio em janelas deslizantes de 30 segundos e devolve uma lista de trechos curtos, cada um com `start`, `end` (em segundos) e `text` [1][2].
 2. **Juntar os trechos em pedaços maiores.** Trechos de 3 a 10 segundos são pequenos demais para uma busca boa. Você agrupa trechos vizinhos em blocos de cerca de 1 minuto, guardando o início do primeiro e o fim do último.
 3. **Guardar a origem.** Cada bloco carrega o nome do arquivo e o intervalo de tempo.
 4. **Seguir o pipeline normal.** Embedding, índice, busca.
 
-O resultado do exemplo (rodei esta etapa de verdade, com trechos no formato do Whisper e conteúdo inventado por mim):
+O resultado do exemplo (a etapa de agrupamento, com trechos no formato do Whisper e conteúdo inventado):
 
 ```
 episodio-87.mp3 0:00-1:23 | Bem-vindos ao episódio 87. Hoje falamos sobre o prazo de entrega do projeto. Na reunião de março, combinamos entregar em 15 de abril.
@@ -43,7 +43,7 @@ episodio-87.mp3 1:23-2:20 | Depois discutimos o orçamento. E por fim, os próxi
 
 Quando alguém perguntar "qual foi o prazo combinado em março?", a busca devolve o primeiro bloco, e a resposta pode dizer "episódio 87, 0:00" com um link para esse ponto do áudio.
 
-O Whisper existe em tamanhos, de `tiny` (39 milhões de parâmetros, cerca de 10 vezes mais rápido que o maior) até `large` (1,55 bilhão). O `turbo` (809 milhões) é uma versão otimizada do `large-v3`, mais rápida e com perda mínima de precisão; a velocidade relativa que o README informa é de cerca de 8 vezes a do `large`, medida numa GPU A100 com fala em inglês [1]. Há modelos só para inglês (`.en`) e multilíngues. Os valores de memória e velocidade variam com o seu hardware, então teste.
+O Whisper existe em tamanhos, de `tiny` a `large`: os maiores são mais precisos e mais lentos. O `turbo` é uma versão otimizada, mais rápida e com perda mínima de precisão [1]. Há modelos só para inglês e multilíngues. Memória e velocidade variam com o seu hardware, então teste.
 
 Para imagens e quadros de vídeo, o truque é o mesmo: um modelo com visão escreve uma descrição, e você indexa a descrição.
 
@@ -61,20 +61,20 @@ A vantagem desta abordagem: é fácil de montar e de depurar, porque você pode 
 
 Lembre que embedding é o "endereço num mapa de significados" ([Embeddings](../01-fundamentos/08-embeddings.md)). Um modelo de embedding multimodal coloca texto e imagem **no mesmo mapa**. Assim, a pergunta "gráfico de vendas por trimestre" fica perto, no mapa, do próprio gráfico, sem passar por uma descrição escrita.
 
-O CLIP, da OpenAI (2021), é a referência clássica. Ele foi treinado com imagens e textos da internet: dada uma imagem, aprende a identificar qual entre 32.768 textos sorteados era o que acompanhava aquela imagem [3]. A própria OpenAI reporta os limites: contar objetos e estimar distâncias fica perto do chute, tarefas muito finas (modelos de carro, espécies de flor) ficam atrás de modelos especializados, e o resultado depende muito de como o texto da consulta é escrito [3]. O desempenho em OCR é descrito como "misto" [3]. Por isso o CLIP puro não é bom para páginas com muito texto ou tabelas.
+O CLIP, da OpenAI (2021), é a referência clássica. Ele foi treinado com imagens e textos da internet para ligar cada imagem ao texto que a acompanhava. A própria OpenAI reporta os limites: contar objetos e estimar distâncias fica perto do chute, tarefas muito finas ficam atrás de modelos especializados, e o desempenho em OCR é descrito como "misto" [3]. Por isso o CLIP puro não é bom para páginas com muito texto ou tabelas.
 
-Hoje há modelos de produção. A documentação da Claude lista, entre os modelos da Voyage, o `voyage-multimodal-3.5`, que vetoriza texto, imagens e vídeos intercalados, e o `voyage-multimodal-3`, para imagens ricas em conteúdo (capturas de PDF, slides, tabelas, figuras). Ambos são chamados com `multimodal_embed()` em vez de `embed()`, e o 3.5 aceita 1024 (padrão), 256, 512 ou 2048 dimensões [4]. A Anthropic não tem modelo de embedding próprio: a documentação indica a Voyage como uma opção entre vários provedores [4].
+Hoje há modelos de produção. A documentação da Claude lista, entre os modelos da Voyage, modelos multimodais que vetorizam texto, imagens e vídeos intercalados, ou imagens ricas em conteúdo (capturas de PDF, slides, tabelas, figuras). A Anthropic não tem modelo de embedding próprio: a documentação indica a Voyage como uma opção entre vários provedores [4].
 
 O custo da simplicidade: você perde a legibilidade. Se a busca trouxe a imagem errada, é mais difícil descobrir por quê do que ao ler uma descrição.
 
 ### 3. Recuperar a imagem e mostrar ao modelo gerador
 
-Nas abordagens 1 e 2, a busca só **acha** o item. Na hora de responder, você pode entregar o original ao modelo. A Claude API aceita imagens em blocos `image`, enviadas em base64, por URL ou por `file_id` do Files API (envie uma vez e referencie várias) [5]. Assim a resposta final preserva o detalhe visual que nenhuma descrição capturou. A documentação recomenda colocar as imagens antes do texto da pergunta [5].
+Nas abordagens 1 e 2, a busca só **acha** o item. Na hora de responder, você pode entregar o original ao modelo. A Claude API aceita imagens em blocos `image`, enviadas em base64, por URL ou por `file_id` do Files API (envie uma vez e referencie várias). Assim a resposta final preserva o detalhe visual que nenhuma descrição capturou. A documentação recomenda colocar as imagens antes do texto da pergunta [5].
 
 Dois cuidados práticos, ambos da documentação de visão [5]:
 
-- **Custo em tokens.** A imagem é cortada em blocos de 28 por 28 pixels, e cada bloco é um token visual: `⌈largura/28⌉ × ⌈altura/28⌉`. Calculei: 200×200 px dá 64 tokens, 1000×1000 dá 1.296 e 1092×1092 dá 1.521 (confere com a tabela da documentação). Imagens maiores que o limite do modelo são reduzidas antes de processar, e o limite varia por modelo (em nov/2026, 2.576 px e 4.784 tokens visuais para modelos 4.7 em diante; 1.568 px e 1.568 tokens para os demais) [5].
-- **Limites e erros.** São aceitos JPEG, PNG, GIF e WebP, até 8000×8000 px, com até 10 MB (base64) por imagem na Claude API; o número máximo de imagens por requisição é 100 para modelos de janela de 200 mil tokens e 600 para os outros (em nov/2026) [5]. Imagens pequenas (menos de 200 px), giradas ou de baixa qualidade podem gerar erros de interpretação, e contagem de objetos é aproximada [5].
+- **Custo em tokens.** A imagem é cortada em blocos, e cada bloco é um token visual: quanto maior a imagem, mais tokens. Uma imagem de 1000×1000 px custa cerca de 1.296 tokens. Imagens maiores que o limite do modelo são reduzidas antes de processar.
+- **Limites e erros.** São aceitos JPEG, PNG, GIF e WebP, com limites de tamanho e de quantidade por requisição. Imagens pequenas, giradas ou de baixa qualidade podem gerar erros de interpretação, e contagem de objetos é aproximada.
 
 ### Metadados tornam a fonte citável
 
@@ -82,9 +82,19 @@ Para áudio e vídeo, guarde com cada pedaço o arquivo e o intervalo de tempo. 
 
 ## Na prática
 
-### Transcrever e montar pedaços com tempo
+### Sem código
 
-O código abaixo transcreve um áudio com o Whisper e junta os trechos em blocos de cerca de 1 minuto, guardando início e fim. A função de agrupamento eu executei de verdade (a saída está acima); a parte do Whisper **não foi executada**, porque exige o `ffmpeg` instalado e o download do modelo. Confira a sintaxe no README [1] e em `transcribe.py` [2].
+Faça a "transcrição" na mão. Escolha um áudio ou vídeo de uns 3 minutos (um trecho de podcast, por exemplo) e ouça anotando, a cada minuto, o minuto de início e uma frase com o que foi dito. Cada linha da sua anotação é um pedaço com origem: "episódio, 1:00 a 2:00, texto".
+
+Depois teste a descrição de imagens: envie um slide ou um gráfico (um print serve) para um chat com visão, como o claude.ai, e peça "Descreva esta imagem para fins de busca: transcreva todo texto visível e explique o que mostram gráficos e tabelas". Repare que o texto da descrição pode ser indexado e procurado, algo que a busca por palavras não faz dentro de uma imagem.
+
+### Com código
+
+#### Transcrever e montar pedaços com tempo
+
+O código abaixo transcreve um áudio com o Whisper e junta os trechos em blocos de cerca de 1 minuto, guardando início e fim. A saída do agrupamento está acima. A sintaxe do Whisper segue o README e o `transcribe.py` [1][2].
+
+> ⚠ Precisa de `ffmpeg` instalado e do download do modelo. Código conferido com a documentação oficial, mas a parte do Whisper não foi executada.
 
 ```python
 # pip install openai-whisper   (precisa do ffmpeg instalado no sistema)
@@ -114,9 +124,11 @@ def chunks_de_audio(arquivo: str, segmentos: list[dict], janela_s: int = 60):
 
 Cada item de `chunks` está pronto para o embedding e para o índice, já com a origem.
 
-### Descrever uma imagem para indexar
+#### Descrever uma imagem para indexar
 
-Para um slide ou diagrama, o código envia o PNG ao `claude-sonnet-5-5` e devolve uma descrição em texto que você indexa normalmente. **Não foi executado** (exige chave de API); a estrutura do bloco `image` vem da documentação de visão [5].
+Para um slide ou diagrama, o código envia o PNG ao `claude-sonnet-5-5` e devolve uma descrição em texto que você indexa normalmente. A estrutura do bloco `image` vem da documentação de visão [5].
+
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
 ```python
 import anthropic, base64
@@ -159,11 +171,9 @@ Guarde o resultado junto com a origem (`{"fonte": "slides.pdf", "pagina": 12, "t
 ## Erros comuns
 
 - Indexar a transcrição sem os tempos e depois não conseguir citar o minuto.
-- Confiar na transcrição sem revisar nomes, siglas e números.
 - Descrever imagens com prompt genérico e perder o texto visível, que é o que mais se pesquisa.
 - Usar CLIP puro para documentos de texto denso ou tabelas.
 - Tentar citar a imagem diretamente: o recurso de citações da Claude API cita texto, não imagens (e não cita PDF escaneado sem texto extraível) [6]. Cite a descrição, a transcrição ou a página.
-- Processar tudo de forma síncrona e estourar o tempo limite da requisição.
 - Trocar de modelo de embedding multimodal sem reindexar: vetores de modelos diferentes vivem em mapas diferentes.
 
 ## Resumo para fixar
@@ -171,19 +181,25 @@ Guarde o resultado junto com a origem (`{"fonte": "slides.pdf", "pagina": 12, "t
 - RAG multimodal = fazer áudio, vídeo e imagem entrarem no mesmo índice de busca que o texto.
 - O caminho mais simples é converter para texto (Whisper para fala, modelo com visão para imagens) e seguir o pipeline normal.
 - Embeddings multimodais colocam texto e imagem no mesmo mapa, mas perdem a legibilidade e têm limites (o CLIP é fraco em texto denso).
-- Para a resposta final, você pode enviar a imagem original ao modelo; imagens custam tokens (28×28 px por token visual).
+- Para a resposta final, você pode enviar a imagem original ao modelo; imagens custam tokens.
 - Guarde sempre a origem (arquivo, minuto, página) em cada pedaço: é o que permite citar.
+
+## Para ir além
+
+- **Tamanhos do Whisper.** O `tiny` tem 39 milhões de parâmetros e é cerca de 10 vezes mais rápido que o maior; o `large` tem 1,55 bilhão; o `turbo` (809 milhões) é uma versão otimizada do `large-v3`, cerca de 8 vezes mais rápido que o `large` numa GPU A100 com fala em inglês [1].
+- **Como o CLIP aprende.** Dada uma imagem, ele aprende a identificar qual entre 32.768 textos sorteados era o que a acompanhava [3].
+- **Embeddings multimodais da Voyage.** O `voyage-multimodal-3.5` vetoriza texto, imagens e vídeos intercalados e aceita 1024 (padrão), 256, 512 ou 2048 dimensões; o `voyage-multimodal-3` é para imagens ricas em conteúdo. Ambos usam `multimodal_embed()` em vez de `embed()` [4].
+- **Conta de tokens visuais.** A imagem é cortada em blocos de 28 por 28 pixels, e cada bloco é um token: `⌈largura/28⌉ × ⌈altura/28⌉`. Assim, 200×200 px dá 64 tokens e 1092×1092 dá 1.521. Em nov/2026, o limite é de 2.576 px e 4.784 tokens visuais para modelos 4.7 em diante, e de 1.568 px e 1.568 tokens para os demais [5].
+- **Limites de imagem.** Até 8000×8000 px e 10 MB (base64) por imagem na Claude API; no máximo 100 imagens por requisição em modelos de janela de 200 mil tokens e 600 nos outros [5].
 
 ## Como estudar
 
-1. Leia o README do Whisper [1], a página do CLIP [3] e a documentação de visão da Claude [5].
+1. Leia o README do Whisper, a página do CLIP e a documentação de visão da Claude [1][3][5].
 2. Assista a um dos vídeos abaixo para ver o panorama do multimodal.
 3. Exercício: transcreva um áudio seu de 10 minutos e gere pedaços de 1 minuto com o minuto de origem. Resultado esperado: uma lista de uns 10 pedaços, cada um com fonte e intervalo.
 4. Pergunte algo cuja resposta está no áudio e confira se o pedaço certo volta, com o minuto correto.
 
 ## Vídeos para estudar
-
-Título e canal foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do vídeo. As descrições se baseiam só em título e duração.
 
 - **"Intro to multimodal RAG systems"**, canal Google Cloud Tech, cerca de 10 minutos, em inglês. Introdução a sistemas de RAG multimodal. Para ter o panorama antes de montar o seu. https://www.youtube.com/watch?v=fownOApoL-A
 - **"What is Multimodal RAG? Unlocking LLMs with Vector Databases"**, canal IBM Technology, cerca de 11 minutos, em inglês. Apresenta o RAG multimodal e o papel dos bancos vetoriais. Para quem quer uma visão conceitual curta. https://www.youtube.com/watch?v=anLahYrEFiQ

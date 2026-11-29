@@ -4,7 +4,7 @@ etapa: 07 · Produção
 ordem: 3
 resumo: Provedores limitam requisições e tokens por minuto; aprenda a ler esses limites, reagir ao erro 429 e dividir o consumo entre usuários para que um só não esgote a cota de todos.
 tempo_leitura: 14 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -23,7 +23,7 @@ Há ainda o custo: um bug que chama o modelo em loop esgota o limite e, pior, o 
 
 ### Os três medidores da Claude API
 
-Em nov/2026, a Claude API mede três coisas, separadamente para cada modelo: requisições por minuto (**RPM**), tokens de entrada por minuto (**ITPM**) e tokens de saída por minuto (**OTPM**). Token é o pedacinho de texto que o modelo lê e escreve (veja [Tokens](../01-fundamentos/01-tokens.md)). Passar de qualquer um dos três devolve um erro **429** (o código HTTP para "muitas requisições") com tipo `rate_limit_error` [1].
+Em nov/2026, a Claude API mede três coisas, separadamente para cada modelo: requisições por minuto (**RPM**), tokens de entrada por minuto (**ITPM**) e tokens de saída por minuto (**OTPM**). Token é o pedacinho de texto que o modelo lê e escreve (veja [Tokens](../01-fundamentos/01-tokens.md)). Passar de qualquer um dos três devolve um erro **429** (o código HTTP para "muitas requisições") com tipo `rate_limit_error`.
 
 Os valores dependem da faixa (tier) da organização, que sobe conforme o histórico de uso. Para o Claude Sonnet 5.5, a documentação mostra [1]:
 
@@ -33,13 +33,13 @@ Os valores dependem da faixa (tier) da organização, que sobe conforme o histó
 | Build | 10.000 | 5.000.000 | 1.000.000 |
 | Scale | 13.000 | 10.000.000 | 2.000.000 |
 
-Cada modelo tem a sua própria linha na tabela, e alguns modelos antigos dividem uma linha só. Confira os números atuais da sua conta no Console (página "Rate limits"), porque eles mudam [1].
+Cada modelo tem a sua própria linha na tabela, e alguns modelos antigos dividem uma linha só. Confira os números atuais da sua conta no Console (página "Rate limits"), porque eles mudam.
 
 Existe também um **teto de gasto mensal** por faixa: US$ 500 na Start, US$ 1.000 na Build e US$ 200.000 na Scale. Ao atingir o teto, o uso fica pausado até as 00:00 UTC do primeiro dia do mês seguinte, a menos que você peça aumento [1].
 
 ### Exemplo trabalhado: qual medidor aperta primeiro?
 
-Suponha uma conta na faixa Build usando o Haiku 5.5 (10.000 RPM, 5.000.000 ITPM, 1.000.000 OTPM, segundo a tabela da documentação [1]). Cada pergunta do seu assistente envia, em média, 3.000 tokens de entrada novos e recebe 400 de saída. A conta é minha, só aritmética:
+Suponha uma conta na faixa Build usando o Haiku 5.5 (10.000 RPM, 5.000.000 ITPM, 1.000.000 OTPM, segundo a tabela acima). Cada pergunta do seu assistente envia, em média, 3.000 tokens de entrada novos e recebe 400 de saída. É só aritmética:
 
 1. Pelo RPM: no máximo 10.000 requisições por minuto.
 2. Pelo ITPM: 5.000.000 ÷ 3.000 = cerca de 1.666 requisições por minuto.
@@ -49,28 +49,25 @@ O menor dos três manda: o seu teto real é cerca de 1.666 requisições por min
 
 ### Detalhes que mudam o planejamento
 
-- **Cache e ITPM.** O limite de entrada conta só tokens **não cacheados**: contam `input_tokens` (os que vêm depois do último ponto de cache) e `cache_creation_input_tokens`; tokens lidos do cache (`cache_read_input_tokens`) **não** contam. A documentação dá o exemplo de 2.000.000 de ITPM com 80% de acerto de cache: dá para processar 10.000.000 de tokens de entrada por minuto, porque 8 milhões vêm do cache [1]. Veja [Prompt caching](../05-custo-e-latencia/04-prompt-caching.md).
-- **OTPM em tempo real.** É medido pelos tokens realmente gerados. O `max_tokens` não entra na conta, então não há desvantagem de limite em pedir um `max_tokens` alto [1].
-- **Balde de fichas (token bucket).** A capacidade é reposta continuamente até o máximo, em vez de zerar a cada minuto. Por isso 60 RPM pode ser aplicado como 1 por segundo, e rajadas curtas já causam 429 [1].
-- **Ramp limits (limites de aceleração).** Um salto brusco de uso pode dar 429 mesmo abaixo dos limites, com `error.details.error_code` igual a `ramp_limit_exceeded`. O limite de aceleração é o seu maior pico recente por minuto mais um "passo": cada minuto você pode subir no máximo um passo acima do pico. A orientação é segurar o tráfego num nível em que as requisições passam e subir aos poucos, e começar jobs em massa devagar, espalhando as requisições [1]. A Message Batches API não está sujeita a ramp limits [1].
-- **Teto de gasto.** O 429 do teto mensal tem `enforced_spend_limit_reached` e **não** traz `retry-after`; repetir, inclusive pelas tentativas automáticas do SDK, falha até o acesso voltar. Se você definir um limite de gasto próprio menor que o da faixa, o erro é outro: um 400 (`invalid_request_error`) [1][4].
-- **Workspaces.** Dá para definir limites menores por workspace (RPM, ITPM e OTPM separadamente), protegendo, por exemplo, produção dos testes. Os limites da organização valem sempre, mesmo que a soma dos workspaces seja maior [1].
+- **Cache e ITPM.** O limite de entrada conta só tokens **não cacheados**; tokens lidos do cache não contam. Com 80% de acerto de cache, uma cota de 2.000.000 de ITPM processa até 10.000.000 de tokens de entrada por minuto [1]. Veja [Prompt caching](../05-custo-e-latencia/04-prompt-caching.md).
+- **OTPM em tempo real.** É medido pelos tokens realmente gerados. O `max_tokens` não entra na conta, então não há desvantagem de limite em pedir um `max_tokens` alto.
+- **Balde de fichas (token bucket).** A capacidade é reposta continuamente até o máximo, em vez de zerar a cada minuto. Por isso rajadas curtas já podem causar 429, mesmo abaixo do limite por minuto.
+- **Ramp limits (limites de aceleração).** Um salto brusco de uso pode dar 429 mesmo abaixo dos limites. A orientação é subir o tráfego aos poucos e começar jobs em massa devagar.
+- **Teto de gasto.** O 429 do teto mensal **não** traz `retry-after`; repetir falha até o acesso voltar.
+- **Workspaces.** Dá para definir limites menores por workspace, protegendo, por exemplo, produção dos testes.
 
 ### Headers de resposta: o painel do carro
 
 Toda resposta traz o estado dos limites, como um painel que mostra o combustível [1]:
 
 - `retry-after`: segundos até poder tentar de novo. Nem todo 429 traz (o do teto de gasto nunca traz).
-- `anthropic-ratelimit-requests-limit`, `-remaining` e `-reset`.
-- `anthropic-ratelimit-input-tokens-limit`, `-remaining` e `-reset`.
-- `anthropic-ratelimit-output-tokens-limit`, `-remaining` e `-reset`.
-- `anthropic-ratelimit-tokens-*`: o limite mais restritivo em vigor naquele momento.
+- `anthropic-ratelimit-*`: para requisições, tokens de entrada e tokens de saída, mostram o máximo (`limit`), quanto ainda resta (`remaining`) e quando a capacidade volta a encher (`reset`).
 
-`limit` é o máximo, `remaining` é quanto ainda resta e `reset` é quando a capacidade volta a encher (em formato RFC 3339, um padrão de data e hora). Os `remaining` de tokens vêm arredondados ao milhar [1]. Leia `remaining` para desacelerar antes do 429, não depois.
+Leia `remaining` para desacelerar antes do 429, não depois.
 
 ### O que o SDK já faz por você
 
-O SDK oficial refaz a requisição até 2 vezes por padrão (3 tentativas no total). Se a resposta traz `retry-after`, ele espera o que o header manda; senão, usa espera exponencial de 0,5 a 8 segundos. Ele repete erros de conexão, timeouts e os status 408, 409, 429 e 500 em diante, e respeita o header `x-should-retry` quando existir [3]. Mais detalhes em [Retries e fallbacks](02-retries-e-fallbacks.md).
+O SDK oficial refaz a requisição até 2 vezes por padrão. Se a resposta traz `retry-after`, ele espera o que o header manda [3]. Mais detalhes em [Retries e fallbacks](02-retries-e-fallbacks.md).
 
 ### Duas camadas de proteção
 
@@ -85,13 +82,19 @@ Como funciona o balde de fichas, passo a passo, com os números do código abaix
 3. Com o passar do tempo, o balde ganha fichas (0,5 por segundo, ou 1 a cada 2 s), sem passar de 10.
 4. Resultado: o usuário pode fazer uma rajada de até 10 de uma vez, mas, a longo prazo, só 1 requisição a cada 2 segundos.
 
-O **Cloudflare AI Gateway** tem rate limiting pronto: você define uma quantidade de requisições, um intervalo e a técnica, **janela fixa** ou **deslizante**, e o que passa do limite recebe 429 sem ser processado [2]. Na janela fixa o tempo é cortado em blocos (com 10 requisições a cada 10 minutos, dá para mandar 10 às 12:09 e mais 10 às 12:11). Na deslizante conta-se sempre os últimos 10 minutos, então esse truque não funciona [2]. Na documentação que li, a regra vale igual para todas as requisições de um gateway, sem menção a limite por usuário; para isso, você implementa a sua camada [2].
+O **Cloudflare AI Gateway** tem rate limiting pronto: você define uma quantidade de requisições, um intervalo e o tipo de janela, e o que passa do limite recebe 429 sem ser processado. Na documentação, a regra vale igual para todas as requisições de um gateway, sem menção a limite por usuário; para isso, você implementa a sua camada [2]. Os tipos de janela estão em "Para ir além".
 
 ## Na prática
 
-### 1. Simular o balde por usuário (executado)
+### Sem código
 
-Para ver o balde funcionando sem precisar de chave de API, rodei uma simulação com relógio simulado: durante 20 segundos, um usuário abusivo manda 10 requisições por segundo e a Ana manda 1 a cada 3 segundos. A função `permitir` é a mesma do código da próxima seção.
+Simule o balde de fichas no papel. Separe 10 moedas (as fichas). A cada pedido, tire 1 moeda; sem moeda, o pedido é recusado. A cada 2 segundos de um cronômetro, devolva 1 moeda (sem passar de 10). Peça 12 vezes seguidas: os 10 primeiros passam, os 2 últimos são recusados. Depois espere 6 segundos e peça de novo: passam 3. Você acabou de ver a rajada permitida e o ritmo de longo prazo. No dia a dia, o mesmo efeito aparece quando um aplicativo diz "aguarde 30 segundos para reenviar o código".
+
+### Com código
+
+#### 1. Simular o balde por usuário
+
+Para ver o balde funcionando sem precisar de chave de API, veja uma simulação com relógio simulado: durante 20 segundos, um usuário abusivo manda 10 requisições por segundo e a Ana manda 1 a cada 3 segundos. A função `permitir` é a mesma do código da próxima seção.
 
 ```
 { abusivo: { ok: 19, bloq: 181 }, ana: { ok: 7, bloq: 0 } }
@@ -99,9 +102,13 @@ Para ver o balde funcionando sem precisar de chave de API, rodei uma simulação
 
 O abusivo passou 19 de 200 (as 10 fichas iniciais mais as repostas ao longo de 20 s) e foi bloqueado 181 vezes. A Ana passou em todas as 7 tentativas: o abuso de um não afetou o outro.
 
-### 2. Aplicar no servidor, com o Claude por trás (não executado)
+#### 2. Aplicar no servidor, com o Claude por trás
 
-O código abaixo implementa o mesmo balde e chama o Claude só se o usuário tiver ficha. Não executei este trecho, porque exige chave de API; conferi os nomes `Anthropic.RateLimitError` e `Anthropic.EnforcedSpendLimitReachedError` e o aviso sobre a ordem dos `catch` na documentação oficial [4]. O estado fica em memória (vale por instância); em produção, use Redis ou Durable Objects.
+O código abaixo implementa o mesmo balde e chama o Claude só se o usuário tiver ficha.
+
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
+
+O estado fica em memória (vale por instância); em produção, use Redis ou Durable Objects.
 
 ```typescript
 import Anthropic from "@anthropic-ai/sdk";
@@ -155,32 +162,30 @@ A ordem dos `catch` importa: o teto de gasto também é um 429, então o caso es
 
 Para tráfego que não exige resposta imediata, não fique repetindo em loop: mande para uma fila (veja [Filas e picos](04-filas-e-picos.md)).
 
-### 3. Ler os headers (exercício)
+#### 3. Ler os headers (exercício)
 
-Os headers aparecem na resposta HTTP. Com o SDK de TypeScript, `client.messages.withResponse()` devolve a resposta junto com os dados; confira o nome exato do método na documentação do SDK antes de usar, porque não o executei. A ideia: após cada chamada, registre `anthropic-ratelimit-input-tokens-remaining` e, quando ele cair abaixo de uma fração do `-limit` (digamos 20%), reduza a velocidade do seu consumidor.
+Os headers aparecem na resposta HTTP. Com o SDK de TypeScript, `client.messages.withResponse()` devolve a resposta junto com os dados; confira o nome exato do método na documentação do SDK antes de usar. A ideia: após cada chamada, registre `anthropic-ratelimit-input-tokens-remaining` e, quando ele cair abaixo de uma fração do `-limit` (digamos 20%), reduza a velocidade do seu consumidor.
 
 ## Decisões e trade-offs
 
 - **Limitar por requisição ou por token.** Requisição é simples; token reflete melhor o custo e o ITPM/OTPM do provedor. Quem manda prompts gigantes passa batido num limite só de requisições. Uma saída comum é cobrar "ficha por token estimado".
 - **Limites por plano.** Gratuito, pago e interno com baldes diferentes (capacidade e reposição).
 - **Rejeitar, enfileirar ou degradar.** Rejeitar com 429 é o mais simples; enfileirar serve para trabalho que pode esperar; degradar (modelo menor, menos contexto) serve para tempo real.
-- **Gateway ou código próprio.** O gateway liga rápido e dá métricas, mas a regra uniforme pode não bastar; limite por usuário costuma exigir código seu [2].
-- **Margem de segurança.** Mire em 70 a 80% do limite como meta interna (regra prática minha, não vem da documentação) para absorver rajadas.
+- **Gateway ou código próprio.** O gateway liga rápido e dá métricas, mas a regra uniforme pode não bastar; limite por usuário costuma exigir código seu.
+- **Margem de segurança.** Mire em 70 a 80% do limite como meta interna (regra prática, não vem da documentação) para absorver rajadas.
 - **Subir de faixa.** O Console tem o botão "Request tier increase" na página de rate limits; peça com antecedência de um lançamento [1].
-- **Workspaces separados.** Um workspace para produção e outro para testes e avaliações evita que um script de eval esgote a cota dos clientes [1].
-- **Usar Batch para o que não é urgente.** A Message Batches API tem limites próprios e não sofre ramp limits [1].
+- **Workspaces separados.** Um workspace para produção e outro para testes e avaliações evita que um script de eval esgote a cota dos clientes.
+- **Usar Batch para o que não é urgente.** A Message Batches API tem limites próprios e não sofre ramp limits.
 
 ## Erros comuns
 
-- Tratar todo 429 como passageiro, incluindo o teto mensal de gasto [1][4].
+- Tratar todo 429 como passageiro, incluindo o teto mensal de gasto.
 - Ignorar `retry-after` e repetir na hora.
 - Ir para produção sem nenhum limite por usuário.
-- Dar um salto de tráfego (reprocessamento, campanha) e bater no ramp limit [1].
+- Dar um salto de tráfego (reprocessamento, campanha) e bater no ramp limit.
 - Só reagir ao 429 e nunca olhar os headers `anthropic-ratelimit-*-remaining`.
 - Estimar consumo por palavras em vez de tokens.
-- Usar a mesma chave e o mesmo workspace para produção, testes e scripts de avaliação.
 - Guardar o balde só em memória de uma instância e achar que ele vale para o sistema todo: com várias instâncias, cada uma tem o seu balde.
-- Esperar que o `max_tokens` alto "gaste" OTPM: só os tokens gerados contam [1].
 
 ## Resumo para fixar
 
@@ -191,15 +196,22 @@ Os headers aparecem na resposta HTTP. Com o SDK de TypeScript, `client.messages.
 - O provedor limita a organização; quem protege um usuário do outro é o seu limite por usuário.
 - Leia os headers `remaining` para desacelerar antes do erro.
 
+## Para ir além
+
+- **Ramp limits.** O 429 por salto brusco vem com `error.details.error_code` igual a `ramp_limit_exceeded`. O limite de aceleração é o seu maior pico recente por minuto mais um "passo", e a Message Batches API não está sujeita a ele [1].
+- **Teto de gasto.** O 429 do teto mensal traz `enforced_spend_limit_reached`; as tentativas automáticas do SDK também falham. Se você definir um limite de gasto próprio menor que o da faixa, o erro é outro: um 400 (`invalid_request_error`) [1][4].
+- **Contas do cache.** Contam `input_tokens` (os que vêm depois do último ponto de cache) e `cache_creation_input_tokens`; `cache_read_input_tokens` não conta [1].
+- **Limites por workspace.** Dá para definir RPM, ITPM e OTPM separadamente por workspace; os limites da organização valem sempre, mesmo que a soma dos workspaces seja maior [1].
+- **Detalhes dos headers.** Há trios `-limit`, `-remaining` e `-reset` para `requests`, `input-tokens` e `output-tokens`, e `anthropic-ratelimit-tokens-*` mostra o mais restritivo. O `reset` vem em RFC 3339 (padrão de data e hora) e os `remaining` de tokens são arredondados ao milhar [1].
+- **Janela fixa x deslizante.** Na fixa o tempo é cortado em blocos: com 10 requisições a cada 10 minutos, dá para mandar 10 às 12:09 e mais 10 às 12:11. Na deslizante conta-se sempre os últimos 10 minutos, então o truque não funciona [2].
+
 ## Como estudar
 
-1. Leia a página de rate limits da Claude API inteira [1], atentando às seções de cache e ramp limits.
-2. Leia a documentação de rate limiting do AI Gateway [2] e a explicação do algoritmo de balde de fichas na Wikipedia [5].
+1. Leia a página de rate limits da Claude API inteira, atentando às seções de cache e ramp limits.
+2. Leia a documentação de rate limiting do AI Gateway e a explicação do algoritmo de balde de fichas na Wikipedia [5].
 3. Exercício: copie a função `permitir`, rode uma simulação com dois usuários (um abusivo e um normal) e confirme que o abusivo é bloqueado e o normal não. Resultado esperado: algo próximo da saída mostrada acima. Depois, se tiver chave, faça 30 chamadas pequenas seguidas e imprima os headers `anthropic-ratelimit-*` para ver o `remaining` cair e voltar.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do YouTube. As descrições se baseiam apenas em título, canal e duração.
 
 - **"Rate Limiter | Explicação Completa"**, canal Augusto Galego, cerca de 28 minutos, em português. Explica o que é um rate limiter. Serve para quem prefere um vídeo em português mais longo sobre o tema. https://www.youtube.com/watch?v=mlzPJlQeqBM
 - **"Rate Limiter System Design: Token Bucket, Leaky Bucket, Scaling"**, canal ByteByteGo, cerca de 8 minutos, em inglês. Cobre os algoritmos de balde de fichas e balde furado e como escalar um rate limiter. Bom resumo curto dos algoritmos. https://www.youtube.com/watch?v=YXkOdWBwqaA

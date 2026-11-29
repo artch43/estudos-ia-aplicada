@@ -4,7 +4,7 @@ etapa: 08 · Claude Code
 ordem: 3
 resumo: Onde colocar cada pasta e arquivo (CLAUDE.md, .claude/, docs/, specs) para que você, o time e o agente achem tudo, e o que é regra oficial e o que é só convenção.
 tempo_leitura: 14 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -13,11 +13,11 @@ Organizar o projeto para o Claude Code é dar um lugar fixo a cada coisa (instru
 
 ## Por que isso importa
 
-Pense numa cozinha de restaurante. Se facas, panelas e temperos têm lugar fixo, qualquer cozinheiro novo trabalha desde o primeiro dia, sem perguntar onde está o sal. O Claude Code é esse cozinheiro novo todos os dias: cada sessão começa do zero, sem lembrar da conversa de ontem. Só o que está escrito em arquivos atravessa de uma sessão para outra [1].
+Pense numa cozinha de restaurante. Se facas, panelas e temperos têm lugar fixo, qualquer cozinheiro novo trabalha desde o primeiro dia, sem perguntar onde está o sal. O Claude Code é esse cozinheiro novo todos os dias: cada sessão começa do zero, sem lembrar da conversa de ontem. Só o que está escrito em arquivos atravessa de uma sessão para outra. [1]
 
 Há duas razões para cuidar da estrutura:
 
-1. **Nomes que o Claude Code procura sozinho.** Ele lê `CLAUDE.md`, a pasta `.claude/` e o arquivo `.mcp.json` por convenção do próprio programa. Se você errar o nome (`claude.md` em vez de `CLAUDE.md`, ou `.claude/skill/` no singular), o arquivo é ignorado e ninguém avisa [2].
+1. **Nomes que o Claude Code procura sozinho.** Ele lê `CLAUDE.md`, a pasta `.claude/` e o arquivo `.mcp.json` por convenção do próprio programa. Se você errar o nome (`claude.md` em vez de `CLAUDE.md`, ou `.claude/skill/` no singular), o arquivo é ignorado e ninguém avisa. [2]
 2. **Pessoas.** Um repositório com specs, planos e decisões em lugares previsíveis é mais fácil de entender para quem chega, e o que ajuda uma pessoa nova também ajuda o agente.
 
 Duas ideias vão aparecer o tempo todo: o que fica no git (compartilhado com o time) e o que fica só na sua máquina (pessoal). Misturar as duas é o erro mais comum desta etapa.
@@ -28,7 +28,7 @@ Duas ideias vão aparecer o tempo todo: o que fica no git (compartilhado com o t
 
 Muita gente acha que existe uma estrutura de pastas "do Claude Code" para tudo. Não existe. Existem **nomes oficiais**, que o programa reconhece, e **convenções da comunidade**, que são só combinados. Vale saber qual é qual, porque os primeiros você não pode renomear.
 
-**Oficial (documentação da Anthropic)** [2]:
+**Oficial (documentação da Anthropic)**:
 
 | Caminho | O que é | No git? |
 |---|---|---|
@@ -45,13 +45,13 @@ Muita gente acha que existe uma estrutura de pastas "do Claude Code" para tudo. 
 | `.mcp.json` (na raiz) | Servidores MCP compartilhados com o time | Sim |
 | `.worktreeinclude` (na raiz) | Arquivos ignorados pelo git que devem ser copiados para cada worktree novo (explicado no tópico 04) | Sim |
 
-Esta é a lista que a página "Explore the .claude directory" traz, com uma coluna "commit" que marca o que deve ir para o git [2].
+Esta é a lista que a página "Explore the .claude directory" traz, com uma coluna "commit" que marca o que deve ir para o git. [2]
 
 **Convenção (não oficial):** `docs/`, `docs/specs/`, `docs/plans/`, `docs/decisoes/`, `README.md`, `DESIGN.md`. O Claude Code lê qualquer arquivo do projeto; esses nomes só existem para as pessoas se acharem. O `DESIGN.md` e as specs são o assunto do [tópico 02](02-design-md.md). O ganho vem de citá-los no `CLAUDE.md`, para o agente saber que existem.
 
 ### Passo 2: a árvore de um projeto real
 
-Esta é a árvore do projeto de exemplo (uma lista de tarefas) que montei de verdade num diretório temporário para testar os comandos desta página:
+Esta é a árvore do projeto de exemplo (uma lista de tarefas), usada nos comandos desta página:
 
 ```text
 lista-tarefas/
@@ -83,18 +83,18 @@ lista-tarefas/
 
 ![Árvore do projeto lista-tarefas dividida em duas colunas, com cada arquivo marcado por quando o Claude Code o lê. Quadrado cheio dourado: carrega no início da sessão (CLAUDE.md, CLAUDE.local.md, .mcp.json e .claude/rules/testes.md, rules sem paths). Quadrado vazado dourado: só quando necessário (DESIGN.md, skills, subagentes e docs/specs, plans e decisoes quando citados). Quadrado cinza: nunca lido como instrução (README.md, .gitignore, src/, tests/, settings e o script de hook). Um cadeado marca os arquivos fora do git: CLAUDE.local.md e settings.local.json.](./img/estrutura-arvore.png)
 
-Repare em `.claude/hooks/`: a documentação mostra um script dessa pasta sendo chamado por um hook de exemplo [4], mas o nome da pasta é escolha sua. O Claude Code só exige que o script exista e seja executável.
+Repare em `.claude/hooks/`: a documentação mostra um script dessa pasta sendo chamado por um hook de exemplo, mas o nome da pasta é escolha sua. O Claude Code só exige que o script exista e seja executável. [4]
 
 ### Passo 3: quem lê o quê, e quando
 
 "Carregar" quer dizer entrar no contexto do modelo, aquilo que ele "tem na cabeça" naquela sessão. Cada arquivo entra em um momento diferente, e isso importa porque tudo que entra ocupa espaço e atenção:
 
-- **`CLAUDE.md`:** inteiro, no começo da sessão. O Claude Code lê o do diretório onde você iniciou e os de todas as pastas acima dele. Os `CLAUDE.md` de subpastas só entram quando o Claude lê ou edita um arquivo daquela subpasta [1].
-- **`CLAUDE.local.md`:** carrega junto com o `CLAUDE.md`, na mesma pasta, e vem depois dele [1].
-- **`.claude/rules/*.md`:** regras sem o campo `paths:` carregam no início, como o `CLAUDE.md`. Regras com `paths:` só carregam quando o Claude lê, escreve ou edita um arquivo que combina com o padrão [1].
-- **Skills:** só o nome e a descrição ficam no contexto; o conteúdo entra quando a skill é usada [5].
+- **`CLAUDE.md`:** inteiro, no começo da sessão. O Claude Code lê o do diretório onde você iniciou e os de todas as pastas acima dele. Os `CLAUDE.md` de subpastas só entram quando o Claude lê ou edita um arquivo daquela subpasta.
+- **`CLAUDE.local.md`:** carrega junto com o `CLAUDE.md`, na mesma pasta, e vem depois dele.
+- **`.claude/rules/*.md`:** regras sem o campo `paths:` carregam no início, como o `CLAUDE.md`. Regras com `paths:` só carregam quando o Claude lê, escreve ou edita um arquivo que combina com o padrão. [1]
+- **Skills:** só o nome e a descrição ficam no contexto; o conteúdo entra quando a skill é usada. [5]
 - **`docs/specs/` e `docs/plans/`:** não carregam sozinhos. O Claude lê quando você aponta (`@docs/specs/lista-tarefas.md`) ou quando o `CLAUDE.md` indica. Isto é convenção, não regra do programa.
-- **`.mcp.json`:** os servidores aprovados conectam no início da sessão; os esquemas das ferramentas ficam adiados e só carregam quando usados [2].
+- **`.mcp.json`:** os servidores aprovados conectam no início da sessão. [2]
 
 Um exemplo de regra com `paths:`, tirado da documentação de boas práticas [3]. Este arquivo, `.claude/rules/api.md`, só entra no contexto quando o Claude mexe em TypeScript dentro de `src/api/`:
 
@@ -107,36 +107,42 @@ paths:
 - Every new endpoint needs an entry in openapi.yaml, CI fails without it
 ```
 
-`paths` é o único campo de frontmatter que o Claude Code lê em uma regra; outros campos são ignorados sem erro [1].
+`paths` é o único campo de frontmatter que o Claude Code lê em uma regra; outros campos são ignorados sem erro.
 
 ### Passo 4: o `CLAUDE.md` aponta para o resto
 
-O `CLAUDE.md` pode importar outros arquivos com `@caminho`: `Veja @README para a visão geral e @package.json para os comandos.` Os arquivos importados são carregados junto com o `CLAUDE.md` [1]. Atenção: importar organiza, mas não economiza contexto, porque o arquivo importado entra inteiro do mesmo jeito [1]. Para economizar, use regras com `paths:` ou skills.
+O `CLAUDE.md` pode importar outros arquivos com `@caminho`: `Veja @README para a visão geral e @package.json para os comandos.` Os arquivos importados são carregados junto com o `CLAUDE.md`. Atenção: importar organiza, mas não economiza contexto, porque o arquivo importado entra inteiro do mesmo jeito. Para economizar, use regras com `paths:` ou skills. [1]
 
-E se você já tem um `AGENTS.md`, usado por outras ferramentas? Pela documentação (Claude Code v2.1.277 ou mais novo), o Claude lê o `AGENTS.md` sozinho quando não existe nenhum `CLAUDE.md` no diretório de trabalho nem acima dele. Se existir um `CLAUDE.md`, ele vale e o `AGENTS.md` só entra se o `CLAUDE.md` o importar com `@AGENTS.md` [1]. É a forma de manter uma fonte única para várias ferramentas. O padrão `AGENTS.md` é descrito em agents.md [8].
+E se você já tem um `AGENTS.md`, usado por outras ferramentas? Pela documentação (numa versão recente do Claude Code), o Claude lê o `AGENTS.md` sozinho quando não existe nenhum `CLAUDE.md` no diretório de trabalho nem acima dele. Se existir um `CLAUDE.md`, ele vale e o `AGENTS.md` só entra se o `CLAUDE.md` o importar com `@AGENTS.md`. É a forma de manter uma fonte única para várias ferramentas. O padrão `AGENTS.md` é descrito em agents.md. [1][8]
 
 ### Passo 5: o que vai para o git e o que fica local
 
 Regra simples: **o que o time precisa para trabalhar igual vai para o git; o que é só seu fica local.**
 
-- Para o git: `CLAUDE.md`, `.claude/settings.json`, `rules/`, `skills/`, `agents/`, `.mcp.json` [2].
-- Só local: `CLAUDE.local.md` e `.claude/settings.local.json` [2].
+- Para o git: `CLAUDE.md`, `.claude/settings.json`, `rules/`, `skills/`, `agents/`, `.mcp.json`.
+- Só local: `CLAUDE.local.md` e `.claude/settings.local.json`.
 
-A documentação diz que o `settings.local.json` fica fora do git "quando o Claude Code salva uma configuração nele" [2]. Se você criar o arquivo à mão, não conte com isso: adicione-o ao `.gitignore` você mesmo. O mesmo vale para o `CLAUDE.local.md`, que a documentação manda pôr no `.gitignore` [1].
+A documentação diz que o `settings.local.json` fica fora do git "quando o Claude Code salva uma configuração nele". Se você criar o arquivo à mão, não conte com isso: adicione-o ao `.gitignore` você mesmo. O mesmo vale para o `CLAUDE.local.md`, que a documentação manda pôr no `.gitignore`. [2]
 
-Há também uma ordem de prioridade entre arquivos de configuração: `.claude/settings.local.json` vale mais que `.claude/settings.json`, que vale mais que `~/.claude/settings.json`. Para valores únicos (como `model`) vence o de maior prioridade; a maioria das listas (como `permissions.allow`) é somada entre os arquivos [2]. Configuração gerenciada pela organização fica acima de tudo isso.
+Há também uma ordem de prioridade entre arquivos de configuração: `.claude/settings.local.json` vale mais que `.claude/settings.json`, que vale mais que `~/.claude/settings.json`. Configuração gerenciada pela organização fica acima de tudo isso (detalhes em "Para ir além").
 
 ### Passo 6: o equivalente na sua máquina
 
-Existe uma pasta `.claude` também no seu diretório pessoal, `~/.claude/`, com `CLAUDE.md`, `settings.json`, `rules/`, `skills/`, `commands/`, `agents/` e `output-styles/` que valem para todos os projetos da sua máquina [2]. Dentro dela o Claude Code também guarda a memória automática do projeto (`~/.claude/projects/<projeto>/memory/MEMORY.md`), as anotações que ele mesmo faz; as primeiras 200 linhas (até 25 KB) carregam no início da sessão [2]. Não é arquivo seu para versionar.
+Existe uma pasta `.claude` também no seu diretório pessoal, `~/.claude/`, com `CLAUDE.md`, `settings.json`, `rules/`, `skills/`, `commands/`, `agents/` e `output-styles/` que valem para todos os projetos da sua máquina. Dentro dela o Claude Code também guarda a memória automática do projeto, as anotações que ele mesmo faz. Não é arquivo seu para versionar.
 
-Por segurança, saiba que as transcrições das sessões ficam em texto puro no `~/.claude/projects/`: se o Claude leu um `.env`, o conteúdo pode estar lá [2]. Por isso a regra de negar a leitura do `.env` abaixo faz diferença.
+Por segurança, saiba que as transcrições das sessões ficam em texto puro no `~/.claude/projects/`: se o Claude leu um `.env`, o conteúdo pode estar lá. Por isso a regra de negar a leitura do `.env` abaixo faz diferença. [2]
 
 ## Na prática
 
-Vamos montar a estrutura mínima e provar que os arquivos de configuração funcionam. Rodei tudo abaixo num diretório temporário; as saídas são reais.
+### Sem código
 
-### 1. Criar as pastas e proteger os arquivos pessoais
+Abra uma pasta de projeto qualquer no terminal e rode `ls -a`. Veja o que existe e classifique cada item: oficial (`CLAUDE.md`, `.claude/`, `.mcp.json`), convenção (`docs/`, `DESIGN.md`) ou nenhum dos dois. Depois abra o Claude Code nessa pasta e rode `/context all`: a lista "Memory files" mostra quais arquivos de instrução ele realmente carregou. Se um arquivo que você esperava não aparece, o nome ou o lugar está errado.
+
+### Com código
+
+Vamos montar a estrutura mínima e ver os arquivos de configuração em ação.
+
+#### 1. Criar as pastas e proteger os arquivos pessoais
 
 ```bash
 # pastas de documentos e de configuração do agente (os nomes de docs/ são convenção)
@@ -146,9 +152,11 @@ mkdir -p docs/specs docs/plans .claude/rules .claude/skills .claude/agents .clau
 printf "CLAUDE.local.md\n.claude/settings.local.json\n.env\n" >> .gitignore
 ```
 
-### 2. Um `.claude/settings.json` que o time compartilha
+#### 2. Um `.claude/settings.json` que o time compartilha
 
-Libera dois comandos seguros, bloqueia a leitura de arquivos `.env` (regras `deny` valem em qualquer modo de permissão [3]) e registra um hook que protege arquivos sensíveis. O hook do `PreToolUse` roda antes de toda edição, o `Stop` roda quando o agente tenta terminar (veja o [tópico 05](05-skills-subagentes-e-hooks.md)):
+Libera dois comandos seguros, bloqueia a leitura de arquivos `.env` (regras `deny` valem em qualquer modo de permissão) e registra um hook que protege arquivos sensíveis. O hook do `PreToolUse` roda antes de toda edição, o `Stop` roda quando o agente tenta terminar (veja o [tópico 05](05-skills-subagentes-e-hooks.md)):
+
+> ⚠ Precisa do Claude Code instalado. Código conferido com a documentação oficial, mas não executado.
 
 ```json
 {
@@ -167,11 +175,11 @@ Libera dois comandos seguros, bloqueia a leitura de arquivos `.env` (regras `den
 }
 ```
 
-Esses exemplos vêm da documentação de hooks e das boas práticas [3][4]. Eu validei só a sintaxe (`python3 -m json.tool` respondeu OK). Não rodei o Claude Code contra esse arquivo, então não vi o hook disparar de verdade. JSON de configuração não aceita comentários.
+Esses exemplos vêm da documentação de hooks e das boas práticas. JSON de configuração não aceita comentários. [3][4]
 
-### 3. O script do hook, testado sozinho
+#### 3. O script do hook, testado sozinho
 
-O script abaixo é o exemplo oficial de bloqueio de arquivos protegidos [4]. Ele lê da entrada padrão um JSON descrevendo a ferramenta que o Claude quer usar, e sai com código 2 se o caminho for protegido. Salve em `.claude/hooks/protect-files.sh` e torne executável com `chmod +x`. Para testar sem o Claude Code, alimentei o script com um JSON parecido com o que ele recebe:
+O script abaixo é o exemplo oficial de bloqueio de arquivos protegidos. Ele lê da entrada padrão um JSON descrevendo a ferramenta que o Claude quer usar, e sai com código 2 se o caminho for protegido. Salve em `.claude/hooks/protect-files.sh` e torne executável com `chmod +x`. Para testar sem o Claude Code, alimente o script com um JSON parecido com o que ele recebe:
 
 ```text
 $ echo '{"tool_name":"Edit","tool_input":{"file_path":"/proj/.env"}}' | .claude/hooks/protect-files.sh
@@ -182,29 +190,26 @@ $ echo '{"tool_name":"Edit","tool_input":{"file_path":"/proj/src/app.ts"}}' | .c
 exit=0
 ```
 
-Exit 2 significa "bloqueie e devolva a mensagem do stderr ao Claude" [4]. O script usa `jq`, que precisa estar instalado.
+Exit 2 significa "bloqueie e devolva a mensagem do stderr ao Claude". O script usa `jq`, que precisa estar instalado.
 
-### 4. Conferir o que o Claude carregou
+#### 4. Conferir o que o Claude carregou
 
-Dentro de uma sessão, rode `/context all` e olhe a lista "Memory files" para ver os arquivos de instrução que entraram [1]. Se um arquivo que você esperava não aparece, o nome ou o lugar está errado.
+Dentro de uma sessão, rode `/context all` e olhe a lista "Memory files" para ver os arquivos de instrução que entraram. Se um arquivo que você esperava não aparece, o nome ou o lugar está errado.
 
 ## Decisões e trade-offs
 
-- **Comece pequeno.** `CLAUDE.md` curto (a documentação recomenda menos de 200 linhas por arquivo [1]) mais `docs/specs/` já resolvem a maior parte. Crie `rules/`, `skills/` e `agents/` quando uma dor real aparecer. A página "Extend Claude Code" lista gatilhos: o Claude erra a mesma convenção duas vezes, vai para o `CLAUDE.md`; você cola o mesmo procedimento pela terceira vez, vira skill [6].
-- **`CLAUDE.md` demais ou regras?** Passou de 200 linhas, ou uma regra só vale para uma pasta: quebre em `.claude/rules/` com `paths:` [1][6].
-- **Monorepo.** `CLAUDE.md` por pasta funciona, porque os de subpastas carregam sob demanda [1]. Se arquivos de outras equipes atrapalham, a configuração `claudeMdExcludes` permite ignorá-los [1]. A documentação tem uma página própria sobre monorepos e repositórios grandes.
-- **Documentos de planejamento viram lixo** se ninguém os apaga. Isto é opinião minha: arquive ou apague specs e planos de funcionalidades já entregues, para o agente não ler instruções velhas.
-- **Segredos nunca em arquivos versionados.** Para servidores MCP com token, o `.mcp.json` aceita variáveis como `${API_KEY}` em vez do valor [7].
+- **Comece pequeno.** `CLAUDE.md` curto (a documentação recomenda menos de 200 linhas por arquivo) mais `docs/specs/` já resolvem a maior parte. Crie `rules/`, `skills/` e `agents/` quando uma dor real aparecer. A página "Extend Claude Code" lista gatilhos: o Claude erra a mesma convenção duas vezes, vai para o `CLAUDE.md`; você cola o mesmo procedimento pela terceira vez, vira skill. [1][6]
+- **`CLAUDE.md` demais ou regras?** Passou de 200 linhas, ou uma regra só vale para uma pasta: quebre em `.claude/rules/` com `paths:`.
+- **Monorepo.** `CLAUDE.md` por pasta funciona, porque os de subpastas carregam sob demanda. Se arquivos de outras equipes atrapalham, a configuração `claudeMdExcludes` permite ignorá-los. A documentação tem uma página própria sobre monorepos e repositórios grandes. [1]
+- **Documentos de planejamento viram lixo** se ninguém os apaga. Isto é opinião: arquive ou apague specs e planos de funcionalidades já entregues, para o agente não ler instruções velhas.
+- **Segredos nunca em arquivos versionados.** Para servidores MCP com token, o `.mcp.json` aceita variáveis como `${API_KEY}` em vez do valor. [7]
 
 ## Erros comuns
 
 - Nome ou pasta errados (`claude.md`, `.claude/skill/`): o arquivo é ignorado em silêncio.
 - Colocar o `settings.local.json` ou o `CLAUDE.local.md` no git.
-- Guardar chaves de API em qualquer arquivo versionado.
 - Espalhar documentos sem índice: o agente não sabe que existem. Cite os principais no `CLAUDE.md`.
 - Esperar que o Claude "se lembre" da estrutura: ele só sabe o que está nos arquivos carregados.
-- Criar skills e subagentes antes de ter dor real; cada coisa extra é mais manutenção.
-- Instruções em `CLAUDE.md` ou `rules/` são orientação, não regra imposta. Para o que não pode falhar, a documentação manda usar `permissions` e hooks no `settings.json` [3].
 
 ## Resumo para fixar
 
@@ -214,6 +219,14 @@ Dentro de uma sessão, rode `/context all` e olhe a lista "Memory files" para ve
 - `CLAUDE.md` guarda orientação; `settings.json` (permissões e hooks) guarda o que é imposto.
 - Confira com `/context all` o que o Claude realmente carregou.
 
+## Para ir além
+
+- **Prioridade entre configurações.** Para valores únicos (como `model`) vence o arquivo de maior prioridade; a maioria das listas (como `permissions.allow`) é somada entre os arquivos [2].
+- **Memória automática.** Fica em `~/.claude/projects/<projeto>/memory/MEMORY.md`; as primeiras 200 linhas (até 25 KB) carregam no início da sessão [2].
+- **Servidores MCP.** Os servidores aprovados conectam no início da sessão, mas os esquemas das ferramentas ficam adiados e só carregam quando usados [2].
+- **Frontmatter de regras.** `paths` é o único campo que o Claude Code lê em uma regra; outros campos são ignorados sem erro [1].
+- **Monorepos.** A configuração `claudeMdExcludes` permite ignorar `CLAUDE.md` de outras equipes; a documentação tem uma página própria sobre repositórios grandes [1].
+
 ## Como estudar
 
 1. Abra um projeto seu e desenhe a árvore atual no papel, marcando o que é do time e o que é só seu.
@@ -222,8 +235,6 @@ Dentro de uma sessão, rode `/context all` e olhe a lista "Memory files" para ve
 4. Inicie o Claude Code e rode `/context all`. Resultado esperado: o seu `CLAUDE.md` na lista de memory files.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026. Não confirmei a duração; as descrições se baseiam só no título e no canal.
 
 - **"The CLAUDE.md file"**, canal Claude (oficial), em inglês. Vídeo do canal da própria Anthropic sobre o arquivo de instruções do projeto. Para ver a fonte oficial falando do tema. https://www.youtube.com/watch?v=O0FGCxkHM-U
 - **"Como usar o CLAUDE.md no Claude Code: a memória do seu projeto passo a passo"**, canal RepoShots, em português. Passo a passo sobre o `CLAUDE.md` como memória do projeto. Porta de entrada em português. https://www.youtube.com/watch?v=7o4nHi4SxMo

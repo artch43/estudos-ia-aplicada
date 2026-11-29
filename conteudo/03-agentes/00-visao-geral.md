@@ -4,7 +4,7 @@ etapa: 03 · Agentes
 ordem: 0
 resumo: "Como fazer o modelo agir, e não só responder: tools, agentes, MCP, workflows e o ponto em que um humano precisa aprovar."
 tempo_leitura: 12 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## O que esta etapa cobre
@@ -51,8 +51,6 @@ Uma regra que atravessa todos os tópicos, vinda da Anthropic: encontre a soluç
 
 ## Vídeos para estudar
 
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da busca do YouTube. As descrições se baseiam em título, canal e duração.
-
 - **"Building more effective AI agents"**, canal Anthropic, cerca de 19 minutos, em inglês. Vídeo do canal oficial sobre construir agentes mais eficazes, bom como panorama da etapa. https://www.youtube.com/watch?v=uhJJgc-0iTQ
 - **"Agentes de IA (O que são e como trabalhar com eles) // Dicionário do Programador"**, canal Código Fonte TV, cerca de 19 minutos, em português. Introdução em português ao que são agentes de IA, para o primeiro contato. https://www.youtube.com/watch?v=wxD8MaD0xXk
 - **"Tips for building AI agents"**, canal Anthropic, cerca de 18 minutos, em inglês. Dicas do canal oficial para construir agentes, para quem já entendeu o básico. https://www.youtube.com/watch?v=LP5OCa20Zpg
@@ -73,7 +71,7 @@ Ao terminar, você terá usado a etapa inteira: tool use (o modelo pede), MCP (o
 4. **Valide sem host.** Antes de ligar ao Claude, teste com o MCP Inspector (`npx @modelcontextprotocol/inspector`) ou com um cliente de teste em Python. Aqui vale a regra do stdio: nada de `print` ou `console.log` no stdout, só no stderr [2].
 5. **Conecte e teste.** Rode o servidor via stdio e registre no `claude_desktop_config.json` (caminhos absolutos, depois reinicie o app) ou no Claude Code com `claude mcp add <nome> -- <comando>` [2][4]. Pergunte algo que só está na sua base e confira se a resposta cita a fonte.
 6. **Tool que age.** Adicione `criar_nota(titulo, texto)` ou `abrir_issue(titulo, descricao)`, com efeito real (gravar um arquivo, chamar a API do GitHub).
-7. **Aprovação.** O host já deve pedir consentimento ao invocar tools, mas desenhe também a sua barreira. Uma ideia que testei no servidor de notas: a tool, na primeira chamada, só devolve uma **prévia** ("PRÉVIA, nada foi gravado: criar a nota 'mcp' com o texto '...'") e um código de confirmação de uso único; só uma segunda chamada com o código grava. Reusar o código dá erro. Cuidado: esse truque **não é uma barreira de verdade**, porque o modelo pode chamar as duas etapas em sequência sem ninguém ver. A barreira real é o consentimento do host, ou uma aprovação do seu código fora do alcance do modelo (veja [human-in-the-loop](06-human-in-the-loop.md)).
+7. **Aprovação.** O host já deve pedir consentimento ao invocar tools, mas desenhe também a sua barreira. Uma ideia, no servidor de notas: a tool, na primeira chamada, só devolve uma **prévia** ("PRÉVIA, nada foi gravado: criar a nota 'mcp' com o texto '...'") e um código de confirmação de uso único; só uma segunda chamada com o código grava. Reusar o código dá erro. Cuidado: esse truque **não é uma barreira de verdade**, porque o modelo pode chamar as duas etapas em sequência sem ninguém ver. A barreira real é o consentimento do host, ou uma aprovação do seu código fora do alcance do modelo (veja [human-in-the-loop](06-human-in-the-loop.md)).
 8. **Segurança mínima.** Dê à tool o menor escopo possível (um repositório, uma pasta) e trate o texto dos documentos como dado, nunca como instrução ([prompt injection](../06-seguranca/01-prompt-injection.md)).
 9. **Medida.** Anote 10 perguntas e verifique se o modelo chama a tool certa, com os argumentos certos, e se recusar a aprovação realmente impede a ação.
 

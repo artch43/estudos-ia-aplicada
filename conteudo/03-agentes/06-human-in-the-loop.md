@@ -3,8 +3,8 @@ titulo: Human-in-the-loop
 etapa: 03 · Agentes
 ordem: 6
 resumo: "Ações irreversíveis não devem depender só do modelo: o fluxo pausa, mostra o que vai fazer e espera uma pessoa aprovar antes de continuar."
-tempo_leitura: 15 min
-atualizado_em: 2026-11-28
+tempo_leitura: 14 min
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -19,7 +19,7 @@ Modelos erram, e agentes erram em cadeia. Se o erro é só um texto ruim, você 
 
 Há ainda um risco de segurança: o agente lê páginas, e-mails e documentos que podem trazer instruções maliciosas (prompt injection, quando um texto escondido manda o modelo fazer algo que você não pediu). Uma aprovação humana é a última barreira entre "o modelo foi enganado" e "o estrago aconteceu".
 
-O MCP vai no mesmo sentido. A especificação diz que, por segurança, deve haver sempre um humano no circuito, com a capacidade de negar chamadas de tools, e que as aplicações devem mostrar indicadores claros quando uma tool é invocada e apresentar confirmações ao usuário [5]. A documentação do tool runner da Anthropic também aponta o caminho: quando você precisa de aprovação humana, use o loop manual de tool use, e não o automático [6].
+O MCP vai no mesmo sentido. A especificação diz que, por segurança, deve haver sempre um humano no circuito, com a capacidade de negar chamadas de tools, e que as aplicações devem mostrar indicadores claros quando uma tool é invocada e apresentar confirmações ao usuário. A documentação do tool runner da Anthropic também aponta o caminho: quando você precisa de aprovação humana, use o loop manual de tool use, e não o automático [5][6].
 
 ## Como funciona
 
@@ -43,17 +43,27 @@ Use este critério: a ação é irreversível, custa dinheiro, afeta terceiros o
 
 ### Três formas de implementar
 
-**1. LangGraph interrupts.** A função `interrupt()` pausa o grafo em qualquer ponto de um nó, salva o estado no checkpointer e devolve o valor ao chamador. Você retoma chamando o grafo de novo com `Command(resume=...)`, e o valor passado vira o retorno do `interrupt()`. Exige um checkpointer e um `thread_id` (identificador da conversa), o mesmo na retomada. O valor do interrupt precisa ser serializável em JSON [2].
+**1. LangGraph interrupts.** A função `interrupt()` pausa o grafo em qualquer ponto de um nó, salva o estado no checkpointer e devolve o valor ao chamador. Você retoma chamando o grafo de novo com `Command(resume=...)`, e o valor passado vira o retorno do `interrupt()`. Exige um checkpointer e um `thread_id` (identificador da conversa), o mesmo na retomada [2].
 
-**2. Callback de permissão do Claude Agent SDK.** Na opção `canUseTool` (`can_use_tool` em Python), você recebe o nome da tool e os argumentos e devolve permitir ou negar. A execução fica parada até o callback responder, e pode ficar pendente por tempo indeterminado. Para esperas muito longas, a documentação sugere um hook `PreToolUse` que devolve a decisão `defer`, para o processo poder encerrar e retomar depois pela sessão salva [3].
+**2. Callback de permissão do Claude Agent SDK.** Na opção `canUseTool` (`can_use_tool` em Python), você recebe o nome da tool e os argumentos e devolve permitir ou negar. A execução fica parada até o callback responder, e pode ficar pendente por tempo indeterminado. Para esperas muito longas, existe um recurso para encerrar o processo e retomar depois (veja "Para ir além") [3].
 
-**3. Loop manual de tool use.** Se você escreve o loop do tópico de [tool use](01-tool-use.md), basta perguntar ao usuário antes de executar a função e, se ele recusar, devolver o resultado da tool como erro, para o modelo tentar outro caminho [6].
+**3. Loop manual de tool use.** Se você escreve o loop do tópico de [tool use](01-tool-use.md), basta perguntar ao usuário antes de executar a função e, se ele recusar, devolver o resultado da tool como erro, para o modelo tentar outro caminho.
 
 ## Na prática
 
+### Sem código
+
+Você pode ver o padrão "pausar, mostrar, decidir" num chat comum, como o claude.ai. Escreva: "Aja como um agente financeiro. Vou pedir para pagar uma fatura de R$ 1.200. Antes de qualquer pagamento, mostre exatamente o que vai fazer e espere eu responder aprovar, editar ou rejeitar." Depois peça o pagamento e responda de três formas, em três tentativas: "aprovar"; "editar: pague R$ 1.000"; "rejeitar". Observe se o modelo muda o valor, confirma ou cancela conforme a sua decisão.
+
+Repare que nesse chat é só uma simulação: ninguém paga nada, e a "barreira" é a sua resposta. Em um sistema real, a barreira precisa estar no código ou no aplicativo, fora do alcance do modelo. Você também pode observar o padrão no dia a dia: o app do seu banco mostra valor e destinatário e pede confirmação antes de transferir.
+
+### Com código
+
+Os exemplos abaixo usam LangGraph e o Claude Agent SDK. Cada um mostra uma das formas de implementar a pausa.
+
 ### LangGraph: aprovar, editar ou rejeitar
 
-O código abaixo, em LangGraph, monta um fluxo com um nó que pede aprovação antes de pagar. Você vê o fluxo parar com os dados da ação e, depois de você retomar com a decisão, seguir por um de três caminhos. Instalação: `pip install langgraph`. Rodei com `langgraph` 1.2.24, sem chave de API (não há chamada ao modelo).
+O código abaixo, em LangGraph, monta um fluxo com um nó que pede aprovação antes de pagar. Você vê o fluxo parar com os dados da ação e, depois de você retomar com a decisão, seguir por um de três caminhos. Instalação: `pip install langgraph`. Não precisa de chave de API (não há chamada ao modelo).
 
 ```python
 from typing import Literal, TypedDict
@@ -100,7 +110,7 @@ for i, decisao in enumerate(decisoes):
     print(" decisão:", decisao["tipo"], "->", r["resultado"])
 ```
 
-Saída real:
+Saída:
 
 ```
 pausa: {'acao': 'pagar fatura', 'valor': 1200.0}
@@ -111,11 +121,11 @@ pausa: {'acao': 'pagar fatura', 'valor': 1200.0}
  decisão: rejeitar -> cancelado pelo revisor
 ```
 
-`InMemorySaver` guarda em memória e serve para estudo; em produção use um checkpointer durável, como o Postgres [7]. O formato de retorno (`__interrupt__`) é o do `invoke()` padrão na documentação [2], e a API pode variar entre versões (a documentação cita um modo `version="v2"` com outro formato), então confira a sua.
+`InMemorySaver` guarda em memória e serve para estudo; em produção use um checkpointer durável, como o Postgres [7]. A API pode variar entre versões, então confira a sua.
 
 ### A armadilha do nó que reinicia
 
-Um detalhe que pega muita gente: ao retomar, o nó **recomeça do início**. Tudo o que estava antes do `interrupt()` roda de novo [2]. Testei com um nó que "envia um rascunho ao gerente" antes de pausar:
+Um detalhe que pega muita gente: ao retomar, o nó **recomeça do início**. Tudo o que estava antes do `interrupt()` roda de novo [2]. Veja o que acontece com um nó que "envia um rascunho ao gerente" antes de pausar:
 
 ```python
 def ruim(estado):
@@ -134,7 +144,9 @@ O e-mail saiu duas vezes. A regra: ponha efeitos colaterais **depois** do `inter
 
 ### Claude Agent SDK: o callback `canUseTool`
 
-Agora o equivalente no Claude Agent SDK, em TypeScript. O agente pergunta no terminal antes de cada ferramenta que não foi pré-aprovada. Este trecho segue a documentação oficial e **não foi executado**, porque exige chave de API [3]:
+Agora o equivalente no Claude Agent SDK, em TypeScript. O agente pergunta no terminal antes de cada ferramenta que não foi pré-aprovada. Este trecho segue a documentação oficial:
+
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
 ```ts
 import { query } from "@anthropic-ai/claude-agent-sdk";
@@ -155,35 +167,27 @@ for await (const message of query({
 }
 ```
 
-Em Python, o callback é `can_use_tool` e devolve `PermissionResultAllow(updated_input=...)` ou `PermissionResultDeny(message=...)`. A documentação mostra um detalhe: no modo de entrada em streaming, é preciso um hook `PreToolUse` "de enchimento" (um `dummy_hook`) para manter o fluxo aberto para o callback [3].
+Em Python, o callback se chama `can_use_tool`, e a lógica é a mesma.
 
 Além de aprovar ou negar, você pode **aprovar com mudanças** (devolver outro `updatedInput`, por exemplo restringindo o comando a uma pasta de testes) ou **negar com alternativa**: a mensagem do `deny` é lida pelo modelo, que pode seguir outro caminho (por exemplo, "o usuário prefere compactar os arquivos em vez de apagar") [3].
 
 ### Por que o callback às vezes não é chamado
 
-Atenção: o `canUseTool` é o **último** degrau de uma escada. Segundo a documentação de permissões, uma chamada passa por: 1) hooks, 2) regras de negação, 3) regras `ask`, 4) modo de permissão, 5) regras de permissão (`allowedTools`) e só então 6) o `canUseTool` [4]. Se a ferramenta foi aprovada antes (por estar em `allowedTools`, por `acceptEdits` ou por `bypassPermissions`), **nunca chega ao callback** [4]. Para vigiar essas chamadas, use um hook `PreToolUse`, que roda para elas também [3][4].
-
-O mesmo vale para MCP: ferramentas MCP cujo servidor marca `_meta["anthropic/requiresUserInteraction"]` caem no callback mesmo com uma regra de permissão que as aprovaria [4]. Em modo `dontAsk`, que nega tudo o que perguntaria, essas chamadas são negadas [4].
+Atenção: o `canUseTool` é o **último** degrau de uma escada. Antes dele, a chamada passa por hooks, regras de negação e de permissão e pelo modo de permissão. Se a ferramenta foi aprovada antes (por estar em `allowedTools`, por `acceptEdits` ou por `bypassPermissions`), **nunca chega ao callback**. Para vigiar essas chamadas, use um hook `PreToolUse`, que roda para elas também [3][4].
 
 ## Decisões e trade-offs
 
 - **Aprovar tudo cansa.** Se a pessoa clica "sim" 50 vezes, deixa de ler, e a aprovação vira ritual. Peça aprovação só no que é de risco e deixe leituras livres.
 - **Mostre o suficiente.** "Executar ação?" não ajuda. Mostre o comando, o destinatário, o valor. A especificação do MCP recomenda justamente que o cliente mostre os argumentos ao usuário antes de chamar o servidor [5].
-- **Aprovar, editar ou rejeitar.** Permitir editar os argumentos antes de executar (`updatedInput` no SDK, `Command(update=...)` no LangGraph) costuma ser mais útil que só sim ou não.
+- **Aprovar, editar ou rejeitar.** Permitir editar os argumentos antes de executar (no SDK e no LangGraph) costuma ser mais útil que só sim ou não.
 - **Rejeição com motivo.** Devolver uma mensagem ao modelo o ajuda a propor alternativa em vez de insistir.
 - **Pausa curta ou longa.** Para respostas em segundos, um callback basta. Para horas ou dias, use estado durável (checkpointer, `waitForEvent` do Cloudflare, Temporal).
-- **Aprovações em paralelo.** No LangGraph, interrupts são casados com os valores de retomada por ordem. Não pule um interrupt condicionalmente nem faça laços sobre dados que mudam entre execuções. Ao retomar vários interrupts paralelos de uma vez, associe cada `id` ao seu valor [2].
 - **Modo sem humano.** Para execuções automáticas (CI), use um modo que nega em vez de perguntar (`dontAsk`) com uma lista curta de ferramentas permitidas [4].
 
 ## Erros comuns
 
-- Colocar efeitos colaterais antes do `interrupt()`: ao retomar, o nó reinicia e o efeito se repete (vimos o e-mail duplicado).
 - Capturar o `interrupt()` com um `try/except` genérico: ele pausa levantando uma exceção, e um `except` amplo engole o sinal [2].
 - Esquecer o checkpointer ou trocar o `thread_id` na retomada: um novo `thread_id` começa uma conversa vazia [2].
-- Passar objetos não serializáveis (funções, instâncias de classe) no valor do interrupt [2].
-- Configurar `bypassPermissions` ou `allowedTools` achando que o callback de aprovação continuará funcionando: essas chamadas são aprovadas antes e nunca chegam a ele [4].
-- Aprovação de fachada: texto genérico que a pessoa não entende.
-- Deixar o processo esperando na memória uma resposta que pode levar dias.
 - Tratar um "passo de confirmação" criado pela própria tool como barreira. Se o modelo puder chamar as duas etapas em sequência, nenhum humano participou. A barreira real precisa ficar no host ou no seu código, fora do alcance do modelo.
 
 ## Resumo para fixar
@@ -195,6 +199,15 @@ O mesmo vale para MCP: ferramentas MCP cujo servidor marca `_meta["anthropic/req
 - O callback é o último degrau da escada de permissões: ferramentas aprovadas antes dele não passam por ele.
 - Aprove só o que é de risco, mostre detalhes e permita editar, senão a aprovação vira um clique automático.
 
+## Para ir além
+
+- **Valor do interrupt.** O valor passado a `interrupt()` precisa ser serializável em JSON (nada de funções ou instâncias de classe) [2].
+- **Esperas muito longas.** No Claude Agent SDK, um hook `PreToolUse` pode devolver a decisão `defer`, para o processo encerrar e retomar depois pela sessão salva [3].
+- **Detalhes do Python.** O callback devolve `PermissionResultAllow(updated_input=...)` ou `PermissionResultDeny(message=...)`. No modo de entrada em streaming, é preciso um hook `PreToolUse` "de enchimento" (`dummy_hook`) para manter o fluxo aberto [3].
+- **A escada de permissões.** Ordem de avaliação: 1) hooks, 2) regras de negação, 3) regras `ask`, 4) modo de permissão, 5) regras de permissão (`allowedTools`) e só então 6) `canUseTool`. Ferramentas MCP cujo servidor marca `_meta["anthropic/requiresUserInteraction"]` caem no callback mesmo com uma regra que as aprovaria, e no modo `dontAsk` essas chamadas são negadas [4].
+- **Interrupts em paralelo.** No LangGraph, interrupts são casados com os valores de retomada por ordem: não pule um interrupt condicionalmente. Ao retomar vários de uma vez, associe cada `id` ao seu valor [2].
+- **Formato de retorno.** O `__interrupt__` é o formato do `invoke()` padrão; a documentação cita também um modo `version="v2"` com outro formato. Os exemplos foram feitos com `langgraph` 1.2.24 [2].
+
 ## Como estudar
 
 1. Rode o exemplo do LangGraph acima e leia a página de interrupts [2].
@@ -203,8 +216,6 @@ O mesmo vale para MCP: ferramentas MCP cujo servidor marca `_meta["anthropic/req
 4. Reproduza a armadilha: ponha um `print` antes do `interrupt()` e veja quantas vezes ele aparece depois de retomar.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da busca do YouTube. As descrições se baseiam em título, canal e duração.
 
 - **"LangGraph interrupt: Making it easier to build human-in-the-loop agents"**, canal LangChain, cerca de 8 minutos, em inglês. Apresenta o `interrupt` do LangGraph, a ferramenta usada neste tópico. https://www.youtube.com/watch?v=6t7YJcEFUIY
 - **"Como Usar Human in The Loop no NOVO LangGraph v1 (Parte 3 - Prática 2)"**, canal Gustavo Sacchi, cerca de 27 minutos, em português. Prática de human-in-the-loop com LangGraph v1, para quem prefere acompanhar em português. https://www.youtube.com/watch?v=M4sYSCmw_3U

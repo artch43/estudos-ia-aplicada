@@ -4,7 +4,7 @@ etapa: 04 · Evals
 ordem: 0
 resumo: Como medir com números se uma mudança no prompt, no modelo ou na busca melhorou ou piorou o sistema, e como automatizar isso.
 tempo_leitura: 10 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## O que esta etapa cobre
@@ -35,7 +35,7 @@ Ligando com um exemplo: a pergunta "qual o prazo de reembolso?" vive no golden s
 
 ### O que cada parte aprende do "olhar para os dados"
 
-Todas as peças dependem de uma coisa que nenhuma ferramenta faz por você: ler respostas reais. Hamel insiste que o valor está em olhar os dados com cuidado [1]. O estudo "Who Validates the Validators?" mostra que as pessoas só descobrem boa parte dos critérios depois de ver exemplos (o "criteria drift") [6]. Por isso, a ordem sugerida abaixo começa com casos reais, não com ferramentas.
+Todas as peças dependem de uma coisa que nenhuma ferramenta faz por você: ler respostas reais. Hamel insiste que o valor está em olhar os dados com cuidado. O estudo "Who Validates the Validators?" mostra que as pessoas só descobrem boa parte dos critérios depois de ver exemplos (o "criteria drift") [6]. Por isso, a ordem sugerida abaixo começa com casos reais, não com ferramentas.
 
 ## Ordem sugerida de estudo
 
@@ -63,10 +63,10 @@ Pré-requisito: ter o RAG da etapa 02 funcionando, porque ele é o objeto do pro
 
 | Ferramenta | Para que serve aqui |
 |---|---|
-| Promptfoo | Casos e verificações num arquivo YAML, juiz `llm-rubric`, GitHub Action [2] |
-| Braintrust | Datasets (conjuntos de casos), função `Eval()` e painel de experimentos [3] |
-| Ragas | Métricas prontas para RAG, como context precision e context recall [4] |
-| DeepEval | Métricas como `GEval`, rodando junto com o pytest [5] |
+| Promptfoo | Casos e verificações num arquivo YAML, juiz `llm-rubric`, GitHub Action |
+| Braintrust | Datasets (conjuntos de casos), função `Eval()` e painel de experimentos |
+| Ragas | Métricas prontas para RAG, como context precision e context recall |
+| DeepEval | Métricas como `GEval`, rodando junto com o pytest |
 
 São alternativas para o mesmo ciclo. Escolha uma e aprenda os conceitos, que valem em qualquer uma; um script próprio de 50 linhas também funciona. As APIs mudam, então confirme a sintaxe na documentação da versão que instalar.
 
@@ -111,8 +111,6 @@ Construir um sistema de avaliação para o RAG da etapa 02 que responda, a cada 
 Você deve conseguir trocar o modelo que responde, ver o impacto em minutos e decidir com números. Se o resultado só "parece" melhor, falta caso no golden set ou critério na rubrica.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da busca do YouTube quando indicadas. As descrições se baseiam em título e canal.
 
 - **"Avaliações de LLM e LLM como Juiz: Fundamentos"**, canal Arize AI, cerca de 10 minutos, em português. Apresenta os fundamentos de avaliar sistemas com LLM, incluindo o juiz. Uma visão curta para abrir a etapa. https://www.youtube.com/watch?v=8QhBknQ3wbc
 - **"Como Avaliar IA Sem Achismo: LLM como Juiz na Prática"**, canal Fabricio Veronez, cerca de 40 minutos, em português. Sobre avaliar IA usando LLM como juiz na prática. Para quem quer ver o assunto desenvolvido com calma. https://www.youtube.com/watch?v=32NpGOnQuQM

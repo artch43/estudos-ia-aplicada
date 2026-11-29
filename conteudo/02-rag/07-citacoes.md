@@ -3,8 +3,8 @@ titulo: Citações
 etapa: 02 · RAG
 ordem: 7
 resumo: Citar a fonte de cada afirmação deixa o usuário conferir a resposta e revela quando a IA respondeu sem base.
-tempo_leitura: 12 min
-atualizado_em: 2026-11-28
+tempo_leitura: 11 min
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -37,7 +37,7 @@ Há duas maneiras de obter citações: por prompt (manual) e pela função nativ
 
 Você numera os trechos que mandou ("[1]", "[2]") e instrui: "responda só com base nos trechos e cite o número; se não estiver nos trechos, diga que não sabe". É simples e funciona em qualquer modelo. A fraqueza: o modelo pode inventar um número que não existe ou citar um trecho que não sustenta a afirmação.
 
-Você pode checar a primeira fraqueza com poucas linhas. Rodei este validador (a resposta é um exemplo inventado):
+Você pode checar a primeira fraqueza com poucas linhas. Veja este validador (a resposta é um exemplo inventado):
 
 ```python
 import re
@@ -54,7 +54,7 @@ Isso pega números inexistentes, mas não pega o caso pior: um número que exist
 
 ### 2. Citations da Claude API (nativa)
 
-Na função nativa, o modelo não "escreve" o número da fonte: a API devolve a resposta em blocos de texto, e cada bloco traz a lista de citações que o sustentam, com ponteiros para os documentos que você enviou [1]. Passo a passo [1]:
+Na função nativa, o modelo não "escreve" o número da fonte: a API devolve a resposta em blocos de texto, e cada bloco traz a lista de citações que o sustentam, com ponteiros para os documentos que você enviou [1]. Passo a passo:
 
 1. **Você envia o conteúdo e liga as citações** (`citations: {"enabled": true}`).
 2. **A API define a menor unidade citável.** Em texto simples e PDFs ela corta em frases; em "conteúdo personalizado" (`custom content`) e em `search_result`, cada bloco que você fornece é uma unidade, sem corte extra.
@@ -69,20 +69,17 @@ Existem três jeitos de enviar o conteúdo, e o formato da citação muda com o 
 | Conteúdo personalizado (`custom content`) | O bloco que você der | `content_block_location` | Índice do bloco (começa em 0) |
 | Bloco `search_result` | O bloco de texto que você der | `search_result_location` | Índice do resultado e do bloco |
 
-Num pipeline de RAG com busca e reranking, como o descrito pela Anthropic no estudo de Contextual Retrieval [4], o mais natural é o **`search_result`**: a documentação o descreve como o jeito de passar resultados de busca do seu pipeline de RAG como blocos próprios, com citação embutida [2]. Cada resultado tem `source` (uma URL ou qualquer identificador estável, como `kb://politica-reembolso`), `title`, um `content` com blocos de texto e `citations: {"enabled": true}` [2]. Você pode enviá-los de duas formas: devolvidos por uma [tool](../03-agentes/01-tool-use.md) de busca (a busca vira uma ferramenta que o modelo chama), ou direto na mensagem do usuário, quando você já tem os trechos [2].
+Num pipeline de RAG com busca e reranking, como o descrito pela Anthropic no estudo de Contextual Retrieval, o mais natural é o **`search_result`**: a documentação o descreve como o jeito de passar resultados de busca do seu pipeline de RAG como blocos próprios, com citação embutida. Cada resultado tem `source` (uma URL ou qualquer identificador estável, como `kb://politica-reembolso`), `title`, um `content` com blocos de texto e `citations: {"enabled": true}`. Você pode enviá-los de duas formas: devolvidos por uma [tool](../03-agentes/01-tool-use.md) de busca (a busca vira uma ferramenta que o modelo chama), ou direto na mensagem do usuário, quando você já tem os trechos [2][4].
 
 Detalhes que costumam surpreender, todos da documentação [1][2]:
 
-- Cada citação traz `cited_text` (o trecho citado). Ele **não conta como token de saída**, e as citações são garantidas como ponteiros válidos para o que você enviou. Em testes da Anthropic, o recurso citou os trechos mais relevantes com mais frequência que abordagens só por prompt [1].
-- Índices: documentos e resultados são numerados a partir de 0, na ordem em que aparecem em toda a requisição; o índice final de cada faixa é exclusivo [1][2].
-- O bloco de texto é a menor unidade. Claude cita blocos inteiros, não pedaços de uma frase dentro do bloco. Para citações mais finas, divida o conteúdo em blocos menores [2].
-- Só o texto de `source`/`content` é citável. `title` e `context` são passados ao modelo, mas não entram no que é citado. Como `title` tem tamanho limitado, o campo `context` serve para guardar metadados em texto [1].
-- É tudo ou nada: numa requisição, ou todos os documentos (ou `search_result`) têm citações ligadas, ou nenhum. Misturar dá erro [1][2].
-- `search_result` só pode aparecer em mensagens do usuário (inclusive dentro de resultado de tool), e só aceita texto [2].
-- **Citações e structured outputs são incompatíveis:** ligar os dois na mesma requisição gera erro 400. Se você precisa de dados estruturados com fonte, a documentação sugere pedir uma linha por campo e interpretar no seu código. Também avisa: um prompt que peça "apenas JSON" pode resultar em poucas ou nenhuma citação [1].
-- Não cita imagens, e portanto não cita PDF escaneado sem texto extraível [1].
-- Em streaming, cada citação chega como um evento `citations_delta`, dentro de `content_block_delta` [1].
-- Em nov/2026, a documentação lista o suporte nos modelos atuais, incluindo `claude-opus-5-5`, `claude-sonnet-5-5` e `claude-haiku-5-5` [1].
+- Cada citação traz `cited_text` (o trecho citado). Ele **não conta como token de saída**, e as citações são garantidas como ponteiros válidos para o que você enviou. Em testes da Anthropic, o recurso citou os trechos mais relevantes com mais frequência que abordagens só por prompt.
+- Documentos e resultados são numerados a partir de 0, na ordem em que aparecem em toda a requisição.
+- O bloco de texto é a menor unidade. Claude cita blocos inteiros, não pedaços de uma frase dentro do bloco. Para citações mais finas, divida o conteúdo em blocos menores.
+- Só o texto de `source`/`content` é citável. `title` e `context` são passados ao modelo, mas não entram no que é citado.
+- É tudo ou nada: numa requisição, ou todos os documentos (ou `search_result`) têm citações ligadas, ou nenhum. Misturar dá erro.
+- **Citações e structured outputs são incompatíveis:** ligar os dois na mesma requisição gera erro 400, e um prompt que peça "apenas JSON" pode resultar em poucas ou nenhuma citação.
+- Não cita imagens, e portanto não cita PDF escaneado sem texto extraível.
 
 ### A resposta, por dentro
 
@@ -104,9 +101,19 @@ A API cita texto. Para vídeo e áudio, você guarda o minuto de início e fim j
 
 ## Na prática
 
-### Enviar os pedaços como `search_result`
+### Sem código
 
-O código abaixo envia três pedaços recuperados como blocos `search_result` na mensagem do usuário, com citações ligadas, junto com a pergunta. **Não foi executado** (exige chave de API). A estrutura segue a documentação de search results [2]; confira os nomes dos campos no SDK que você usa. O modelo é o `claude-sonnet-5-5`, que não aceita `temperature`, por isso o código não a define.
+Teste a citação por prompt num chat, como o claude.ai. Cole três trechos curtos numerados ("[1] ...", "[2] ...", "[3] ...", por exemplo, três regras de uma política inventada) e peça: "Responda só com base nos trechos e cite o número de cada um; se não estiver nos trechos, diga que não sabe". Faça uma pergunta que um trecho responde e outra que nenhum responde.
+
+Observe três coisas: se a resposta cita o número certo, se o modelo admite que não sabe quando falta base, e, abrindo você mesmo o trecho citado, se ele realmente sustenta a frase. Essa conferência manual é o que as citações permitem.
+
+### Com código
+
+#### Enviar os pedaços como `search_result`
+
+O código abaixo envia três pedaços recuperados como blocos `search_result` na mensagem do usuário, com citações ligadas, junto com a pergunta. A estrutura segue a documentação de search results [2]; confira os nomes dos campos no SDK que você usa. O modelo é o `claude-sonnet-5-5`, que não aceita `temperature`, por isso o código não a define.
+
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
 ```python
 import anthropic
@@ -139,9 +146,9 @@ resp = client.messages.create(
 )
 ```
 
-### Ler as citações e montar as referências
+#### Ler as citações e montar as referências
 
-A função abaixo percorre a resposta, confere que cada `cited_text` está mesmo no pedaço apontado e devolve o texto com marcadores `[1]`, `[2]` mais uma lista de referências. **Esta parte eu executei**, com uma resposta montada por mim no formato documentado e validada pelos tipos do SDK `anthropic` 2.14.0 (`Message.model_validate`). Só a chamada à API acima ficou sem executar.
+A função abaixo percorre a resposta, confere que cada `cited_text` está mesmo no pedaço apontado e devolve o texto com marcadores `[1]`, `[2]` mais uma lista de referências. Esta parte roda sem chave: foi testada com uma resposta montada no formato documentado e validada pelos tipos do SDK `anthropic` 2.14.0 (`Message.model_validate`).
 
 ```python
 def com_fontes(resp, chunks):
@@ -166,7 +173,7 @@ def com_fontes(resp, chunks):
     return "".join(saida), refs
 ```
 
-Saída real do meu teste:
+Saída do teste:
 
 ```
 O prazo é de 7 dias corridos após a compra [1]. Ele vale para o plano anual.
@@ -175,7 +182,7 @@ O prazo é de 7 dias corridos após a compra [1]. Ele vale para o plano anual.
 
 Repare no que a segunda frase ("Ele vale para o plano anual.") **não** tem: citação. Frase sem citação é a candidata a revisão: ou é só ligação de texto, ou é algo que o modelo disse sem base. É um bom sinal para a interface (mostrar normal, mas marcar o que não tem fonte) e para a avaliação.
 
-Se preferir `document` com `source` do tipo `content` (conteúdo personalizado), cada elemento de `content` também vira uma unidade e a citação vem como `content_block_location` (com `start_block_index`) [1]. O princípio é o mesmo: guarde a origem de cada pedaço desde o [Chunking](01-chunking.md).
+Se preferir `document` com `source` do tipo `content` (conteúdo personalizado), cada elemento de `content` também vira uma unidade e a citação vem como `content_block_location` (com `start_block_index`). O princípio é o mesmo: guarde a origem de cada pedaço desde o [Chunking](01-chunking.md).
 
 ## Decisões e trade-offs
 
@@ -184,19 +191,14 @@ Se preferir `document` com `source` do tipo `content` (conteúdo personalizado),
 - **Permitir "não sei":** instrua o modelo a recusar quando os trechos não respondem. Citação sem essa regra não impede invenção. Teste com perguntas sem resposta na base.
 - **Mostrar na interface:** link para o documento, página ou minuto, com o trecho destacado. Citação escondida não serve.
 - **Custo:** a documentação informa um pequeno aumento de tokens de entrada, por causa do prompt de sistema adicional e do corte dos documentos. Citações funcionam junto com [prompt caching](../05-custo-e-latencia/04-prompt-caching.md), contagem de tokens e [batch](../05-custo-e-latencia/05-batch.md) [1].
-- **Quantos pedaços enviar:** só os melhores. A documentação de search results aconselha devolver apenas os resultados mais relevantes, para não estourar o contexto [2].
-- **Resultado vazio:** se a busca não achou nada, devolva um texto como "Nenhum resultado" em vez de erro; o modelo explica ao usuário e a conversa continua [2].
+- **Quantos pedaços enviar:** só os melhores. A documentação de search results aconselha devolver apenas os resultados mais relevantes, para não estourar o contexto.
+- **Resultado vazio:** se a busca não achou nada, devolva um texto como "Nenhum resultado" em vez de erro; o modelo explica ao usuário e a conversa continua.
 
 ## Erros comuns
 
-- Mostrar a citação mas não verificar se ela sustenta de fato a afirmação (amostre e confira).
 - Perder a origem dos pedaços no pipeline e só ter "resultado 2" sem saber de qual documento.
 - Mandar os blocos numa ordem e consultar os metadados em outra: o `search_result_index` aponta para a posição na requisição.
-- Misturar blocos com e sem citações habilitadas na mesma requisição.
-- Combinar citações com structured outputs e receber erro 400.
-- Pedir "responda apenas em JSON" junto com citações e receber poucas citações.
-- Tentar citar imagens ou PDFs escaneados sem texto extraível.
-- Tratar a citação como prova de verdade: ela mostra a base da resposta, mas o documento pode estar errado ou desatualizado.
+- Tratar a citação como prova de verdade: ela mostra a base da resposta, mas o documento pode estar errado ou desatualizado, e o trecho pode não sustentar a frase (amostre e confira).
 
 ## Resumo para fixar
 
@@ -207,16 +209,23 @@ Se preferir `document` com `source` do tipo `content` (conteúdo personalizado),
 - Citações e structured outputs não combinam (erro 400); citações são tudo ou nada por requisição.
 - Guarde a origem (arquivo, página, minuto) em cada pedaço desde o chunking e instrua o "não sei".
 
+## Para ir além
+
+- **Índices.** Documentos e resultados são numerados a partir de 0, na ordem em que aparecem em toda a requisição, e o índice final de cada faixa é exclusivo [1][2].
+- **Metadados em `context`.** Como `title` tem tamanho limitado, o campo `context` serve para guardar metadados em texto [1].
+- **Onde `search_result` pode aparecer.** Só em mensagens do usuário (inclusive dentro de resultado de tool), e só aceita texto [2].
+- **Dados estruturados com fonte.** Como citações e structured outputs são incompatíveis, a documentação sugere pedir uma linha por campo e interpretar no seu código [1].
+- **Streaming.** Cada citação chega como um evento `citations_delta`, dentro de `content_block_delta` [1].
+- **Modelos com suporte.** Em nov/2026, a documentação lista os modelos atuais, incluindo `claude-opus-5-5`, `claude-sonnet-5-5` e `claude-haiku-5-5` [1].
+
 ## Como estudar
 
-1. Leia a página de Citations [1] e a de Search results [2] da documentação da Claude por inteiro.
+1. Leia a página de Citations e a de Search results da documentação da Claude por inteiro [1][2].
 2. Assista a um dos vídeos abaixo.
 3. Exercício: rode o exemplo da API com 3 pedaços seus; passe a resposta por `com_fontes` e veja as referências. Depois acrescente uma pergunta cuja resposta não está em nenhum pedaço.
 4. Observe o que o modelo faz. Se ele inventar, reforce a instrução de "não sei" e repita. Resultado esperado: uma resposta dizendo que a informação não está nos resultados, sem citações.
 
 ## Vídeos para estudar
-
-Título e canal foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do vídeo. As descrições se baseiam só em título e duração; nenhum deles foi usado como fonte técnica da página.
 
 - **"RAG Evita Alucinação? Por Que Citação Ainda Pode Enganar"**, canal Insights LLM 4.0, cerca de 10 minutos, em português. O título aponta o tema: citação não garante resposta correta. Para fixar a ideia de conferir as fontes. https://www.youtube.com/watch?v=2OlMW-gmtmo
 - **"Make Claude Cite Its Sources (Citations API Explained) | Claude API Power Features EP 05"**, canal SonicMode, cerca de 5 minutos, em inglês. Apresenta a Citations API da Claude. Para ver o recurso em ação, junto com a documentação. https://www.youtube.com/watch?v=rS4OGXJkxUE

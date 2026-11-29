@@ -4,7 +4,7 @@ etapa: 04 · Evals
 ordem: 1
 resumo: Uma lista fixa de casos reais com a resposta ou a fonte esperada, que transforma "parece melhor" em "passou de 38 para 44 de 50".
 tempo_leitura: 14 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -17,7 +17,7 @@ Imagine um professor que, a cada semana, muda o jeito de dar aula mas nunca apli
 
 Você troca o prompt (o texto de instruções que você manda ao modelo), testa três perguntas na mão, gosta das respostas e publica. Dois dias depois, um usuário reclama de uma pergunta que funcionava na semana passada. Sem casos fixos, você não sabe se a sua mudança quebrou algo, e cada ajuste conserta uma coisa e estraga outra sem ninguém perceber.
 
-Hamel Husain, que ajudou várias empresas a construir produtos de IA, aponta que a falta de um sistema de avaliação robusto é a causa mais comum de produtos de IA que não vingam [1]. Para ele, o ritmo do progresso depende de quão rápido você consegue avaliar a qualidade, depurar problemas e mudar o sistema [1].
+Hamel Husain, que ajudou várias empresas a construir produtos de IA, aponta que a falta de um sistema de avaliação robusto é a causa mais comum de produtos de IA que não vingam. Para ele, o ritmo do progresso depende de quão rápido você consegue avaliar a qualidade, depurar problemas e mudar o sistema [1].
 
 Exemplo: um assistente de suporte responde sobre reembolso. Com um golden set de 40 perguntas, você troca o modelo e vê "36 de 40 corretas, antes eram 38". Agora dá para olhar exatamente quais duas pioraram. (Mais adiante você vai ver por que "36 contra 38" ainda é um sinal fraco, e o que fazer a respeito.)
 
@@ -56,18 +56,18 @@ As tags parecem burocracia, mas são o que permite dizer "a v2 melhorou no cance
 
 1. **Uso real.** Perguntas que usuários de verdade fizeram são a melhor fonte, porque mostram como as pessoas escrevem.
 2. **Falhas conhecidas.** Todo erro reportado vira um caso. Assim o golden set cresce justamente onde o sistema é frágil, e o mesmo erro não volta sem você ver.
-3. **Casos gerados por IA (dados sintéticos).** Um modelo pode inventar perguntas variadas a partir dos seus documentos, cobrindo situações que ainda não apareceram. No caso que Hamel descreve (o assistente Lucy, da Rechat), um modelo recebe o pedido de gerar 50 instruções de teste para um recurso, e cada uma vira um teste automático [1]. O artigo sobre juízes recomenda que o modelo gere as entradas, mas que o veredicto sobre as respostas seja de um especialista humano [2].
+3. **Casos gerados por IA (dados sintéticos).** Um modelo pode inventar perguntas variadas a partir dos seus documentos, cobrindo situações que ainda não apareceram. Hamel recomenda que o modelo gere as entradas, mas que o veredicto sobre as respostas seja de um especialista humano [1][2].
 4. **Casos extremos.** A documentação da Anthropic pede que os testes reflitam a variedade real de entradas, incluindo as irrelevantes, muito longas, ambíguas ou maliciosas [3]. Inclua perguntas que o sistema deve recusar ou responder "não sei".
 
 ![Ciclo de quatro caixas. Produção e bugs reportados alimentam o golden set (40 casos, 3 tags). O golden set entra no runner, que roda a v1 e a v2 do sistema. O runner produz o resultado: v1 acertou 10 de 10, v2 acertou 8 de 10, e piorou nos casos reembolso-02 e nao-sei-01. Uma seta de volta leva cada falha nova para o golden set como caso novo.](./img/golden-set-ciclo.png)
 
 ### Quantos casos
 
-Para começar, 30 a 50 bastam. O artigo de Hamel sobre juízes sugere iniciar com cerca de 30 exemplos e continuar lendo até parar de aprender coisas novas [2]; o artigo sobre produtos de IA dá a mesma ideia: revise o máximo de dados que puder, até que novas leituras não revelem mais nada [1]. A Anthropic diz que muitas perguntas corrigidas automaticamente, mesmo com sinal um pouco mais fraco, valem mais que poucas corrigidas à mão com perfeição [3].
+Para começar, 30 a 50 bastam. O artigo de Hamel sobre juízes sugere iniciar com cerca de 30 exemplos e continuar lendo até parar de aprender coisas novas; o artigo sobre produtos de IA dá a mesma ideia: revise o máximo de dados que puder, até que novas leituras não revelem mais nada. A Anthropic diz que muitas perguntas corrigidas automaticamente, mesmo com sinal um pouco mais fraco, valem mais que poucas corrigidas à mão com perfeição [1][2][3].
 
 ### Um exemplo trabalhado: ler os números com cuidado
 
-Rodei no meu computador um golden set de brinquedo (10 casos, sem chamar nenhum modelo) contra duas versões de um assistente simples. Os casos têm tags como `reembolso`, `cancelamento`, `fora-de-escopo` e `sem-resposta`. Saída real:
+Veja um golden set de brinquedo (10 casos, sem chamar nenhum modelo) contra duas versões de um assistente simples. Os casos têm tags como `reembolso`, `cancelamento`, `fora-de-escopo` e `sem-resposta`. Saída:
 
 ```
 v1: 10/10 = 100%  (IC 95%: 72% a 100%)
@@ -78,7 +78,7 @@ piorou (v1 passava, v2 falha): ['reembolso-02', 'nao-sei-01']
 
 Repare em três coisas. Primeiro, o número geral (100% para 80%) diz que algo piorou, mas é a lista dos casos que mudaram que diz o quê: a v2 passou a inventar que aceita criptomoeda (`nao-sei-01`) e deixou de reconhecer "devolver" como pedido de reembolso (`reembolso-02`). Segundo, as tags apontam a área do problema. Terceiro, o "IC 95%" é o intervalo de confiança: a faixa em que a taxa real provavelmente está. Com 10 casos, 80% poderia ser qualquer coisa entre 49% e 94%.
 
-Isso responde à dúvida do começo: "36 de 40 contra 38 de 40" são 90% contra 95%. Calculei os intervalos (método de Wilson):
+Isso responde à dúvida do começo: "36 de 40 contra 38 de 40" são 90% contra 95%. Veja os intervalos de confiança para essas taxas:
 
 ```
 36/40:   90%, IC 95% 76.9% a 96.0%
@@ -91,17 +91,27 @@ Com 40 casos, os intervalos se sobrepõem bastante: a diferença pode ser ruído
 
 ### Níveis de avaliação
 
-Hamel organiza as avaliações em três níveis, do mais barato ao mais caro [1]. Nível 1: testes unitários, verificações rápidas que rodam a cada mudança de código. Nível 2: avaliação por pessoas e por modelos, sobre o histórico de conversas registrado (os *traces*). Nível 3: testes A/B, que comparam duas versões com usuários reais, reservados a produtos mais maduros. O golden set alimenta principalmente os dois primeiros. Na prática do artigo, os testes do nível 1 são asserções simples sobre o resultado, como "a busca por imóveis com mais de 3 quartos devolveu pelo menos 1 resultado", ou uma verificação de que identificadores internos (UUIDs) não aparecem na resposta ao usuário [1].
+Hamel organiza as avaliações em três níveis, do mais barato ao mais caro. Nível 1: testes unitários, verificações rápidas que rodam a cada mudança de código. Nível 2: avaliação por pessoas e por modelos, sobre o histórico de conversas registrado (os *traces*). Nível 3: testes A/B, que comparam duas versões com usuários reais, reservados a produtos mais maduros. O golden set alimenta principalmente os dois primeiros [1].
 
 ### Olhe os dados
 
-Nenhum número substitui ler as respostas. Hamel recomenda montar um visualizador simples (com Gradio ou Streamlit, por exemplo) que mostre numa tela só a pergunta, a resposta e o contexto, com botões de certo/errado, e começar com julgamentos binários em vez de notas [1]. No "Field Guide" dele, a leitura de conversas reais é a base da análise de erros: anotar o que deu errado em cada exemplo, agrupar em categorias e contar. No caso que ele conta, três problemas respondiam por mais de 60% das falhas [4].
+Nenhum número substitui ler as respostas. Hamel recomenda montar um visualizador simples que mostre numa tela só a pergunta, a resposta e o contexto, com botões de certo/errado, e começar com julgamentos binários em vez de notas. A leitura de conversas reais é a base da análise de erros: anotar o que deu errado em cada exemplo, agrupar em categorias e contar [1][4].
 
 ## Na prática
 
+### Sem código
+
+Faça um golden set de papel. Escreva 5 perguntas que você faria a um assistente (por exemplo, sobre um assunto que você domina), com o fato que a resposta correta precisa conter. Inclua uma pergunta fora do assunto, em que o certo é recusar ou dizer "não sei". Envie cada pergunta, numa conversa nova, ao claude.ai e marque cada resposta como passou ou falhou.
+
+Depois mude uma coisa, como acrescentar no começo "Responda em uma frase" a cada pergunta, e repita o teste. Compare caso a caso. Observe que a nota geral pode ficar igual enquanto um caso melhora e outro piora, e que a pergunta fora de escopo costuma ser a que mais revela diferença.
+
+### Com código
+
 O exemplo abaixo guarda os casos num arquivo de texto (um caso por linha, formato JSONL) e roda o sistema em todos. Ao final, imprime a taxa de acerto e quais casos falharam. A correção é feita por código: ele só confere se os fatos obrigatórios aparecem na resposta, ou se houve recusa nos casos marcados com `deve_recusar`.
 
-Esta versão usa a API da Anthropic e **não foi executada por mim**, porque exige chave de API; a chamada `client.messages.create` segue a documentação da Anthropic [3]. O mesmo runner, trocando `responder` por funções locais, foi o que gerou a saída da seção anterior.
+O mesmo runner, trocando `responder` por funções locais, gera a saída da seção anterior.
+
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
 ```jsonl
 {"id": "reembolso-01", "pergunta": "Quanto tempo tenho para pedir reembolso?", "fatos_obrigatorios": ["7 dias"], "fontes_esperadas": ["politica-reembolso"], "tags": ["reembolso"]}
@@ -155,18 +165,13 @@ Ferramentas como Promptfoo (casos num arquivo YAML, com `tests` e `assert`) e Br
 - **Gerar casos com o mesmo modelo avaliado.** Cuidado: perguntas criadas por um modelo tendem a ser fáceis para ele mesmo. Misture com perguntas de produção.
 - **Atualização.** O golden set vive e cresce, mas guarde a versão de cada execução para poder comparar com as antigas. Se mudar um caso, o histórico antigo deixa de ser comparável.
 - **Conjunto de ajuste e conjunto "escondido".** Se você usa os mesmos casos para melhorar o prompt e para medir, está decorando a prova. Reserve uma fatia que você nunca usa para ajustar.
-- **Meta de aprovação.** Não precisa ser 100%: a taxa aceitável é uma decisão de produto [1].
+- **Meta de aprovação.** Não precisa ser 100%: a taxa aceitável é uma decisão de produto.
 
 ## Erros comuns
 
-- Montar o golden set só com perguntas fáceis, inventadas por quem construiu o sistema.
-- Não incluir casos em que a resposta certa é "não sei" ou uma recusa.
-- Ajustar o prompt até passar em todos os casos. É como decorar a prova.
-- Exigir 100% de aprovação.
-- Comparar 90% contra 92% com 40 casos e comemorar.
-- Deixar de olhar os dados. Ler as respostas continua indispensável, mesmo com tudo automatizado [1].
 - Corrigir por "contém a palavra" sem pensar em negação: "o prazo NÃO é de 7 dias" também contém "7 dias".
 - Guardar dados pessoais de usuários num arquivo no repositório.
+- Deixar o gabarito envelhecer: a política da empresa muda e o caso continua cobrando a resposta antiga.
 
 ## Resumo para fixar
 
@@ -177,6 +182,14 @@ Ferramentas como Promptfoo (casos num arquivo YAML, com `tests` e `assert`) e Br
 - Poucos casos dão intervalos largos: 36/40 e 38/40 não se distinguem; para diferenças pequenas, precisa de centenas.
 - Use código quando der e um juiz LLM calibrado para texto livre. Continue lendo as respostas.
 
+## Para ir além
+
+- **Intervalo de Wilson.** Os intervalos de confiança do exemplo foram calculados pelo método de Wilson, que se comporta bem com poucos casos e taxas perto de 0% ou 100%.
+- **Testes de nível 1 na prática.** No artigo de Hamel, são asserções simples sobre o resultado, como "a busca por imóveis com mais de 3 quartos devolveu pelo menos 1 resultado", ou uma verificação de que identificadores internos (UUIDs) não aparecem na resposta ao usuário [1].
+- **Dados sintéticos em produção.** No assistente Lucy, da Rechat, um modelo recebe o pedido de gerar 50 instruções de teste para um recurso, e cada uma vira um teste automático [1].
+- **Visualizador de dados.** Dá para montar a tela de revisão (pergunta, resposta, contexto, botões de certo/errado) em minutos com Gradio ou Streamlit, bibliotecas Python para criar interfaces simples [1].
+- **Concentração das falhas.** No caso contado no "Field Guide" de Hamel, três problemas respondiam por mais de 60% das falhas, e por isso contar categorias de erro ajuda a priorizar [4].
+
 ## Como estudar
 
 1. Leia o artigo de Hamel Husain [1] e a página da Anthropic sobre critérios de sucesso [3].
@@ -185,8 +198,6 @@ Ferramentas como Promptfoo (casos num arquivo YAML, com `tests` e `assert`) e Br
 4. Assista a um dos vídeos abaixo para ver o processo completo.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do YouTube. As descrições se baseiam apenas no título e na duração.
 
 - **"How to Systematically Setup LLM Evals (Metrics, Unit Tests, LLM-as-a-Judge)"**, canal Dave Ebbelaar, cerca de 55 minutos, em inglês. Tutorial sobre como montar avaliações de LLM, com métricas, testes unitários e juiz LLM. Para quem quer ver o processo inteiro em um só vídeo. https://www.youtube.com/watch?v=a3SMraZWNNs
 - **"Why AI evals are the hottest new skill for product builders | Hamel Husain & Shreya Shankar"**, canal Lenny's Podcast, cerca de 1 h 47 min, em inglês. Conversa com Hamel Husain e Shreya Shankar sobre por que evals importam. Para entender o contexto geral e o vocabulário. https://www.youtube.com/watch?v=BsWxPI9UM4c

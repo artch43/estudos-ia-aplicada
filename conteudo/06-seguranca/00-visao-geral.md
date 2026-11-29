@@ -4,7 +4,7 @@ etapa: 06 · Segurança
 ordem: 0
 resumo: O modelo segue instruções de qualquer texto que lê; esta etapa ensina a limitar o estrago com permissões, guardrails e proteção de dados pessoais, e a testar atacando o próprio agente.
 tempo_leitura: 10 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Sobre esta etapa
@@ -100,8 +100,6 @@ Mostrar, na prática, que o agente pode ser levado a vazar dados ou abusar de um
 - **Declarar vitória.** Relatório sem a seção de risco residual é sinal de teste raso.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do YouTube. As descrições se baseiam apenas em título, canal e duração.
 
 - **"Securing AI Agents: How to Prevent Hidden Prompt Injection Attacks"**, canal IBM Technology, cerca de 10 minutos, em inglês. Trata de como proteger agentes de IA contra prompt injection escondido. Panorama do problema central da etapa. https://www.youtube.com/watch?v=5ZA1lTxTH3c
 - **"O que é prompt injection? A frase invisível que engana a IA"**, canal Putz, Saquei!, cerca de 1,5 minuto, em português. Vídeo curto que apresenta o prompt injection. Para um primeiro contato rápido em português. https://www.youtube.com/watch?v=6GbjM8pDOY0

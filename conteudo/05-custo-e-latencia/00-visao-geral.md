@@ -4,7 +4,7 @@ etapa: 05 · Custo e latência
 ordem: 0
 resumo: Como fazer um sistema de IA que já funciona custar menos e responder mais rápido, escolhendo o modelo certo, usando cache, streaming e batch, e mandando só o contexto que importa.
 tempo_leitura: 14 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -136,8 +136,6 @@ Meça também o TTFT. Rode em horários parecidos entre baseline e versão final
 - **Confiar em preços decorados.** Eles mudam; leia a página de preços na data do experimento.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do vídeo. As descrições se baseiam em título e canal.
 
 - **"LLM Cost and Latency: Prompt Caching, Model Routing and Batching"**, canal Techie Ennum Naan, cerca de 13 minutos, em inglês. Panorama que reúne três das alavancas desta etapa (cache, escolha de modelo e batch) num vídeo só. https://www.youtube.com/watch?v=Xk6aVm8MbQ0
 - **"How to Calculate LLM Token Costs (and Lower Your AI Bill)"**, canal AgileWoW, cerca de 10 minutos, em inglês. Ensina a calcular o custo de tokens e a reduzir a fatura; serve para praticar a conta do passo "Como medir". https://www.youtube.com/watch?v=5I_2ROtwTCM

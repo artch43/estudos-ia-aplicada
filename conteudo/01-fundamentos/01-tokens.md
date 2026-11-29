@@ -4,7 +4,7 @@ etapa: 01 · Fundamentos
 ordem: 1
 resumo: O modelo lê e escreve pedaços de texto chamados tokens, e é por token que a API cobra, limita e corta a resposta.
 tempo_leitura: 13 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -52,13 +52,13 @@ Pense num jogo de Lego: uma peça para cada objeto do mundo daria uma caixa giga
 
 - **Uma peça por palavra:** o dicionário vira imenso (só o inglês tem mais de 500 mil palavras), e palavra fora dele vira "token desconhecido". Além disso, "dog" e "dogs" parecem sem relação.
 - **Uma peça por letra:** o dicionário fica minúsculo, mas os textos ficam compridos demais (uma palavra pode virar 10 ou mais tokens), e uma letra sozinha quase não carrega significado.
-- **Peças intermediárias (subpalavras):** palavras comuns ficam inteiras, e palavras raras são montadas com pedaços reaproveitáveis. É o que a Hugging Face ilustra com "annoyingly", que vira "annoying" + "ly" [3].
+- **Peças intermediárias (subpalavras):** palavras comuns ficam inteiras, e palavras raras são montadas com pedaços reaproveitáveis. É o que a Hugging Face ilustra com "annoyingly", que vira "annoying" + "ly".
 
 As subpalavras são o padrão hoje.
 
 ### Como o dicionário de pedaços nasce: BPE, passo a passo
 
-O método mais usado para construir esse dicionário se chama **BPE** (byte pair encoding, "codificação por pares de bytes"). A ideia é de compressão de dados, e foi aplicada a tradução automática por Sennrich, Haddow e Birch em 2016. No artigo, eles mostram que tratar palavras raras como sequências de subpalavras melhorou a tradução em 1,1 ponto de BLEU (uma nota de qualidade de tradução) de inglês para alemão e 1,3 de inglês para russo, em comparação com um dicionário de reserva para palavras desconhecidas [4].
+O método mais usado para construir esse dicionário se chama **BPE** (byte pair encoding, "codificação por pares de bytes"). A ideia é de compressão de dados, e foi aplicada a tradução automática por Sennrich, Haddow e Birch em 2016, para lidar melhor com palavras raras [4].
 
 A receita do BPE é simples. Imagine um jogo de dominó: você olha para muito texto, acha o par de peças vizinhas que mais aparece e cola as duas numa peça nova. Depois repete.
 
@@ -69,7 +69,7 @@ Vamos fazer isso com o exemplo de brinquedo do curso da Hugging Face [8]. O text
 3. **Juntar o campeão.** Nasce o pedaço `ug`, e a regra "junte `u` com `g`" é guardada.
 4. **Repetir.** Agora `u`+`n` (16 vezes) lidera, e nasce `un`. Na rodada seguinte, `h`+`ug` (15 vezes) vence, e nasce `hug`.
 
-Rodei esse algoritmo em Python (escrito do zero) e a saída confirma o exemplo do curso:
+Veja o algoritmo em Python (escrito do zero); a saída confirma o exemplo do curso:
 
 ```
 vocab inicial: ['b', 'g', 'h', 'n', 'p', 's', 'u']
@@ -88,13 +88,13 @@ bug  -> ['b', 'ug']
 pugs -> ['p', 'ug', 's']
 ```
 
-Um tokenizador real faz o mesmo, com muito mais texto e muito mais rodadas, até o vocabulário atingir o tamanho desejado. O tokenizador `o200k_base`, usado pelo GPT-4o, tem cerca de 200 mil entradas (o `tiktoken` informa 200.019); o `cl100k_base`, da geração anterior, tem 100.277 [2].
+Um tokenizador real faz o mesmo, com muito mais texto e muito mais rodadas, até o vocabulário atingir o tamanho desejado. O tokenizador usado pelo GPT-4o tem cerca de 200 mil entradas; o da geração anterior, cerca de 100 mil.
 
 ![Três quadros em sequência mostram o BPE juntando pares no exemplo de brinquedo com as palavras hug (10 vezes), pug (5), pun (12), bun (4) e hugs (5), todas cortadas em letras. No passo 1, o par u + g aparece 20 vezes e vira o pedaço "ug". No passo 2, o par u + n aparece 16 vezes e vira "un". No passo 3, o par h + ug aparece 15 vezes e vira "hug". Em cada quadro, o vocabulário (inicialmente b, g, h, n, p, s, u) ganha um pedaço novo: ug, depois un, depois hug.](./img/bpe-juntando-pares.png)
 
 ### Mas e se aparecer uma letra que o tokenizador nunca viu?
 
-Boa pergunta, e o exemplo `mug` mostra o problema: com um vocabulário de letras, o `m` não existe, e viraria "desconhecido". Os tokenizadores modernos resolvem isso trabalhando com **bytes** em vez de letras. Todo texto, em qualquer idioma ou emoji, é uma sequência de bytes, e os 256 bytes possíveis sempre estão no vocabulário. A Hugging Face cita o BPE em nível de bytes como a variante do GPT-2 [3]. Dá para ver isso no `tiktoken`, que devolve os bytes de cada token:
+Boa pergunta, e o exemplo `mug` mostra o problema: com um vocabulário de letras, o `m` não existe, e viraria "desconhecido". Os tokenizadores modernos resolvem isso trabalhando com **bytes** em vez de letras. Todo texto, em qualquer idioma ou emoji, é uma sequência de bytes, e os 256 bytes possíveis sempre estão no vocabulário. Dá para ver isso no `tiktoken`, que devolve os bytes de cada token:
 
 ```
 ação  -> 1 token:  [b'a\xc3\xa7\xc3\xa3o']
@@ -108,7 +108,7 @@ Se um pedaço não existir no vocabulário, o texto desce para pedaços menores,
 
 Para o inglês, a OpenAI dá regras de bolso: um token vale cerca de 4 caracteres, ou cerca de três quartos de uma palavra (100 tokens, mais ou menos 75 palavras). A própria página avisa que são estimativas, e que em outros idiomas a relação pode ser diferente [5].
 
-Medi com tiktoken em textos curtos (entre parênteses, caracteres por token; quanto maior, mais texto cabe em cada token):
+Medidas com tiktoken em textos curtos (entre parênteses, caracteres por token; quanto maior, mais texto cabe em cada token):
 
 | Texto | `o200k_base` | `cl100k_base` |
 |---|---|---|
@@ -119,25 +119,37 @@ Medi com tiktoken em textos curtos (entre parênteses, caracteres por token; qua
 | 31 dígitos de um número | 11 tokens (2,82) | 11 tokens (2,82) |
 | Cinco emojis `😀` | 5 tokens (1,00) | 10 tokens (0,50) |
 
-Três lições (são medidas em frases curtas minhas, não um benchmark; o seu texto vai dar números diferentes):
+Três lições (são medidas em frases curtas, não um benchmark; o seu texto vai dar números diferentes):
 
 - **Português não é necessariamente mais caro.** No tokenizador antigo (`cl100k_base`), a frase em português gastou 21 tokens, contra 15 no mais novo. Os tokenizadores mais recentes foram treinados com mais texto multilíngue, e a diferença diminuiu. Em outros modelos e idiomas, o resultado pode ser diferente. Só medindo você descobre.
 - **JSON, código e números "gastam" mais.** Aspas, chaves, dois-pontos e dígitos viram muitos tokens pequenos. Se você manda muito JSON, a conta sobe.
 
 ### Cada modelo tem o seu tokenizador
 
-O mesmo texto pode virar quantidades diferentes de tokens em modelos diferentes. A documentação da Anthropic informa que os modelos Claude 4.7 e posteriores usam um tokenizador mais novo, que gera aproximadamente 30% mais tokens para o mesmo texto do que os modelos anteriores (o aumento exato depende do conteúdo). A recomendação oficial é recontar o seu prompt com o modelo que pretende usar [1]. O guia de migração do Claude Haiku 5.5 repete o aviso e lembra de três consequências práticas: as contagens de `usage` sobem, um mesmo número de tokens comporta menos texto, e um `max_tokens` calibrado para um modelo antigo pode cortar a resposta do novo [6].
+O mesmo texto pode virar quantidades diferentes de tokens em modelos diferentes. A documentação da Anthropic informa que os modelos Claude 4.7 e posteriores usam um tokenizador mais novo, que gera aproximadamente 30% mais tokens para o mesmo texto do que os modelos anteriores (o aumento exato depende do conteúdo). A recomendação oficial é recontar o seu prompt com o modelo que pretende usar. Ao migrar, um `max_tokens` calibrado para o modelo antigo pode cortar a resposta do novo [1][6].
 
 ### Onde os tokens aparecem na API
 
-- **Entrada (input):** tudo o que você envia: instruções, histórico da conversa, documentos e a pergunta. Imagens e PDFs também viram tokens [1].
-- **Saída (output):** a resposta. O parâmetro `max_tokens` é o teto de quanto o modelo pode escrever. Se a resposta chega ao teto, é cortada, e a API sinaliza isso com `stop_reason: "max_tokens"` [6].
-- **Raciocínio:** alguns modelos "pensam" antes de responder (o recurso se chama thinking), e esses tokens contam no `max_tokens`. Com um teto pequeno demais, a resposta pode terminar logo depois do raciocínio, sem texto nenhum [6]. Na OpenAI, os tokens de raciocínio não aparecem como texto, mas são cobrados como saída [5].
-- **Preço:** costuma ser cobrado por milhão de tokens (MTok), com valores diferentes para entrada e saída. Em nov/2026, a página de preços da Anthropic lista para o `claude-haiku-5-5` (prompts de até 100.000 tokens) US$ 0,10 por MTok de entrada e US$ 0,50 por MTok de saída [7]. Uma chamada com 2.000 tokens de entrada e 500 de saída custaria então 2.000 x 0,10 / 1.000.000 + 500 x 0,50 / 1.000.000 = US$ 0,0002 + US$ 0,00025 = US$ 0,00045. Preços mudam; consulte sempre a página do provedor [7].
+- **Entrada (input):** tudo o que você envia: instruções, histórico da conversa, documentos e a pergunta. Imagens e PDFs também viram tokens.
+- **Saída (output):** a resposta. O parâmetro `max_tokens` é o teto de quanto o modelo pode escrever. Se a resposta chega ao teto, é cortada, e a API sinaliza isso com `stop_reason: "max_tokens"`.
+- **Raciocínio:** alguns modelos "pensam" antes de responder (o recurso se chama thinking), e esses tokens contam no `max_tokens`. Com um teto pequeno demais, a resposta pode terminar logo depois do raciocínio, sem texto nenhum. Na OpenAI, os tokens de raciocínio não aparecem como texto, mas são cobrados como saída [5].
+- **Preço:** costuma ser cobrado por milhão de tokens (MTok), com valores diferentes para entrada e saída. Em nov/2026, a página de preços da Anthropic lista para o `claude-haiku-5-5` (prompts de até 100.000 tokens) US$ 0,10 por MTok de entrada e US$ 0,50 por MTok de saída. Uma chamada com 2.000 tokens de entrada e 500 de saída custaria então 2.000 x 0,10 / 1.000.000 + 500 x 0,50 / 1.000.000 = US$ 0,0002 + US$ 0,00025 = US$ 0,00045. Preços mudam; consulte sempre a página do provedor [7].
 
 ## Na prática
 
+### Sem código
+
+Faça o exercício do BPE no papel. Escreva cinco palavras parecidas (por exemplo `casa`, `casal`, `casas`, `asa`, `sala`), corte cada uma em letras, conte qual par de letras vizinhas mais aparece e "cole" esse par num pedaço novo. Repita duas vezes e veja como os pedaços mais comuns viram peças únicas.
+
+Depois estime o custo de um texto seu sem ferramenta nenhuma. Conte as palavras e use a regra de bolso (100 tokens para cada 75 palavras, em inglês; em português costuma ser parecido ou um pouco mais). Multiplique pelo preço por milhão de tokens e compare com a ideia que você tinha de "quanto custa mandar este texto".
+
+Se quiser ver um chat tropeçar nos pedaços, peça a um assistente (como o Claude, em claude.ai) para contar as letras de uma palavra longa e inventada. Ele enxerga tokens, não letras, então pode errar. Observe se erra e como justifica.
+
+### Com código
+
 O código abaixo pergunta à Anthropic quantos tokens a sua mensagem tem, antes de enviá-la de verdade. Você vai ver um número como resultado. A contagem é gratuita, com um limite de requisições por minuto que depende do seu nível de uso [1].
+
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
 ```python
 import anthropic
@@ -152,11 +164,11 @@ resposta = client.messages.count_tokens(
 print(resposta.input_tokens)  # mostra só os tokens de entrada
 ```
 
-Não rodei este trecho, porque exige chave de API. A documentação mostra o mesmo padrão, com saída no formato `{ "input_tokens": 14 }` para um exemplo dela [1]. O seu número depende do texto e do modelo.
+A documentação mostra o mesmo padrão, com saída no formato `{ "input_tokens": 14 }` para um exemplo dela. O seu número depende do texto e do modelo.
 
 Segundo a documentação, essa contagem é uma **estimativa** e pode diferir um pouco do valor realmente cobrado; tokens que a Anthropic adiciona por otimizações internas não são cobrados [1]. Depois da chamada real, o campo `usage` da resposta traz os números oficiais.
 
-Para modelos da OpenAI, a biblioteca `tiktoken` conta tokens no seu computador, sem chave de API [2]. O código abaixo mostra quantos tokens a frase tem e quais são os pedaços. Eu o rodei (`tiktoken` 0.14.0) e a saída está logo depois:
+Para modelos da OpenAI, a biblioteca `tiktoken` conta tokens no seu computador, sem chave de API. O código abaixo mostra quantos tokens a frase tem e quais são os pedaços. A saída (com `tiktoken` 0.14.0) está logo depois:
 
 ```python
 import tiktoken
@@ -174,24 +186,22 @@ assert enc.decode(ids) == frase                # converter de volta devolve o te
 ['Como', ' canc', 'elo', ' minha', ' assinatura', '?']
 ```
 
-Pequenas mudanças alteram o resultado: o mesmo tokenizador dá os IDs 1291, 7805 e 3592 para `red`, `Red` e ` red` (com espaço na frente). A OpenAI cita esse exemplo na página de ajuda [5]. Para o modelo, são três "palavras" diferentes.
+Pequenas mudanças alteram o resultado: o mesmo tokenizador dá IDs diferentes para `red`, `Red` e ` red` (com espaço na frente). Para o modelo, são três "palavras" diferentes.
 
 Um cuidado: o `tiktoken` só conta texto puro. Numa chamada real, a estrutura da mensagem, ferramentas, imagens e arquivos também somam tokens [5].
 
 ## Decisões e trade-offs
 
-- **Contar no seu computador ou pela API?** O `tiktoken` é instantâneo e funciona offline, mas só vale para tokenizadores da OpenAI. Para Claude, use o endpoint de contagem [1].
-- **Planeje a saída.** Reserve espaço para a resposta, e mais ainda se o modelo usa thinking [6].
+- **Contar no seu computador ou pela API?** O `tiktoken` é instantâneo e funciona offline, mas só vale para tokenizadores da OpenAI. Para Claude, use o endpoint de contagem.
+- **Planeje a saída.** Reserve espaço para a resposta, e mais ainda se o modelo usa thinking.
 - **Para gastar menos tokens:** tire texto irrelevante, resuma conversas antigas, prefira formatos enxutos (a tabela acima mostra que JSON rende só cerca de 2,5 caracteres por token). Mas corte com cuidado: cortar demais piora a resposta, então teste.
-- **Ao trocar de modelo,** recalcule custo e limites. Imagens grandes também podem custar mais tokens em modelos mais novos [6].
+- **Ao trocar de modelo,** recalcule custo e limites. Imagens grandes também podem custar mais tokens em modelos mais novos.
 - **Cache e batch** são outras formas de reduzir custo, tratadas na etapa de custo e latência.
 
 ## Erros comuns
 
 - Estimar o custo pelo número de palavras e esquecer a saída.
-- Reaproveitar a contagem de um modelo em outro (o mesmo texto pode render cerca de 30% mais tokens em modelos Claude 4.7 ou posteriores) [1].
-- Usar `tiktoken` para estimar tokens de Claude: são tokenizadores diferentes.
-- Definir `max_tokens` baixo demais e achar que o modelo "travou". Com thinking ativo, a resposta pode parar antes de qualquer texto [6].
+- Definir `max_tokens` baixo demais e achar que o modelo "travou". Com thinking ativo, a resposta pode parar antes de qualquer texto.
 - Medir só com texto limpo em inglês e esquecer JSON, código e números do dado real.
 - Esperar que o modelo "veja letras": ele vê pedaços, e por isso tarefas como contar letras de uma palavra são difíceis para ele.
 
@@ -204,14 +214,21 @@ Um cuidado: o `tiktoken` só conta texto puro. Numa chamada real, a estrutura da
 - A regra "4 caracteres por token" vale para prosa em inglês. JSON, código, números e emojis gastam mais tokens por caractere.
 - Entrada, saída e raciocínio dividem o orçamento. Reserve `max_tokens` com folga.
 
+## Para ir além
+
+- **Ganho do BPE na tradução.** No artigo de 2016, tratar palavras raras como subpalavras melhorou a tradução em 1,1 ponto de BLEU (uma nota de qualidade de tradução) de inglês para alemão e 1,3 de inglês para russo [4].
+- **Tamanho dos vocabulários.** O `o200k_base`, do GPT-4o, tem 200.019 entradas segundo o `tiktoken`; o `cl100k_base`, da geração anterior, tem 100.277 [2].
+- **BPE em nível de bytes.** É a variante usada no GPT-2, e é o que garante que nenhum texto fique "desconhecido" [3].
+- **Detalhes de maiúsculas e espaços.** O tokenizador do GPT-4o dá os IDs 1291, 7805 e 3592 para `red`, `Red` e ` red` [5].
+- **Contagem estimada.** A contagem do endpoint da Anthropic é uma estimativa; tokens que a empresa adiciona por otimizações internas não são cobrados [1].
+- **Migração de modelo.** Ao migrar para um modelo novo, as contagens de `usage` sobem e o mesmo número de tokens comporta menos texto [6].
+
 ## Como estudar
 
-1. Assista a um dos vídeos em português da seção abaixo e leia o capítulo de tokenizadores da Hugging Face [3] e a página de contagem de tokens da Claude Docs [1].
+1. Assista a um dos vídeos em português da seção abaixo e leia o capítulo de tokenizadores da Hugging Face e a página de contagem de tokens da Claude Docs [1][3].
 2. Exercício: pegue 5 textos seus (um e-mail, um trecho de código, um JSON, um parágrafo em inglês e a tradução em português). Rode `tiktoken.get_encoding("o200k_base")` em cada um, calcule caracteres por token e ordene do mais "caro" para o mais "barato". O resultado esperado: prosa fica perto de 4 a 5 caracteres por token, enquanto JSON e código ficam perto de 2,5.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da busca do YouTube. As descrições se baseiam em título e duração.
 
 - **"Let's build the GPT Tokenizer"**, canal Andrej Karpathy, cerca de 2h13, em inglês. Constrói um tokenizador BPE do zero em código. Serve para quem programa e quer o mecanismo a fundo. https://www.youtube.com/watch?v=zduSFxRajkE
 - **"O que são tokens?"**, canal Fernanda Kipper, cerca de 24 minutos, em português. Introdução em português ao conceito de token, para o primeiro contato. https://www.youtube.com/watch?v=tAhmBB_LSsc

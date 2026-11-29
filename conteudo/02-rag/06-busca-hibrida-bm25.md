@@ -4,7 +4,7 @@ etapa: 02 · RAG
 ordem: 6
 resumo: Busca híbrida combina a busca por palavras exatas (BM25) com a busca por significado (vetorial), cobrindo o ponto cego de cada uma.
 tempo_leitura: 12 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -23,7 +23,7 @@ A [busca vetorial](05-busca-vetorial.md) entende que "encerrar plano" e "cancela
 
 Nesses casos, o embedding (a lista de números que representa o significado) fica "genérico": para o modelo, "E-4021" e "E-4022" são quase a mesma coisa, porque ambos são "um código de erro". Já a busca por palavras acerta exatamente esses casos. Em compensação, ela erra quando a pergunta usa palavras diferentes das do documento.
 
-A Elastic resume assim: a busca léxica (por palavras) é rápida, transparente e boa com filtros, mas perde textos escritos com outras palavras; a busca semântica lida bem com perguntas vagas ou longas, mas pode trazer ruído quando o contexto é ambíguo [1]. Cada uma cobre o ponto fraco da outra. A Anthropic dá um exemplo parecido: uma pergunta por "Error code TS-999" pode ser atendida, nos embeddings, por conteúdo genérico sobre códigos de erro, enquanto o BM25 acha a string exata [4].
+A Elastic resume assim: a busca léxica (por palavras) é rápida, transparente e boa com filtros, mas perde textos escritos com outras palavras; a busca semântica lida bem com perguntas vagas ou longas, mas pode trazer ruído quando o contexto é ambíguo. Cada uma cobre o ponto fraco da outra. A Anthropic dá um exemplo parecido: uma pergunta por "Error code TS-999" pode ser atendida, nos embeddings, por conteúdo genérico sobre códigos de erro, enquanto o BM25 acha a string exata [1][4].
 
 ## Como funciona
 
@@ -35,14 +35,14 @@ BM25 é uma fórmula clássica de ranqueamento por palavras: dada uma pergunta, 
 2. **Repetir ajuda, mas com limite.** Citar o termo cinco vezes pesa mais que uma, mas não cinco vezes mais. Isso é a saturação do termo, controlada pelo parâmetro `k1`.
 3. **Texto curto e focado ganha de texto longo.** O mesmo termo num parágrafo curto é mais significativo que num capítulo enorme. Isso é a normalização por tamanho, controlada pelo parâmetro `b`.
 
-Para quem gosta da fórmula, ela é (com `f` = quantas vezes o termo aparece no texto, `|D|` = tamanho do texto e `avgdl` = tamanho médio dos textos) [2]:
+Para quem gosta da fórmula, ela é (com `f` = quantas vezes o termo aparece no texto, `|D|` = tamanho do texto e `avgdl` = tamanho médio dos textos):
 
 ```
 nota(D, pergunta) = soma, para cada palavra q da pergunta, de:
     IDF(q) * f * (k1 + 1) / ( f + k1 * (1 - b + b * |D| / avgdl) )
 ```
 
-Valores típicos: `k1` entre 1,2 e 2,0 e `b` = 0,75 [2]. O Elasticsearch usa `k1` = 1,2 e `b` = 0,75 por padrão [3]. Para ver as duas ideias de "limite" funcionando, calculei só a parte que depende de `f` e do tamanho, com esses padrões:
+Valores típicos: `k1` entre 1,2 e 2,0 e `b` = 0,75. O Elasticsearch usa `k1` = 1,2 e `b` = 0,75 por padrão [2][3]. Para ver as duas ideias de "limite" funcionando, veja só a parte que depende de `f` e do tamanho, com esses padrões:
 
 ```
 repetições f:        1     2     3     5     10    50
@@ -58,7 +58,7 @@ Para funcionar, o texto passa antes por uma **análise**: separar em palavras, p
 
 ### Um exemplo trabalhado: os dois assistentes
 
-Vamos montar uma mini-base de 5 pedaços (conteúdo inventado por mim) e rodar as duas buscas de verdade:
+Vamos montar uma mini-base de 5 pedaços (conteúdo inventado) e ver as duas buscas em ação:
 
 | Id | Texto |
 |---|---|
@@ -68,9 +68,9 @@ Vamos montar uma mini-base de 5 pedaços (conteúdo inventado por mim) e rodar a
 | D | Guia de problemas comuns: quando a nota fiscal não é emitida, confira o cadastro da empresa. |
 | E | Política de reembolso: o pedido pode ser feito em até 7 dias corridos. |
 
-O BM25 é real (a biblioteca `rank_bm25`, em Python). A busca vetorial é de brinquedo: eu inventei coordenadas de 2 dimensões para cada texto, como no tópico anterior, só para ilustrar o ranking. Não vêm de modelo de embedding algum.
+O BM25 é real (a biblioteca `rank_bm25`, em Python). A busca vetorial é de brinquedo: as coordenadas de 2 dimensões de cada texto são inventadas, como no tópico anterior, só para ilustrar o ranking. Não vêm de modelo de embedding algum.
 
-**Pergunta 1: "erro E-4021 nota fiscal"** (tem um código exato). Saída real:
+**Pergunta 1: "erro E-4021 nota fiscal"** (tem um código exato). Saída:
 
 ```
 BM25    : A 2.08 | D 0.56 | C 0.39
@@ -91,7 +91,7 @@ A nota do BM25 não tem limite superior (no exemplo, 2,08); a similaridade vetor
 - **Reciprocal Rank Fusion (RRF):** ignora as notas e usa só a posição de cada texto em cada lista. Um texto no topo de qualquer lista pontua bem, e quem aparece nas duas ganha pontos das duas. Quase não precisa de ajuste e não exige dados rotulados.
 - **Combinação linear:** normaliza as notas (por exemplo, para a faixa de 0 a 1) e soma com pesos. Permite controle fino, mas exige experimentação e é sensível aos dados.
 
-A recomendação da Elastic: comece com RRF e só migre para combinação linear se precisar de controle fino e puder ajustar [1].
+A recomendação da Elastic: comece com RRF e só migre para combinação linear se precisar de controle fino e puder ajustar.
 
 ### A conta do RRF, passo a passo
 
@@ -104,21 +104,27 @@ Para cada lista em que o texto aparece, soma-se `1 / (k + posição)`. A documen
 
 Regras de bolso: quem aparece bem nas duas listas passa à frente de quem aparece em uma só, e a constante `k` controla o quanto o topo domina (com `k` pequeno, a diferença entre 1º e 2º pesa mais).
 
-**Atenção:** cada ferramenta tem seus detalhes. A documentação do Qdrant conta posições a partir de zero (o primeiro tem posição 0), usa `k` = 2 por padrão e permite configurar `k` desde a versão 1.16.0; desde a 1.17.0 aceita pesos por busca [6]. Se você comparar notas entre ferramentas, os números mudam, mas a lógica é a mesma.
-
-O Qdrant também oferece o DBSF (Distribution-Based Score Fusion, desde a 1.11.0), que normaliza as notas de cada busca pela média e pelo desvio padrão e depois soma [6]. É uma terceira opção, intermediária entre RRF e combinação linear.
+**Atenção:** cada ferramenta tem seus detalhes. O Qdrant, por exemplo, conta posições a partir de zero e usa outro `k` padrão. Se você comparar notas entre ferramentas, os números mudam, mas a lógica é a mesma.
 
 ### Onde fazer a fusão
 
-- **No próprio banco:** o Qdrant tem consultas com `prefetch` (sub-buscas) e fusão RRF ou DBSF no servidor, combinando vetores densos e esparsos [6].
-- **No Postgres:** o texto completo (full-text search) usa `tsvector` e `tsquery`, com índice GIN [7]. Atenção: o `ts_rank` do Postgres ordena pela frequência dos termos e, no `ts_rank_cd`, também pela proximidade entre eles; a documentação afirma que as funções de ranking não usam informação global [8]. Por isso, não é o BM25 clássico (que usa o IDF, uma informação global da base). Se você precisa de BM25, procure uma extensão: o ParadeDB, por exemplo, anuncia BM25 por meio da extensão `pg_search` [9]. Confira licença, versão e disponibilidade no seu provedor antes de adotar.
+- **No próprio banco:** o Qdrant tem consultas com `prefetch` (sub-buscas) e fusão RRF no servidor, combinando vetores densos e esparsos [6].
+- **No Postgres:** o texto completo (full-text search) usa `tsvector` e `tsquery`, com índice GIN. Atenção: o `ts_rank` do Postgres não é o BM25 clássico, que usa o IDF (uma informação global da base). Se você precisa de BM25, procure uma extensão: o ParadeDB, por exemplo, anuncia BM25 por meio da extensão `pg_search` [7][9]. Confira licença, versão e disponibilidade no seu provedor antes de adotar.
 - **Na sua aplicação:** roda as duas buscas e funde em código. É o mais flexível e o mais fácil de testar.
 
 ## Na prática
 
-### 1. A fusão em Python (executado)
+### Sem código
 
-Este é o código que gerou a saída acima. A função `rrf` recebe várias listas ordenadas e devolve a lista fundida. Rodei com `rank_bm25` 0.2.2 e Python 3.14.
+Faça a fusão no papel. Pegue duas listas inventadas de três textos (A, B, C), uma da "busca por palavras" e outra da "busca por significado", em ordens diferentes. Para cada texto, some `1/(60 + posição)` de cada lista em que ele aparece e ordene pelos totais. Repare que o texto bem colocado nas duas listas passa à frente.
+
+Depois sinta a diferença entre as duas buscas num documento de texto. Use Ctrl+F (ou Cmd+F) para procurar uma palavra exata, como um código de erro: ela acha na hora. Procure agora uma ideia sem repetir as palavras do texto ("quero desistir"): a busca por palavras não acha nada. Se quiser, cole o texto num chat (como o claude.ai) e faça a mesma pergunta: ele acha pelo sentido. Juntar os dois comportamentos é a busca híbrida.
+
+### Com código
+
+#### 1. A fusão em Python
+
+Este é o código que gerou a saída acima. A função `rrf` recebe várias listas ordenadas e devolve a lista fundida. Versões usadas: `rank_bm25` 0.2.2 e Python 3.14.
 
 ```python
 # pip install rank_bm25
@@ -148,9 +154,11 @@ def rrf(listas, k=60):
 # fundido = rrf([busca_lexical(pergunta), busca_vetorial(pergunta)])
 ```
 
-### 2. A mesma ideia no Postgres, numa consulta só
+#### 2. A mesma ideia no Postgres, numa consulta só
 
-O SQL abaixo usa só Postgres (sem extensão de BM25): texto completo em português com `ts_rank_cd` mais vetores do pgvector, fundidos por RRF. Você recebe os 10 melhores pedaços, ordenados pela pontuação RRF. O `$1` é a pergunta em texto e `$2` o vetor da pergunta. **Não foi executado** (não havia Postgres na máquina onde rodei os testes); a sintaxe segue a documentação do Postgres [7][8] e do pgvector [10].
+O SQL abaixo usa só Postgres (sem extensão de BM25): texto completo em português com `ts_rank_cd` mais vetores do pgvector, fundidos por RRF. Você recebe os 10 melhores pedaços, ordenados pela pontuação RRF. O `$1` é a pergunta em texto e `$2` o vetor da pergunta. A sintaxe segue a documentação do Postgres e do pgvector [7][8][10].
+
+> ⚠ Precisa de Postgres com pgvector. Código conferido com a documentação oficial, mas não executado.
 
 ```sql
 -- coluna de texto pesquisável, mantida automaticamente, e índice GIN
@@ -181,31 +189,29 @@ ORDER BY rrf DESC
 LIMIT 10;
 ```
 
-Notas sobre o SQL: `websearch_to_tsquery` aceita texto de caixa de busca (aspas para frases, `-` para excluir, `OR`) sem dar erro de sintaxe [8]; a configuração `'portuguese'` aplica a raiz das palavras e remove palavras comuns; e o mesmo `'portuguese'` precisa ser usado na indexação e na consulta.
+Notas sobre o SQL: `websearch_to_tsquery` aceita texto de caixa de busca (aspas para frases, `-` para excluir, `OR`) sem dar erro de sintaxe; a configuração `'portuguese'` aplica a raiz das palavras e remove palavras comuns; e o mesmo `'portuguese'` precisa ser usado na indexação e na consulta.
 
-### 3. No Qdrant
+#### 3. No Qdrant
 
-No Qdrant, a mesma ideia vira um `query_points` com dois `Prefetch` (um esparso, um denso, 20 resultados cada) e `query=models.RrfQuery(rrf=models.Rrf())`, com `limit=10` [6]. **Não foi executado**; confira os nomes na documentação [6]. Se você tiver um conjunto de avaliação, os pesos do RRF (versão 1.17.0 em diante) podem ser ajustados; sem ele, a própria documentação aconselha deixar os padrões [6].
+No Qdrant, a mesma ideia vira um `query_points` com dois `Prefetch` (um esparso, um denso, 20 resultados cada) e `query=models.RrfQuery(rrf=models.Rrf())`, com `limit=10`. Confira os nomes na documentação da versão que usar [6]. Se você tiver um conjunto de avaliação, os pesos do RRF podem ser ajustados; sem ele, a própria documentação aconselha deixar os padrões.
 
-Um aviso que descobri rodando o SQLite (que tem busca de texto completo com função `bm25()` nativa): códigos com hífen precisam de aspas na consulta. `E-4021` sem aspas deu erro (`no such column: 4021`), porque o hífen foi lido como operador; com `"E-4021"` funcionou. Moral: sempre teste a sua ferramenta com os códigos reais da sua base, e confira como o analisador de texto trata hífens, pontos e barras.
+Um aviso sobre o SQLite (que tem busca de texto completo com função `bm25()` nativa): códigos com hífen precisam de aspas na consulta. `E-4021` sem aspas dá erro (`no such column: 4021`), porque o hífen foi lido como operador; com `"E-4021"` funciona. Moral: sempre teste a sua ferramenta com os códigos reais da sua base, e confira como o analisador de texto trata hífens, pontos e barras.
 
 ## Decisões e trade-offs
 
 - **Quando usar:** quando seus textos têm nomes, códigos, siglas e números que as pessoas pesquisam. Documentação técnica, jurídica, suporte, catálogos.
 - **Quando pode dispensar:** base pequena com linguagem natural uniforme, em que a busca vetorial já acerta nos testes.
 - **RRF contra pesos:** RRF primeiro. Pesos só com um golden set (conjunto de perguntas de teste, veja [Golden set](../04-evals/01-golden-set.md)) para ajustar.
-- **Quantos candidatos por lista:** 20 a 100 de cada é comum, seguidos de [reranking](03-reranking.md) para reduzir a poucos. No estudo da Anthropic, a busca inicial puxou 150 trechos e o reranker ficou com os 20 melhores [4].
+- **Quantos candidatos por lista:** 20 a 100 de cada é comum, seguidos de [reranking](03-reranking.md) para reduzir a poucos.
 - **Idioma:** a análise do texto (raízes, palavras comuns) é por idioma. Use `portuguese` no Postgres.
-- **O que a híbrida ganha, em números de um estudo:** no benchmark da Anthropic, a taxa de falha nos 20 melhores trechos foi de 5,7% (embeddings sozinhos), 3,7% (com contexto nos trechos), 2,9% (somando BM25 contextual) e 1,9% (com reranking por cima) [4]. São números de um experimento específico: a lição é a ordem de grandeza e a direção, e você deve medir nos seus dados.
+- **O que a híbrida ganha:** no benchmark da Anthropic, juntar BM25 aos embeddings reduziu a taxa de falha nos 20 melhores trechos, e o reranking por cima reduziu mais. É um experimento específico: a lição é a direção, e você deve medir nos seus dados [4].
 - **Quando a lista lexical vem vazia:** é normal (veja a pergunta 2). A fusão simplesmente herda a lista vetorial.
 
 ## Erros comuns
 
 - Somar notas de BM25 e vetorial sem normalizar.
-- Usar a configuração de idioma errada (`english` num texto em português) e perder a raiz das palavras.
 - Esquecer o índice GIN e deixar a busca lexical lenta.
 - Passar a pergunta crua para `to_tsquery`, que pode dar erro de sintaxe; prefira `websearch_to_tsquery`.
-- Achar que `ts_rank` é BM25.
 - Misturar convenções: contar posições a partir de 0 numa ferramenta e de 1 em outra ao reimplementar o RRF.
 - Não medir: híbrida não é sempre melhor. Compare recall@k com e sem ([Métricas de retrieval](../04-evals/04-metricas-de-retrieval.md)).
 
@@ -218,16 +224,21 @@ Um aviso que descobri rodando o SQLite (que tem busca de texto completo com fun�
 - `ts_rank` do Postgres não é BM25; para BM25 de verdade use uma extensão ou outro motor.
 - Meça: compare só vetorial, só lexical e híbrida nas suas perguntas.
 
+## Para ir além
+
+- **RRF no Qdrant.** A documentação conta posições a partir de zero (o primeiro tem posição 0), usa `k` = 2 por padrão e permite configurar `k` desde a versão 1.16.0; desde a 1.17.0 aceita pesos por busca [6].
+- **DBSF.** O Qdrant também oferece o Distribution-Based Score Fusion (desde a 1.11.0), que normaliza as notas de cada busca pela média e pelo desvio padrão e depois soma; fica entre RRF e combinação linear [6].
+- **Ranking do Postgres.** O `ts_rank` ordena pela frequência dos termos e o `ts_rank_cd` também pela proximidade entre eles; a documentação afirma que essas funções não usam informação global [8].
+- **Números do benchmark da Anthropic.** A taxa de falha nos 20 melhores trechos foi de 5,7% (embeddings sozinhos), 3,7% (com contexto nos trechos), 2,9% (somando BM25 contextual) e 1,9% (com reranking); a busca inicial puxou 150 trechos e o reranker ficou com 20 [4].
+
 ## Como estudar
 
-1. Leia o artigo "What is hybrid search" da Elastic [1] e a seção de full-text search do manual do PostgreSQL [7].
+1. Leia o artigo "What is hybrid search" da Elastic e a seção de full-text search do manual do PostgreSQL [1][7].
 2. Assista a um dos vídeos abaixo.
 3. Exercício: rode o código de `rrf` acima com a mini-base e troque o `k` (1, 10, 60). Resultado esperado: com `k` pequeno o topo de cada lista domina; com `k` grande as posições se aproximam.
 4. Escolha 10 perguntas com códigos ou siglas no seu conteúdo. Rode a busca só vetorial, só lexical e híbrida e anote em quantas o trecho certo ficou no top 5 de cada método.
 
 ## Vídeos para estudar
-
-Título e canal foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do vídeo. As descrições se baseiam só em título e duração.
 
 - **"RAG com Busca Hibrida e RRF"**, canal Leonardo Palis, cerca de 30 minutos, em português. Trata de RAG com busca híbrida e RRF. Para quem quer o assunto desta página em português. https://www.youtube.com/watch?v=_VM-VmuXUyU
 - **"Busca Híbrida (BM25 + Vetor + RRF) e Estratégias de Chunking: Quando Usar Cada Uma no RAG"**, canal Roan Brasil Monteiro, cerca de 3 minutos, em português. Resumo curto sobre quando usar busca híbrida e como pensar em chunking. Para uma revisão rápida. https://www.youtube.com/watch?v=aMPIPocbrSA

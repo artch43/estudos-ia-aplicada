@@ -4,7 +4,7 @@ etapa: 07 · Produção
 ordem: 0
 resumo: "O que muda quando seu projeto de IA ganha usuários reais: enxergar o que acontece, sobreviver a falhas, respeitar limites e absorver picos."
 tempo_leitura: 10 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## O que esta etapa cobre
@@ -73,8 +73,6 @@ Publicar o RAG que você construiu nas etapas anteriores de modo que ele aguente
 - Pelo menos três casos reais vindos dos traces entraram no golden set.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do YouTube. As descrições se baseiam apenas em título, canal e duração.
 
 - **"Trazendo Apps de LLM para a Produção"**, canal IA News, cerca de 6 minutos, em português. Fala de levar aplicações com LLM para produção. Boa abertura em português para a etapa. https://www.youtube.com/watch?v=6xhoEpAc-qA
 - **"Large Language Model Operations (LLMOps) Explained"**, canal IBM Technology, cerca de 7 minutos, em inglês. Explica o que são as operações de modelos de linguagem (LLMOps). Dá o panorama do vocabulário da área. https://www.youtube.com/watch?v=cvPEiPt7HXo

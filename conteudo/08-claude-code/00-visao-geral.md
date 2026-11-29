@@ -4,7 +4,7 @@ etapa: 08 · Claude Code
 ordem: 0
 resumo: O que é o Claude Code, por que organizar o projeto importa quando um agente escreve o código e qual a ordem para montar tudo.
 tempo_leitura: 12 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -17,7 +17,7 @@ Pense num estagiário muito rápido que chega todo dia sem lembrar de nada do di
 
 Um **agente de código** é uma IA que não só responde perguntas, mas age: abre arquivos, edita, executa comandos e olha o resultado. A documentação descreve o Claude Code como uma ferramenta de código agêntica que lê a sua base de código, edita arquivos, roda comandos e se integra às suas ferramentas, disponível no terminal, em IDEs, no app desktop e no navegador [1].
 
-O problema: **cada sessão começa do zero**. O agente não lembra da conversa de ontem. Tudo que ele precisa saber (como rodar os testes, quais convenções seguir, o que ficou decidido) tem de estar escrito em algum lugar que ele leia sozinho [2].
+O problema: **cada sessão começa do zero**. O agente não lembra da conversa de ontem. Tudo que ele precisa saber (como rodar os testes, quais convenções seguir, o que ficou decidido) tem de estar escrito em algum lugar que ele leia sozinho.
 
 Exemplo concreto. Você pede "adicione login". Sem organização, o agente escolhe uma biblioteca qualquer, inventa um padrão de pastas e diz "pronto" sem rodar nada. Com um projeto organizado, ele lê suas regras, segue o padrão existente, roda os testes e só então avisa que terminou.
 
@@ -27,7 +27,7 @@ Há ainda uma razão mais sutil. A documentação observa que o Claude tende a l
 
 ### O ciclo do agente
 
-Por baixo, o Claude Code trabalha em três fases que se misturam: **juntar contexto, agir e verificar o resultado**. Ele usa ferramentas o tempo todo, seja para buscar arquivos e entender o código, editar, ou rodar testes e conferir o próprio trabalho [4]. Cada passo dá informação nova que decide o próximo.
+Por baixo, o Claude Code trabalha em três fases que se misturam: **juntar contexto, agir e verificar o resultado**. Ele usa ferramentas o tempo todo, seja para buscar arquivos e entender o código, editar, ou rodar testes e conferir o próprio trabalho. Cada passo dá informação nova que decide o próximo.
 
 Isso explica a estrutura desta etapa. Para cada fase, o agente precisa de algo seu:
 
@@ -47,7 +47,7 @@ Por cima disso há ferramentas opcionais: skills, subagentes, hooks e MCP (tópi
 
 ### Onde o Claude Code roda
 
-O mesmo ciclo vale em qualquer lugar; o que muda é onde o código executa e como você interage [4]. As opções documentadas: terminal (CLI), extensões de VS Code e JetBrains, app desktop e navegador (claude.ai/code) [1]. Este material usa o terminal, que é a forma mais completa.
+O mesmo ciclo vale em qualquer lugar; o que muda é onde o código executa e como você interage. As opções documentadas: terminal (CLI), extensões de VS Code e JetBrains, app desktop e navegador (claude.ai/code). Este material usa o terminal, que é a forma mais completa [4].
 
 ### Ordem de leitura
 
@@ -67,7 +67,7 @@ Nem tudo aqui é regra. A documentação da Anthropic define arquivos, comandos 
 
 Projeto prático: iniciar do zero um site de lista de tarefas. Você vai arrumar a casa antes de pedir qualquer código.
 
-1. **Instale o Claude Code.** Na documentação, o instalador nativo no macOS e Linux é `curl -fsSL https://claude.ai/install.sh | bash`; há também Homebrew (`brew install --cask claude-code`) e WinGet (`winget install Anthropic.ClaudeCode`). Abra um terminal novo e rode `claude --version`: se aparecer um número, funcionou [5]. Não executei a instalação, para não alterar esta máquina; os comandos vêm do quickstart.
+1. **Instale o Claude Code.** Na documentação, o instalador nativo no macOS e Linux é `curl -fsSL https://claude.ai/install.sh | bash`; há também Homebrew (`brew install --cask claude-code`) e WinGet (`winget install Anthropic.ClaudeCode`). Abra um terminal novo e rode `claude --version`: se aparecer um número, funcionou [5]. Os comandos vêm do quickstart.
 2. **Crie a pasta e o git.** O git guarda o histórico e permite desfazer erros do agente.
 
 ```bash
@@ -76,7 +76,7 @@ git init
 ```
 
 3. **Inicie o Claude Code** na pasta do projeto: `claude`.
-4. **Crie o `CLAUDE.md`.** Digite `/init` na sessão: o Claude analisa o projeto e propõe o arquivo [2]. Como a pasta está vazia, escreva à mão as decisões iniciais (linguagem, comando de teste). Modelo no [tópico 01](01-claude-md-e-agents-md.md).
+4. **Crie o `CLAUDE.md`.** Digite `/init` na sessão: o Claude analisa o projeto e propõe o arquivo. Como a pasta está vazia, escreva à mão as decisões iniciais (linguagem, comando de teste). Modelo no [tópico 01](01-claude-md-e-agents-md.md).
 5. **Peça uma spec antes do código.** A documentação sugere pedir ao Claude que entreviste você e grave o resultado [3]:
 
 ```text
@@ -88,7 +88,7 @@ Quero um app de lista de tarefas. Me entreviste até você conseguir escrever a 
 8. **Exija verificação:** "rode os testes e o build e mostre a saída".
 9. **Commite** quando estiver verde: "faça um commit com mensagem descritiva".
 
-Para conferir a arrumação, refiz os passos 2, 4, 5 e 6 numa pasta temporária (com os arquivos de exemplo dos tópicos 01 e 02, e uma spec ainda vazia). A saída de `find` mostrou:
+Para conferir a arrumação, veja a estrutura que resulta dos passos 2, 4, 5 e 6 (com os arquivos de exemplo dos tópicos 01 e 02, e uma spec ainda vazia). A saída de `find` mostra:
 
 ```
 ./.gitignore
@@ -113,12 +113,12 @@ Para conferir a arrumação, refiz os passos 2, 4, 5 e 6 numa pasta temporária 
 
 ## Decisões e trade-offs
 
-- **Começar simples.** A página de boas práticas lista como "conselho antigo que caiu" descrever a arquitetura no `CLAUDE.md`, porque o Claude lê o repositório sozinho [3]. Só acrescente estrutura quando sentir a dor.
+- **Começar simples.** A página de boas práticas lista como "conselho antigo que caiu" descrever a arquitetura no `CLAUDE.md`, porque o Claude lê o repositório sozinho. Só acrescente estrutura quando sentir a dor.
 - **Usa outras ferramentas de IA?** O `AGENTS.md` é um padrão aberto que várias ferramentas leem [7]; o tópico 01 mostra como conviver com o `CLAUDE.md`.
 - **Projeto novo ou existente?** Em projeto existente, comece pelo `/init`. Em projeto vazio, comece pela spec.
 - **Pouca instrução é melhor que muita.** A documentação mira em menos de 200 linhas por `CLAUDE.md` [2].
-- **Regra que não pode falhar não é papel do `CLAUDE.md`.** Ele é contexto; para garantir algo, use hooks ou permissões [2][3].
-- **Sessão limpa entre tarefas.** `/clear` entre tarefas não relacionadas é recomendado, porque uma sessão focada dá respostas melhores e custa menos [3]. Se algo der errado, `/rewind` (ou Esc duas vezes) volta código, conversa ou ambos [3].
+- **Regra que não pode falhar não é papel do `CLAUDE.md`.** Ele é contexto; para garantir algo, use hooks ou permissões [2].
+- **Sessão limpa entre tarefas.** `/clear` entre tarefas não relacionadas é recomendado, porque uma sessão focada dá respostas melhores e custa menos. Se algo der errado, `/rewind` (ou Esc duas vezes) volta código, conversa ou ambos [3].
 
 ## Erros comuns
 
@@ -126,7 +126,7 @@ Para conferir a arrumação, refiz os passos 2, 4, 5 e 6 numa pasta temporária 
 - Escrever um `CLAUDE.md` enorme com tudo que você sabe.
 - Não dar ao agente nenhuma forma de testar o próprio trabalho.
 - Não usar git: sem histórico, um erro do agente vira prejuízo.
-- Tratar o `CLAUDE.md` como regra obrigatória: é contexto, não trava de segurança [2].
+- Tratar o `CLAUDE.md` como regra obrigatória: é contexto, não trava de segurança.
 - Corrigir o mesmo erro três vezes na mesma conversa. A documentação sugere, depois de duas correções falhas, rodar `/clear` e escrever um prompt melhor [3].
 
 ## Resumo para fixar
@@ -140,13 +140,11 @@ Para conferir a arrumação, refiz os passos 2, 4, 5 e 6 numa pasta temporária 
 
 ## Como estudar
 
-1. Instale o Claude Code seguindo o quickstart [5] e assista a um dos vídeos abaixo para ver o fluxo completo.
+1. Instale o Claude Code seguindo o quickstart e assista a um dos vídeos abaixo para ver o fluxo completo.
 2. Faça o projeto prático acima, um passo por vez, e leia cada tópico da etapa quando chegar ao passo correspondente.
 3. Exercício final: abra uma sessão nova e peça algo pequeno. Se o agente acertou sem você explicar nada, a organização funcionou. Se errou, descubra qual informação faltava e escreva-a no arquivo certo.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da busca do YouTube. Não assisti aos vídeos: as descrições se baseiam só em título, canal e duração.
 
 - **"Claude Code - Tutorial Completo (para Iniciantes)"**, canal Hashtag Programação, cerca de 46 minutos, em português. Tutorial para iniciantes, para quem quer um panorama longo. https://www.youtube.com/watch?v=yDO21vewdes
 - **"Claude Code: Tutorial COMPLETO para Iniciantes (Do Zero ao Projeto)"**, canal Matheus Battisti - Hora de Codar, cerca de 22 minutos, em português. Pelo título, vai do zero a um projeto, no mesmo espírito do projeto prático desta página. https://www.youtube.com/watch?v=w8HuiXr5Fkc

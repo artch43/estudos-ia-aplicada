@@ -4,7 +4,7 @@ etapa: 01 · Fundamentos
 ordem: 0
 resumo: "O que acontece entre o texto que você manda e o texto que volta: tokens, amostragem, prompt, ajuste fino, contexto, alucinação, saída estruturada e embeddings."
 tempo_leitura: 8 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## O que esta etapa cobre
@@ -77,8 +77,6 @@ Critérios de pronto: você sabe dizer quantos tokens cada chamada usou e quanto
 Armadilhas comuns: contar tokens com a ferramenta de outro provedor; indexar o texto inteiro num vetor só em vez de trechos; usar modelos de embedding diferentes para os trechos e para as perguntas; esquecer de reservar espaço de saída ao calcular o contexto. Esse exercício é um RAG em miniatura, e a próxima etapa o faz crescer.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026. As descrições se baseiam em título e canal; não informo duração porque não pude verificá-la.
 
 - **"[1hr Talk] Intro to Large Language Models"**, canal Andrej Karpathy, em inglês. Introdução geral aos modelos de linguagem; um bom panorama da etapa para quem entende inglês. https://www.youtube.com/watch?v=zjkBMFhNj_g
 - **"Deep Dive into LLMs like ChatGPT"**, canal Andrej Karpathy, em inglês. Mergulho mais longo em como esses modelos funcionam; para quem quer ir além do panorama. https://www.youtube.com/watch?v=7xTGNNLPyMI

@@ -4,7 +4,7 @@ etapa: 01 · Fundamentos
 ordem: 2
 resumo: Temperatura e top-p controlam o sorteio do próximo token, e por isso mudam o quanto a resposta varia entre chamadas; em alguns modelos atuais esses botões nem existem mais.
 tempo_leitura: 14 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -27,7 +27,7 @@ Essas notas são transformadas em **probabilidades** (porcentagens que somam 100
 
 ### Um exemplo trabalhado, passo a passo
 
-Vamos usar a frase "A capital da França é" e quatro candidatos, com notas inventadas por mim para a ilustração (um modelo real tem dezenas de milhares de candidatos, mas a mecânica é a mesma):
+Vamos usar a frase "A capital da França é" e quatro candidatos, com notas inventadas para a ilustração (um modelo real tem dezenas de milhares de candidatos, mas a mecânica é a mesma):
 
 | Candidato | Nota (logit) |
 |---|---|
@@ -42,7 +42,7 @@ Vamos usar a frase "A capital da França é" e quatro candidatos, com notas inve
 4. **Sortear um token** de acordo com as porcentagens.
 5. **Escrever o token, anexá-lo ao texto e repetir** o processo para o próximo, até a resposta acabar.
 
-Rodei esse cálculo em Python (código na seção "Na prática"). O resultado do passo 2 para cada temperatura:
+Veja o cálculo em Python (código na seção "Na prática"). O resultado do passo 2 para cada temperatura:
 
 ```
 T=0.2: {' Paris': 1.0,   ' a': 0.0,   ' Lyon': 0.0,   ' Londres': 0.0}
@@ -59,11 +59,11 @@ Repare como a mesma lista de notas vira roletas bem diferentes. Em T = 0,2, " Pa
 
 A temperatura muda o formato da roleta, sem tirar nenhuma fatia:
 
-- **Baixa (perto de 0):** a fatia mais provável fica enorme e as outras quase somem. A resposta é previsível, quase sempre a mesma. No limite (T tendendo a 0), o modelo sempre escolhe o token mais provável, o que se chama escolha *gulosa* (*greedy*).
+- **Baixa (perto de 0):** a fatia mais provável fica enorme e as outras quase somem. A resposta é previsível, quase sempre a mesma. No limite (T tendendo a 0), o modelo sempre escolhe o token mais provável.
 - **1:** a roleta original do modelo, sem alteração.
 - **Alta:** as fatias ficam parecidas. Palavras improváveis ganham chance, a resposta fica mais variada e também mais sujeita a escorregões.
 
-Para ver o efeito na prática, sorteei 1.000 vezes com cada configuração (com `random.seed(42)`, então o resultado se repete):
+Para ver o efeito na prática, veja o resultado de 1.000 sorteios com cada configuração (com `random.seed(42)`, então o resultado se repete):
 
 ```
 T=0.2 top_p=1.0: {' Paris': 1000, ' a': 0,   ' Lyon': 0,  ' Londres': 0}
@@ -71,15 +71,13 @@ T=1.0 top_p=1.0: {' Paris': 959,  ' a': 21,  ' Lyon': 12, ' Londres': 8}
 T=2.0 top_p=1.0: {' Paris': 721,  ' a': 121, ' Lyon': 76, ' Londres': 82}
 ```
 
-Na API da OpenAI, `temperature` vai de 0 a 2, com padrão 1 [4].
-
 ### Top-p: cortar a cauda
 
-O top-p (também chamado de *nucleus sampling*, "amostragem do núcleo") faz outra coisa: em vez de mudar o formato da roleta, ele tira dela as fatias improváveis. Imagine ordenar as palavras da mais para a menos provável e ir somando as porcentagens até chegar a p. Só as palavras dentro dessa soma continuam na roleta; as demais são descartadas, e as porcentagens restantes são reajustadas para voltar a somar 100% [4].
+O top-p (também chamado de *nucleus sampling*, "amostragem do núcleo") faz outra coisa: em vez de mudar o formato da roleta, ele tira dela as fatias improváveis. Imagine ordenar as palavras da mais para a menos provável e ir somando as porcentagens até chegar a p. Só as palavras dentro dessa soma continuam na roleta; as demais são descartadas, e as porcentagens restantes são reajustadas para voltar a somar 100%.
 
 Uma dúvida comum: "o que significa `top_p = 0.1`?" Significa que sobram só as palavras que, somadas, cobrem os 10% mais prováveis (e a palavra mais provável sempre fica, porque é a primeira a entrar na soma).
 
-A grande vantagem é que o tamanho do grupo se adapta ao momento. Rodei dois casos (as notas do segundo, "O gato subiu no ...", também são inventadas por mim):
+A grande vantagem é que o tamanho do grupo se adapta ao momento. Veja dois casos (as notas do segundo, "O gato subiu no ...", também são inventadas):
 
 ```
 frase segura (Paris), top_p=0.9 -> 1 candidato(s)
@@ -102,9 +100,9 @@ O **top-k** é um primo mais simples: mantém sempre um número fixo (k) de cand
 
 ### O que mudou nos modelos Claude atuais
 
-Atenção a este ponto, porque ele depende do modelo. O guia de migração da Anthropic para o Claude Sonnet 5.5 lista `temperature`, `top_p` e `top_k` entre as configurações que retornam erro 400: a instrução é removê-los [6]. Para o Claude Haiku 5.5, o guia manda omitir os três e orientar o comportamento por prompt [5].
+Atenção a este ponto, porque ele depende do modelo. O guia de migração da Anthropic para o Claude Sonnet 5.5 lista `temperature`, `top_p` e `top_k` entre as configurações que retornam erro 400: a instrução é removê-los. Para o Claude Haiku 5.5, o guia manda omitir os três e orientar o comportamento por prompt [5][6].
 
-Na prática: nesses modelos você não mexe na roleta. Você controla o comportamento com instruções claras, exemplos e formato de saída definido (veja [Prompting](03-prompting.md) e [Structured output](07-structured-output.md)). Em outros provedores e em modelos de pesos abertos os parâmetros continuam existindo, mas a OpenAI avisa que o suporte pode variar por modelo, principalmente nos de raciocínio [4]. Regra de ouro: confira a documentação do modelo exato.
+Na prática: nesses modelos você não mexe na roleta. Você controla o comportamento com instruções claras, exemplos e formato de saída definido (veja [Prompting](03-prompting.md) e [Structured output](07-structured-output.md)). Em outros provedores os parâmetros continuam existindo, mas o suporte pode variar por modelo. Regra de ouro: confira a documentação do modelo exato.
 
 ### Mas e se eu usar temperatura 0? A resposta vira sempre a mesma?
 
@@ -112,7 +110,17 @@ Quase, mas não é garantido. Mesmo com temperatura 0, nem todo provedor promete
 
 ## Na prática
 
-O script abaixo simula a roleta, sem usar nenhuma API. Ele mostra como a temperatura muda as probabilidades de quatro palavras, depois mostra o corte do top-p e, por fim, sorteia 1.000 vezes. Eu o executei com Python 3.14, e a saída é a mostrada na seção anterior.
+### Sem código
+
+Faça o experimento da roleta num chat, como o claude.ai. Peça "Escreva um slogan para uma padaria" e depois peça de novo, em conversas novas, umas cinco vezes. Anote quantos slogans saem diferentes: numa tarefa criativa, a variação é grande.
+
+Agora repita com uma tarefa objetiva, como "Classifique em positivo ou negativo: 'adorei o atendimento'". Quase sempre a resposta é a mesma, porque um token tem a roleta quase toda para si.
+
+Por fim, compare duas formas de pedir variedade: pedir "5 slogans" numa única mensagem, ou pedir 1 slogan cinco vezes. Observe qual dá alternativas mais diferentes entre si e qual é mais barato de usar.
+
+### Com código
+
+O script abaixo simula a roleta, sem usar nenhuma API. Ele mostra como a temperatura muda as probabilidades de quatro palavras, depois mostra o corte do top-p e, por fim, sorteia 1.000 vezes. A saída é a mostrada na seção anterior.
 
 ```python
 import math, random
@@ -154,7 +162,9 @@ print({t: amostra.count(t) for t in logits})
 
 Tente: mude `0.9` para `0.99` e veja " a" e " Lyon" voltarem à roleta. Depois suba a temperatura para 2 e repare que o corte do top-p passa a deixar mais candidatos, porque a roleta ficou mais plana.
 
-Numa API que aceita o parâmetro, como a da OpenAI, o uso é direto [4]. Não executei este trecho, porque exige chave de API:
+Numa API que aceita o parâmetro, como a da OpenAI, o uso é direto [4].
+
+> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
 ```python
 from openai import OpenAI
@@ -166,7 +176,7 @@ r = client.chat.completions.create(
 )
 ```
 
-Para `claude-sonnet-5-5` e `claude-haiku-5-5`, simplesmente não envie esses campos [5][6]. Como não rodei contra a API, não afirmo aqui o texto exato do erro; a documentação diz apenas que a requisição retorna erro 400 [6].
+Para `claude-sonnet-5-5` e `claude-haiku-5-5`, simplesmente não envie esses campos. A documentação diz que a requisição retorna erro 400 se eles forem enviados [5][6].
 
 ## Decisões e trade-offs
 
@@ -187,12 +197,8 @@ Esses valores são pontos de partida comuns, não regras: teste na sua tarefa.
 ## Erros comuns
 
 - Achar que temperatura 0 elimina alucinação. Ela só deixa a escolha previsível, não verdadeira: se o token mais provável é um fato errado, o 0 vai escolhê-lo todas as vezes.
-- Mexer em temperatura e top-p ao mesmo tempo e não saber qual causou a mudança.
-- Enviar `temperature` a um modelo que não aceita e receber erro 400 [6].
-- Copiar valores de um tutorial antigo sem checar o modelo atual.
-- Tentar garantir formato com temperatura em vez de usar schema.
+- Copiar valores de um tutorial antigo e enviar `temperature` a um modelo que não aceita, recebendo erro 400.
 - Avaliar um prompt com uma única execução. Como há sorteio, rode várias vezes.
-- Achar que "0 a 2" vale para todo provedor. A faixa citada aqui é a da API de Chat Completions da OpenAI [4]; confira a de cada modelo.
 
 ## Resumo para fixar
 
@@ -203,6 +209,13 @@ Esses valores são pontos de partida comuns, não regras: teste na sua tarefa.
 - `claude-sonnet-5-5` e `claude-haiku-5-5` não aceitam `temperature`, `top_p` nem `top_k`. Controle por prompt e schema.
 - Temperatura baixa não garante resposta idêntica nem resposta verdadeira.
 
+## Para ir além
+
+- **Faixa na OpenAI.** Na API de Chat Completions, `temperature` vai de 0 a 2, com padrão 1; a faixa e o suporte variam por modelo, principalmente nos de raciocínio [4].
+- **Escolha gulosa (greedy).** Quando T tende a 0, o modelo sempre escolhe o token mais provável. Mesmo assim o resultado não é garantidamente idêntico entre chamadas [7].
+- **Erro 400 nos modelos Claude atuais.** Os guias de migração do Sonnet 5.5 e do Haiku 5.5 tratam `temperature`, `top_p` e `top_k` como campos a remover [5][6].
+- **Modelos de pesos abertos.** Em geral continuam aceitando os parâmetros, mas confira a documentação do modelo exato.
+
 ## Como estudar
 
 1. Veja o vídeo da 3Blue1Brown [2] até entender a ideia de "probabilidade para o próximo token". Depois veja um dos vídeos abaixo sobre temperatura e top-p.
@@ -211,8 +224,6 @@ Esses valores são pontos de partida comuns, não regras: teste na sua tarefa.
 4. Exercício: pegue um prompt criativo e um de classificação. Rode 10 vezes cada um, num modelo que aceite o parâmetro, com temperaturas diferentes (por exemplo 0, 0,7 e 1,5), e anote quantas respostas distintas aparecem. Resultado esperado: a classificação varia pouco em qualquer temperatura baixa; a criativa varia cada vez mais conforme a temperatura sobe.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do vídeo. As descrições se baseiam apenas em título, canal e duração.
 
 - **"TODO DEV QUE USA IA DEVIA SABER ISSO! Parâmetros Top-P, Top-K e Temperatura"**, canal Peterson Alves, cerca de 12 minutos, em português. Cobre, pelo título, os três parâmetros de amostragem. Serve para quem quer a visão em português antes do código. https://www.youtube.com/watch?v=Qvx7IB7K91w
 - **"Transformers, the tech behind LLMs | Deep Learning Chapter 5"**, canal 3Blue1Brown, em inglês. Explica visualmente como o modelo chega à distribuição de probabilidade do próximo token (indicado no roadmap). Serve para quem quer a intuição por trás da roleta. https://www.youtube.com/watch?v=wjZofJX0v4M

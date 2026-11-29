@@ -4,7 +4,7 @@ etapa: 06 · Segurança
 ordem: 2
 resumo: Dê a cada tool o mínimo de acesso, na identidade do usuário, e peça confirmação nas ações perigosas, para que uma injection bem-sucedida faça pouco estrago.
 tempo_leitura: 14 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -43,15 +43,15 @@ Nenhum desses passos depende de o modelo "entender" a segurança. Todos acontece
 
 ### Três botões para girar
 
-Seguindo a OWASP [1]:
+Seguindo a OWASP:
 
-- **Funcionalidade:** exponha só as tools necessárias e remova as de teste ou abandonadas. Prefira tools estreitas (`consultar_pedido(id)`) a abertas (terminal, SQL livre, requisição HTTP para qualquer endereço). A OWASP dá o exemplo de uma tool de leitura de documentos que também traz funções de apagar e editar, e de uma extensão que roda "um comando de shell" sem bloquear os outros [1].
-- **Permissões:** cada tool com o menor acesso possível, como banco só de leitura e escopos mínimos. *Escopo* é a lista do que um token autoriza fazer, como "ler pedidos" mas não "apagar". A OWASP cita uma extensão que só deveria ler (SELECT) mas conecta com uma identidade que também pode UPDATE, INSERT e DELETE [1].
+- **Funcionalidade:** exponha só as tools necessárias e remova as de teste ou abandonadas. Prefira tools estreitas (`consultar_pedido(id)`) a abertas (terminal, SQL livre, requisição HTTP para qualquer endereço).
+- **Permissões:** cada tool com o menor acesso possível, como banco só de leitura e escopos mínimos. *Escopo* é a lista do que um token autoriza fazer, como "ler pedidos" mas não "apagar".
 - **Autonomia:** ações de alto impacto (pagar, apagar, enviar) pedem aprovação humana, o padrão de [Human-in-the-loop](../03-agentes/06-human-in-the-loop.md).
 
 ### Na identidade do usuário
 
-Um erro comum é o agente usar uma credencial de serviço poderosa para tudo. Se a injection acontece na conversa da Ana, o agente age com poderes de administrador, e pode alcançar arquivos de todos os usuários. A OWASP cita exatamente esse caso: uma extensão que age em nome de um usuário, mas conecta com uma conta genérica de alto privilégio [1].
+Um erro comum é o agente usar uma credencial de serviço poderosa para tudo. Se a injection acontece na conversa da Ana, o agente age com poderes de administrador, e pode alcançar arquivos de todos os usuários.
 
 O certo é a tool rodar com a credencial da **própria usuária**: o sistema por trás aplica as permissões que a Ana já tem, e nada além. A OWASP recomenda rodar as ações no contexto do usuário e aplicar a autorização no sistema de destino ("mediação completa"), em vez de confiar que o modelo decide o que é permitido [1].
 
@@ -61,7 +61,7 @@ O certo é a tool rodar com a credencial da **própria usuária**: o sistema por
 
 OAuth 2.0 é o protocolo padrão para dar acesso sem entregar a senha [2]. Pense no manobrista: você dá a ele uma chave que abre o carro e liga o motor, mas não abre o porta-luvas. No OAuth, o agente recebe um *token* (uma credencial temporária) com escopos limitados, que você pode revogar.
 
-Quatro personagens aparecem, e a especificação do MCP (Model Context Protocol, padrão para conectar tools a modelos) usa os mesmos nomes [3]:
+Quatro personagens aparecem, e a especificação do MCP (Model Context Protocol, padrão para conectar tools a modelos) usa os mesmos nomes:
 
 - o **dono do recurso** (a Ana, dona dos e-mails);
 - o **servidor do recurso** (o servidor que guarda os dados ou expõe as tools; no MCP, o servidor MCP);
@@ -70,29 +70,28 @@ Quatro personagens aparecem, e a especificação do MCP (Model Context Protocol,
 
 ### A autorização do MCP
 
-O MCP tem uma especificação de autorização baseada em OAuth 2.1 (um rascunho do IETF que consolida as boas práticas do 2.0). Pontos que vale conhecer [3]:
-
-- A autorização é **opcional**. Quando suportada, implementações com transporte HTTP devem seguir a especificação; implementações com transporte stdio (servidor local rodando como processo filho do cliente) **não** devem, e pegam credenciais do ambiente.
-- O cliente envia o parâmetro `resource` (o endereço do servidor MCP) tanto no pedido de autorização quanto no pedido de token, e isso é obrigatório. Assim o token nasce já "carimbado" para um servidor específico.
-- O servidor MCP precisa validar que o token foi emitido para ele (a "audiência") e não pode aceitar nem repassar tokens de outros destinos. Tokens vão no cabeçalho `Authorization: Bearer ...`, nunca na URL.
-- O servidor deve informar, no cabeçalho `WWW-Authenticate`, os escopos necessários. O cliente deve pedir só o necessário (menor privilégio).
-- Se o token existir mas faltar permissão para uma operação, o servidor responde **403** com `error="insufficient_scope"` e os escopos exigidos. O cliente pode então pedir mais permissão só naquele momento (*step-up*), com um limite de tentativas, em vez de pedir tudo de início [3].
+O MCP tem uma especificação de autorização baseada em OAuth (a versão 2.1, um rascunho que consolida as boas práticas do 2.0). Ela é opcional, mas quando usada o token nasce "carimbado" para um servidor MCP específico, e esse servidor precisa validar que o token foi emitido para ele e não pode aceitar nem repassar tokens de outros destinos. Tokens vão no cabeçalho `Authorization: Bearer ...`, nunca na URL. O cliente deve pedir só os escopos necessários (menor privilégio) e, se faltar permissão numa operação, o servidor responde **403**, e o cliente pode pedir mais permissão só naquele momento. Os detalhes técnicos estão em "Para ir além" [3].
 
 ### Ataques reais descritos no guia de segurança do MCP
 
 O guia de boas práticas do MCP lista ataques com nomes que valem conhecer [4]:
 
-- **Token passthrough** (repasse de token): o servidor MCP aceita um token que não foi emitido para ele e o repassa adiante. Isso fura controles como limite de taxa, e apaga a trilha de auditoria: os logs do serviço de destino mostram uma origem diferente da real. A regra do guia é direta: o servidor não pode aceitar tokens que não foram emitidos explicitamente para ele [4].
-- **Confused deputy** (o "funcionário enganado"): um intermediário usa o próprio poder a mando de um atacante. O guia descreve o caso de um servidor MCP que funciona como proxy para uma API de terceiros e, por combinar um identificador de cliente fixo, registro dinâmico de clientes e um cookie de consentimento, pode entregar um código de autorização ao atacante sem a pessoa ter aprovado. A defesa é guardar o consentimento por cliente e mostrar uma tela de consentimento própria [4].
-- **SSRF** (server-side request forgery): induzir quem faz requisições a acessar endereços internos, como o serviço de metadados de nuvem (`169.254.169.254`), que pode devolver credenciais. O guia recomenda exigir HTTPS, bloquear faixas de IP privadas, validar redirecionamentos e usar um proxy de saída. Ele também avisa para não implementar a validação de IP à mão: atacantes usam truques de codificação que parsers caseiros esquecem [4].
-- **Comprometimento de servidor local:** um servidor MCP instalado na sua máquina roda com os seus privilégios. O guia recomenda mostrar o comando exato (sem truncar) e pedir aprovação antes de executar, destacar padrões perigosos (como `sudo` ou `rm -rf`) e rodar em sandbox, com acesso restrito a arquivos e rede [4].
-- **Escopos largos demais:** um token que carrega `files:*` ou `admin:*` aumenta o estrago do vazamento e dificulta a revogação. O guia recomenda começar com um conjunto mínimo (só leitura e descoberta, como `mcp:tools-basic`) e subir sob demanda. Entre os erros que ele lista estão publicar todos os escopos possíveis e usar curingas (`*`, `all`, `full-access`) [4].
+- **Token passthrough** (repasse de token): o servidor MCP aceita um token que não foi emitido para ele e o repassa adiante. Isso fura controles como limite de taxa e apaga a trilha de auditoria. A regra é direta: o servidor não pode aceitar tokens que não foram emitidos explicitamente para ele.
+- **Confused deputy** (o "funcionário enganado"): um intermediário usa o próprio poder a mando de um atacante, por exemplo entregando um código de autorização ao atacante sem a pessoa ter aprovado. A defesa é guardar o consentimento por cliente e mostrar uma tela de consentimento própria.
+- **Servidor local comprometido:** um servidor MCP instalado na sua máquina roda com os seus privilégios. O guia recomenda mostrar o comando exato e pedir aprovação antes de executar, e rodar em sandbox, com acesso restrito a arquivos e rede.
+- **Escopos largos demais:** um token com curingas como `files:*` ou `admin:*` aumenta o estrago do vazamento e dificulta a revogação. Comece com um conjunto mínimo e suba sob demanda.
 
-Você não precisa implementar tudo isso para usar um servidor MCP. Mas, se você usa servidores de terceiros, o recado é: leia o que eles executam antes de instalar, e dê a eles o menor acesso.
+Outros ataques, como SSRF, estão em "Para ir além". Você não precisa implementar tudo isso para usar um servidor MCP. Mas, se você usa servidores de terceiros, o recado é: leia o que eles executam antes de instalar, e dê a eles o menor acesso.
 
 ## Na prática
 
-O código abaixo é uma camada de política que fica entre o que o modelo pede e o que de fato roda. Rodei no meu computador, sem chave de API. Você verá três barreiras: a tool existe? o usuário tem o escopo? se é perigosa, um humano aprovou? E um registro de auditoria de tudo.
+### Sem código
+
+Abra a página de segurança da sua conta Google, Microsoft ou de outra conta que você usa para entrar em aplicativos, e procure a lista de apps e serviços conectados (o nome varia, algo como "conexões" ou "aplicativos com acesso à conta"). Para três itens da lista, anote o que cada um pode fazer: só ler seus dados, ou também alterar e apagar? Pergunte-se: esse acesso é o mínimo de que o app precisa? Revogue o que você não usa mais. Você acabou de fazer, à mão, o que esta página pede para os agentes: menor privilégio, escopos limitados e acesso que pode ser revogado. Um segundo exercício, de papel: escolha um assistente de IA que você usa e liste o que ele poderia fazer de pior se alguém o enganasse, e qual ação você exigiria aprovar antes.
+
+### Com código
+
+O código abaixo é uma camada de política que fica entre o que o modelo pede e o que de fato roda. Roda sem chave de API. Você verá três barreiras: a tool existe? o usuário tem o escopo? se é perigosa, um humano aprovou? E um registro de auditoria de tudo.
 
 ```python
 from dataclasses import dataclass
@@ -126,7 +125,7 @@ def executar(nome: str, args: dict, usuario: dict, aprovar: Callable[[str, dict]
     return resultado
 ```
 
-Para testar, criei duas pessoas: a Ana, que só tem o escopo `pedidos:ler`, e a Bia, que também tem `pedidos:escrever`. Chamei a política com cinco pedidos "do modelo", usando uma função de aprovação que sempre nega (`nega`) ou sempre aprova (`sim`). Saída real:
+Num teste, há duas pessoas: a Ana, que só tem o escopo `pedidos:ler`, e a Bia, que também tem `pedidos:escrever`. A política recebe cinco pedidos "do modelo", com uma função de aprovação que sempre nega (`nega`) ou sempre aprova (`sim`). Saída:
 
 ```
 erro: tool inexistente           # Ana pede executar_sql (não está na lista)
@@ -142,10 +141,9 @@ cancelado 7                      # Bia tem escopo e o humano aprovou
 ('bia', 'cancelar_pedido', {'id': 7}, 'cancelado 7')
 ```
 
-(Os comentários depois do `#` eu acrescentei.) O log mostra o terceiro caso com cuidado: mesmo se o humano clicar "sim", a Ana não cancela, porque o escopo vem da sessão dela, e não do que o modelo pede. As barreiras se somam.
+(Os comentários depois do `#` foram acrescentados para explicar.) O log mostra o terceiro caso com cuidado: mesmo se o humano clicar "sim", a Ana não cancela, porque o escopo vem da sessão dela, e não do que o modelo pede. As barreiras se somam.
 
 Três detalhes. A lista de tools é fechada. O escopo vem da sessão autenticada do usuário, nunca de algo que o modelo escreveu. E a tela de aprovação mostra os argumentos que serão executados de verdade, não o resumo do modelo (um modelo manipulado também pode resumir mal). A OWASP também recomenda registrar, monitorar e limitar a frequência de uso das tools, o que não impede o problema, mas reduz o dano [1].
-
 
 ## Decisões e trade-offs
 
@@ -153,20 +151,17 @@ Três detalhes. A lista de tools é fechada. O escopo vem da sessão autenticada
 - **Somente leitura por padrão:** comece com tools de leitura e só adicione escrita onde houver ganho claro. Combina com a Regra de Dois do tópico anterior: no máximo duas das três propriedades por sessão [7].
 - **Tool estreita contra tool aberta:** `consultar_pedido(id)` é fácil de proteger; `executar_sql(query)` não. Uma tool aberta pode ser útil num ambiente de análise, desde que seja só leitura, com credencial de baixo privilégio e dentro de um sandbox.
 - **Credencial por usuário vs. de serviço:** por usuário é mais seguro e dá auditoria correta, mas exige integração OAuth. Credencial de serviço só quando a ação não pertence a um usuário, e com escopo mínimo.
-- **Sandbox:** tools que executam código ou comandos devem rodar isoladas (container, sem rede ou com saída restrita, sem segredos). A Anthropic também recomenda não dar ao modelo segredos de que ele não precisa e rodar as tools em ambientes isolados [5].
-- **Escopos progressivos** reduzem o dano de um token vazado, ao custo de mais fluxos de reautorização [4].
-- **Limites de taxa e de valor** não impedem o ataque, só limitam o dano por período. Servem para dar tempo de alguém perceber [1][6].
+- **Sandbox:** tools que executam código ou comandos devem rodar isoladas (container, sem rede ou com saída restrita, sem segredos). A Anthropic também recomenda não dar ao modelo segredos de que ele não precisa [5].
+- **Escopos progressivos** reduzem o dano de um token vazado, ao custo de mais fluxos de reautorização.
+- **Limites de taxa e de valor** não impedem o ataque, só limitam o dano por período. Servem para dar tempo de alguém perceber [6].
 
 ## Erros comuns
 
 - Colocar a regra de autorização no prompt ("nunca apague pedidos de outros clientes") em vez de no código.
 - Uma única chave de administrador compartilhada por todos os usuários e agentes.
-- Tools abertas demais: terminal, SQL livre, "requisição HTTP para qualquer URL".
 - Aprovação humana que mostra só a descrição do modelo, não os argumentos.
 - Deixar tools de teste ou de tentativas anteriores ligadas no agente: a OWASP cita extensões abandonadas que continuam disponíveis [1].
-- Token passthrough em servidor MCP [4].
-- Escopos com curinga (`*`, `all`) para "não ter de pedir de novo" [4].
-- Instalar servidores MCP de terceiros sem ler o que executam [4].
+- Instalar servidores MCP de terceiros sem ler o que executam.
 - Segredos (tokens, chaves) em logs ou no contexto do modelo.
 
 ## Resumo para fixar
@@ -178,6 +173,15 @@ Três detalhes. A lista de tools é fechada. O escopo vem da sessão autenticada
 - Peça aprovação humana para o que é irreversível, mostrando os argumentos reais.
 - Registre tudo e limite a taxa: não evita o problema, mas reduz e revela o dano.
 
+## Para ir além
+
+- **Detalhes da autorização do MCP:** com transporte HTTP, as implementações devem seguir a especificação; com transporte stdio (servidor local rodando como processo filho do cliente), não devem, e pegam credenciais do ambiente. O cliente envia o parâmetro `resource` (o endereço do servidor MCP) no pedido de autorização e no de token. O servidor informa os escopos necessários no cabeçalho `WWW-Authenticate` [3].
+- **`insufficient_scope` e step-up:** se o token existir mas faltar permissão, o servidor responde 403 com `error="insufficient_scope"` e os escopos exigidos. O cliente pode pedir mais permissão só naquele momento (*step-up*), com um limite de tentativas [3].
+- **Confused deputy no MCP:** o guia descreve um servidor MCP que funciona como proxy para uma API de terceiros e, por combinar identificador de cliente fixo, registro dinâmico de clientes e um cookie de consentimento, pode entregar um código de autorização ao atacante [4].
+- **SSRF (server-side request forgery):** induzir quem faz requisições a acessar endereços internos, como o serviço de metadados de nuvem (`169.254.169.254`), que pode devolver credenciais. O guia recomenda exigir HTTPS, bloquear faixas de IP privadas, validar redirecionamentos e usar um proxy de saída, sem implementar a validação de IP à mão [4].
+- **Escopos e comandos perigosos:** o guia recomenda começar com um conjunto mínimo (como `mcp:tools-basic`), evitar curingas (`*`, `all`, `full-access`) e destacar padrões perigosos como `sudo` ou `rm -rf` antes de executar um servidor local [4].
+- **Exemplos da OWASP sobre agência excessiva:** uma tool de leitura de documentos que também apaga e edita, uma extensão que roda qualquer comando de shell, e uma extensão que só deveria ler (SELECT) mas conecta com identidade que também faz UPDATE, INSERT e DELETE [1].
+
 ## Como estudar
 
 1. Leia a seção de prevenção do LLM06 da OWASP [1].
@@ -186,8 +190,6 @@ Três detalhes. A lista de tools é fechada. O escopo vem da sessão autenticada
 4. Exercício: liste as tools do seu agente e, para cada uma, escreva o escopo mínimo, se é reversível e quem seria o usuário no sistema de destino. Remova ou estreite o que não passar. Resultado esperado: uma tabela com uma linha por tool; as que você não souber justificar são candidatas a remoção.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026. Não verifiquei as durações; as descrições se baseiam só em título e canal.
 
 - **"Securing AI Agents: How to Prevent Hidden Prompt Injection Attacks"**, canal IBM Technology, em inglês. Trata de proteger agentes contra instruções escondidas. Para ligar este tópico ao anterior. https://www.youtube.com/watch?v=5ZA1lTxTH3c
 - **"OAuth 2 Explained In Simple Terms"**, canal ByteByteGo, em inglês. Explicação do OAuth 2 em termos simples. Para quem nunca viu tokens e escopos. https://www.youtube.com/watch?v=ZV5yTm4pT8g

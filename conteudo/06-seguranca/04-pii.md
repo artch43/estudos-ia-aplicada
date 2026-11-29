@@ -4,7 +4,7 @@ etapa: 06 · Segurança
 ordem: 4
 resumo: Dados pessoais vão parar em prompts, logs e índices sem ninguém perceber; detectar e mascarar antes de enviar ao modelo e de gravar é requisito para cliente sério e para a LGPD.
 tempo_leitura: 17 min
-atualizado_em: 2026-11-28
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -27,24 +27,23 @@ E há o lado legal. No Brasil, a LGPD prevê reparação de danos e sanções po
 
 ### O que a LGPD diz
 
-A LGPD (Lei Geral de Proteção de Dados, Lei nº 13.709/2018) define **dado pessoal** como informação relacionada a uma pessoa natural identificada ou identificável. **Dado pessoal sensível** é o que trata de origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou organização, saúde ou vida sexual, além de dado genético ou biométrico ligado a uma pessoa (art. 5º) [2].
+A LGPD (Lei Geral de Proteção de Dados, Lei nº 13.709/2018) define **dado pessoal** como informação relacionada a uma pessoa natural identificada ou identificável. **Dado pessoal sensível** é o que trata de origem racial ou étnica, convicção religiosa, opinião política, saúde ou vida sexual, além de dado genético ou biométrico (art. 5º) [2].
 
-Quem são os personagens? O **titular** é a pessoa a quem os dados se referem. O **controlador** decide por que e como os dados são tratados (em geral, a sua empresa). O **operador** trata os dados em nome do controlador (um provedor de modelo pode, conforme o contrato, ocupar esse papel). O **encarregado** é a pessoa indicada pelo controlador como canal com os titulares e com a autoridade nacional (art. 41) [2]. Quem é quem no seu caso é questão para o jurídico.
+Quem são os personagens? O **titular** é a pessoa a quem os dados se referem. O **controlador** decide por que e como os dados são tratados (em geral, a sua empresa). O **operador** trata os dados em nome do controlador (um provedor de modelo pode, conforme o contrato, ocupar esse papel). O **encarregado** é o canal com os titulares e com a autoridade nacional. Quem é quem no seu caso é questão para o jurídico.
 
 Alguns pontos da lei que tocam direto em sistemas de IA:
 
-- **Princípios (art. 6º):** *finalidade* (propósitos legítimos, específicos e informados), *necessidade* (usar o mínimo, só dados pertinentes e não excessivos) e *segurança* (medidas técnicas e administrativas contra acesso não autorizado e contra destruição, perda, alteração ou divulgação indevidas) [2].
-- **Base legal (art. 7º):** o tratamento só é permitido em hipóteses listadas, como consentimento, cumprimento de obrigação legal, execução de contrato e legítimo interesse, entre outras [2]. Escolher a base legal de enviar dados a um modelo é decisão do jurídico, não do código.
-- **Dados sensíveis (art. 11):** regras mais restritas. Em regra, exige-se consentimento "de forma específica e destacada, para finalidades específicas", com exceções previstas [2].
-- **Direitos do titular (art. 18):** a pessoa pode pedir, a qualquer momento, confirmação do tratamento, acesso, correção, anonimização ou eliminação de dados desnecessários, portabilidade e revogação do consentimento, entre outros [2]. Isso pesa na arquitetura: se o dado está em prompt, log, cache e índice vetorial, atender um pedido de eliminação vira uma caçada.
-- **Transferência internacional (art. 33):** só é permitida em casos específicos (país com proteção adequada, garantias contratuais, consentimento específico, entre outros) [2]. Muitos provedores de modelo operam fora do Brasil, então o envio de um prompt com dados pessoais pode cair aqui.
-- **Registro (art. 37):** controlador e operador devem manter registro das operações de tratamento [2].
-- **Segurança desde a concepção (art. 46):** as medidas de segurança valem da concepção do produto até a execução [2].
-- **Incidentes (art. 48):** o controlador deve comunicar à autoridade nacional e ao titular incidentes que possam causar risco ou dano relevante [2].
+- **Princípios (art. 6º):** *finalidade* (propósitos legítimos, específicos e informados), *necessidade* (usar o mínimo, só dados pertinentes e não excessivos) e *segurança* (medidas contra acesso não autorizado e contra perda ou divulgação indevidas).
+- **Base legal (art. 7º):** o tratamento só é permitido em hipóteses listadas, como consentimento, cumprimento de obrigação legal, execução de contrato e legítimo interesse. Escolher a base legal de enviar dados a um modelo é decisão do jurídico, não do código.
+- **Dados sensíveis (art. 11):** regras mais restritas. Em regra, exige-se consentimento "de forma específica e destacada, para finalidades específicas", com exceções previstas.
+- **Direitos do titular (art. 18):** a pessoa pode pedir, a qualquer momento, confirmação do tratamento, acesso, correção, eliminação de dados desnecessários e revogação do consentimento, entre outros. Isso pesa na arquitetura: se o dado está em prompt, log, cache e índice vetorial, atender um pedido de eliminação vira uma caçada.
+- **Transferência internacional (art. 33):** só é permitida em casos específicos. Muitos provedores de modelo operam fora do Brasil, então o envio de um prompt com dados pessoais pode cair aqui.
+
+Registro das operações, segurança desde a concepção e comunicação de incidentes (arts. 37, 46 e 48) estão em "Para ir além".
 
 Na prática de engenharia: se o modelo não precisa do CPF para responder, o CPF não deveria sair do seu sistema. É o princípio da necessidade aplicado ao prompt.
 
-Outro ponto útil: dado **anonimizado** não é considerado dado pessoal, a não ser que a anonimização possa ser revertida com meios próprios de quem controla os dados ou com esforço razoável (art. 12) [2]. Trocar por `<CPF>` e descartar o original é diferente de trocar e guardar uma tabela que permite voltar atrás. Esta página é material técnico, não aconselhamento jurídico: base legal, papel do provedor do modelo e envio de dados para fora do país são questões para o jurídico e o encarregado de dados da sua empresa.
+Outro ponto útil: dado **anonimizado** não é considerado dado pessoal, a não ser que a anonimização possa ser revertida com meios próprios de quem controla os dados ou com esforço razoável (art. 12). Trocar por `<CPF>` e descartar o original é diferente de trocar e guardar uma tabela que permite voltar atrás. Esta página é material técnico, não aconselhamento jurídico: base legal, papel do provedor do modelo e envio de dados para fora do país são questões para o jurídico e o encarregado de dados da sua empresa.
 
 ### Por onde o dado pessoal escorre
 
@@ -57,7 +56,7 @@ Antes de falar de ferramenta, desenhe o caminho. Uma mensagem de usuário costum
 3. **Saída do modelo**, antes de mostrar ou gravar.
 4. **Logs e traces**, antes de enviar à observabilidade (veja [Observabilidade](../07-producao/01-observabilidade.md)).
 
-A OWASP resume as defesas em: sanitizar e mascarar antes do uso, aplicar menor privilégio e limitar o acesso do modelo a fontes externas, educar os usuários e publicar políticas claras de retenção, e usar redação por tokenização e padrões [1]. Ela avisa também que restrições no system prompt sobre que dados devolver podem não ser respeitadas e podem ser burladas por prompt injection [1]. Ou seja: não peça ao modelo para "não repetir o CPF"; tire o CPF antes.
+A OWASP resume as defesas em: sanitizar e mascarar antes do uso, aplicar menor privilégio, publicar políticas claras de retenção e usar redação por tokenização e padrões. Ela avisa também que restrições no system prompt sobre que dados devolver podem ser burladas por prompt injection [1]. Ou seja: não peça ao modelo para "não repetir o CPF"; tire o CPF antes.
 
 ### Detecção, passo a passo
 
@@ -70,7 +69,7 @@ Acompanhe um exemplo com a mensagem "Oi, sou Maria Souza, CPF 529.982.247-25, te
 3. **Decidir.** Você escolhe quais tipos mascarar e qual pontuação mínima aceitar.
 4. **Anonimizar.** O anonymizer troca cada trecho por um rótulo.
 
-O resultado, no teste que rodei (veja a seção "Na prática"): CPF, e-mail, nome e telefone foram achados e trocados; o "cartão final 4242" ficou intacto, porque ninguém pediu para procurar cartão e quatro dígitos soltos não formam um número de cartão. Esse é um aprendizado importante: **detector só acha o que você mandou procurar**.
+O resultado, no teste (veja a seção "Na prática"): CPF, e-mail, nome e telefone foram achados e trocados; o "cartão final 4242" ficou intacto, porque ninguém pediu para procurar cartão e quatro dígitos soltos não formam um número de cartão. Esse é um aprendizado importante: **detector só acha o que você mandou procurar**.
 
 | Técnica | Bom para | Falha em |
 |---|---|---|
@@ -78,17 +77,23 @@ O resultado, no teste que rodei (veja a seção "Na prática"): CPF, e-mail, nom
 | NER (modelo) | nomes de pessoas, locais, organizações | nomes raros, idioma sem modelo bom |
 | Lista/dicionário | termos internos (nome de cliente, código de projeto) | variações e erros de digitação |
 
-A lista de entidades prontas do Presidio traz documentos de vários países (EUA, Reino Unido, Espanha, Índia, entre outros), mas não tem nenhuma entidade específica do Brasil: nem CPF, nem CNPJ [4]. Por isso criamos um detector de CPF próprio no exemplo. Entre as entidades globais há PERSON, EMAIL_ADDRESS, PHONE_NUMBER e CREDIT_CARD (esta com padrão e checksum) [4].
+A lista de entidades prontas do Presidio não tem nenhuma entidade específica do Brasil: nem CPF, nem CNPJ [4]. Por isso criamos um detector de CPF próprio no exemplo. Entre as entidades globais há nome de pessoa, e-mail, telefone e cartão de crédito.
 
 ### Reversível ou irreversível
 
-Se o modelo precisa saber que existe um e-mail, mas não qual, use *pseudonimização*: troque por um código (`<EMAIL_ADDRESS_1>`) e guarde a tabela de correspondência em local protegido, restaurando só na resposta final ao próprio usuário. Se não precisa nem disso, faça a redação irreversível. Lembre da LGPD: com a tabela guardada, o dado continua sendo pessoal (art. 12) [2].
+Se o modelo precisa saber que existe um e-mail, mas não qual, use *pseudonimização*: troque por um código (`<EMAIL_ADDRESS_1>`) e guarde a tabela de correspondência em local protegido, restaurando só na resposta final ao próprio usuário. Se não precisa nem disso, faça a redação irreversível. Lembre da LGPD: com a tabela guardada, o dado continua sendo pessoal (art. 12).
 
 ## Na prática
 
-### 1. Detectar e mascarar em português com o Presidio
+### Sem código
 
-Rodei o código abaixo de verdade (presidio-analyzer e presidio-anonymizer 2.2.366, spaCy com o modelo `pt_core_news_sm`, num ambiente virtual com Python 3.14). Ele cria um detector de CPF com checksum, configura o motor de linguagem em português e troca os achados por `<PII>`. Você vai ver o texto sem os dados.
+Abra o chat do Claude e escreva uma mensagem de suporte fictícia, com dados inventados (nunca use os seus): "Oi, sou João Exemplo, CPF 000.000.000-00, e-mail joao@exemplo.com, meu pedido 123 atrasou". Peça: "Reescreva esta mensagem trocando todo dado pessoal por um rótulo entre colchetes, como [NOME]". Observe o que o modelo achou e o que deixou passar. Repita com um texto mais difícil (um endereço no meio da frase, um apelido, um número de telefone escrito por extenso) e veja onde ele falha. A lição: detectar dado pessoal nunca é perfeito, e é por isso que se mede. Depois, no papel, desenhe o caminho de uma mensagem do seu produto (ou de um app que você usa): onde ela é gravada ou enviada? Cada ponto do desenho é um lugar onde o dado pode vazar.
+
+### Com código
+
+#### 1. Detectar e mascarar em português com o Presidio
+
+O código abaixo usa presidio-analyzer e presidio-anonymizer 2.2.366 e spaCy com o modelo `pt_core_news_sm`, num ambiente virtual com Python 3.14, e roda sem chave de API. Ele cria um detector de CPF com checksum, configura o motor de linguagem em português e troca os achados por `<PII>`. Você vai ver o texto sem os dados.
 
 ```python
 # pip install presidio-analyzer presidio-anonymizer
@@ -151,15 +156,15 @@ ENTRADA : Oi, sou Maria Souza, CPF 529.982.247-25, tel (11) 91234-5678, e-mail m
 MASCARADO: Oi, sou <PII>, CPF <PII>, tel <PII>, e-mail <PII>. Meu cartão final 4242 não passa.
 ```
 
-Três observações do teste real:
+Três observações do teste:
 
 - O telefone brasileiro foi achado com confiança baixa (0,4). Se você exigir confiança mínima de 0,5, ele passa em branco. Calibre o limiar com exemplos seus.
-- Com o CPF `123.456.789-09` (que passa no checksum), o Presidio também sinalizou o mesmo trecho como PHONE_NUMBER, com 0,4: um exemplo de falso positivo entre tipos. Aqui não fez mal (o trecho foi mascarado de qualquer forma), mas num sistema que troca cada tipo por um rótulo diferente, o rótulo sai errado.
+- Um CPF válido também pode ser sinalizado como telefone: o rótulo do tipo pode sair errado (detalhe em "Para ir além").
 - O número de protocolo `111.111.111-11`, que tem o formato de CPF mas não passa no checksum, **não** foi mascarado. É o efeito desejado do validador, e também um lembrete: um CPF digitado com um dígito errado deixa de ser detectado.
 
-### 2. Pseudonimizar e restaurar
+#### 2. Pseudonimizar e restaurar
 
-Se o modelo precisa distinguir "quem é quem" sem ver os dados, troque por códigos e guarde a correspondência. O código abaixo usa o `achar()` anterior (rodei também):
+Se o modelo precisa distinguir "quem é quem" sem ver os dados, troque por códigos e guarde a correspondência. O código abaixo usa o `achar()` anterior:
 
 ```python
 def pseudonimizar(t):
@@ -185,7 +190,7 @@ Saída real para "Maria Souza (CPF 529.982.247-25) pediu reembolso. Escreva para
 
 O modelo recebe o texto com os códigos. A tabela (segundo dicionário) fica fora do prompt, num armazenamento protegido e **separado** dos dados mascarados. Se a resposta do modelo repetir `<EMAIL_ADDRESS_1>`, você troca de volta só na tela do próprio usuário.
 
-### 3. Proteja também o índice do RAG
+#### 3. Proteja também o índice do RAG
 
 Mascarar a mensagem não resolve o documento já indexado. Passe o mesmo `mascarar()` nos trechos antes de gerar embeddings (veja [Chunking](../02-rag/01-chunking.md) e [Vector database](../02-rag/02-vector-database.md)) e guarde, junto de cada trecho, quem pode vê-lo, para filtrar na busca. Na etapa de logs, mascare antes de enviar ao serviço de observabilidade.
 
@@ -194,23 +199,18 @@ Mascarar a mensagem não resolve o documento já indexado. Passe o mesmo `mascar
 - **Mascarar tudo vs. só o necessário:** mascarar demais tira contexto e piora a resposta ("o cliente <PII> pediu reembolso de <PII>"). Mascare o que o modelo não precisa e mantenha o resto com pseudonimização.
 - **Recall vs. precisão:** em PII, deixar um dado passar (falso negativo) costuma custar mais que mascarar demais (falso positivo). Ajuste o limiar do detector com isso em mente e meça com exemplos rotulados. O telefone com confiança 0,4 do nosso teste mostra por quê.
 - **Detector local vs. serviço de terceiros:** rodar local evita mandar o dado a mais um fornecedor só para detectá-lo. O Presidio roda na sua máquina.
-- **Provedor do modelo:** leia os termos de retenção e uso de dados e considere contratos de não retenção. Isso complementa, não substitui, o mascaramento. E lembre da transferência internacional (art. 33) [2].
+- **Provedor do modelo:** leia os termos de retenção e uso de dados e considere contratos de não retenção. Isso complementa, não substitui, o mascaramento. E lembre da transferência internacional (art. 33).
 - **Dados sensíveis (saúde, biometria):** exigem cuidado redobrado (art. 11); avalie se precisam mesmo passar por um modelo.
-- **Direito de eliminação:** se o dado está em logs, índices e caches, apagar vira trabalho em vários lugares (art. 18) [2]. Mascarar na origem simplifica.
-- **Controle de acesso no RAG:** a OWASP recomenda menor privilégio e limitar o acesso do modelo a fontes de dados [1]; filtre por permissão do usuário na própria busca.
+- **Direito de eliminação:** se o dado está em logs, índices e caches, apagar vira trabalho em vários lugares (art. 18). Mascarar na origem simplifica.
+- **Controle de acesso no RAG:** a OWASP recomenda menor privilégio e limitar o acesso do modelo a fontes de dados; filtre por permissão do usuário na própria busca.
 
 ## Erros comuns
 
-- Mascarar só a entrada e esquecer logs, traces e o índice do RAG.
-- Tratar a detecção como garantia: o próprio Presidio diz que não há garantia de achar tudo [3].
 - Usar só regex e perder nomes e endereços em texto livre.
-- Esquecer de listar na busca o que você quer achar (cartão, CEP, RG): o detector só procura o que foi pedido.
-- Testar com dados falsos em inglês e lançar para usuários brasileiros (CPF, CEP, formatos de telefone). O Presidio não traz entidades do Brasil [4].
-- Confiar no system prompt para "não repetir dados": prompt injection pode burlá-lo [1].
+- Testar com dados falsos em inglês e lançar para usuários brasileiros (CPF, CEP, formatos de telefone): o Presidio não traz entidades do Brasil [4].
 - Guardar a tabela de pseudonimização no mesmo lugar dos dados mascarados.
 - Colocar dados pessoais em exemplos de prompt, conjuntos de teste ou relatos de bug.
-- Deixar o RAG devolver documentos de qualquer cliente para qualquer usuário, sem filtro de permissão.
-- Achar que "anonimizado" vale se você guarda a chave para desfazer: com a chave, o dado continua pessoal [2].
+- Esquecer de listar na busca o que você quer achar (cartão, CEP, RG): o detector só procura o que foi pedido.
 
 ## Resumo para fixar
 
@@ -221,6 +221,14 @@ Mascarar a mensagem não resolve o documento já indexado. Passe o mesmo `mascar
 - Pseudonimização guarda uma tabela de volta (e o dado segue sendo pessoal); redação irreversível é mais segura quando o modelo não precisa do dado.
 - A LGPD pede finalidade, necessidade e segurança, dá direitos aos titulares (como eliminação) e prevê sanções; decisões legais são do jurídico.
 
+## Para ir além
+
+- **Mais artigos da LGPD:** art. 37 (controlador e operador mantêm registro das operações de tratamento), art. 46 (as medidas de segurança valem da concepção do produto até a execução), art. 48 (comunicar à autoridade nacional e ao titular incidentes que causem risco ou dano relevante) e art. 41 (o encarregado) [2].
+- **Entidades do Presidio:** a lista traz documentos de vários países (EUA, Reino Unido, Espanha, Índia, entre outros). Entre as globais estão PERSON, EMAIL_ADDRESS, PHONE_NUMBER e CREDIT_CARD (esta com padrão e checksum) [4].
+- **Falso positivo entre tipos:** com o CPF `123.456.789-09` (que passa no checksum), o Presidio também sinalizou o mesmo trecho como PHONE_NUMBER, com confiança 0,4. Aqui não fez mal, porque o trecho foi mascarado de qualquer forma, mas num sistema que troca cada tipo por um rótulo diferente, o rótulo sai errado.
+- **Checksum e dígito errado:** o número de protocolo `111.111.111-11`, com formato de CPF mas sem checksum válido, não é mascarado. O mesmo vale para um CPF digitado com um dígito errado.
+- **Cenários de vazamento da OWASP (LLM02):** um usuário que recebe dados pessoais de outro por falta de sanitização, um atacante que burla filtros de entrada para extrair dados e dados sensíveis incluídos por descuido em treinamento [1].
+
 ## Como estudar
 
 1. Leia a página inicial do Presidio e a lista de entidades suportadas [3][4].
@@ -230,8 +238,6 @@ Mascarar a mensagem não resolve o documento já indexado. Passe o mesmo `mascar
 5. Desenhe o caminho dos dados do seu projeto: cada lugar onde o texto do usuário é gravado ou enviado.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da página do YouTube. As descrições se baseiam apenas em título, canal e duração.
 
 - **"Presidio in Action: Detect & Anonymize Sensitive Data in Text, Images & Tables"**, canal MLWorks, cerca de 10 minutos, em inglês. Mostra o Presidio detectando e anonimizando dados em texto, imagens e tabelas. Para ver a ferramenta funcionando. https://www.youtube.com/watch?v=_dAzcCk-3U4
 - **"LGPD e Inteligência Artificial: como posso evitar problemas?"**, canal T-Cast, menos de 1 minuto, em português. Vídeo curto que trata de LGPD e IA. Para um primeiro contato com o tema em português. https://www.youtube.com/watch?v=1wCpTLyK7YY

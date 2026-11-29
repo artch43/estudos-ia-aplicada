@@ -3,8 +3,8 @@ titulo: Multi-agente
 etapa: 03 · Agentes
 ordem: 3
 resumo: Dividir uma tarefa grande entre um agente coordenador e subagentes trabalhando em paralelo, o que rende mais em pesquisa ampla, mas custa muito mais tokens.
-tempo_leitura: 15 min
-atualizado_em: 2026-11-28
+tempo_leitura: 14 min
+atualizado_em: 2026-11-29
 ---
 
 ## Em uma frase
@@ -18,7 +18,7 @@ Imagine um editor de jornal que precisa de uma reportagem sobre dez empresas. Em
 Todo modelo tem uma janela de contexto: o limite de texto que ele consegue "ter na cabeça" de uma vez. Uma pesquisa grande estoura esse limite, e quanto mais cheio o contexto, pior o modelo trabalha. Subagentes resolvem isso de duas formas:
 
 - **Isolamento de contexto.** O subagente lê dezenas de páginas, mas só o resumo final volta ao líder. A documentação do Agent SDK diz isso com todas as letras: as chamadas de tool e os resultados intermediários ficam dentro do subagente, e só a mensagem final volta ao agente pai [3].
-- **Paralelismo.** Várias partes independentes andam ao mesmo tempo: as tarefas terminam no tempo da mais lenta, e não na soma de todas [3].
+- **Paralelismo.** Várias partes independentes andam ao mesmo tempo: as tarefas terminam no tempo da mais lenta, e não na soma de todas.
 
 A Anthropic descreve isso no seu sistema de pesquisa: um agente líder analisa a pergunta, planeja e dispara subagentes que pesquisam em paralelo. Na avaliação interna, um líder Claude Opus 4 com subagentes Claude Sonnet 4 superou um único Claude Opus 4 em 90,2% [1]. É um número da própria empresa, em um teste interno de pesquisa, e não um resultado que se aplica a qualquer tarefa.
 
@@ -26,7 +26,7 @@ A Anthropic descreve isso no seu sistema de pesquisa: um agente líder analisa a
 
 ### Orquestrador e trabalhadores
 
-No desenho da Anthropic, há um líder (LeadResearcher), vários subagentes, uma memória e, no fim, um agente de citações que liga cada afirmação à sua fonte. O líder salva o plano na memória porque, quando o contexto passa de 200.000 tokens, ele é truncado [1].
+No desenho da Anthropic, há um líder (LeadResearcher), vários subagentes, uma memória e, no fim, um agente de citações que liga cada afirmação à sua fonte. O líder salva o plano na memória porque o contexto pode ser truncado quando fica muito grande.
 
 ### Passo a passo, com um exemplo trabalhado
 
@@ -38,7 +38,7 @@ Vamos seguir o exemplo do editor: "Compare o risco regulatório de 5 empresas (A
 4. **Cada subagente devolve só um resumo.** Por exemplo: "Alfa: receita cresceu, risco principal = regulação."
 5. **O líder junta os 5 resumos,** escreve a comparação e, no sistema da Anthropic, entrega o texto a um agente de citações antes de responder.
 
-Para sentir a diferença, rodei uma simulação (sem chamar nenhum modelo: cada "subagente" apenas espera meio segundo e devolve um resumo de uma linha). Cada empresa tem 40 páginas de 3.000 caracteres:
+Para sentir a diferença, veja uma simulação (sem chamar nenhum modelo: cada "subagente" apenas espera meio segundo e devolve um resumo de uma linha). Cada empresa tem 40 páginas de 3.000 caracteres:
 
 ```
 1 agente so:   2.5 s | contexto acumulado: 600,000 caracteres
@@ -54,37 +54,45 @@ Dois efeitos aparecem. O tempo cai de 2,5 s para 0,5 s, porque os 5 subagentes r
 
 Os números abaixo vêm do artigo da Anthropic sobre o sistema de pesquisa [1].
 
-- **Gaste esforço de acordo com a dificuldade.** Para fatos simples, 1 agente com 3 a 10 chamadas de tool. Para comparações diretas, 2 a 4 subagentes com 10 a 15 chamadas cada. Para pesquisa complexa, mais de 10 subagentes com responsabilidades divididas.
+- **Gaste esforço de acordo com a dificuldade.** Para fatos simples, um agente basta. Para comparações diretas, poucos subagentes. Para pesquisa complexa, muitos subagentes com responsabilidades divididas.
 - **Delegue com detalhe.** Instruções vagas geraram trabalho duplicado e lacunas. Cada subagente precisa de objetivo, formato de saída, dicas de ferramentas e limites da tarefa.
-- **Tools bem descritas importam.** Um agente testador de ferramentas reescreveu descrições ruins e cortou em 40% o tempo para concluir tarefas.
-- **Paralelize.** O líder usa de 3 a 5 subagentes ao mesmo tempo, e cada subagente usa 3 ou mais tools em paralelo, o que reduziu o tempo de pesquisa em até 90% em consultas complexas.
+- **Tools bem descritas importam.** Um agente testador de ferramentas reescreveu descrições ruins e encurtou o tempo das tarefas.
+- **Paralelize.** O líder usa vários subagentes ao mesmo tempo, e cada subagente usa várias tools em paralelo, o que reduziu bastante o tempo de pesquisa.
 - **Comece amplo, depois afunile.** Buscas curtas e genéricas primeiro, detalhes depois.
 
 ### O custo
 
-Segundo o mesmo artigo, agentes usam cerca de 4 vezes mais tokens que uma conversa comum, e sistemas multi-agente cerca de 15 vezes [1]. Na avaliação de navegação na web (BrowseComp), três fatores explicaram 95% da variação de desempenho, e só o uso de tokens explicou 80% [1]. Ou seja: parte do ganho vem simplesmente de gastar mais. Por isso o texto conclui que multi-agente só compensa em tarefas de alto valor.
+Segundo o mesmo artigo, agentes usam cerca de 4 vezes mais tokens que uma conversa comum, e sistemas multi-agente cerca de 15 vezes. Ou seja: parte do ganho vem simplesmente de gastar mais. Por isso o texto conclui que multi-agente só compensa em tarefas de alto valor [1].
 
 ### A crítica: quando divide e perde
 
-A Cognition (empresa do agente de código Devin) publicou o texto "Don't Build Multi-Agents" com dois princípios: **compartilhe o contexto** (passe o histórico completo do agente, não só mensagens soltas) e **ações carregam decisões implícitas** (partes paralelas assumem coisas diferentes e entram em conflito) [4].
+A Cognition (empresa do agente de código Devin) publicou o texto "Don't Build Multi-Agents" com dois princípios: **compartilhe o contexto** (passe o histórico completo do agente, não só mensagens soltas) e **ações carregam decisões implícitas** (partes paralelas assumem coisas diferentes e entram em conflito).
 
-O exemplo do texto: a tarefa é fazer um clone do jogo Flappy Bird, e ela é dividida em dois subagentes, um para o fundo e outro para o pássaro. O primeiro faz um fundo no estilo Super Mario; o segundo faz um pássaro que não se parece nem se move como o do Flappy Bird. O agente final precisa juntar duas coisas que não combinam [4]. A recomendação deles é um agente único e linear por padrão, com um modelo extra que comprime o histórico, se a tarefa for muito longa [4].
+O exemplo do texto: a tarefa é fazer um clone do jogo Flappy Bird, e ela é dividida em dois subagentes, um para o fundo e outro para o pássaro. O primeiro faz um fundo no estilo Super Mario; o segundo faz um pássaro que não se parece nem se move como o do Flappy Bird. O agente final precisa juntar duas coisas que não combinam. A recomendação deles é um agente único e linear por padrão, com um modelo extra que comprime o histórico, se a tarefa for muito longa [4].
 
 As duas visões se conciliam. A própria Anthropic diz que multi-agente é ruim para tarefas que exigem contexto compartilhado ou têm muitas dependências entre as partes, e que a maior parte das tarefas de programação cai nesse grupo. Funciona melhor em trabalho **paralelizável**, com informação além de uma janela de contexto e muitas ferramentas [1].
 
 ### Mas e se...?
 
-**...eu só quiser que um subagente "especialista" revise o código?** Funciona bem: é delegação focada, com contexto limpo e permissões restritas, e não um time de agentes tomando decisões entrelaçadas. O exemplo da documentação do SDK é um revisor só de leitura [3].
+**...eu só quiser que um subagente "especialista" revise o código?** Funciona bem: é delegação focada, com contexto limpo e permissões restritas, e não um time de agentes tomando decisões entrelaçadas. O exemplo da documentação do SDK é um revisor só de leitura.
 
 **...os subagentes precisarem conversar entre si?** No modelo orquestrador-trabalhadores, eles não conversam: tudo passa pelo líder. A Anthropic observa que os agentes de hoje ainda não são bons em coordenação e delegação em tempo real [1].
 
-**...um subagente falhar?** Os sistemas de agentes mantêm estado, então erros se acumulam; o sistema da Anthropic retoma de checkpoints em vez de recomeçar do zero [1].
+**...um subagente falhar?** Os sistemas de agentes mantêm estado, então erros se acumulam; o sistema da Anthropic retoma de checkpoints em vez de recomeçar do zero.
 
 ## Na prática
 
+### Sem código
+
+Você pode imitar a divisão de contexto com três conversas separadas no claude.ai. Abra duas abas e, em cada uma, cole um texto diferente (dois artigos curtos, por exemplo) pedindo: "Resuma em 3 linhas os pontos principais e o principal risco." Cada conversa é um "subagente": uma não sabe nada da outra.
+
+Numa terceira conversa (o "líder"), cole só os dois resumos e peça uma comparação. Observe que o líder trabalha com pouco texto e não precisa ler os artigos inteiros. Depois tente o contrário: cole os dois textos longos numa conversa só e peça a mesma comparação. Compare o tamanho do que você colou e a clareza das respostas. Repare também em quanto trabalho a mais você teve: é o custo da divisão.
+
+### Com código
+
 O código abaixo define dois subagentes no Claude Agent SDK, um revisor de segurança só de leitura e um executor de testes, e deixa o agente principal delegar a eles. Você vai ver o resultado final da revisão no terminal.
 
-Não executei este código, porque exige chave de API e um projeto para revisar. Conferi nomes e campos (`agents`, `AgentDefinition`, `description`, `prompt`, `tools`, `model`, a ferramenta `Agent`) na página "Subagents in the SDK" [3].
+> ⚠ Precisa de chave de API e de um projeto para revisar. Código conferido com a documentação oficial, mas não executado.
 
 ```python
 import asyncio
@@ -126,33 +134,25 @@ Pontos tirados da documentação [3]:
 - **Contexto novo.** O subagente começa com contexto novo: o pai não passa o histórico nem os resultados das tools, só o texto do prompt de delegação (e o `CLAUDE.md` do projeto, quando carregado). Então inclua nesse texto caminhos de arquivo, mensagens de erro e decisões necessárias.
 - **Só o resumo volta.** O pai recebe a mensagem final do subagente, que ele pode resumir de novo na sua resposta. Se quiser o texto literal, peça isso no prompt.
 - **Descrição clara.** O Claude escolhe o subagente pela `description`. Se ele não delega, mencione o subagente pelo nome no prompt ("use o agente revisor").
-- **Execução em segundo plano.** Por padrão, um subagente criado pelo agente principal roda em segundo plano, e o relatório chega em um turno posterior; o Claude espera quando a próxima ação depende dele.
-- **Limites.** O padrão do SDK permite até 3 níveis de subagentes aninhados e 20 rodando ao mesmo tempo; dá para ajustar com as variáveis de ambiente `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` e `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`. O orçamento (`max_budget_usd`) inclui os subagentes e, ao atingi-lo, o SDK recusa criar novos.
-- **Modelos mais novos delegam mais.** A documentação avisa que o Claude Opus 5 delega a subagentes com mais facilidade que modelos anteriores, então os limites importam mais nesse caso.
+- **Limites.** O SDK limita a profundidade de subagentes aninhados e quantos rodam ao mesmo tempo. O orçamento de gasto inclui os subagentes e, ao atingi-lo, o SDK recusa criar novos.
 
-Para acompanhar o custo do teste do exercício, o resultado final traz `total_cost_usd`, e `model_usage` (em Python) dá o gasto de toda a árvore de agentes [7].
+Para acompanhar o custo do teste do exercício, o resultado final traz `total_cost_usd` [7].
 
 ## Decisões e trade-offs
 
 - **Use quando** o trabalho divide em partes independentes (pesquisa, análise de vários documentos), o volume de informação passa de um contexto, e o valor da tarefa paga o custo em tokens [1].
 - **Evite quando** as partes dependem muito umas das outras ou precisam do mesmo contexto, como mudar um sistema de código com muitos arquivos acoplados [1][4].
-- **Mistura de modelos.** Líder mais forte e subagentes mais baratos é um padrão comum (foi o usado no sistema de pesquisa da Anthropic) [1]. No SDK, o campo `model` de cada subagente aceita aliases como `sonnet`, `opus`, `haiku` ou `inherit` [3].
-- **Restrinja ferramentas.** O campo `tools` limita o que cada subagente pode fazer. Um revisor só precisa de leitura [3].
-- **Frameworks.** LangGraph e CrewAI (do roadmap) organizam times de agentes. O LangGraph é um framework de orquestração de baixo nível para agentes de longa duração e com estado, em que você desenha o fluxo como um grafo, com recursos como execução durável e pausa para aprovação humana [6]. O CrewAI descreve agentes que trabalham em "crews", processos sequenciais, hierárquicos ou híbridos, e "flows" com estado [2]. Para começar, os subagentes do próprio SDK bastam.
-- **Gargalo.** O líder espera cada lote de subagentes terminar; a própria Anthropic cita execução assíncrona como melhoria futura [1].
+- **Mistura de modelos.** Líder mais forte e subagentes mais baratos é um padrão comum (foi o usado no sistema de pesquisa da Anthropic) [1]. No SDK, cada subagente pode ter o seu próprio modelo.
+- **Restrinja ferramentas.** O campo `tools` limita o que cada subagente pode fazer. Um revisor só precisa de leitura.
+- **Frameworks.** LangGraph e CrewAI (do roadmap) organizam times de agentes. O LangGraph é um framework de orquestração de baixo nível para agentes de longa duração e com estado, em que você desenha o fluxo como um grafo, com execução durável e pausa para aprovação humana. O CrewAI descreve agentes que trabalham em "crews" (equipes) e "flows" com estado [6][2]. Para começar, os subagentes do próprio SDK bastam.
+- **Gargalo.** O líder espera cada lote de subagentes terminar; a própria Anthropic cita execução assíncrona como melhoria futura.
 - **Workflow como alternativa.** Se o roteiro de paralelismo é conhecido de antemão (sempre "uma chamada por documento"), o padrão de workflow "parallelization" ou "orchestrator-workers" é mais previsível que um líder que decide sozinho [5].
 
 ## Erros comuns
 
-- Criar vários agentes "por organização" (um para cada papel) em uma tarefa que um único agente faria melhor.
-- Delegar com uma frase vaga e receber trabalho duplicado.
-- Não limitar profundidade, número de subagentes e gasto: um prompt pode virar uma árvore de agentes [3].
-- Esperar que o subagente enxergue a conversa do pai [3].
-- Dividir uma tarefa de partes acopladas (o caso Flappy Bird) e depois ter de reconciliar resultados incompatíveis [4].
-- Esquecer o custo: na medição da Anthropic, o multi-agente gasta cerca de 15 vezes os tokens de um chat [1].
 - Avaliar o caminho exato em vez do resultado final. Agentes válidos chegam ao mesmo lugar por rotas diferentes.
 - Ignorar o debug: sem tracing completo, sistemas não determinísticos são quase impossíveis de depurar [1].
-- Colocar subagentes com permissões amplas demais: um revisor não precisa de `Bash` nem de escrita.
+- Deixar o líder repassar resumos longos: o ganho de contexto some. Peça respostas curtas e em formato fixo.
 
 ## Resumo para fixar
 
@@ -163,6 +163,15 @@ Para acompanhar o custo do teste do exercício, o resultado final traz `total_co
 - O subagente não herda a conversa do pai: só o prompt de delegação.
 - Comece com um agente só; divida quando o contexto ou o tempo exigirem e o valor da tarefa pagar a conta.
 
+## Para ir além
+
+- **Truncamento do contexto.** No sistema da Anthropic, quando o contexto passa de 200.000 tokens ele é truncado, e por isso o líder salva o plano na memória [1].
+- **Quanto esforço por tarefa.** Fatos simples: 1 agente com 3 a 10 chamadas de tool. Comparações diretas: 2 a 4 subagentes com 10 a 15 chamadas cada. Pesquisa complexa: mais de 10 subagentes [1].
+- **Ganhos medidos.** Reescrever descrições de ferramentas cortou 40% do tempo das tarefas, e paralelizar (3 a 5 subagentes, cada um com 3 ou mais tools) reduziu em até 90% o tempo de pesquisa em consultas complexas [1].
+- **BrowseComp.** É um teste de navegação na web. Três fatores explicaram 95% da variação de desempenho, e só o uso de tokens explicou 80% [1].
+- **Limites do SDK.** Por padrão, até 3 níveis de subagentes aninhados e 20 rodando ao mesmo tempo, ajustáveis pelas variáveis de ambiente `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` e `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`. Subagentes criados pelo agente principal rodam em segundo plano por padrão [3].
+- **Modelo por subagente e gasto total.** O campo `model` aceita aliases como `sonnet`, `opus`, `haiku` ou `inherit`. Em Python, `model_usage` mostra o gasto de toda a árvore de agentes. A documentação avisa que o Claude Opus 5 delega a subagentes com mais facilidade que modelos anteriores [3][7].
+
 ## Como estudar
 
 1. Leia o artigo de pesquisa multi-agente da Anthropic e anote os números de custo [1].
@@ -171,8 +180,6 @@ Para acompanhar o custo do teste do exercício, o resultado final traz `total_co
 4. Experimento extra: peça uma tarefa de partes acopladas (renomear uma função usada em vários arquivos) e veja se dividir ajudou ou atrapalhou.
 
 ## Vídeos para estudar
-
-Título e canal de cada vídeo foram confirmados pelo oEmbed do YouTube em 28/11/2026; as durações vêm da busca do YouTube e as descrições se baseiam apenas em título, canal e duração. Não achei um bom vídeo em português que passasse na verificação para este tema.
 
 - **"How Anthropic Builds Multi-Agent Systems: Patterns and Pitfalls"**, canal Databricks Events, cerca de 18 minutos, em inglês. Padrões e armadilhas de sistemas multi-agente, segundo o título. Serve para quem já leu o artigo e quer ouvir a discussão. https://www.youtube.com/watch?v=IPu3HwtQb18
 - **"Multi Agent Systems Explained: How AI Agents & LLMs Work Together"**, canal IBM Technology, cerca de 8 minutos, em inglês. Introdução curta a como agentes e modelos trabalham juntos. Serve como primeiro contato com o conceito. https://www.youtube.com/watch?v=sWH0T4Zez6I
