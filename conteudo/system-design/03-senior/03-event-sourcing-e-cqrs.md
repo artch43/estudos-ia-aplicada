@@ -76,7 +76,7 @@ Modelo de leitura (projecao): {'depositos': 150, 'saques': 50}
 
 Duas coisas para notar. A viagem no tempo (`saldo_ate(3)` devolve 70) sai de graça: basta parar de ler mais cedo. E o saldo atual (100) é só uma função dos eventos; se você perder o saldo e guardar os eventos, recupera tudo. O contrário não vale.
 
-<!-- diagrama: event-sourcing-conta — uma fita horizontal com cinco quadrados numerados 1 a 5 ("ContaAberta Ana", "Depositado 100", "Sacado 30", "Depositado 50", "Sacado 20"), em ordem, com a rotulação "só acrescenta". Uma seta sai da fita para uma caixa "Estado: saldo = 100" e uma segunda seta, em dourado, sai do quadrado 3 para "Saldo no evento 3 = 70". -->
+![Fita horizontal de cinco eventos numerados, só acrescenta: ContaAberta Ana, Depositado 100, Sacado 30, Depositado 50, Sacado 20. Lendo até o fim, o estado é saldo = 100; parando no evento 3 (destacado em dourado), o saldo é 70.](./img/event-sourcing-conta.png)
 
 ### Snapshots: para não reler a vida inteira
 
@@ -101,7 +101,7 @@ Sem event sourcing, CQRS pode ser simples: duas visões do mesmo banco, ou um ba
 
 Exemplo numérico: os eventos acima alimentam uma projeção `{depositos: 150, saques: 50}`, que responde ao painel em tempo constante, sem varrer o log.
 
-<!-- diagrama: cqrs-fluxo — à esquerda, "Comando: Sacar 30" entrando em "Lado de escrita (valida)", que grava num "Event store" (cilindro dourado, a fonte da verdade). Do event store sai uma seta pontilhada rotulada "eventos, com atraso" para um "Projetor", que alimenta três caixas de leitura: "Tabela pedidos do cliente", "Índice de busca", "Painel de vendas". À direita, "Consulta" lê só dessas caixas. -->
+![Comando Sacar 30 entra no lado de escrita, que valida e grava no Event store, a fonte da verdade. Os eventos seguem, com atraso, para o Projetor, que atualiza três caixas de leitura: tabela de pedidos do cliente, índice de busca e painel de vendas. A consulta lê só dessas caixas.](./img/cqrs-fluxo.png)
 
 ### O preço: consistência eventual
 

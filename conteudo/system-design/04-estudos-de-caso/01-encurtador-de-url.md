@@ -119,7 +119,7 @@ O desenho mais simples que atende aos requisitos:
 5. Para criar, o servidor gera um código (próxima seção), grava no banco e devolve a URL curta.
 6. Cada clique também é publicado em uma fila para a análise, sem atrasar a resposta.
 
-<!-- diagrama: encurtador-alto-nivel — fluxo da esquerda para a direita. Cliente seta para Balanceador de carga, que distribui para 3 Servidores de aplicação (stateless). Servidores consultam primeiro "Cache Redis (35 GB)" e, em caso de miss, o "Banco de links (3 TB em 5 anos, réplicas de leitura)". Seta do servidor para uma "Fila de cliques" que leva a "Análise (agregação em lote)". Dois caminhos rotulados: "Redirecionar: 4.000/s, pico 12.000/s" na cor padrão e "Criar: 40/s" idem. O Cache fica destacado em dourado com a nota "resolve a maior parte das leituras". -->
+![Cliente, balanceador de carga e 3 servidores de aplicação stateless. Redirecionar (4.000/s, pico 12.000/s) consulta o cache Redis de 35 GB, em dourado, e em caso de miss o banco de links (3 TB em 5 anos, réplicas de leitura). Criar (40/s) grava no banco. Os cliques vão para uma fila e uma análise em lote.](./img/encurtador-alto-nivel.png)
 
 Criar e redirecionar são caminhos independentes: dá para escalar cada um separadamente.
 
@@ -137,7 +137,7 @@ Este é o coração do problema. Há três abordagens comuns.
 
 **Qual escolher?** Com 40 criações por segundo, **a opção B (aleatório + restrição UNIQUE) é a mais simples e suficiente**. A opção C vence se você precisa de zero retries ou de ordenação por criação. Em entrevista, o ponto é mostrar que conhece as três e escolhe com motivo.
 
-<!-- diagrama: encurtador-geracao-de-codigo — três faixas horizontais comparando as opções A, B e C para gerar o código. A: "URL longa -> hash -> cortar 7 chars -> checar colisão". B: "sortear 7 chars em base 62 -> INSERT com UNIQUE -> se erro, sortear de novo" (destacada em dourado como escolha para 40 criações por segundo). C: "Coordenador entrega bloco 1.000-1.999 ao Servidor 1 e 2.000-2.999 ao Servidor 2 -> contador local -> base 62". Abaixo de cada faixa, um selo com "colisão: possível / rara (0,17% com 6 bilhões) / nunca" e "previsível: não / não / sim". -->
+![Três opções para gerar o código. A: hash da URL cortado em 7 caracteres, colisão possível. B, escolhida: sorteio de 7 caracteres em base 62 com INSERT UNIQUE e novo sorteio em caso de erro, colisão rara (0,17% com 6 bilhões). C: contador em blocos por servidor, sem colisão mas previsível.](./img/encurtador-geracao-de-codigo.png)
 
 ### Cache e links quentes
 

@@ -87,7 +87,7 @@ Backoff protege contra uma falha curta. Se a dependência está fora do ar há m
 2. **Aberto (open):** depois de falhas demais (por exemplo, 3 seguidas, ou 50% de erro numa janela de tempo), o disjuntor abre e **recusa as chamadas na hora**, sem tocar na dependência.
 3. **Meio-aberto (half-open):** passado um tempo de pausa, deixa passar uma chamada de teste. Se ela der certo, fecha; se falhar, abre de novo.
 
-<!-- diagrama: circuit-breaker-estados — três caixas em triângulo: "Fechado" (chamadas passam), "Aberto" (recusa na hora), "Meio-aberto" (uma chamada de teste). Setas: Fechado para Aberto rotulada "3 falhas seguidas"; Aberto para Meio-aberto rotulada "após 5 s de pausa"; Meio-aberto para Fechado rotulada "teste ok" e Meio-aberto para Aberto rotulada "teste falhou". O estado Aberto fica destacado em dourado. -->
+![Três estados: Fechado (chamadas passam), Aberto (recusa na hora, em dourado) e Meio-aberto (uma chamada de teste). Fechado vai para Aberto após 3 falhas seguidas; Aberto vai para Meio-aberto após 5 s de pausa; Meio-aberto volta a Fechado se o teste for ok e a Aberto se falhar.](./img/circuit-breaker-estados.png)
 
 Simulação com limite de 3 falhas e pausa de 5 segundos: o serviço está fora do ar até t=6 s.
 

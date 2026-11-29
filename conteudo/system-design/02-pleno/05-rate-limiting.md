@@ -56,7 +56,7 @@ Imagine um balde que comporta no máximo **B fichas**. Cada requisição gasta *
 
 Dois parâmetros, duas funções: **r** é a taxa média sustentada; **B** é a rajada permitida. Com B = 5 e r = 0,5 ficha/s, o cliente pode disparar 5 requisições de uma vez (esvaziando o balde), mas depois só uma a cada 2 segundos. Quem ficou quieto por um tempo "acumula" crédito até o limite B. É o algoritmo mais usado na indústria: a Stripe o usa [2], e o API Gateway da AWS, também, com a taxa (*rate*) e a rajada (*burst*) como configurações [4]. Implementação eficiente: não é preciso um temporizador repondo fichas; basta guardar o número de fichas e o horário da última consulta, e calcular a reposição **na hora do pedido**.
 
-<!-- diagrama: token-bucket — Um balde desenhado no centro com capacidade B=5 (cinco círculos de fichas, quatro cheios e um destacado em dourado sendo retirado). Uma torneira no topo goteja fichas na taxa "r = 0,5 ficha/s". À esquerda, três requisições (setas) chegam; cada uma retira uma ficha e segue com o rótulo "200". Uma quarta requisição encontra o balde vazio e recebe "429 Too Many Requests". Abaixo, uma linha do tempo mostrando t=0 a 0,4 s: 5 aceitas; t=0,5 s: 429; t=4 s: aceita de novo. -->
+![Balde de fichas com capacidade B = 5 e reposição de r = 0,5 ficha/s. Cada requisição gasta uma ficha e recebe 200; com o balde vazio recebe 429 Too Many Requests. Linha do tempo: de t=0 a 0,4 s são 5 aceitas, em t=0,5 s vem 429 e em t=4 s uma requisição é aceita de novo.](./img/token-bucket.png)
 
 #### 5. Balde furado (leaky bucket)
 

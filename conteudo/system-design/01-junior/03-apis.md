@@ -120,7 +120,7 @@ Pela especificação de HTTP, `GET`, `PUT` e `DELETE` são idempotentes por defi
 
 Para tornar um `POST` seguro de repetir, a técnica é a **chave de idempotência**: o cliente gera um identificador único e o envia num cabeçalho (`Idempotency-Key`). O servidor guarda a chave e o resultado: se a mesma chave chega de novo, devolve o resultado guardado em vez de executar outra vez. É assim que a Stripe permite repetir com segurança pedidos de cobrança [8]. O assunto reaparece em [Transações distribuídas](../03-senior/02-transacoes-distribuidas.md).
 
-<!-- diagrama: apis-estilos — Quatro faixas horizontais comparando o que viaja entre "App" (esquerda) e "Servidor" (direita) para mostrar a lista de pedidos do cliente 42. Faixa 1 REST: seta "GET /clientes/42/pedidos?limite=10" e volta "JSON com todos os campos do pedido". Faixa 2 gRPC: seta "BuscarPedido(id=7) em protobuf (binário) sobre HTTP/2". Faixa 3 GraphQL: seta única "query { cliente(id:42) { nome pedidos { id total } } }" e volta "só nome, id e total", destacado em dourado. Faixa 4 WebSocket: uma linha dupla seta contínua rotulada "conexão aberta, mensagens nos dois sentidos". Abaixo, mini-gráfico de paginação por cursor: itens 1..25, página 1 (1 a 10) cursor=10, página 2 (11 a 20) cursor=20, página 3 (21 a 25) cursor=nulo em dourado. -->
+![Comparação de quatro estilos de API entre app e servidor para o cliente 42: REST com GET /clientes/42/pedidos?limite=10, gRPC com BuscarPedido(id=7) em protobuf sobre HTTP/2, GraphQL com uma query que volta só nome, id e total (em dourado) e WebSocket com conexão aberta nos dois sentidos. Abaixo, paginação por cursor de 25 itens em três páginas: cursor=10, cursor=20 e cursor=nulo.](./img/apis-estilos.png)
 
 ## Na prática
 

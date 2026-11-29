@@ -55,7 +55,7 @@ trilha  -> {doc 4: 1}
 
 Buscar "trilha" vira um acesso direto: só o doc 4. Buscar "tênis corrida" vira uma **interseção** (para documentos que têm as duas) ou **união** (para documentos que têm qualquer uma) de listas, operações rápidas porque as listas ficam ordenadas. Ao contrário do `LIKE`, o custo depende do tamanho das listas dos termos buscados, não do número total de documentos. É a ideia clássica descrita em livros de recuperação de informação [2].
 
-<!-- diagrama: indice-invertido — à esquerda, 5 caixas pequenas (Doc 1 a Doc 5) com seus textos; à direita, uma tabela de termos (corrida, tênis, leve, trilha) com setas para os documentos, cada seta rotulada com a contagem (corrida→doc 1 "2x", doc 4 "1x", doc 5 "3x"). A consulta "tênis corrida" em dourado, cruzando as listas de "tênis" e "corrida" e destacando os docs 1 e 5. -->
+![Cinco documentos e o índice invertido: corrida aponta para doc 1 (2x), doc 4 (1x) e doc 5 (3x); tênis para docs 1, 2 e 5; leve para docs 1 e 3; trilha para doc 4. A consulta "tênis corrida" cruza as listas e resulta nos docs 1 e 5.](./img/indice-invertido.png)
 
 ### Passo 3: ranking com TF-IDF e BM25
 
@@ -103,7 +103,7 @@ O índice de busca raramente é a fonte da verdade. A fonte é o banco de dados 
 3. **Fila de eventos.** Cada mudança no banco publica um evento numa fila, e um consumidor atualiza o índice. Para não perder eventos, se usa o padrão **outbox**: o evento é gravado no próprio banco, na mesma transação da mudança, e um processo o repassa para a fila [6]. O consumidor deve ser **idempotente** (aplicar o mesmo evento duas vezes dá o mesmo resultado), porque a entrega pode se repetir (veja [Filas, pub/sub e eventos](04-filas-e-eventos.md)).
 4. **CDC (Change Data Capture, captura de mudanças).** Uma ferramenta como o Debezium lê o log de transações do banco e transforma cada mudança em evento, sem mexer no código da aplicação [7].
 
-<!-- diagrama: banco-para-indice — fluxo da esquerda para a direita: "API grava pedido no PostgreSQL" → "log de transações / tabela outbox" → "Debezium (CDC)" → "tópico/fila de eventos" → "consumidor idempotente" → "índice no Elasticsearch (3 shards, 1 réplica)". Em dourado, o atraso total estimado "~1 a 3 s" até o documento aparecer na busca. Embaixo, uma seta tracejada de volta: "reindexação completa noturna corrige divergências". -->
+![Fluxo da API que grava o pedido no PostgreSQL, passando por log de transações ou outbox, Debezium (CDC), tópico de eventos e consumidor idempotente até o índice no Elasticsearch (3 shards, 1 réplica). O atraso total é de cerca de 1 a 3 s; uma reindexação completa noturna corrige divergências.](./img/banco-para-indice.png)
 
 Kleppmann trata a manutenção de índices derivados, como o de busca, a partir de um fluxo de mudanças do banco [8]. Uma boa prática é combinar métodos: eventos para o fluxo normal e uma reindexação completa ocasional (ou **reconciliação**) para corrigir qualquer divergência que escapou. Ao reindexar, crie um índice novo e troque um **alias** quando ele estiver pronto, em vez de apagar o antigo; assim não há tempo fora do ar.
 

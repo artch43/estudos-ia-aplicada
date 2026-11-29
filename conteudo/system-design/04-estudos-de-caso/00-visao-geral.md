@@ -35,7 +35,7 @@ O roteiro abaixo é o mesmo nos dois casos e serve para qualquer outro problema 
 
 Um truque de memória: os passos 1 a 4 respondem "o quê". Os passos 5 a 7 respondem "como". O passo 8 responde "por quê, e a que custo".
 
-<!-- diagrama: roteiro-8-passos — faixa horizontal com 8 caixas numeradas, da esquerda para a direita: 1 Requisitos, 2 Estimativas, 3 API, 4 Modelo de dados, 5 Alto nível, 6 Gargalos, 7 Escala, 8 Trade-offs. Uma chave acima dos passos 1 a 4 com o rótulo "o quê", acima dos 5 a 7 "como" e acima do 8 "por quê". O passo 6 (Gargalos) fica destacado em dourado, com a nota "onde o desenho simples quebra". Setas de volta do passo 6 e do passo 8 para o passo 1, rotuladas "se um requisito muda, recomece". -->
+![Faixa com os 8 passos do roteiro: 1 Requisitos, 2 Estimativas, 3 API, 4 Modelo de dados (o quê), 5 Alto nível, 6 Gargalos, 7 Escala (como) e 8 Trade-offs (por quê). O passo 6 está em dourado, onde o desenho simples quebra. Setas dos passos 6 e 8 voltam ao passo 1: se um requisito muda, recomece.](./img/roteiro-8-passos.png)
 
 ## Como estudar um estudo de caso
 
@@ -67,7 +67,7 @@ Antes de começar, vale ter lido pelo menos [Cache](../01-junior/05-cache.md), [
 
 Os dois casos usam quase as mesmas peças, em proporções diferentes. O encurtador é dominado por leitura e por um problema pequeno (gerar códigos únicos); o cache resolve quase tudo. O feed é dominado por um problema de volume de escrita causado por poucas contas gigantes; a solução é dividir o trabalho entre a hora de postar e a hora de ler. Ver os dois lado a lado ensina a pergunta mais importante do passo 6: "qual é a forma da carga que torna este sistema difícil?".
 
-<!-- diagrama: pecas-nos-dois-casos — matriz com as colunas "Encurtador de URL" e "Feed de rede social" e as linhas Cache, Banco, Fila, CDN e armazenamento de objetos, Particionamento, Ranking. Marcar com ponto cheio onde cada caso usa a peça; o cache do encurtador e a fila do feed ficam destacados em dourado, com a nota "peça central do caso". -->
+![Matriz das peças em cada caso. O encurtador usa cache (peça central), banco e fila de cliques, e só mais tarde CDN e particionamento; não usa ranking. O feed usa todas as peças, com a fila como peça central.](./img/pecas-nos-dois-casos.png)
 
 ## Vídeos para estudar
 

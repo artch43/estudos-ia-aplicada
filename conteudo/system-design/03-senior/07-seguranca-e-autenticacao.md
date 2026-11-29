@@ -67,7 +67,7 @@ Para apps públicos (celular, páginas sem servidor), que não conseguem guardar
 
 **OpenID Connect (OIDC)** é uma camada sobre o OAuth que adiciona **identidade**. OAuth sozinho diz "este token dá acesso a X"; não diz quem é o usuário. O OIDC adiciona o **ID token**, um JWT que afirma quem fez login [6]. Regra de bolso: OAuth é sobre "o que o app pode fazer", OIDC é sobre "quem é o usuário".
 
-<!-- diagrama: oauth-authorization-code — Quatro caixas em linha: "Você (navegador)", "App de planilhas (cliente)", "Google (servidor de autorização)", "Google Agenda (API)". Setas numeradas 1 a 5: (1) App redireciona você ao Google com escopo "ler agenda"; (2) você faz login e aprova no Google; (3) Google devolve um código de uso único pelo navegador; (4) App troca código por token de acesso direto com o Google (seta em dourado); (5) App chama a API com o token. Um cadeado indica que a senha só aparece entre você e o Google. -->
+![Diagrama de sequência com Você (navegador), App de planilhas, Google (servidor de autorização) e Google Agenda (API). Passos: 1 app redireciona ao Google com escopo ler agenda; 2 você faz login e aprova; 3 o Google devolve um código de uso único pelo navegador; 4 o app troca o código por token direto com o Google; 5 o app chama a API com o token. A senha só aparece entre você e o Google.](./img/oauth-authorization-code.png)
 
 ### Autorização: RBAC e ABAC
 

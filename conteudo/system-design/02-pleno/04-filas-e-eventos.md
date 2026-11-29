@@ -29,7 +29,7 @@ Os termos se misturam no dia a dia. Vale separá-los.
 
 **3. Log de eventos.** Em vez de apagar a mensagem ao consumi-la, o sistema a **anexa a um registro ordenado e persistente**, mantido por dias ou indefinidamente. Cada consumidor guarda apenas sua **posição** (*offset*) nesse registro e lê no próprio ritmo. Como a mensagem continua lá, um novo consumidor pode começar do início, e um consumidor com bug pode voltar atrás e **reprocessar** o histórico. O Apache Kafka é o exemplo clássico [3].
 
-<!-- diagrama: fila-pubsub-log — Três faixas horizontais, uma para cada modelo, com o mesmo produtor "Loja: pedido 8231 criado". Faixa 1 (Fila): mensagens m1..m6 num cano, três consumidores C1, C2, C3 pegando uma cada, mensagens somem ao serem consumidas. Faixa 2 (Pub/sub): um tópico com setas para três assinantes (E-mail, Estoque, Análise), todos recebendo cópia de m1. Faixa 3 (Log): uma régua com posições 0 a 9 mantidas; o consumidor A está na posição 9 e o consumidor B (destacado em dourado) está na posição 3, relendo; legenda "as mensagens não somem". -->
+![Três modelos com o mesmo produtor (pedido 8231 criado). Fila: mensagens m1 a m6 vão uma a cada consumidor C1, C2, C3 e somem. Pub/sub: o tópico entrega cópia de m1 a E-mail, Estoque e Análise. Log: posições 0 a 9 que não somem; o consumidor A está na 9 e o B relê a partir da 3.](./img/fila-pubsub-log.png)
 
 | Característica | Fila | Pub/sub | Log (Kafka) |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ Mensagens viajam pela rede, e a rede perde e repete coisas. Um consumidor recebe
 
 O Kafka oferece apoio próprio: produtor idempotente (evita duplicatas causadas por reenvio) e transações, que permitem gravar resultados e avançar o offset de forma atômica dentro do próprio Kafka [4][8]. Mas assim que o efeito sai do Kafka (um e-mail enviado, uma cobrança), a idempotência volta a ser responsabilidade do seu consumidor. Esse tema aprofundado fica em [transações distribuídas](../03-senior/02-transacoes-distribuidas.md).
 
-<!-- diagrama: entrega-pelo-menos-uma-vez — Sequência vertical entre "Fila" e "Consumidor": (1) fila entrega m7 "somar R$ 10"; (2) consumidor processa, saldo vai de 0 a 10; (3) consumidor cai antes do ack (X em vermelho); (4) após o timeout de visibilidade, fila entrega m7 de novo; (5) sem idempotência, saldo vai a 20 (errado); com tabela "ids processados: m7" (destacada em dourado), o segundo m7 é ignorado e o saldo continua 10. -->
+![Sequência entre Fila e Consumidor: a fila entrega m7 (somar R$ 10), o consumidor processa (saldo 0 para 10) e cai antes do ack; após o timeout de visibilidade a fila entrega m7 de novo. Sem idempotência o saldo vai a 20 (errado); com a tabela de ids processados (m7) o segundo m7 é ignorado e o saldo fica 10.](./img/entrega-pelo-menos-uma-vez.png)
 
 ### Mensagens que falham: retries e dead-letter queue
 

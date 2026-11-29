@@ -39,7 +39,7 @@ A métrica central é a **taxa de acerto** (hit rate): de cada 100 pedidos, quan
 
 Ir de 90% para 99% parece pouco, mas o banco passa a receber um décimo das consultas. Em sistemas grandes, isso decide se o banco aguenta ou cai.
 
-<!-- diagrama: cache-aside-fluxo — Três caixas em linha: "Aplicação" (centro), "Cache (Redis)" à direita em cima, "Banco de dados" à direita embaixo. Setas numeradas: 1 aplicação pergunta ao cache "produto:42?"; 2a se acerto, cache devolve o dado (seta dourada curta, rótulo "1 ms"); 2b se erro, cache responde vazio, 3 aplicação consulta o banco (rótulo "20 ms"), 4 aplicação grava no cache com TTL de 5 min. Destaque dourado no caminho do acerto. Legenda com o exemplo: produto 42, 10 mil pedidos por dia. -->
+![Fluxo cache-aside entre aplicação, cache Redis e banco de dados para o produto 42: 1 a aplicação pergunta ao cache; 2a se acerto, o cache devolve o dado em 1 ms (seta dourada); 2b se erro, o cache responde vazio, 3 a aplicação consulta o banco em 20 ms e 4 grava no cache com TTL de 5 minutos.](./img/cache-aside-fluxo.png)
 
 ### Onde cachear
 

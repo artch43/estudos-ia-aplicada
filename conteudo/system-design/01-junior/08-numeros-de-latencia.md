@@ -50,7 +50,7 @@ Unidades: 1 ms (milissegundo) = 1.000 µs (microssegundos) = 1.000.000 ns (nanos
 
 A coluna da direita é o truque que faz o número "sentir". Se um acesso à RAM durasse dois minutos, um seek de disco levaria quatro meses, e uma viagem até a Europa e volta, quase cinco anos. Isso explica a regra de ouro: **evite ir longe**. Memória é perto, disco é longe, outro continente é outro planeta.
 
-<!-- diagrama: escada-de-latencia — Uma escada de degraus ascendentes, cada degrau uma operação, com altura em escala logarítmica e o tempo escrito: "L1 0,5 ns", "RAM 100 ns", "SSD 150 µs", "mesmo datacenter 500 µs", "disco (seek) 10 ms", "Califórnia-Holanda-Califórnia 150 ms". Cada degrau com seu equivalente humano ao lado ("1,7 min", "1,7 dia", "5,8 dias", "116 dias", "4,8 anos"). Destaque dourado no salto da RAM para o SSD e na linha "mesmo datacenter", com o texto "cada ida à rede custa mais que mil acessos à memória". -->
+![Barras em escala logarítmica com o tempo de cada operação e o equivalente humano: L1 0,5 ns (0,5 s), RAM 100 ns (1,7 min), SSD 150 µs (1,7 dia), mesmo datacenter 500 µs (5,8 dias), disco seek 10 ms (116 dias) e Califórnia-Holanda-Califórnia 150 ms (4,8 anos). SSD e mesmo datacenter em dourado: cada ida à rede custa mais que mil acessos à memória.](./img/escada-de-latencia.png)
 
 ### O que os números ensinam
 

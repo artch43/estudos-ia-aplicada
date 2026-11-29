@@ -73,7 +73,7 @@ Se um pedido precisa passar por vários serviços **em sequência síncrona**, a
 
 Cada serviço novo na cadeia síncrona piora o conjunto. Por isso a comunicação entre serviços importa tanto quanto a divisão.
 
-<!-- diagrama: cadeia-disponibilidade — fluxo horizontal "Cliente → Gateway → Pedidos → Estoque → Pagamento → E-mail", cada caixa com "99,9%". Embaixo, uma seta somando "99,9% × 99,9% × ... (5 serviços) = 99,5%", com o número final em dourado. Ao lado, uma versão alternativa onde E-mail fica fora da cadeia, atrás de uma fila, mostrando que só 4 serviços contam na resposta ao cliente. -->
+![Cadeia síncrona Cliente, Gateway, Pedidos, Estoque, Pagamento e E-mail, cada serviço com 99,9%: 5 serviços em sequência dão 99,5%. Na versão alternativa o E-mail fica atrás de uma fila, fora da resposta, e só 4 serviços contam para o cliente.](./img/cadeia-disponibilidade.png)
 
 ### Comunicação: síncrona ou assíncrona
 

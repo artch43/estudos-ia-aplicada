@@ -31,7 +31,7 @@ A forma popular, "escolha 2 de 3", engana. Na prática, **partições de rede ac
 
 Voltando às agências: partição é a linha caída. **CP** é recusar o saque até a linha voltar (consistente, indisponível). **AP** é liberar o saque (disponível, possivelmente inconsistente). Quando a linha volta, um sistema AP precisa **reconciliar** as diferenças (por exemplo, cobrar uma tarifa pelo saque duplo).
 
-<!-- diagrama: cap-particao-duas-agencias — Duas caixas "Agência 1" e "Agência 2", cada uma com "saldo = R$ 100", ligadas por uma linha que tem um "X" vermelho no meio (a partição). Um cliente chega à Agência 1 pedindo sacar R$ 80. Dois cenários lado a lado: "CP: recusa o saque (erro 503), consistente, indisponível" e "AP: libera R$ 80 (destacado em dourado), disponível, mas se outro cliente sacar R$ 80 na Agência 2 o saldo fica -R$ 60". -->
+![Duas agências com saldo de R$ 100 separadas por uma partição de rede (X). Um cliente pede sacar R$ 80 na Agência 1. CP recusa com erro 503 (consistente, indisponível); AP libera os R$ 80 (disponível), mas outro saque de R$ 80 na Agência 2 deixa o saldo em -R$ 60.](./img/cap-particao-duas-agencias.png)
 
 ### Exemplos e ressalvas
 

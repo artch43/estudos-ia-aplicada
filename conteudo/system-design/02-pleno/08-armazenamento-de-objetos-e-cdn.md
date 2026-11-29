@@ -49,7 +49,7 @@ A solução é o **upload direto** com **URL pré-assinada** (presigned URL). Ve
 
 A assinatura funciona como um ingresso com data e lugar marcados. O servidor "assina" os dados (método, caminho, prazo) com uma chave secreta que só ele e o storage conhecem. Se qualquer parte for alterada, a assinatura não confere. No S3, uma URL pré-assinada feita com credenciais de um usuário IAM pode valer por até 7 dias usando a assinatura versão 4 [4].
 
-<!-- diagrama: upload-presignado — três participantes: Cliente (app), Servidor (nossa API + banco) e Storage (S3). Setas numeradas: 1 "quero enviar gato.jpg" (cliente→servidor); 2 "URL assinada, válida 15 min" (servidor→cliente); 3 "PUT dos bytes (3 MB) direto" (cliente→storage, em dourado, destacando que os bytes não passam pelo servidor); 4 "pronto" (cliente→servidor); 5 "grava chave fotos/u42/gato.jpg no banco". -->
+![Cliente pede enviar gato.jpg ao servidor (1), recebe uma URL assinada válida por 15 min (2), envia os 3 MB direto ao storage com PUT sem passar pelo servidor (3), avisa "pronto" (4) e o servidor grava a chave fotos/u42/gato.jpg no banco (5).](./img/upload-presignado.png)
 
 ### Arquivos grandes: upload multipart
 
@@ -68,7 +68,7 @@ Uma CDN mantém servidores chamados **PoPs** (points of presence, pontos de pres
 
 O ganho vem de duas fontes: **latência menor** (o arquivo vem de perto) e **alívio da origem** (a maior parte do tráfego nunca chega até ela). Uma CDN também absorve picos e ajuda a mitigar ataques de negação de serviço.
 
-<!-- diagrama: cdn-hit-miss — mapa simplificado com três PoPs (São Paulo, Frankfurt, Tóquio) e uma origem (bucket em São Paulo). Primeiro pedido de Tóquio: seta "miss" até a origem e de volta, rotulada "~250 ms"; segundo pedido de Tóquio: seta curta "hit", rotulada "~20 ms", em dourado. Legenda: "taxa de acerto 76% = 76 de cada 100 pedidos nunca chegam à origem". -->
+![PoPs de Frankfurt, Tóquio e São Paulo e a origem (bucket em São Paulo). O primeiro pedido de Tóquio é um miss que vai até a origem e leva cerca de 250 ms; o segundo é um hit no PoP, cerca de 20 ms. Taxa de acerto de 76% significa que 76 de cada 100 pedidos nunca chegam à origem.](./img/cdn-hit-miss.png)
 
 ### Como a CDN decide o que guardar e por quanto tempo
 

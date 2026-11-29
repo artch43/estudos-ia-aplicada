@@ -33,7 +33,7 @@ O MapReduce divide o trabalho em fases que várias máquinas executam em paralel
 
 O exemplo trabalhado abaixo, de brinquedo, com três frases, aparece de novo no código: "gato come peixe", "gato bebe leite", "peixe nada". Map emite `(gato,1) (come,1) (peixe,1) (gato,1) ...`. O shuffle junta `gato -> [1,1]`, `peixe -> [1,1]`. O reduce soma: `gato=2`, `peixe=2`, e o resto vale 1.
 
-<!-- diagrama: mapreduce-contar-palavras — Três caixas de entrada à esquerda com as frases "gato come peixe", "gato bebe leite" e "peixe nada", cada uma indo para uma máquina Map. Setas cruzadas (shuffle) levam os pares para duas máquinas Reduce: uma recebe gato->[1,1] e peixe->[1,1]; a outra recebe come, bebe, leite, nada. À direita, o resultado final gato=2, peixe=2, e as demais palavras =1. As setas do shuffle em dourado. -->
+![Três frases de entrada (gato come peixe, gato bebe leite, peixe nada) vão cada uma a uma máquina Map. O shuffle, em dourado, agrupa por chave: um Reduce recebe gato e peixe com [1,1], o outro recebe come, bebe, leite e nada. Resultado: gato=2, peixe=2 e as demais palavras =1.](./img/mapreduce-contar-palavras.png)
 
 #### De MapReduce para Spark
 
@@ -70,7 +70,7 @@ O que fazer com o evento que chega depois da janela fechar? Há três saídas: d
 
 No experimento mais abaixo você vê isso acontecer: um evento de R$ 100 chega tarde demais e é descartado.
 
-<!-- diagrama: janelas-tumbling-watermark — Linha do tempo horizontal em segundos (0 a 130) dividida em janelas tumbling de 60 s: [0,60), [60,120), [120,180). Eventos como pontos: 5, 30, 55, 62, 70, 58 (este com seta tracejada vinda de depois, chegada no segundo 75), 130. Uma linha vertical em dourado marca o watermark em 60 quando o evento 70 chegou, fechando a janela [0,60) com total R$ 35. O ponto de 58 (R$ 100) aparece riscado, "descartado: tardio". -->
+![Linha do tempo em segundos com janelas de 60 s. O watermark em 60, ao chegar o evento 70, fecha a janela de 0 a 60 s com total R$ 35 (eventos de 5, 30 e 55 s). O evento de 58 s, de R$ 100, chega só no segundo 75 e é descartado por tardio.](./img/janelas-tumbling-watermark.png)
 
 ### Estado e exatidão em streams
 

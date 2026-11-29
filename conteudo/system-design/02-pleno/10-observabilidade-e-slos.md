@@ -41,7 +41,7 @@ Os três funcionam juntos. Exemplo de investigação, em passos:
 
 O truque que liga tudo é colocar o trace ID em cada linha de log. O padrão aberto para coletar os três sinais é o OpenTelemetry, que define APIs e formatos independentes de fornecedor [4].
 
-<!-- diagrama: tres-pilares — uma requisição "POST /checkout" atravessando três caixas (API, Frete, Pagamento). Abaixo, três faixas: "Métricas" (gráfico de p99 subindo, rótulo "que está lento"), "Traces" (barras de spans: API 4,0 s, Frete 3,5 s em dourado, Pagamento 0,3 s; rótulo "onde"), "Logs" (linha "timeout ao conectar no provedor X, trace=ab12"; rótulo "por quê"). Setas ligando as três com o mesmo trace ID. -->
+![Uma requisição POST /checkout passa por API, Frete e Pagamento. Métricas mostram que está lento (p99 subindo); traces mostram onde (API 4,0 s, Frete 3,5 s, Pagamento 0,3 s); logs mostram por quê ("timeout ao conectar no provedor X", trace=ab12). O mesmo trace ID liga os três.](./img/tres-pilares.png)
 
 ### Os quatro sinais dourados
 
@@ -108,7 +108,7 @@ erro 5.00% -> burn rate  50.0 -> orçamento de 30 dias acaba em   0.6 dias (14 h
 
 O livro do Google sugere alertas em **várias janelas**: por exemplo, chamar alguém se, em 1 hora, 2% do orçamento mensal for consumido (burn rate 14,4), ou se 5% for consumido em 6 horas (burn rate 6); e abrir um ticket, sem acordar ninguém, se 10% for consumido em 3 dias (burn rate 1) [9]. Assim, um estouro grave e rápido chama a atenção na hora, e um vazamento lento vira uma tarefa para o dia útil.
 
-<!-- diagrama: burn-rate-alertas — gráfico de linha do "orçamento de erro restante" (eixo Y de 100% a 0%) ao longo de 30 dias. Três linhas inclinadas: burn rate 1 (reta chegando a 0 no dia 30), burn rate 6 (chega a 0 no dia 5) e burn rate 14,4 (chega a 0 em ~2 dias, em dourado). À direita, uma tabela de regras: "14,4 em 1 h: pagina", "6 em 6 h: pagina", "1 em 3 dias: ticket". -->
+![Gráfico do orçamento de erro restante em 30 dias: burn rate 1 chega a zero no dia 30, burn rate 6 no dia 5 e burn rate 14,4 em cerca de 2 dias. Regras de alerta: 14,4 em 1 h pagina, 6 em 6 h pagina, 1 em 3 dias abre ticket.](./img/burn-rate-alertas.png)
 
 ## Na prática
 

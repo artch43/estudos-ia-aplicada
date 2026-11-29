@@ -95,7 +95,7 @@ A entrevista de system design costuma durar 45 a 60 minutos e começa com um ped
 5. **Aprofunde (15 a 20 min).** O entrevistador, ou você, escolhe as partes difíceis: o gargalo, a chave quente, a consistência, a falha. Aqui aparecem [particionamento](../02-pleno/02-particionamento.md), [replicação](../02-pleno/01-replicacao.md), [resiliência](04-resiliencia.md).
 6. **Fale de evolução e trade-offs (5 min).** O que muda se o tráfego for 10 vezes maior? O que você monitoraria? O que faria com mais tempo? O que você escolheu e o que sacrificou?
 
-<!-- diagrama: roteiro-entrevista-45-min — Barra horizontal dividida em seis blocos proporcionais ao tempo em uma entrevista de 45 minutos: 1 Requisitos (7 min), 2 Estimativas (4 min), 3 API e dados (5 min), 4 Alto nível (9 min), 5 Aprofundamento (15 min, em dourado, o bloco maior e destacado), 6 Evolução e trade-offs (5 min). Abaixo de cada bloco, uma frase curta do que dizer. -->
+![Barra de 45 minutos em seis blocos: 1 Requisitos 7 min, 2 Estimativas 4, 3 API e dados 5, 4 Alto nível 9, 5 Aprofundamento 15 (destacado em dourado) e 6 Evolução e trade-offs 5, cada um com uma frase do que dizer.](./img/roteiro-entrevista-45-min.png)
 
 Alguns hábitos fazem diferença:
 

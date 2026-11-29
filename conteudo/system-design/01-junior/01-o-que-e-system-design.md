@@ -73,7 +73,7 @@ Vamos fazer a conta para o encurtador, em quatro passos.
 
 O que essas contas disseram, sem escrever uma linha de sistema: escrever é fácil, ler é o desafio (proporção 100 para 1), e o volume de dados é moderado. Já dá para começar a desenhar com foco em leitura rápida.
 
-<!-- diagrama: estimativa-encurtador — Quadro de conta de guardanapo em quatro linhas encadeadas por setas. Linha 1: "100 milhões de URLs/mês" -> "÷ 2,6 milhões de segundos" -> "≈ 39 escritas/s". Linha 2: "× 100 cliques por URL" -> "≈ 3.900 leituras/s" -> "× 3 (pico)" -> "≈ 11.600 leituras/s" destacado em dourado. Linha 3: "100 milhões × 12 meses × 500 bytes" -> "≈ 600 GB por ano" -> "× 5 anos" -> "≈ 3 TB". Rodapé em dourado: "Conclusão: o desafio é leitura, não escrita". -->
+![Conta de guardanapo do encurtador de URLs: 100 milhões de URLs por mês divididos por 2,6 milhões de segundos dão cerca de 39 escritas por segundo; vezes 100 cliques dão 3.900 leituras por segundo, e vezes 3 de pico dão cerca de 11.600 leituras por segundo (em dourado); 100 milhões por 12 meses por 500 bytes dão cerca de 600 GB por ano, e cerca de 3 TB em 5 anos. Conclusão: o desafio é leitura, não escrita.](./img/estimativa-encurtador.png)
 
 ### Números úteis para a conta
 

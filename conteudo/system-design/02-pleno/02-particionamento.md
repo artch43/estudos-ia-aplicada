@@ -56,7 +56,7 @@ A técnica foi proposta por Karger e colegas no MIT em 1997 para distribuir cach
 
 Quando uma máquina nova entra, ela ocupa um ponto do anel e passa a ser dona só do trecho entre ela e a máquina anterior. **Somente as chaves desse trecho mudam de dono**. As demais ficam onde estão. Em média, só cerca de 1/N das chaves se move (25% ao passar de 3 para 4 máquinas, contra 75% do `hash % N`). Quando uma máquina cai, só as chaves dela vão para a vizinha seguinte.
 
-<!-- diagrama: anel-consistent-hashing — Um círculo representando o anel de hash, com as máquinas A, B e C marcadas como pontos no círculo e, ao redor, chaves como pontos menores (k1 a k8). Setas curtas no sentido horário ligam cada chave à primeira máquina que ela encontra. Em seguida, a máquina D é inserida entre A e B, destacada em dourado, e apenas as chaves do arco entre A e D (k3 e k4) mudam de dono para D; as outras chaves mantêm a cor. Legenda: "75% mudam com hash % N, só ~25% com anel". -->
+![Dois anéis de hash. À esquerda, as máquinas A, B e C e as chaves k1 a k8, cada chave indo à primeira máquina no sentido horário. À direita, a máquina D entra entre A e B e apenas k3 e k4 mudam de dono. Com hash % N mudam 75% das chaves; com o anel, cerca de 25%.](./img/anel-consistent-hashing.png)
 
 #### Nós virtuais (vnodes)
 

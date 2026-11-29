@@ -36,7 +36,7 @@ Se os dados nunca mudassem, replicar seria só copiar uma vez. A dificuldade est
 
 Como só um nó decide a ordem das escritas, não há conflito: todos os seguidores acabam com o mesmo resultado. É a simplicidade que torna esse modelo o padrão. O PostgreSQL, por exemplo, documenta essa organização como servidores primário e standby, que recebem o log de transações e o reaplicam [3].
 
-<!-- diagrama: replicacao-lider-seguidor — Três caixas na horizontal: "Líder" (destacada em dourado) à esquerda e "Seguidor 1" e "Seguidor 2" à direita. Do cliente de escrita sai uma seta "escrita: perfil:ana = Ana Lima" para o líder. Do líder saem setas "log de replicação" para cada seguidor. Um cliente de leitura lê do Seguidor 1, que mostra "Ana Souza" (valor velho) enquanto o líder mostra "Ana Lima". Legenda: "lag = 1 escrita pendente". -->
+![Cliente escreve "perfil:ana = Ana Lima" no líder, que envia o log de replicação aos Seguidores 1 e 2. O Seguidor 1 ainda mostra o valor velho "Ana Souza" (lag = 1 escrita pendente), então a leitura nele devolve dado desatualizado.](./img/replicacao-lider-seguidor.png)
 
 #### Síncrona, assíncrona e semissíncrona
 
@@ -102,7 +102,7 @@ Kleppmann descreve três anomalias que o lag provoca e as garantias que as corri
 
 Essas garantias são mais fracas que "consistência forte", mas baratas e suficientes para a maioria dos produtos.
 
-<!-- diagrama: replicacao-lag-anomalias — Linha do tempo horizontal com três trilhas (Líder, Seguidor A, Seguidor B). Em t=0 o líder grava "comentário novo". O Seguidor A recebe em t=20 ms, o Seguidor B só em t=300 ms. Um usuário faz duas leituras: em t=100 ms vai ao A e vê o comentário (destacado em dourado); em t=150 ms vai ao B e o comentário some. Anotação: "leituras andando para trás (monotonic reads violada)". -->
+![Linha do tempo com Líder, Seguidor A e Seguidor B. O líder grava um comentário em t=0, o A recebe em 20 ms e o B só em 300 ms. A leitura em t=100 ms no A vê o comentário; a de t=150 ms no B não vê: leituras andando para trás (monotonic reads violada).](./img/replicacao-lag-anomalias.png)
 
 ## Na prática
 

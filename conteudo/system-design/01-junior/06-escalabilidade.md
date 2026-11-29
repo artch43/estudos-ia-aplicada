@@ -37,7 +37,7 @@ Vantagens: o teto é muito mais alto (basta adicionar nós), a falha de uma máq
 
 Desvantagens: o sistema fica distribuído, e isso traz problemas novos. Os servidores precisam concordar sobre dados, as chamadas passam pela rede, e depurar é mais difícil. Mas o maior obstáculo é o estado.
 
-<!-- diagrama: escala-vertical-horizontal — Dois painéis lado a lado. Esquerda, "Vertical": um servidor pequeno (4 núcleos, 16 GB) vira um servidor grande (32 núcleos, 256 GB), com uma caixa "teto" e um X sobre "ponto único de falha". Direita, "Horizontal": um load balancer à esquerda distribuindo setas para 8 servidores pequenos iguais, um deles riscado em vermelho-apagado com a nota "caiu, os outros seguem". Destaque dourado na seta que sai do load balancer e no rótulo "stateless". Legenda: 10 mil pedidos/dia vira 100 mil na Black Friday. -->
+![Dois painéis. Vertical: um servidor de 4 núcleos e 16 GB vira um de 32 núcleos e 256 GB, mas tem teto e é ponto único de falha. Horizontal: um load balancer distribui para 8 servidores iguais e stateless; um deles caiu e os outros seguem. Legenda: 10 mil pedidos por dia vira 100 mil na Black Friday.](./img/escala-vertical-horizontal.png)
 
 ### O que é estado, e por que ele atrapalha
 

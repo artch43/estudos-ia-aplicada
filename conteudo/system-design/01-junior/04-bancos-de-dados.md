@@ -112,7 +112,7 @@ Para achar um valor, você desce do topo até a folha, passando por poucos níve
 
 Como as chaves ficam ordenadas, a B-tree também serve para **faixas** (`WHERE data BETWEEN ...`) e **ordenação** (`ORDER BY`), não só para igualdade.
 
-<!-- diagrama: indice-btree — Duas metades lado a lado. Esquerda "Sem índice (full scan)": uma tabela "pedidos" de 1.000.000 de linhas, com uma seta varrendo todas as linhas de cima a baixo, rótulo "17,3 ms, SCAN pedidos". Direita "Com índice B-tree em cliente_id": uma árvore de três níveis (raiz com faixas "1-33k | 33k-66k | 66k-100k", nível do meio com sub-faixas, folhas com valores de cliente_id em ordem), um caminho destacado em dourado de cima até a folha "cliente_id = 4242" e dali até as 14 linhas do cliente na tabela, rótulo "0,004 ms, SEARCH USING INDEX". -->
+![Comparação de uma consulta em uma tabela de 1.000.000 de linhas. Sem índice, varre todas as linhas em 17,3 ms (SCAN). Com índice B-tree em cliente_id, percorre três níveis (1-33k, 1-11k, cliente_id = 4242) em dourado até as 14 linhas do cliente, em 0,004 ms (SEARCH USING INDEX).](./img/indice-btree.png)
 
 #### O preço do índice
 

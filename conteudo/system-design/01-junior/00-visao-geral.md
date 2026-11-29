@@ -70,7 +70,7 @@ Considere uma loja online com 10 mil pedidos por dia. O cliente abre o app. O ap
 
 Cada peça tem um motivo: o cache existe porque o banco é lento e caro; o balanceador existe porque um servidor só não aguenta; os servidores são stateless para que qualquer um possa atender qualquer cliente; e todas as escolhas partem de números (latência, volume), não de gosto.
 
-<!-- diagrama: pecas-da-etapa-junior — Loja online com 10 mil pedidos por dia. Da esquerda para a direita: caixa "Cliente (app)" -> caixa "DNS" (consulta, rótulo "qual o IP?") -> caixa "Load balancer" (em dourado, rótulo "divide o tráfego") -> três caixas empilhadas "Servidor 1, 2 e 3 (stateless)" -> caixa "Cache (Redis)" com rótulo "responde em memória, rápido" -> caixa "Banco de dados" com rótulo "mais lento e caro". Setas numeradas de 1 a 6 mostram a ordem. Uma seta pontilhada do servidor ao banco, rotulada "só se o cache não tiver (miss)". Abaixo de cada caixa, o nome do tópico da etapa que a explica (Caminho de uma requisição, APIs, Load balancer, Escalabilidade, Cache, Bancos de dados). -->
+![Fluxo de seis passos da loja online com 10 mil pedidos por dia: cliente, DNS, load balancer (em dourado), servidores 1, 2 e 3 stateless, cache Redis e banco de dados, cada um ligado ao tópico da etapa que o explica. Uma seta pontilhada do cache ao banco indica que só se vai ao banco se o cache não tiver (miss).](./img/pecas-da-etapa-junior.png)
 
 Repare que o desenho não tem nada exótico. O trabalho de system design está em decidir o tamanho de cada caixa, o que fica onde, e o que acontece quando uma delas falha.
 

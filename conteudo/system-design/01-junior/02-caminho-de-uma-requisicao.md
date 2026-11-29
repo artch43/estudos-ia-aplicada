@@ -114,7 +114,7 @@ Um **proxy** é um intermediário que repassa pedidos. Há dois tipos que você 
 
 Uma **CDN** (content delivery network) é uma rede de reverse proxies espalhados pelo mundo, que guarda cópias de arquivos perto dos usuários. Ela é o assunto de [Armazenamento de objetos e CDN](../02-pleno/08-armazenamento-de-objetos-e-cdn.md).
 
-<!-- diagrama: caminho-da-requisicao — Linha do tempo horizontal do acesso a https://loja.exemplo.com/produtos, com servidor a 25 ms. À esquerda "Navegador"; à direita "Servidor de aplicação" e "Banco". Etapas numeradas ao longo da linha: 1 DNS (navegador consulta resolvedor, retorna IP 172.66.147.243, "~20 ms, pulável se estiver em cache"); 2 TCP handshake (SYN, SYN-ACK, ACK, "1 RTT"); 3 TLS 1.3 (ClientHello, ServerHello + certificado, "1 RTT"); 4 HTTP GET /produtos passando por "Reverse proxy / CDN" em dourado; 5 servidor consulta cache/banco; 6 resposta 200 OK com JSON. Abaixo da linha, uma régua de tempo com os trechos DNS, TCP, TLS e HTTP em cores diferentes, o trecho "HTTP" em dourado. -->
+![Seis etapas do acesso a https://loja.exemplo.com/produtos com servidor a 25 ms: DNS (cerca de 20 ms, pulável em cache), TCP handshake (1 RTT), TLS 1.3 (1 RTT), HTTP GET passando por reverse proxy/CDN, consulta a cache ou banco e resposta 200 OK. Uma régua mostra DNS 20, TCP 25, TLS 25 e HTTP 25 ms, com HTTP em dourado.](./img/caminho-da-requisicao.png)
 
 ### HTTP/1.1, HTTP/2 e HTTP/3
 

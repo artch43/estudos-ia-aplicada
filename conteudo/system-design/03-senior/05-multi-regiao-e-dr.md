@@ -30,7 +30,7 @@ Uma analogia: RPO é "até que página do caderno eu consigo recuperar". RTO é 
 
 Um erro de iniciante é aplicar o mesmo RPO e RTO a tudo. O cadastro de pagamentos pode exigir RPO próximo de zero. O serviço de recomendações pode aceitar um dia de dado perdido. Defina por serviço.
 
-<!-- diagrama: rpo-rto-linha-do-tempo — Linha do tempo horizontal. À esquerda, o último backup/replicação bem-sucedida às 14h00; ao centro, o desastre às 14h05 em vermelho-escuro; à direita, o sistema de volta às 15h05. O trecho entre 14h00 e 14h05 é chamado "RPO real: 5 min de dados perdidos" e o trecho entre 14h05 e 15h05 é "RTO real: 1 h fora do ar". Os dois trechos em dourado, o resto em cinza. -->
+![Linha do tempo: último backup às 14h00, desastre às 14h05 e sistema de volta às 15h05. O trecho de 14h00 a 14h05 é o RPO real, 5 min de dados perdidos; o trecho de 14h05 a 15h05 é o RTO real, 1 h fora do ar.](./img/rpo-rto-linha-do-tempo.png)
 
 ### Os quatro degraus de DR
 

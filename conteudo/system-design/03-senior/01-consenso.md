@@ -133,7 +133,7 @@ D pede votos no termo 3: 3/5 (maioria = 3)
 
 Leia o resultado assim. Com 4 nós vivos, a maioria de 5 (3 votos) ainda é alcançável, e o cluster sobrevive à queda do líder. Na partição, o lado com 2 nós nunca consegue 3 votos, então não elege ninguém e, mais importante, não aceita escritas. O lado com 3 nós elege um líder e segue funcionando. Não existe cenário com dois líderes no mesmo termo: nenhum split brain.
 
-<!-- diagrama: raft-eleicao-particao — cinco círculos A, B, C, D, E em linha, com uma linha vertical tracejada separando B e C (esquerda, rótulo "2 de 5: sem maioria, não escreve") de A, D e E (direita, rótulo "3 de 5: maioria"). D tem coroa dourada e o texto "líder, termo 3". Abaixo, uma linha do tempo com termos 1 (A líder), 2 (B líder) e 3 (D líder), e o destaque dourado só no lado da maioria. -->
+![Partição de rede: B e C ficam de um lado, com 2 de 5 nós, sem maioria e sem escrever. A, D e E ficam do outro, com 3 de 5, e D é o líder do termo 3. A linha do tempo mostra A líder no termo 1, B no 2 e D no 3.](./img/raft-eleicao-particao.png)
 
 **Replicação do log.** Depois de eleito, o líder cuida das escritas. O **log** é uma lista ordenada de comandos ("definir x = 5", "criar pedido 123"). Todos os nós aplicam os mesmos comandos na mesma ordem e chegam ao mesmo estado (a ideia de "máquina de estados replicada").
 
@@ -166,7 +166,7 @@ Martin Kleppmann descreve a solução: o **fencing token** (token de cerca) [3].
 
 A lição de Kleppmann: trava baseada só em tempo nunca é segura sozinha, porque você não controla pausas de processo. A segurança vem de o recurso checar o token. O Redlock, do Redis, não gera tokens crescentes e por isso não dá essa garantia [3]. No etcd e no ZooKeeper, a revisão ou a versão do nó servem de token.
 
-<!-- diagrama: fencing-token — linha do tempo com três faixas: Worker 1, Serviço de trava, Armazenamento. Worker 1 recebe "trava, token 33", depois um bloco cinza "pausa longa (GC)". O lease expira, Worker 2 recebe "token 34" e escreve; o Armazenamento mostra "maior visto: 34" (em dourado). Worker 1 acorda e escreve com 33; o Armazenamento responde "rejeitado: 33 < 34" com um X dourado. -->
+![Linha do tempo em quatro faixas. O Worker 1 recebe a trava com token 33 e entra em pausa longa de GC. O lease expira e o Worker 2 recebe o token 34 e escreve; o armazenamento registra maior visto 34. Quando o Worker 1 acorda e escreve com 33, o armazenamento rejeita: 33 menor que 34.](./img/fencing-token.png)
 
 ### Quem usa isso: etcd, ZooKeeper, Consul
 

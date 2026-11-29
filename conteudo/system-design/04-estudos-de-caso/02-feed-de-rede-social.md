@@ -120,7 +120,7 @@ Começamos pelo desenho híbrido que as contas apontam. Há dois caminhos.
 4. Aplica o ranking (seção 6) e devolve os 20 primeiros.
 5. Busca em lote o conteúdo dos posts por ID e as URLs de mídia (via CDN).
 
-<!-- diagrama: feed-alto-nivel — dois caminhos lado a lado. ESCRITA: Cliente -> Servidor de posts -> Banco de posts (7 TB/ano) e, em paralelo, Fila "post criado" -> Fan-out workers -> Caixas de entrada no Redis (640 GB). Uma bifurcação nos workers rotulada "autor com menos de 100 mil seguidores: push para cada seguidor" e "celebridade: não faz push", esta em tracejado. LEITURA: Cliente -> Servidor de feed -> lê Caixa de entrada (Redis) + posts recentes das celebridades seguidas (banco/cache), seta "mescla" -> Ranking -> resposta com 20 itens -> busca de conteúdo por ID e mídia pela CDN. A mescla das duas fontes fica destacada em dourado, com a nota "o híbrido: push para a maioria, pull para celebridades". -->
+![Dois caminhos. Escrita: cliente, servidor de posts e banco de posts (7 TB/ano); em paralelo, fila, fan-out workers e caixas de entrada no Redis (640 GB), com push só para autores com menos de 100 mil seguidores. Leitura: servidor de feed mescla a caixa de entrada com posts de celebridades, depois ranking, 20 itens e conteúdo por ID com mídia pela CDN.](./img/feed-alto-nivel.png)
 
 Essa combinação evita o pior dos dois mundos. A tabela resume:
 
@@ -134,7 +134,7 @@ Essa combinação evita o pior dos dois mundos. A tabela resume:
 
 ### O limite de celebridade, com números
 
-<!-- diagrama: feed-push-contra-pull — três colunas comparando as estratégias, cada uma com o post de uma celebridade de 10 milhões de seguidores e o de uma conta comum de 200. PUSH: uma seta de 1 post para 10.000.000 caixas de entrada (para a celebridade) e para 200 caixas (comum), selo "leitura: 1 consulta". PULL: seta de cada feed aberto para 200 contas seguidas, selo "leitura: 200 consultas, 2,4 milhões por segundo". HÍBRIDO (destacado em dourado): conta comum com push de 200 gravações, celebridade sem push e lida na hora, selo "99,6% menos gravações no exemplo". -->
+![Três colunas. Push: 1 post vira 10.000.000 gravações (celebridade) ou 200 (conta comum), leitura com 1 consulta. Pull: cada feed aberto faz 200 consultas, 2,4 milhões por segundo. Híbrido: push de 200 gravações para conta comum, celebridade lida na hora, 99,6% menos gravações no exemplo.](./img/feed-push-contra-pull.png)
 
 A simulação mais adiante mede o efeito. Com 1.000 posts em um minuto, sendo 1% de celebridades com 5 milhões de seguidores e o resto com cerca de 200, o push puro faz mais de 50 milhões de gravações; o híbrido, menos de 200 mil. É uma redução de 99,6%. Na prática, o corte fica em algum ponto entre milhares e centenas de milhares de seguidores, ajustado olhando custo e latência reais.
 
@@ -144,7 +144,7 @@ Entregar posts na caixa de quem não abre o app há 30 dias é desperdício. Ent
 
 ### Ranking em duas etapas
 
-<!-- diagrama: feed-ranking-em-duas-etapas — funil da esquerda para a direita. Entrada: caixa de entrada (800 IDs) mais posts recentes de 3 celebridades. Etapa 1 "candidatos": cerca de 500 posts. Etapa 2 "ranqueamento por modelo" com os sinais frescor, afinidade, tipo de mídia e engajamento vindos de uma feature store em cache, destacada em dourado. Saída: 20 posts na página 1, com o cursor para a página 2 apontando para uma foto da lista ranqueada guardada por alguns minutos. -->
+![Funil: caixa de entrada de 800 IDs mais posts de 3 celebridades geram cerca de 500 candidatos, que um modelo ranqueia com sinais de uma feature store em cache, resultando em 20 posts na página 1. O cursor da página 2 aponta para uma foto da lista guardada por alguns minutos.](./img/feed-ranking-em-duas-etapas.png)
 
 O feed não é só cronológico. A abordagem comum é em dois estágios.
 

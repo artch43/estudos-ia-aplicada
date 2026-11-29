@@ -91,7 +91,7 @@ Veja um exemplo passo a passo com MVCC. A linha `saldo` vale 100 na versão v1:
 
 Esta é a diferença prática entre os dois níveis: **quando** a foto é tirada.
 
-<!-- diagrama: mvcc-fotos — linha do tempo com duas faixas. Faixa T1 (leitora) e faixa T2 (escritora). A linha "saldo" tem a versão v1 = 100 e depois a v2 = 80, criada quando T2 confirma. Em Read Committed, T1 lê 100 e, na segunda leitura, 80 (duas fotos). Em Repeatable Read, T1 lê 100 nas duas vezes (uma foto só, destacada em dourado). -->
+![Linha do tempo do saldo com a versão v1 = 100 e a v2 = 80, criada quando T2 confirma. Em Read Committed, T1 lê 100 e depois 80 (duas fotos). Em Repeatable Read, T1 lê 100 nas duas leituras (uma foto só).](./img/mvcc-fotos.png)
 
 ### Repeatable Read não salva de tudo
 

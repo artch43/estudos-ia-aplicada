@@ -46,7 +46,7 @@ Exemplo, pedido de 40 reais:
 
 Se o passo 3 falha, a saga executa o estorno e a liberação. Compensar não é voltar no tempo: é uma **nova operação** que desfaz o efeito de negócio. Você não "apaga" a cobrança, você faz um estorno, que aparece no extrato. Alguns passos nem têm desfazer perfeito (um e-mail enviado não volta), então pense nas compensações desde o desenho e deixe passos irreversíveis para o fim.
 
-<!-- diagrama: saga-pedido — quatro caixas em linha (Estoque, Pagamento, Envio) com setas para a direita rotuladas T1, T2, T3. Em cima, o caminho feliz, tudo verde. Embaixo, o caminho de falha: Envio aparece em dourado com "falhou", e setas voltando para a esquerda, em dourado, rotuladas C2 "estornar 40" e C1 "liberar camiseta". -->
+![Caminho feliz: Estoque, T1, Pagamento, T2, Envio. Caminho de falha: Envio falha no passo T3, e setas voltam para a esquerda com C2 estornar 40 e C1 liberar camiseta.](./img/saga-pedido.png)
 
 Há duas formas de coordenar a saga:
 
@@ -80,7 +80,7 @@ A solução é o **transactional outbox** (caixa de saída transacional) [3]:
 
 Se o relay cair entre publicar e marcar, ele republica ao voltar. Ou seja, o outbox dá **entrega at-least-once**: nunca perde, mas pode duplicar. E aí entra a segunda peça.
 
-<!-- diagrama: outbox-relay — à esquerda, o serviço de Pedidos com um banco contendo duas tabelas, "pedidos" e "outbox", dentro de uma moldura dourada rotulada "uma transação local". No meio, uma caixa "Relay" lendo o outbox (seta "lê não enviados"). À direita, uma fila de mensagens e o serviço de Faturamento, com uma tabela "processados" que descarta a mensagem 1 duplicada. -->
+![O serviço de Pedidos grava as tabelas pedidos e outbox numa única transação local. O Relay lê os eventos não enviados do outbox e publica na fila, que pode entregar a mensagem 1 duas vezes. O Faturamento guarda os processados (1 e 2) e descarta a mensagem 1 repetida.](./img/outbox-relay.png)
 
 ### Idempotência: a outra metade
 
