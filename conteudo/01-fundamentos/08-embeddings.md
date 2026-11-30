@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Embedding é o endereço de um texto num mapa de significados: frases que querem dizer coisas parecidas ficam em endereços próximos, mesmo usando palavras diferentes. É isso que permite buscar por sentido, e não só por palavra exata.
+Embedding é o endereço de um texto num mapa de significados: frases que querem dizer coisas parecidas ficam em endereços próximos, mesmo usando palavras diferentes. <mark>É isso que permite buscar por sentido, e não só por palavra exata</mark>.
 
 ## Por que isso importa
 
 Seu centro de ajuda tem um artigo chamado "Como encerrar seu plano". Um cliente digita "quero cancelar minha assinatura". Uma busca comum, que compara palavras, tem pouco com o que trabalhar: "encerrar" e "plano" não aparecem na pergunta, e "cancelar" não aparece no título. Se o artigo tivesse outro nome, a busca não acharia nada.
 
-Uma busca por embeddings encontra, porque os dois textos falam da mesma coisa. Pense numa cidade: você não precisa saber o nome exato da rua, basta saber que o lugar que procura fica perto de outro que você conhece. Embeddings dão aos textos um "bairro" no mapa, e a busca passa a ser "o que mora perto de quem eu perguntei?".
+<mark>Uma busca por embeddings encontra, porque os dois textos falam da mesma coisa</mark>. Pense numa cidade: você não precisa saber o nome exato da rua, basta saber que o lugar que procura fica perto de outro que você conhece. Embeddings dão aos textos um "bairro" no mapa, e a busca passa a ser "o que mora perto de quem eu perguntei?".
 
 Essa é a peça que viabiliza o RAG (quando o sistema busca trechos de documentos para ajudar o modelo a responder). Entre milhares de trechos, ela descobre os poucos que valem entrar na [janela de contexto](./05-janela-de-contexto.md). Embeddings também servem para recomendação, agrupamento (juntar textos parecidos), detecção de duplicatas, de anomalias e classificação [1][3].
 
@@ -33,7 +33,7 @@ Um *modelo de embedding* é um programa que recebe um texto e devolve uma lista 
 
 1. **Receber o texto.** Por exemplo, a pergunta `quero cancelar minha assinatura`.
 2. **Dividir em tokens.** O modelo primeiro corta o texto em [tokens](./01-tokens.md), os pedaços que ele conhece. É por isso que os limites de entrada são medidos em tokens.
-3. **Processar com uma rede neural.** O modelo, treinado para que textos de sentido próximo gerem números próximos, transforma os tokens em uma única lista de números.
+3. **Processar com uma rede neural.** O modelo, treinado para que <mark>textos de sentido próximo gerem números próximos</mark>, transforma os tokens em uma única lista de números.
 4. **Devolver o vetor.** Sempre do mesmo tamanho, não importa se o texto tem 3 palavras ou 300.
 
 Veja isso funcionando localmente, com o modelo aberto `paraphrase-multilingual-MiniLM-L12-v2` (que entende português), pela biblioteca `fastembed`. Não é o modelo dos exemplos de API mais adiante, mas mostra o mecanismo. A saída para a pergunta:
@@ -74,7 +74,7 @@ cosseno pergunta x documento:
 
 O documento certo ficou em primeiro, e o da receita de bolo, em último. Duas observações honestas. Primeiro, o corpo do artigo "Como encerrar seu plano" tem a palavra "Assinatura" (no caminho do menu), então uma busca por palavras também o acharia neste exemplo; os outros três não têm nenhuma palavra em comum com a pergunta. Segundo, os valores absolutos dependem do modelo e não têm "corte mágico": o que vale é a ordem.
 
-A regra prática do Pinecone é usar a mesma medida com a qual o modelo foi treinado. E um detalhe que costuma confundir: se os vetores já têm tamanho 1 (são *normalizados*), cosseno e produto escalar dão o mesmo número, e o produto escalar é mais rápido. A documentação da Claude informa que os embeddings da Voyage AI são normalizados [1]. Nem todo modelo é assim: no modelo local deste exemplo, o vetor do primeiro documento tinha tamanho 3,107, então usar o produto escalar direto, sem dividir pelos tamanhos, daria um ranking diferente do cosseno em outros casos.
+A regra prática do Pinecone é <mark>usar a mesma medida com a qual o modelo foi treinado</mark>. E um detalhe que costuma confundir: se os vetores já têm tamanho 1 (são *normalizados*), cosseno e produto escalar dão o mesmo número, e o produto escalar é mais rápido. A documentação da Claude informa que os embeddings da Voyage AI são normalizados [1]. Nem todo modelo é assim: no modelo local deste exemplo, o vetor do primeiro documento tinha tamanho 3,107, então usar o produto escalar direto, sem dividir pelos tamanhos, daria um ranking diferente do cosseno em outros casos.
 
 ### Mas e se eu cortar o vetor?
 
@@ -92,7 +92,7 @@ A Anthropic não tem modelo de embedding próprio. A documentação indica a Voy
 
 A OpenAI oferece `text-embedding-3-small` e `text-embedding-3-large`. A Cloudflare Workers AI roda modelos de IA na rede da Cloudflare e se integra ao Vectorize, o banco de vetores deles. Consulte o catálogo da plataforma para ver quais modelos de embedding estão disponíveis.
 
-Para comparar modelos existe o benchmark MTEB. A conclusão dos autores é que nenhum método de embedding é o melhor em todas as tarefas [5]. Na prática: teste com os seus dados, em português se for o seu caso.
+Para comparar modelos existe o benchmark MTEB. A conclusão dos autores é que <mark>nenhum método de embedding é o melhor em todas as tarefas</mark> [5]. Na prática: teste com os seus dados, em português se for o seu caso.
 
 ### Documento e pergunta: dois papéis
 
@@ -189,11 +189,11 @@ Com milhares de textos você não compara um por um na mão: usa um banco de vet
 
 ## Decisões e trade-offs
 
-- **Embedding ou palavra-chave?** Embeddings acham sinônimos e paráfrases, mas tropeçam em nomes próprios, códigos e siglas, onde a busca por palavras (como o BM25) acerta. Em produção, combinar as duas costuma ser o melhor (busca híbrida, em [Busca híbrida](../02-rag/06-busca-hibrida-bm25.md)).
+- **Embedding ou palavra-chave?** <mark>Embeddings acham sinônimos e paráfrases, mas tropeçam em nomes próprios, códigos e siglas</mark>, onde a busca por palavras (como o BM25) acerta. Em produção, combinar as duas costuma ser o melhor (busca híbrida, em [Busca híbrida](../02-rag/06-busca-hibrida-bm25.md)).
 - **Qualidade, custo e velocidade.** Modelos "lite" ou "small" são mais baratos e rápidos. Os "large" costumam render mais. A documentação da Claude resume essa escolha assim para a Voyage. Decida com um conjunto de testes seu.
 - **API ou modelo local?** API dá menos trabalho, mas o texto sai da sua infraestrutura. Modelo aberto local dá controle dos dados, mas você cuida do hardware.
 - **Dimensão menor** economiza espaço e acelera a busca, geralmente com perda pequena de qualidade. Meça no seu caso. A OpenAI afirma, por exemplo, que o `text-embedding-3-large` reduzido a 256 dimensões ainda supera o `ada-002` de 1.536 no MTEB [3].
-- **Use sempre o mesmo modelo.** Documentos e perguntas precisam ser transformados pelo mesmo modelo (e a mesma versão). Trocar de modelo exige refazer todos os vetores.
+- **Use sempre o mesmo modelo.** <mark>Documentos e perguntas precisam ser transformados pelo mesmo modelo</mark> (e a mesma versão). Trocar de modelo exige refazer todos os vetores.
 - **Cada modelo tem limite de entrada.** São 8.192 tokens na OpenAI e 32.000 na Voyage, segundo as páginas citadas [1][3]. Textos longos precisam ser divididos em pedaços (veja [Chunking](../02-rag/01-chunking.md)). Um vetor só para um documento enorme dilui o significado.
 - **Privacidade.** Com API, o texto vai para o provedor de embeddings. Verifique a política de dados dele.
 

@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Structured output é pedir ao modelo que preencha um formulário em vez de escrever uma carta. Você define os campos, e a resposta vem sempre no mesmo formato (JSON), pronta para o seu programa ler.
+<mark>Structured output é pedir ao modelo que preencha um formulário em vez de escrever uma carta</mark>. Você define os campos, e a resposta vem sempre no mesmo formato (JSON), pronta para o seu programa ler.
 
 ## Por que isso importa
 
@@ -17,7 +17,7 @@ Uma pessoa lê "João Silva quer o plano Enterprise e uma demo na terça" sem pr
 
 Se você pede ao modelo "responda em JSON" e ele responde "Claro! Aqui estão os dados: ..." seguido de um JSON com uma vírgula a mais, o seu código quebra. A solução antiga era validar a resposta e repetir a chamada quando falhava. Funciona, mas é frágil e gasta tokens (pedaços de texto, a unidade de cobrança; veja [Tokens](./01-tokens.md)) com tentativas repetidas.
 
-Com structured output, o formato é imposto enquanto o texto é gerado. Isso permite usar o modelo como uma etapa de um sistema (classificar, extrair dados, decidir para onde encaminhar) sem uma camada de "limpeza" de texto. O modelo passa a ser uma função cuja saída tem forma conhecida.
+Com structured output, <mark>o formato é imposto enquanto o texto é gerado</mark>. Isso permite usar o modelo como uma etapa de um sistema (classificar, extrair dados, decidir para onde encaminhar) sem uma camada de "limpeza" de texto. O modelo passa a ser uma função cuja saída tem forma conhecida.
 
 ## Como funciona
 
@@ -53,7 +53,7 @@ Pense num teclado que só deixa digitar as teclas permitidas naquele ponto do fo
 
 1. **Você envia o schema** junto com a pergunta.
 2. **A API compila o schema numa gramática.** Isso toma tempo na primeira vez; depois, a gramática fica em cache.
-3. **A cada token gerado**, a gramática diz quais tokens são válidos naquele ponto. Os inválidos ficam de fora da escolha.
+3. **A cada token gerado**, <mark>a gramática diz quais tokens são válidos naquele ponto</mark>. Os inválidos ficam de fora da escolha.
 4. **O resultado é JSON válido**, no bloco de texto da resposta.
 
 Vale ver o efeito com um brinquedo. Veja um "modelo" de brinquedo que sorteia tokens ao acaso de um vocabulário de 14 tokens (chaves, aspas, `nome`, `João`, `Claro`, `true`...), 15 posições por saída. Sem restrição, nenhuma de 1.000 saídas foi um JSON válido com os campos certos. Com a máscara de gramática (em cada posição, só os tokens permitidos), todas as 1.000 foram válidas:
@@ -64,7 +64,7 @@ restrito=True: 1000/1000 saídas válidas
 exemplo restrito: {"nome":"João","quer_demo":false}
 ```
 
-É claro que um modelo real não sorteia ao acaso: ele já acerta o formato na maioria das vezes. O brinquedo mostra a ideia, não a taxa de falha real. O valor do recurso é transformar "quase sempre" em "sempre", e isso importa quando milhares de chamadas alimentam um sistema.
+É claro que um modelo real não sorteia ao acaso: ele já acerta o formato na maioria das vezes. O brinquedo mostra a ideia, não a taxa de falha real. <mark>O valor do recurso é transformar "quase sempre" em "sempre"</mark>, e isso importa quando milhares de chamadas alimentam um sistema.
 
 ![À esquerda, o formulário do schema Contato com quatro campos: nome (texto), email (texto), plano_de_interesse (Starter, Pro ou Enterprise) e quer_demo (verdadeiro ou falso), este último destacado. À direita, a saída do e-mail de João Silva já gerada até a linha quer_demo. Abaixo, quatro candidatos para o próximo token: true e false, permitidos, e Claro e null, riscados pela gramática por não serem válidos para um campo verdadeiro ou falso.](./img/mascara-de-tokens.png)
 
@@ -73,7 +73,7 @@ Duas consequências práticas:
 - A primeira chamada com um schema novo é mais lenta (compilação da gramática).
 - Schemas complexos geram gramáticas grandes, e a API impõe limites de complexidade (veja Decisões e trade-offs).
 
-Um detalhe tranquilizador: a gramática vale só para a resposta direta do Claude, não para chamadas de tools, resultados de tools ou o raciocínio (thinking). O modelo pode "pensar" livremente e só a resposta final é forçada ao formato.
+Um detalhe tranquilizador: a gramática vale só para a resposta direta do Claude, não para chamadas de tools, resultados de tools ou o raciocínio (thinking). O modelo pode "pensar" livremente e <mark>só a resposta final é forçada ao formato</mark>.
 
 ### Dois recursos, dois objetivos
 
@@ -218,12 +218,12 @@ Mesmo com structured output, a resposta pode não bater com o schema em dois cas
 - `stop_reason: "max_tokens"`: o texto foi cortado no teto e o JSON ficou incompleto. Repita com `max_tokens` maior.
 - `stop_reason: "refusal"`: o modelo recusou por segurança. Vem com status HTTP 200, você é cobrado pelos tokens, e a recusa tem precedência sobre o schema.
 
-O padrão de código é um `if` antes de ler `parsed_output`: confira o `stop_reason`, e só então use o objeto.
+O padrão de código é um `if` antes de ler `parsed_output`: <mark>confira o `stop_reason`, e só então use o objeto</mark>.
 
 ## Decisões e trade-offs
 
 - **Quando usar:** extração de dados, classificação, roteamento, qualquer saída que outro código vai consumir. Para texto livre feito para pessoas, não precisa.
-- **O formato certo não garante o conteúdo certo.** O JSON pode ser perfeito e ter o e-mail errado. Estrutura não impede [alucinação](./06-alucinacao.md); valide o conteúdo.
+- **O formato certo não garante o conteúdo certo.** <mark>O JSON pode ser perfeito e ter o e-mail errado</mark>. Estrutura não impede [alucinação](./06-alucinacao.md); valide o conteúdo.
 - **Mantenha o schema simples.** A API impõe limites de complexidade (tools `strict`, parâmetros opcionais e uniões). Prefira campos obrigatórios, estruturas rasas e `enum`. Passar dos limites devolve erro 400 [2].
 - **Dicionários com chaves livres não funcionam** com `additionalProperties: false`: o modelo só poderia devolver `{}`. Use uma lista de pares `key` e `value`.
 - **Ordem dos campos:** os obrigatórios saem antes dos opcionais. Se a ordem importa, marque todos como obrigatórios.

@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Alucinação é quando o modelo afirma com segurança algo que parece certo mas é falso, ou que não está no material que você deu. Você a reduz dando a fonte, permitindo que ele diga "não sei" e pedindo que cite a evidência.
+Alucinação é quando o modelo afirma com segurança algo que parece certo mas é falso, ou que não está no material que você deu. <mark>Você a reduz dando a fonte, permitindo que ele diga "não sei" e pedindo que cite a evidência</mark>.
 
 ## Por que isso importa
 
@@ -17,18 +17,18 @@ Pense em um aluno que não estudou, mas não quer deixar a prova em branco. Ele 
 
 O modelo faz algo parecido. Um assistente jurídico que cita uma lei que não existe, um bot de suporte que promete um reembolso que a política não prevê, um resumo que acrescenta um número que não estava no relatório. O texto soa certo, e é isso que torna o erro caro: ninguém desconfia.
 
-Para quem constrói produtos com IA, o ponto central é este: alucinação não é um defeito que se conserta uma vez. É uma consequência de como esses sistemas são treinados e avaliados. A boa notícia é que dá para montar o sistema de modo que o erro seja raro, fácil de detectar e barato. É o que esta página ensina.
+Para quem constrói produtos com IA, o ponto central é este: <mark>alucinação não é um defeito que se conserta uma vez</mark>. É uma consequência de como esses sistemas são treinados e avaliados. A boa notícia é que dá para montar o sistema de modo que o erro seja raro, fácil de detectar e barato. É o que esta página ensina.
 
 ## Como funciona
 
 ### Por que o modelo inventa
 
-Um modelo de linguagem aprende lendo uma quantidade enorme de texto e praticando um jogo: dado o começo de uma frase, prever a próxima palavra (na verdade, o próximo *token*, um pedaço de palavra; veja [Tokens](./01-tokens.md)). Ele fica muito bom em escrever texto **provável**. Mas "provável" não é "verdadeiro", e o texto que ele leu não vem marcado com "isto é fato" ou "isto é falso".
+Um modelo de linguagem aprende lendo uma quantidade enorme de texto e praticando um jogo: dado o começo de uma frase, prever a próxima palavra (na verdade, o próximo *token*, um pedaço de palavra; veja [Tokens](./01-tokens.md)). Ele fica muito bom em escrever texto **provável**. Mas <mark>"provável" não é "verdadeiro"</mark>, e o texto que ele leu não vem marcado com "isto é fato" ou "isto é falso".
 
 O artigo da OpenAI "Why language models hallucinate" e o paper que o acompanha (Kalai, Nachum, Vempala e Zhang) apontam duas causas que se somam [1][2]:
 
 1. **O treino.** Regularidades, como ortografia e parênteses fechados, o modelo aprende e deixa de errar. Mas fatos soltos e raros, como o aniversário de uma pessoa pouco conhecida, não seguem padrão nenhum. Não há como "deduzir"; o modelo gera algo com cara de resposta.
-2. **A prova.** A maioria dos testes (benchmarks) usados para comparar modelos só conta acertos. Errar e deixar em branco valem o mesmo, como numa prova de múltipla escolha sem desconto por erro. Nesse jogo, chutar sempre compensa, e o modelo aprende a ser um bom "candidato a prova".
+2. **A prova.** A maioria dos testes (benchmarks) usados para comparar modelos só conta acertos. Errar e deixar em branco valem o mesmo, como numa prova de múltipla escolha sem desconto por erro. <mark>Nesse jogo, chutar sempre compensa</mark>, e o modelo aprende a ser um bom "candidato a prova".
 
 ### A prova que premia o chute, com números
 
@@ -57,7 +57,7 @@ O artigo traz um exemplo real, no teste SimpleQA (dados do system card do GPT-5)
 
 O o4-mini acerta um pouco mais, mas só porque quase nunca se abstém, e paga com uma taxa de erro muito maior [1]. Dos casos em que cada um efetivamente respondeu, cerca de 54% estavam errados no primeiro modelo e cerca de 76% no segundo (conta feita a partir da tabela). Se você escolhe modelo só olhando o acerto, esconde exatamente esse custo.
 
-Os autores concluem que alucinações não são inevitáveis, porque o modelo pode se abster quando não sabe. Também dizem que a acurácia nunca chegará a 100%, pois algumas perguntas não têm resposta possível. Ou seja: o objetivo realista não é "zero erros", é "saber quando dizer que não sabe".
+Os autores concluem que alucinações não são inevitáveis, porque o modelo pode se abster quando não sabe. Também dizem que a acurácia nunca chegará a 100%, pois algumas perguntas não têm resposta possível. Ou seja: <mark>o objetivo realista não é "zero erros", é "saber quando dizer que não sabe"</mark>.
 
 ### Dois tipos que vale distinguir
 
@@ -82,7 +82,7 @@ Pergunta: Posso cancelar meu plano anual depois de 30 dias e receber o dinheiro 
 3. **Com a regra "cite o número do trecho"**, a resposta correta ("Não, planos anuais não têm reembolso proporcional após 7 dias [2]") carrega a prova junto, e você (ou seu código) confere em segundos.
 4. **Com a permissão "se os documentos não bastarem, diga que não encontrou"**, uma pergunta fora do material ("Vocês aceitam Pix?") tem uma saída honesta, em vez de empurrar o modelo a inventar.
 
-Essa sequência é a essência de todas as técnicas abaixo: dar a fonte, dar uma saída para a incerteza e tornar a resposta verificável.
+Essa sequência é a essência de todas as técnicas abaixo: <mark>dar a fonte, dar uma saída para a incerteza e tornar a resposta verificável</mark>.
 
 ### O que ajuda
 
@@ -96,7 +96,7 @@ A documentação da Claude, na página "Reduce hallucinations", lista técnicas 
 - **Refinamento iterativo.** Usar a primeira resposta como entrada de um segundo prompt que a confere ou expande.
 - **Revisar o raciocínio.** Com thinking ativo, ler o raciocínio resumido quando uma resposta parece errada pode revelar uma premissa falha.
 
-A própria página lembra que essas técnicas reduzem muito, mas não eliminam, e que decisões de alto risco exigem validação [4].
+A própria página lembra que <mark>essas técnicas reduzem muito, mas não eliminam</mark>, e que decisões de alto risco exigem validação [4].
 
 ### Mas e se a resposta "certa" estiver na minha base e o modelo ainda errar?
 
@@ -162,7 +162,7 @@ Se você precisar de citações verificáveis de verdade, a Claude API tem um re
 
 ## Decisões e trade-offs
 
-- **Temperatura baixa não cura alucinação.** Ela deixa a resposta mais estável, e o modelo pode repetir o mesmo erro com consistência (veja [Temperatura e top-p](./02-temperatura-e-top-p.md)).
+- **<mark>Temperatura baixa não cura alucinação.</mark>** Ela deixa a resposta mais estável, e o modelo pode repetir o mesmo erro com consistência (veja [Temperatura e top-p](./02-temperatura-e-top-p.md)).
 - **Dizer "não sei" tem custo.** Um modelo que se recusa demais frustra o usuário. Meça os dois lados: respostas erradas e recusas indevidas. Esse é o mesmo trade-off da tabela do SimpleQA acima.
 - **Dê o dado em vez de confiar na memória.** Para fatos que mudam ou são privados, coloque a informação na janela (RAG) em vez de esperar que o modelo a conheça.
 - **Verificar custa tokens e tempo.** Use best-of-N e conferências extras onde o risco justifica, não em toda chamada.

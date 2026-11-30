@@ -9,15 +9,15 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Organizar o projeto para o Claude Code é dar um lugar fixo a cada coisa (instruções, configuração, specs, planos), usando os nomes que o programa reconhece quando existe uma regra, e nomes combinados pelo time no resto.
+Organizar o projeto para o Claude Code é <mark>dar um lugar fixo a cada coisa (instruções, configuração, specs, planos)</mark>, usando os nomes que o programa reconhece quando existe uma regra, e nomes combinados pelo time no resto.
 
 ## Por que isso importa
 
-Pense numa cozinha de restaurante. Se facas, panelas e temperos têm lugar fixo, qualquer cozinheiro novo trabalha desde o primeiro dia, sem perguntar onde está o sal. O Claude Code é esse cozinheiro novo todos os dias: cada sessão começa do zero, sem lembrar da conversa de ontem. Só o que está escrito em arquivos atravessa de uma sessão para outra. [1]
+Pense numa cozinha de restaurante. Se facas, panelas e temperos têm lugar fixo, qualquer cozinheiro novo trabalha desde o primeiro dia, sem perguntar onde está o sal. O Claude Code é esse cozinheiro novo todos os dias: cada sessão começa do zero, sem lembrar da conversa de ontem. <mark>Só o que está escrito em arquivos atravessa de uma sessão para outra</mark>. [1]
 
 Há duas razões para cuidar da estrutura:
 
-1. **Nomes que o Claude Code procura sozinho.** Ele lê `CLAUDE.md`, a pasta `.claude/` e o arquivo `.mcp.json` por convenção do próprio programa. Se você errar o nome (`claude.md` em vez de `CLAUDE.md`, ou `.claude/skill/` no singular), o arquivo é ignorado e ninguém avisa. [2]
+1. **Nomes que o Claude Code procura sozinho.** Ele lê `CLAUDE.md`, a pasta `.claude/` e o arquivo `.mcp.json` por convenção do próprio programa. Se você errar o nome (`claude.md` em vez de `CLAUDE.md`, ou `.claude/skill/` no singular), <mark>o arquivo é ignorado e ninguém avisa</mark>. [2]
 2. **Pessoas.** Um repositório com specs, planos e decisões em lugares previsíveis é mais fácil de entender para quem chega, e o que ajuda uma pessoa nova também ajuda o agente.
 
 Duas ideias vão aparecer o tempo todo: o que fica no git (compartilhado com o time) e o que fica só na sua máquina (pessoal). Misturar as duas é o erro mais comum desta etapa.
@@ -111,13 +111,13 @@ paths:
 
 ### Passo 4: o `CLAUDE.md` aponta para o resto
 
-O `CLAUDE.md` pode importar outros arquivos com `@caminho`: `Veja @README para a visão geral e @package.json para os comandos.` Os arquivos importados são carregados junto com o `CLAUDE.md`. Atenção: importar organiza, mas não economiza contexto, porque o arquivo importado entra inteiro do mesmo jeito. Para economizar, use regras com `paths:` ou skills. [1]
+O `CLAUDE.md` pode importar outros arquivos com `@caminho`: `Veja @README para a visão geral e @package.json para os comandos.` Os arquivos importados são carregados junto com o `CLAUDE.md`. Atenção: <mark>importar organiza, mas não economiza contexto</mark>, porque o arquivo importado entra inteiro do mesmo jeito. Para economizar, use regras com `paths:` ou skills. [1]
 
 E se você já tem um `AGENTS.md`, usado por outras ferramentas? Pela documentação (numa versão recente do Claude Code), o Claude lê o `AGENTS.md` sozinho quando não existe nenhum `CLAUDE.md` no diretório de trabalho nem acima dele. Se existir um `CLAUDE.md`, ele vale e o `AGENTS.md` só entra se o `CLAUDE.md` o importar com `@AGENTS.md`. É a forma de manter uma fonte única para várias ferramentas. O padrão `AGENTS.md` é descrito em agents.md. [1][8]
 
 ### Passo 5: o que vai para o git e o que fica local
 
-Regra simples: **o que o time precisa para trabalhar igual vai para o git; o que é só seu fica local.**
+Regra simples: <mark>**o que o time precisa para trabalhar igual vai para o git; o que é só seu fica local.**</mark>
 
 - Para o git: `CLAUDE.md`, `.claude/settings.json`, `rules/`, `skills/`, `agents/`, `.mcp.json`.
 - Só local: `CLAUDE.local.md` e `.claude/settings.local.json`.
@@ -201,8 +201,8 @@ Dentro de uma sessão, rode `/context all` e olhe a lista "Memory files" para ve
 - **Comece pequeno.** `CLAUDE.md` curto (a documentação recomenda menos de 200 linhas por arquivo) mais `docs/specs/` já resolvem a maior parte. Crie `rules/`, `skills/` e `agents/` quando uma dor real aparecer. A página "Extend Claude Code" lista gatilhos: o Claude erra a mesma convenção duas vezes, vai para o `CLAUDE.md`; você cola o mesmo procedimento pela terceira vez, vira skill. [1][6]
 - **`CLAUDE.md` demais ou regras?** Passou de 200 linhas, ou uma regra só vale para uma pasta: quebre em `.claude/rules/` com `paths:`.
 - **Monorepo.** `CLAUDE.md` por pasta funciona, porque os de subpastas carregam sob demanda. Se arquivos de outras equipes atrapalham, a configuração `claudeMdExcludes` permite ignorá-los. A documentação tem uma página própria sobre monorepos e repositórios grandes. [1]
-- **Documentos de planejamento viram lixo** se ninguém os apaga. Isto é opinião: arquive ou apague specs e planos de funcionalidades já entregues, para o agente não ler instruções velhas.
-- **Segredos nunca em arquivos versionados.** Para servidores MCP com token, o `.mcp.json` aceita variáveis como `${API_KEY}` em vez do valor. [7]
+- **Documentos de planejamento viram lixo** se ninguém os apaga. Isto é opinião: <mark>arquive ou apague specs e planos de funcionalidades já entregues</mark>, para o agente não ler instruções velhas.
+- <mark>**Segredos nunca em arquivos versionados.**</mark> Para servidores MCP com token, o `.mcp.json` aceita variáveis como `${API_KEY}` em vez do valor. [7]
 
 ## Erros comuns
 

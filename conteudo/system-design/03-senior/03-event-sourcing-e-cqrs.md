@@ -9,22 +9,22 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Seu extrato bancário não guarda só o saldo de hoje: guarda cada depósito e cada saque, em ordem. O saldo é a conta que você faz somando essas linhas. **Event sourcing** é exatamente isso aplicado ao sistema inteiro: em vez de guardar o estado atual e sobrescrevê-lo, você guarda a lista de **eventos** (fatos que aconteceram, como "Depositado 100") e calcula o estado a partir deles. **CQRS** (Command Query Responsibility Segregation, "separação de responsabilidade entre comandos e consultas") é uma ideia vizinha: usar um modelo para **escrever** e outro, otimizado, para **ler**. Podem ser usados separados, mas combinam bem.
+Seu extrato bancário não guarda só o saldo de hoje: guarda cada depósito e cada saque, em ordem. O saldo é a conta que você faz somando essas linhas. **Event sourcing** é exatamente isso aplicado ao sistema inteiro: <mark>em vez de guardar o estado atual e sobrescrevê-lo, você guarda a lista de **eventos**</mark> (fatos que aconteceram, como "Depositado 100") e calcula o estado a partir deles. **CQRS** (Command Query Responsibility Segregation, "separação de responsabilidade entre comandos e consultas") é uma ideia vizinha: usar um modelo para **escrever** e outro, otimizado, para **ler**. Podem ser usados separados, mas combinam bem.
 
 ## Por que isso importa
 
-Num banco tradicional (CRUD: criar, ler, atualizar, apagar), um `UPDATE saldo = 70` apaga o passado. Você não sabe como chegou a 70, nem quando, nem por quê. Para auditoria, depuração ("por que este pedido ficou assim?") e para reconstruir relatórios novos sobre dados antigos, isso é um problema.
+Num banco tradicional (CRUD: criar, ler, atualizar, apagar), um `UPDATE saldo = 70` apaga o passado. <mark>Você não sabe como chegou a 70, nem quando, nem por quê.</mark> Para auditoria, depuração ("por que este pedido ficou assim?") e para reconstruir relatórios novos sobre dados antigos, isso é um problema.
 
 Há um segundo problema, de escala. Uma loja com 10 mil pedidos por dia recebe talvez 1 milhão de consultas ("meus pedidos", "status", "dashboard"). Leituras são 100 vezes mais frequentes que escritas, mas o mesmo modelo de dados e o mesmo banco servem aos dois. O modelo bom para validar e gravar (normalizado, com regras) raramente é o bom para exibir (junções, agregações prontas). CQRS e event sourcing atacam esses dois problemas, o do passado perdido e o do modelo único.
 
-Aviso desde já: são padrões poderosos e caros. A literatura (Fowler, Microsoft) insiste que só devem ser usados onde o domínio justifica [2][3][4].
+Aviso desde já: <mark>são padrões poderosos e caros</mark>. A literatura (Fowler, Microsoft) insiste que só devem ser usados onde o domínio justifica [2][3][4].
 
 ## Como funciona
 
 ### Event sourcing, passo a passo
 
 1. **Comando vira evento.** Um comando é um pedido de mudança ("Sacar 30"). O sistema valida (há saldo?) e, se aceita, grava um evento no passado: "Sacado 30". Eventos têm nomes no passado porque já aconteceram.
-2. **O evento é imutável.** Eventos só são acrescentados (append-only), nunca editados nem apagados. Corrigir um erro é gravar outro evento ("SaqueEstornado 30"), como um lançamento contábil de correção.
+2. **O evento é imutável.** <mark>Eventos só são acrescentados (append-only), nunca editados nem apagados</mark>. Corrigir um erro é gravar outro evento ("SaqueEstornado 30"), como um lançamento contábil de correção.
 3. **O estado é derivado.** Para saber o saldo, leia os eventos do início e aplique cada um em ordem (a operação de "dobrar" a lista de eventos num estado).
 4. **O conjunto de eventos de uma entidade** (uma conta, um pedido) é seu **stream**. A entidade que valida os comandos se chama **agregado** (aggregate), e cada agregado tem seu próprio stream.
 
@@ -105,7 +105,7 @@ Exemplo numérico: os eventos acima alimentam uma projeção `{depositos: 150, s
 
 ### O preço: consistência eventual
 
-O projetor roda **depois** da gravação, então a projeção fica alguns milissegundos ou segundos atrasada. Um usuário que acabou de sacar atualiza a tela e vê o saldo antigo. É a mesma situação de ler numa réplica atrasada, que você viu em [replicação](../02-pleno/01-replicacao.md) (read-your-writes). Saídas: mostrar o resultado do comando direto na resposta (sem reler), esperar a projeção alcançar a versão do evento gravado, ou ler do lado de escrita nas telas críticas.
+O projetor roda **depois** da gravação, então <mark>a projeção fica alguns milissegundos ou segundos atrasada</mark>. Um usuário que acabou de sacar atualiza a tela e vê o saldo antigo. É a mesma situação de ler numa réplica atrasada, que você viu em [replicação](../02-pleno/01-replicacao.md) (read-your-writes). Saídas: mostrar o resultado do comando direto na resposta (sem reler), esperar a projeção alcançar a versão do evento gravado, ou ler do lado de escrita nas telas críticas.
 
 ### Outros desafios reais
 
@@ -151,14 +151,14 @@ Comando A: ok, versao agora 2
 Comando B: CONFLITO: esperava 1, stream esta em 2
 ```
 
-O comando B é recusado porque o stream já avançou. Ele deve reler o estado (saldo 20), reavaliar a regra (saldo insuficiente) e falhar com a mensagem certa, em vez de deixar a conta negativa.
+<mark>O comando B é recusado porque o stream já avançou.</mark> Ele deve reler o estado (saldo 20), reavaliar a regra (saldo insuficiente) e falhar com a mensagem certa, em vez de deixar a conta negativa.
 
 ## Decisões e trade-offs
 
 - **Júnior:** saber o que é um evento. **Pleno:** saber o que é uma projeção. **Sênior:** saber quando não usar nada disso.
 - **Use event sourcing quando** o histórico é requisito de negócio (financeiro, auditoria, jurídico, jogos), quando você precisa responder "o que o sistema sabia naquele dia" ou quando novas visões dos mesmos dados aparecem com frequência.
-- **Não use quando** o domínio é um CRUD simples (cadastro, configurações). Fowler e a Microsoft alertam que a complexidade é alta e que a maioria dos sistemas não precisa [2][3][4].
-- **CQRS sem event sourcing** é a escolha mais comum e mais barata: uma réplica de leitura, uma view materializada ou um índice de busca como [busca](../02-pleno/09-busca.md). Muito da vantagem vem daí.
+- **Não use quando** o domínio é um CRUD simples (cadastro, configurações). Fowler e a Microsoft alertam que a complexidade é alta e que <mark>a maioria dos sistemas não precisa</mark> [2][3][4].
+- <mark>**CQRS sem event sourcing** é a escolha mais comum e mais barata</mark>: uma réplica de leitura, uma view materializada ou um índice de busca como [busca](../02-pleno/09-busca.md). Muito da vantagem vem daí.
 - **Aplique por contexto, não no sistema todo.** O padrão é para uma parte do domínio (o carrinho, o razão contábil), não para toda a aplicação [1].
 - **Event store dedicado ou tabela comum?** Existem bancos feitos para eventos (por exemplo, o KurrentDB, antigo EventStoreDB), mas uma tabela append-only no Postgres, com índice por stream e versão, atende bem muitos casos.
 - **Log de mensagens como event store.** Kafka guarda mensagens em ordem e permite reprocessar, mas não oferece de fábrica a checagem de versão esperada por stream; costuma servir como transporte das projeções, não como event store dos agregados.

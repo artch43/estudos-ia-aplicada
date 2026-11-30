@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Busca híbrida roda duas buscas ao mesmo tempo, uma por palavras exatas (BM25) e outra por significado (vetorial), e funde os dois rankings numa lista só. Pense em dois assistentes de biblioteca. Um é ótimo em achar o livro quando você diz o título ou o código exato, mas não entende sinônimos. O outro entende o que você quer dizer, mas se atrapalha com nomes e códigos. Perguntar aos dois e juntar as respostas funciona melhor que escolher um.
+<mark>Busca híbrida roda duas buscas ao mesmo tempo, uma por palavras exatas (BM25) e outra por significado (vetorial), e funde os dois rankings numa lista só</mark>. Pense em dois assistentes de biblioteca. Um é ótimo em achar o livro quando você diz o título ou o código exato, mas não entende sinônimos. O outro entende o que você quer dizer, mas se atrapalha com nomes e códigos. Perguntar aos dois e juntar as respostas funciona melhor que escolher um.
 
 ## Por que isso importa
 
@@ -19,7 +19,7 @@ A [busca vetorial](05-busca-vetorial.md) entende que "encerrar plano" e "cancela
 - siglas e nomes próprios ("CLT", "LGPD");
 - números e termos raros.
 
-Nesses casos, o embedding (a lista de números que representa o significado) fica "genérico": para o modelo, "E-4021" e "E-4022" são quase a mesma coisa, porque ambos são "um código de erro". Já a busca por palavras acerta exatamente esses casos. Em compensação, ela erra quando a pergunta usa palavras diferentes das do documento.
+Nesses casos, o embedding (a lista de números que representa o significado) fica "genérico": <mark>para o modelo, "E-4021" e "E-4022" são quase a mesma coisa</mark>, porque ambos são "um código de erro". Já a busca por palavras acerta exatamente esses casos. Em compensação, ela erra quando a pergunta usa palavras diferentes das do documento.
 
 A Elastic resume assim: a busca léxica (por palavras) é rápida, transparente e boa com filtros, mas perde textos escritos com outras palavras; a busca semântica lida bem com perguntas vagas ou longas, mas pode trazer ruído quando o contexto é ambíguo. Cada uma cobre o ponto fraco da outra. A Anthropic dá um exemplo parecido: uma pergunta por "Error code TS-999" pode ser atendida, nos embeddings, por conteúdo genérico sobre códigos de erro, enquanto o BM25 acha a string exata [1][4].
 
@@ -84,12 +84,12 @@ O BM25 coloca A em primeiro, porque só A contém "E-4021" (a palavra rara). A b
 
 ### O problema de juntar as duas listas
 
-A nota do BM25 não tem limite superior (no exemplo, 2,08); a similaridade vetorial fica numa faixa fixa (de -1 a 1). Somar as duas diretamente é como somar metros e quilos. A Elastic descreve duas saídas [1]:
+A nota do BM25 não tem limite superior (no exemplo, 2,08); a similaridade vetorial fica numa faixa fixa (de -1 a 1). <mark>Somar as duas diretamente é como somar metros e quilos</mark>. A Elastic descreve duas saídas [1]:
 
 - **Reciprocal Rank Fusion (RRF):** ignora as notas e usa só a posição de cada texto em cada lista. Um texto no topo de qualquer lista pontua bem, e quem aparece nas duas ganha pontos das duas. Quase não precisa de ajuste e não exige dados rotulados.
 - **Combinação linear:** normaliza as notas (por exemplo, para a faixa de 0 a 1) e soma com pesos. Permite controle fino, mas exige experimentação e é sensível aos dados.
 
-A recomendação da Elastic: comece com RRF e só migre para combinação linear se precisar de controle fino e puder ajustar.
+A recomendação da Elastic: <mark>comece com RRF e só migre para combinação linear se precisar de controle fino e puder ajustar</mark>.
 
 ### A conta do RRF, passo a passo
 
@@ -100,7 +100,7 @@ Para cada lista em que o texto aparece, soma-se `1 / (k + posição)`. A documen
 3. **D:** 2º no BM25 e 3º no vetorial: `1/62 + 1/63 = 0,0320`.
 4. **E e B:** só aparecem na lista vetorial (4º e 5º): `1/64` e `1/65`, bem menos.
 
-Regras de bolso: quem aparece bem nas duas listas passa à frente de quem aparece em uma só, e a constante `k` controla o quanto o topo domina (com `k` pequeno, a diferença entre 1º e 2º pesa mais).
+Regras de bolso: <mark>quem aparece bem nas duas listas passa à frente de quem aparece em uma só</mark>, e a constante `k` controla o quanto o topo domina (com `k` pequeno, a diferença entre 1º e 2º pesa mais).
 
 **Atenção:** cada ferramenta tem seus detalhes. O Qdrant, por exemplo, conta posições a partir de zero e usa outro `k` padrão. Se você comparar notas entre ferramentas, os números mudam, mas a lógica é a mesma.
 
@@ -197,7 +197,7 @@ Um aviso sobre o SQLite (que tem busca de texto completo com função `bm25()` n
 
 ## Decisões e trade-offs
 
-- **Quando usar:** quando seus textos têm nomes, códigos, siglas e números que as pessoas pesquisam. Documentação técnica, jurídica, suporte, catálogos.
+- **Quando usar:** <mark>quando seus textos têm nomes, códigos, siglas e números que as pessoas pesquisam</mark>. Documentação técnica, jurídica, suporte, catálogos.
 - **Quando pode dispensar:** base pequena com linguagem natural uniforme, em que a busca vetorial já acerta nos testes.
 - **RRF contra pesos:** RRF primeiro. Pesos só com um golden set (conjunto de perguntas de teste, veja [Golden set](../04-evals/01-golden-set.md)) para ajustar.
 - **Quantos candidatos por lista:** 20 a 100 de cada é comum, seguidos de [reranking](03-reranking.md) para reduzir a poucos.
@@ -211,7 +211,7 @@ Um aviso sobre o SQLite (que tem busca de texto completo com função `bm25()` n
 - Esquecer o índice GIN e deixar a busca lexical lenta.
 - Passar a pergunta crua para `to_tsquery`, que pode dar erro de sintaxe; prefira `websearch_to_tsquery`.
 - Misturar convenções: contar posições a partir de 0 numa ferramenta e de 1 em outra ao reimplementar o RRF.
-- Não medir: híbrida não é sempre melhor. Compare recall@k com e sem ([Métricas de retrieval](../04-evals/04-metricas-de-retrieval.md)).
+- Não medir: <mark>híbrida não é sempre melhor</mark>. Compare recall@k com e sem ([Métricas de retrieval](../04-evals/04-metricas-de-retrieval.md)).
 
 ## Resumo para fixar
 

@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Um token é um pedacinho de texto, parecido com uma sílaba, que o modelo de IA lê e escreve. Tudo o que importa na hora de usar a API (preço, limite de tamanho e corte da resposta) é medido em tokens, não em palavras.
+Um token é um pedacinho de texto, parecido com uma sílaba, que o modelo de IA lê e escreve. Tudo o que importa na hora de usar a API (preço, limite de tamanho e corte da resposta) é <mark>medido em tokens, não em palavras</mark>.
 
 ## Por que isso importa
 
 Imagine que você paga um táxi por quilômetro, mas planeja a corrida pensando em minutos. A conta vai surpreender. Com IA acontece o mesmo: você pensa em "palavras" ou "páginas", e a API cobra e limita por token.
 
-Um caso comum: você manda um contrato de 40 páginas com uma pergunta. A API devolve erro de tamanho, ou a resposta vem cortada no meio da frase, ou a fatura do mês assusta. Nos três casos, a causa é a mesma.
+Um caso comum: você manda um contrato de 40 páginas com uma pergunta. A API devolve erro de tamanho, ou a resposta vem cortada no meio da frase, ou a fatura do mês assusta. <mark>Nos três casos, a causa é a mesma.</mark>
 
 Saber contar tokens responde a três perguntas práticas:
 
@@ -42,7 +42,7 @@ IDs:     [25418, 81021, 4299, 20427, 152389, 30]
 Pedaços: ['Como', ' canc', 'elo', ' minha', ' assinatura', '?']
 ```
 
-Repare em dois detalhes. O espaço antes da palavra faz parte do pedaço (`' minha'`, não `'minha'`). E "cancelo" foi partido em `' canc'` e `'elo'`: o tokenizador não "entende" português, ele só usa os pedaços que viu com frequência ao ser construído.
+Repare em dois detalhes. O espaço antes da palavra faz parte do pedaço (`' minha'`, não `'minha'`). E "cancelo" foi partido em `' canc'` e `'elo'`: o tokenizador não "entende" português, <mark>ele só usa os pedaços que viu com frequência</mark> ao ser construído.
 
 ![Diagrama: a frase "Como cancelo minha assinatura?" é cortada pelo tokenizador em 6 pedaços (Como, canc, elo, minha, assinatura, ?), cada um com seu número: 25418, 81021, 4299, 20427, 152389 e 30. O modelo só vê essa lista de números. A mesma pergunta em inglês dá 7 tokens.](./img/tokens-texto-para-ids.png)
 
@@ -102,7 +102,7 @@ ação  -> 1 token:  [b'a\xc3\xa7\xc3\xa3o']
 日本語 -> 2 tokens: [b'\xe6\x97\xa5\xe6\x9c\xac', b'\xe8\xaa\x9e']
 ```
 
-Se um pedaço não existir no vocabulário, o texto desce para pedaços menores, até os bytes soltos.
+<mark>Se um pedaço não existir no vocabulário, o texto desce para pedaços menores, até os bytes soltos.</mark>
 
 ### Quanto texto cabe em um token?
 
@@ -121,17 +121,17 @@ Medidas com tiktoken em textos curtos (entre parênteses, caracteres por token; 
 
 Três lições (são medidas em frases curtas, não um benchmark; o seu texto vai dar números diferentes):
 
-- **Português não é necessariamente mais caro.** No tokenizador antigo (`cl100k_base`), a frase em português gastou 21 tokens, contra 15 no mais novo. Os tokenizadores mais recentes foram treinados com mais texto multilíngue, e a diferença diminuiu. Em outros modelos e idiomas, o resultado pode ser diferente. Só medindo você descobre.
+- **Português não é necessariamente mais caro.** No tokenizador antigo (`cl100k_base`), a frase em português gastou 21 tokens, contra 15 no mais novo. Os tokenizadores mais recentes foram treinados com mais texto multilíngue, e a diferença diminuiu. Em outros modelos e idiomas, o resultado pode ser diferente. <mark>Só medindo você descobre.</mark>
 - **JSON, código e números "gastam" mais.** Aspas, chaves, dois-pontos e dígitos viram muitos tokens pequenos. Se você manda muito JSON, a conta sobe.
 
 ### Cada modelo tem o seu tokenizador
 
-O mesmo texto pode virar quantidades diferentes de tokens em modelos diferentes. A documentação da Anthropic informa que os modelos Claude 4.7 e posteriores usam um tokenizador mais novo, que gera aproximadamente 30% mais tokens para o mesmo texto do que os modelos anteriores (o aumento exato depende do conteúdo). A recomendação oficial é recontar o seu prompt com o modelo que pretende usar. Ao migrar, um `max_tokens` calibrado para o modelo antigo pode cortar a resposta do novo [1][6].
+O mesmo texto pode virar quantidades diferentes de tokens em modelos diferentes. A documentação da Anthropic informa que os modelos Claude 4.7 e posteriores usam um tokenizador mais novo, que gera aproximadamente 30% mais tokens para o mesmo texto do que os modelos anteriores (o aumento exato depende do conteúdo). A recomendação oficial é <mark>recontar o seu prompt com o modelo que pretende usar</mark>. Ao migrar, um `max_tokens` calibrado para o modelo antigo pode cortar a resposta do novo [1][6].
 
 ### Onde os tokens aparecem na API
 
 - **Entrada (input):** tudo o que você envia: instruções, histórico da conversa, documentos e a pergunta. Imagens e PDFs também viram tokens.
-- **Saída (output):** a resposta. O parâmetro `max_tokens` é o teto de quanto o modelo pode escrever. Se a resposta chega ao teto, é cortada, e a API sinaliza isso com `stop_reason: "max_tokens"`.
+- **Saída (output):** a resposta. O parâmetro `max_tokens` é o teto de quanto o modelo pode escrever. <mark>Se a resposta chega ao teto, é cortada</mark>, e a API sinaliza isso com `stop_reason: "max_tokens"`.
 - **Raciocínio:** alguns modelos "pensam" antes de responder (o recurso se chama thinking), e esses tokens contam no `max_tokens`. Com um teto pequeno demais, a resposta pode terminar logo depois do raciocínio, sem texto nenhum. Na OpenAI, os tokens de raciocínio não aparecem como texto, mas são cobrados como saída [5].
 - **Preço:** costuma ser cobrado por milhão de tokens (MTok), com valores diferentes para entrada e saída. Em nov/2026, a página de preços da Anthropic lista para o `claude-haiku-5-5` (prompts de até 100.000 tokens) US$ 0,10 por MTok de entrada e US$ 0,50 por MTok de saída. Uma chamada com 2.000 tokens de entrada e 500 de saída custaria então 2.000 x 0,10 / 1.000.000 + 500 x 0,50 / 1.000.000 = US$ 0,0002 + US$ 0,00025 = US$ 0,00045. Preços mudam; consulte sempre a página do provedor [7].
 

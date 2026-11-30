@@ -9,11 +9,11 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Pense num prédio de escritórios. Na portaria, o porteiro confere seu documento: isso é **autenticação** (provar quem você é). Depois, o crachá só abre as portas do seu andar: isso é **autorização** (o que você pode fazer). Há ainda a câmera, o registro de entradas e o cofre onde ficam as chaves. Segurança em system design é desenhar esses mecanismos de forma que um erro em uma camada não entregue tudo. Um bom desenho assume que alguma coisa vai falhar e limita o estrago.
+Pense num prédio de escritórios. Na portaria, o porteiro confere seu documento: isso é **autenticação** (provar quem você é). Depois, o crachá só abre as portas do seu andar: isso é **autorização** (o que você pode fazer). Há ainda a câmera, o registro de entradas e o cofre onde ficam as chaves. <mark>Segurança em system design é desenhar esses mecanismos de forma que um erro em uma camada não entregue tudo</mark>. Um bom desenho assume que alguma coisa vai falhar e limita o estrago.
 
 ## Por que isso importa
 
-Uma loja online com 10 mil pedidos por dia guarda e-mails, endereços e histórico de compras. Um vazamento custa dinheiro, multas (a LGPD prevê sanções) e confiança. E a maioria dos vazamentos não vem de ataques sofisticados. A lista OWASP Top 10, que reúne os riscos mais frequentes em aplicações web, coloca em primeiro lugar o **controle de acesso quebrado**: usuários que conseguem fazer o que não deveriam [1]. Em outras palavras, o erro mais comum é de autorização, não de criptografia.
+Uma loja online com 10 mil pedidos por dia guarda e-mails, endereços e histórico de compras. Um vazamento custa dinheiro, multas (a LGPD prevê sanções) e confiança. E <mark>a maioria dos vazamentos não vem de ataques sofisticados</mark>. A lista OWASP Top 10, que reúne os riscos mais frequentes em aplicações web, coloca em primeiro lugar o **controle de acesso quebrado**: usuários que conseguem fazer o que não deveriam [1]. Em outras palavras, o erro mais comum é de autorização, não de criptografia.
 
 Quem desenha sistemas precisa entender os blocos básicos, porque eles se espalham pela arquitetura: o login, o token que viaja entre serviços, o segredo que fica no servidor, a conexão entre dois microsserviços.
 
@@ -40,7 +40,7 @@ Depois do login, o servidor precisa lembrar quem é você nas próximas requisi�
 
 A desvantagem é direta: um token assinado vale até expirar. Se você quiser revogá-lo antes (o usuário saiu, o celular foi roubado), precisa de uma lista de bloqueio, e aí o benefício de "não consultar ninguém" some. Por isso a prática comum é usar tokens de acesso de **vida curta** (minutos) junto com um **refresh token** de vida longa, guardado com mais cuidado e revogável.
 
-Atenção a dois equívocos. JWT é **assinado, não criptografado**: qualquer pessoa pode ler o conteúdo (é só base64). Nunca ponha segredo nele. E o JWT não é obrigatório: sessões com cookie bem configurado (`HttpOnly`, `Secure`, `SameSite`) são uma escolha perfeitamente boa, muitas vezes melhor para aplicações web comuns.
+Atenção a dois equívocos. <mark>JWT é **assinado, não criptografado**</mark>: qualquer pessoa pode ler o conteúdo (é só base64). Nunca ponha segredo nele. E o JWT não é obrigatório: sessões com cookie bem configurado (`HttpOnly`, `Secure`, `SameSite`) são uma escolha perfeitamente boa, muitas vezes melhor para aplicações web comuns.
 
 Uma analogia: sessão é um ticket numerado de chapelaria, e o guarda-volumes (servidor) sabe o que é seu. JWT é um crachá com holograma: qualquer porta confere o holograma, mas, se for roubado, vale até vencer.
 
@@ -77,7 +77,7 @@ Depois de saber quem é o usuário, como decidir o que ele pode?
 - **ABAC** (controle por atributos): a regra olha atributos do usuário, do recurso e do contexto. "Médicos podem ler prontuários de pacientes do seu próprio hospital." Mais flexível e mais difícil de depurar.
 - **ReBAC** (por relacionamentos): "você pode editar o documento porque é membro do time dono do documento", como no Google Docs.
 
-Dois princípios guiam todas. **Menor privilégio:** dê só o acesso necessário. **Negar por padrão:** na dúvida, a resposta é não. E verifique a autorização **no servidor, em cada requisição**, nunca só escondendo um botão na tela. Um clássico: `GET /pedidos/123` devolve o pedido sem conferir se o 123 é do usuário logado (o ataque conhecido como IDOR). Para evitar isso, toda busca de recurso inclui o dono na consulta.
+Dois princípios guiam todas. **Menor privilégio:** dê só o acesso necessário. **Negar por padrão:** na dúvida, a resposta é não. E <mark>verifique a autorização **no servidor, em cada requisição**</mark>, nunca só escondendo um botão na tela. Um clássico: `GET /pedidos/123` devolve o pedido sem conferir se o 123 é do usuário logado (o ataque conhecido como IDOR). Para evitar isso, toda busca de recurso inclui o dono na consulta.
 
 ### Segredos
 
@@ -185,14 +185,14 @@ leitor apagar -> False
 admin apagar -> True
 ```
 
-Leia assim: mudar `leitor` para `admin` no conteúdo quebra a assinatura, então a promoção falsa é rejeitada. Já o tempo do scrypt (dezenas de milissegundos) é o ponto: lento o bastante para atrapalhar quem testa bilhões de senhas, mas imperceptível para um login. Experimente trocar `n=2**14` por `2**16` e observe o custo subir.
+Leia assim: mudar `leitor` para `admin` no conteúdo quebra a assinatura, então a promoção falsa é rejeitada. Já o tempo do scrypt (dezenas de milissegundos) é o ponto: <mark>lento o bastante para atrapalhar quem testa bilhões de senhas, mas imperceptível para um login</mark>. Experimente trocar `n=2**14` por `2**16` e observe o custo subir.
 
 ## Decisões e trade-offs
 
 - **Sessão ou JWT.** Aplicação web com um backend só: sessão com cookie costuma ser mais simples e revogável. Muitos serviços e APIs consumidas por terceiros: tokens. Júnior: saber a diferença. Sênior: saber que "JWT sem estado" tem o custo da revogação.
 - **Vida do token.** Curta reduz o dano de um vazamento e aumenta a frequência de renovação. Minutos para o token de acesso é um ponto de partida comum.
-- **Não construa autenticação do zero.** Use um provedor de identidade (Auth0, Keycloak, Cognito, Okta, Google). Armazenar senhas é responsabilidade cara; delegue quando possível.
-- **RBAC versus ABAC.** Comece com RBAC. Vá para ABAC ou ReBAC quando os papéis explodirem.
+- <mark>**Não construa autenticação do zero.**</mark> Use um provedor de identidade (Auth0, Keycloak, Cognito, Okta, Google). Armazenar senhas é responsabilidade cara; delegue quando possível.
+- **RBAC versus ABAC.** <mark>Comece com RBAC. Vá para ABAC ou ReBAC quando os papéis explodirem.</mark>
 - **mTLS e malha de serviços.** Ótimo para segurança entre serviços, mas adiciona complexidade operacional e latência. Vale a pena com muitos microsserviços ([monólito e microsserviços](../02-pleno/07-monolito-e-microsservicos.md)).
 - **Segurança versus usabilidade.** MFA, sessões curtas e limites de tentativa incomodam usuários. A escolha deve ser proporcional ao risco do dado.
 

@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Escolher a arquitetura de um sistema é como escolher um carro para uma família: não existe "o melhor carro", existe o melhor para quem vai usar, em qual estrada, com que orçamento. Um esportivo é rápido e não leva a mala; uma van leva todo mundo e é ruim de estacionar. Todo design de sistema é assim: você ganha uma coisa e paga com outra. Este tópico fecha a trilha mostrando como pensar em trade-offs (trocas), como registrar decisões em documentos, e como conduzir uma entrevista de system design, que é essa mesma habilidade sob a pressão de 45 minutos.
+Escolher a arquitetura de um sistema é como escolher um carro para uma família: <mark>não existe "o melhor carro", existe o melhor para quem vai usar, em qual estrada, com que orçamento</mark>. Um esportivo é rápido e não leva a mala; uma van leva todo mundo e é ruim de estacionar. Todo design de sistema é assim: você ganha uma coisa e paga com outra. Este tópico fecha a trilha mostrando como pensar em trade-offs (trocas), como registrar decisões em documentos, e como conduzir uma entrevista de system design, que é essa mesma habilidade sob a pressão de 45 minutos.
 
 ## Por que isso importa
 
-Você já viu dezenas de escolhas nesta trilha: cache aumenta velocidade e traz dado velho; replicação aumenta disponibilidade e traz atraso; microsserviços permitem times independentes e trazem complexidade de rede. Nenhuma dessas ferramentas é boa ou ruim sozinha. O que separa um sênior de um júnior é que o sênior, diante de "vamos usar Kafka", pergunta "para quê, e o que a gente perde com isso?".
+Você já viu dezenas de escolhas nesta trilha: cache aumenta velocidade e traz dado velho; replicação aumenta disponibilidade e traz atraso; microsserviços permitem times independentes e trazem complexidade de rede. Nenhuma dessas ferramentas é boa ou ruim sozinha. O que separa um sênior de um júnior é que <mark>o sênior, diante de "vamos usar Kafka", pergunta "para quê, e o que a gente perde com isso?"</mark>.
 
-Em empresas reais, decisões duram anos. Quem entra no time depois não sabe por que o banco foi dividido em três, e refaz a discussão ou, pior, desfaz algo que tinha motivo. Por isso engenharia madura escreve as decisões. E, na entrevista, quem avalia procura exatamente esse raciocínio: não a resposta "certa", mas como você chega a ela.
+Em empresas reais, decisões duram anos. Quem entra no time depois não sabe por que o banco foi dividido em três, e refaz a discussão ou, pior, desfaz algo que tinha motivo. Por isso engenharia madura escreve as decisões. E, na entrevista, <mark>quem avalia procura exatamente esse raciocínio: não a resposta "certa", mas como você chega a ela</mark>.
 
 ## Como funciona
 
@@ -40,9 +40,9 @@ Observe o ingrediente de cada frase forte: o **requisito** que motiva (número!)
 
 Uma técnica útil é a **matriz de decisão ponderada**: liste os critérios, dê um peso a cada um (conforme o requisito) e uma nota a cada opção. A conta não decide por você, mas força a explicitar o que importa, e permite uma **análise de sensibilidade**: "e se o peso de escrita dobrar, a escolha muda?". Veja no código abaixo.
 
-Outra regra que o sênior carrega: **a opção sem trade-off é suspeita**. Se uma tecnologia parece só ter vantagens, você ainda não achou o custo. Pergunte onde ela quebra, quem a opera e o que acontece na falha.
+Outra regra que o sênior carrega: <mark>**a opção sem trade-off é suspeita**</mark>. Se uma tecnologia parece só ter vantagens, você ainda não achou o custo. Pergunte onde ela quebra, quem a opera e o que acontece na falha.
 
-E uma última: **comece simples**. O design mais simples que cumpre os requisitos de hoje, com um caminho claro para evoluir, vence o mais "escalável" que ninguém consegue operar. Um banco relacional único serve a muito mais tráfego do que se costuma imaginar.
+E uma última: **comece simples**. <mark>O design mais simples que cumpre os requisitos de hoje, com um caminho claro para evoluir, vence o mais "escalável" que ninguém consegue operar.</mark> Um banco relacional único serve a muito mais tráfego do que se costuma imaginar.
 
 ### ADRs: registrando decisões
 
@@ -158,14 +158,14 @@ DynamoDB 46
 com escrita peso 8: {'Postgres': 67, 'DynamoDB': 71}
 ```
 
-Leia assim: com os pesos iniciais, o Postgres vence por 57 a 46, porque consistência e flexibilidade pesam muito. Quando o peso de "escala de escrita" sobe de 3 para 8, a ordem se inverte (71 contra 67). A lição é que a decisão depende do requisito, e que o ponto de virada (aqui, entre os pesos 3 e 8) é uma informação valiosa para o ADR: "revisitar se a escrita virar o requisito dominante".
+Leia assim: com os pesos iniciais, o Postgres vence por 57 a 46, porque consistência e flexibilidade pesam muito. Quando o peso de "escala de escrita" sobe de 3 para 8, a ordem se inverte (71 contra 67). <mark>A lição é que a decisão depende do requisito</mark>, e que o ponto de virada (aqui, entre os pesos 3 e 8) é uma informação valiosa para o ADR: "revisitar se a escrita virar o requisito dominante".
 
 ## Decisões e trade-offs
 
-- **Quanto documentar.** ADR para decisões difíceis de reverter ou que serão questionadas; design doc para mudanças grandes. Registrar tudo vira burocracia, e registrar nada vira amnésia.
+- **Quanto documentar.** ADR para decisões difíceis de reverter ou que serão questionadas; design doc para mudanças grandes. <mark>Registrar tudo vira burocracia, e registrar nada vira amnésia.</mark>
 - **Profundidade versus amplitude na entrevista.** Cobrir muitas caixas rasas parece mais completo, mas o sinal de senioridade está no aprofundamento: escolha duas ou três partes e vá fundo.
 - **Quando decidir.** Decisões reversíveis (dois sentidos, "portas giratórias") devem ser tomadas rápido; as irreversíveis merecem mais análise. Jeff Bezos chama as primeiras de decisões de "porta de duas vias".
-- **Referências e modismos.** Copiar a arquitetura de uma big tech sem ter a escala dela é um erro caro. Use os blogs de engenharia como fonte de ideias, não de receitas.
+- **Referências e modismos.** <mark>Copiar a arquitetura de uma big tech sem ter a escala dela é um erro caro.</mark> Use os blogs de engenharia como fonte de ideias, não de receitas.
 - **Consenso versus velocidade.** RFCs ampliam o debate e atrasam. Defina um prazo de comentários e um responsável pela decisão final.
 
 ## Erros comuns

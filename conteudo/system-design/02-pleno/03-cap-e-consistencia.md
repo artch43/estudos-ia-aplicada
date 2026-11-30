@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Imagine duas agências do mesmo banco, em cidades diferentes, que guardam o saldo da sua conta. De repente a linha telefônica entre elas cai. Você chega à agência 1 e pede para sacar. A agência 1 não consegue confirmar com a agência 2 se você já sacou lá. Ela tem duas opções: recusar o saque até a linha voltar (seguro, mas você ficou sem serviço) ou liberar o dinheiro confiando no que sabe (você é atendido, mas pode sacar duas vezes). Essa escolha, quando uma comunicação falha, é o coração do teorema CAP. O resto do tópico mostra o que ele realmente diz, o que acontece quando **não** há falha (o PACELC), e como dar nome e dosagem a "responder certo" com os modelos de consistência.
+Imagine duas agências do mesmo banco, em cidades diferentes, que guardam o saldo da sua conta. De repente a linha telefônica entre elas cai. Você chega à agência 1 e pede para sacar. A agência 1 não consegue confirmar com a agência 2 se você já sacou lá. Ela tem duas opções: recusar o saque até a linha voltar (seguro, mas você ficou sem serviço) ou liberar o dinheiro confiando no que sabe (você é atendido, mas pode sacar duas vezes). <mark>Essa escolha, quando uma comunicação falha, é o coração do teorema CAP</mark>. O resto do tópico mostra o que ele realmente diz, o que acontece quando **não** há falha (o PACELC), e como dar nome e dosagem a "responder certo" com os modelos de consistência.
 
 ## Por que isso importa
 
 Quando você [replica](01-replicacao.md) ou [particiona](02-particionamento.md) dados, cria uma situação que um servidor único nunca teve: as máquinas podem discordar. Cada decisão de projeto, desde "posso ler de uma réplica?" até "qual banco escolho para o carrinho?", é uma resposta, explícita ou não, a esta pergunta: **o que meu sistema faz quando as cópias não concordam ou não conseguem se falar?**
 
-Exemplo: no carrinho de compras de uma loja, é pior recusar o cliente ou mostrar um item que ele já removeu? A Amazon escolheu, no Dynamo, aceitar sempre a escrita no carrinho e resolver conflitos depois, porque "o carrinho não aceita adicionar item" custa vendas [1]. Já no saldo bancário, mostrar um valor errado custa dinheiro de verdade. São escolhas de negócio disfarçadas de escolhas técnicas.
+Exemplo: no carrinho de compras de uma loja, é pior recusar o cliente ou mostrar um item que ele já removeu? A Amazon escolheu, no Dynamo, aceitar sempre a escrita no carrinho e resolver conflitos depois, porque "o carrinho não aceita adicionar item" custa vendas [1]. Já no saldo bancário, mostrar um valor errado custa dinheiro de verdade. <mark>São escolhas de negócio disfarçadas de escolhas técnicas</mark>.
 
 ## Como funciona
 
@@ -27,7 +27,7 @@ Eric Brewer propôs a ideia em 2000, e Gilbert e Lynch a provaram formalmente em
 - **A, Disponibilidade** (availability): toda requisição a um nó que está funcionando recebe uma resposta (não um erro nem um travamento), mesmo que não seja a mais nova.
 - **P, Tolerância a partições** (partition tolerance): o sistema continua operando mesmo quando a rede quebra e grupos de nós ficam isolados uns dos outros.
 
-A forma popular, "escolha 2 de 3", engana. Na prática, **partições de rede acontecem**: cabos se rompem, switches travam, um pacote some. Você não escolhe não ter partições, a rede é que escolhe. Logo, o teorema se lê assim: **quando há partição, você escolhe entre C e A**. O próprio Brewer, doze anos depois, explicou que o "2 de 3" era uma simplificação e que a escolha só se impõe durante a partição, podendo ser fina e diferente por operação [3].
+A forma popular, "escolha 2 de 3", engana. <mark>Na prática, **partições de rede acontecem**</mark>: cabos se rompem, switches travam, um pacote some. Você não escolhe não ter partições, a rede é que escolhe. Logo, o teorema se lê assim: **quando há partição, você escolhe entre C e A**. O próprio Brewer, doze anos depois, explicou que o "2 de 3" era uma simplificação e que a escolha só se impõe durante a partição, podendo ser fina e diferente por operação [3].
 
 Voltando às agências: partição é a linha caída. **CP** é recusar o saque até a linha voltar (consistente, indisponível). **AP** é liberar o saque (disponível, possivelmente inconsistente). Quando a linha volta, um sistema AP precisa **reconciliar** as diferenças (por exemplo, cobrar uma tarifa pelo saque duplo).
 
@@ -69,7 +69,7 @@ Defina:
 - **W**: quantas réplicas precisam confirmar uma **escrita** para ela ser considerada bem-sucedida.
 - **R**: quantas réplicas você **consulta** em uma leitura (e pega a resposta mais nova).
 
-**Regra: se R + W > N, toda leitura toca pelo menos uma réplica que viu a última escrita.**
+<mark>**Regra: se R + W > N, toda leitura toca pelo menos uma réplica que viu a última escrita.**</mark>
 
 Raciocínio com N = 3: se você grava em W = 2 réplicas, apenas 1 ficou sem a novidade. Lendo R = 2, você consulta duas réplicas, e como só uma é velha, **pelo menos uma** das duas é atualizada. R + W = 4 > 3. Já com W = 1 e R = 1, a escrita pode ter ido à réplica X e a leitura à Y: R + W = 2, não há garantia.
 
@@ -142,12 +142,12 @@ R=1 W=3 (R+W>N ): leituras velhas = 0.0%
 R=3 W=1 (R+W>N ): leituras velhas = 0.0%
 ```
 
-O resultado confirma a regra. Sempre que R + W > N, 0% de leituras velhas. Abaixo disso, o valor depende da sorte: com R = 1 e W = 1 a leitura acerta só quando cai na única réplica atualizada (1 chance em 3, daí cerca de 67% de leituras velhas, perto dos 68,5% medidos). Esse modelo é simplificado: não tem falhas, concorrência nem *sloppy quorum*, mas mostra o mecanismo.
+O resultado confirma a regra. <mark>Sempre que R + W > N, 0% de leituras velhas</mark>. Abaixo disso, o valor depende da sorte: com R = 1 e W = 1 a leitura acerta só quando cai na única réplica atualizada (1 chance em 3, daí cerca de 67% de leituras velhas, perto dos 68,5% medidos). Esse modelo é simplificado: não tem falhas, concorrência nem *sloppy quorum*, mas mostra o mecanismo.
 
 ## Decisões e trade-offs
 
-- **Por operação, não por sistema.** Use consistência forte onde errar custa caro (saldo, estoque final, unicidade de e-mail) e eventual onde atraso é invisível (contagem de curtidas, catálogo, recomendações). Muitos bancos permitem escolher por consulta.
-- **Pergunte primeiro o que o negócio tolera.** "Se o usuário vir dado com 2 segundos de atraso, o que acontece de pior?" Se a resposta for "nada", consistência eventual economiza dinheiro e latência.
+- <mark>**Por operação, não por sistema.**</mark> Use consistência forte onde errar custa caro (saldo, estoque final, unicidade de e-mail) e eventual onde atraso é invisível (contagem de curtidas, catálogo, recomendações). Muitos bancos permitem escolher por consulta.
+- <mark>**Pergunte primeiro o que o negócio tolera.**</mark> "Se o usuário vir dado com 2 segundos de atraso, o que acontece de pior?" Se a resposta for "nada", consistência eventual economiza dinheiro e latência.
 - **Latência é parte da conta.** O PACELC lembra que consistência forte custa tempo mesmo sem falha, e mais ainda entre regiões: confirmar com uma réplica a 150 ms de distância soma 150 ms a cada escrita.
 - **Disponibilidade tem custo de reconciliação.** Escolher AP significa escrever o código que resolve conflitos (mesclar carrinhos, compensar saques duplos). Não é de graça.
 - **O que se espera de cada nível.** Júnior: saber que dados replicados podem estar atrasados. Pleno: explicar CAP e PACELC corretamente, escolher R e W e citar as garantias de sessão. Sênior: raciocinar sobre linearizabilidade versus causal, conhecer as ressalvas dos quóruns e projetar reconciliação.
@@ -155,7 +155,7 @@ O resultado confirma a regra. Sempre que R + W > N, 0% de leituras velhas. Abaix
 ## Erros comuns
 
 - Dizer "meu banco é CA". Sem tolerância a partições, a rede não perdoa; o sistema simplesmente não é distribuído, ou falha de forma imprevisível quando a rede cai.
-- Confundir o C do CAP com o C do ACID.
+- <mark>Confundir o C do CAP com o C do ACID</mark>.
 - Aplicar CAP como rótulo para todo o produto, ignorando que a maior parte do tempo a escolha é latência versus consistência.
 - Achar que R + W > N dá consistência forte, esquecendo de sloppy quorum e escritas concorrentes.
 - Usar relógio de parede (hora do servidor) para decidir qual escrita "é mais nova" em sistemas sem coordenação.

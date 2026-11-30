@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Fine-tuning (ajuste fino) é continuar o treino de um modelo que já sabe muita coisa, usando exemplos seus. É como mandar um profissional experiente fazer um curso curto na sua empresa: ele não aprende o mundo de novo, só passa a trabalhar do seu jeito. Serve para mudar comportamento, não para manter conhecimento atualizado.
+Fine-tuning (ajuste fino) é continuar o treino de um modelo que já sabe muita coisa, usando exemplos seus. É como mandar um profissional experiente fazer um curso curto na sua empresa: ele não aprende o mundo de novo, só passa a trabalhar do seu jeito. <mark>Serve para mudar comportamento, não para manter conhecimento atualizado</mark>.
 
 ## Por que isso importa
 
@@ -17,7 +17,7 @@ Existe uma tentação comum: "o modelo não conhece a nossa empresa, vamos trein
 
 Fine-tuning resolve outro tipo de problema: o modelo sabe o que fazer, mas não consistentemente. Você precisa que ele sempre responda num formato rígido, num tom de marca, ou que classifique milhares de itens com um modelo pequeno e barato, com qualidade próxima à de um grande.
 
-Saber a diferença entre os dois problemas (falta de conhecimento versus falta de consistência) evita meses de trabalho no caminho errado.
+Saber a diferença entre os dois problemas (<mark>falta de conhecimento versus falta de consistência</mark>) evita meses de trabalho no caminho errado.
 
 ## Como funciona
 
@@ -25,7 +25,7 @@ Saber a diferença entre os dois problemas (falta de conhecimento versus falta d
 
 Pense em três degraus, do mais barato ao mais caro. No primeiro, você escreve um bom prompt (veja [Prompting](03-prompting.md)). No segundo, usa RAG (busca documentos relevantes e os entrega ao modelo junto com a pergunta). No terceiro, treina o modelo.
 
-A documentação da OpenAI descreve um ciclo de otimização: escrever evals (testes automáticos) para medir uma linha de base, usar prompt engineering para adicionar contexto e instruções, rodar os evals em dados representativos, e só então, para alguns casos, fazer fine-tuning, ajustando prompt ou dados e repetindo [1]. O roadmap resume a ordem prática: primeiro prompt, depois RAG, e só então fine-tuning quando volume e custo justificam.
+A documentação da OpenAI descreve um ciclo de otimização: escrever evals (testes automáticos) para medir uma linha de base, usar prompt engineering para adicionar contexto e instruções, rodar os evals em dados representativos, e só então, para alguns casos, fazer fine-tuning, ajustando prompt ou dados e repetindo [1]. O roadmap resume a ordem prática: <mark>primeiro prompt, depois RAG, e só então fine-tuning quando volume e custo justificam</mark>.
 
 ![Escada de três degraus, do mais barato ao mais caro, cada um ligado ao problema que resolve. O classificador de tickets (cobranca, bug, duvida, cancelamento) que erra o formato usa prompt com exemplos, em minutos e sem treino. O chatbot que não sabe o manual da empresa usa RAG, buscando documentos e colocando no prompt, em dias. Se o modelo sabe, mas o prompt não segura o formato ou o tom, vem o fine-tuning, treinando com centenas de exemplos, em semanas.](./img/escada-prompt-rag-finetuning.png)
 
@@ -43,7 +43,7 @@ Um modelo de linguagem é, no fundo, uma enorme tabela de números chamados **pe
 3. **Treinar.** O modelo tenta responder a cada entrada; compara com a saída certa; calcula o erro; e ajusta levemente os pesos para errar menos. Repete isso por algumas passadas (as *épocas*) sobre os dados.
 4. **Avaliar** no conjunto separado e comparar com o prompt sem treino. Só vale a pena se a nota melhorar de forma clara.
 
-O que fica no modelo depois disso é uma tendência de comportamento, não uma biblioteca de fatos que você possa consultar. É por isso que treinar com documentos não substitui RAG: o modelo pode absorver o estilo do texto sem guardar de forma confiável o conteúdo.
+<mark>O que fica no modelo depois disso é uma tendência de comportamento, não uma biblioteca de fatos</mark> que você possa consultar. É por isso que <mark>treinar com documentos não substitui RAG</mark>: o modelo pode absorver o estilo do texto sem guardar de forma confiável o conteúdo.
 
 ### Tipos de fine-tuning
 
@@ -99,7 +99,7 @@ O que você pode ajustar depende do provedor e muda rápido. Em nov/2026, a Open
 
 Teste o que o fine-tuning tenta conseguir só com prompt. Num chat (como o claude.ai), peça a classificação de tickets como "cobranca", "bug", "duvida" ou "cancelamento" sem exemplos e veja se o formato da resposta varia. Depois repita colando cinco exemplos já classificados antes do ticket novo e compare a consistência.
 
-Se o prompt com exemplos já dá o formato e o tom que você quer, você não precisa de fine-tuning. Para a pergunta "o modelo sabe a política da minha empresa?", cole o trecho da política na conversa e pergunte de novo: isso é o que o RAG automatiza, e é o caminho certo para fatos.
+<mark>Se o prompt com exemplos já dá o formato e o tom que você quer, você não precisa de fine-tuning</mark>. Para a pergunta "o modelo sabe a política da minha empresa?", cole o trecho da política na conversa e pergunte de novo: isso é o que o RAG automatiza, e é o caminho certo para fatos.
 
 ### Com código
 
@@ -197,7 +197,7 @@ Um roteiro mínimo e honesto: (1) tenha um conjunto de avaliação fixo; (2) me�
 ## Erros comuns
 
 - Dados inconsistentes (anotadores com critérios diferentes).
-- Vazamento de dados: exemplos de teste presentes no treino (inclusive duplicados) inflam a nota.
+- <mark>Vazamento de dados: exemplos de teste presentes no treino (inclusive duplicados) inflam a nota</mark>.
 - Treinar com dados sensíveis sem checar a política de privacidade.
 - Escolher um `r` enorme "para garantir": mais parâmetros custam mais e não garantem melhora; comece pequeno e compare.
 

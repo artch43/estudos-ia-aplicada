@@ -9,15 +9,15 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Human-in-the-loop ("humano no circuito") é desenhar o agente para parar antes de ações importantes, mostrar o que pretende fazer e só seguir depois que uma pessoa disser sim. É como o estagiário que prepara uma transferência bancária, mas deixa o botão "confirmar" para o gerente. O trabalho pesado é automático; a decisão final, em casos de risco, é humana.
+Human-in-the-loop ("humano no circuito") é <mark>desenhar o agente para parar antes de ações importantes, mostrar o que pretende fazer e só seguir depois que uma pessoa disser sim</mark>. É como o estagiário que prepara uma transferência bancária, mas deixa o botão "confirmar" para o gerente. O trabalho pesado é automático; a decisão final, em casos de risco, é humana.
 
 ## Por que isso importa
 
-Modelos erram, e agentes erram em cadeia. Se o erro é só um texto ruim, você corrige depois. Se o agente apagou um banco, enviou e-mail para a lista errada ou pagou uma fatura duas vezes, não há "desfazer".
+<mark>Modelos erram, e agentes erram em cadeia</mark>. Se o erro é só um texto ruim, você corrige depois. Se o agente apagou um banco, enviou e-mail para a lista errada ou pagou uma fatura duas vezes, não há "desfazer".
 
 Há ainda um risco de segurança: o agente lê páginas, e-mails e documentos que podem trazer instruções maliciosas (prompt injection, quando um texto escondido manda o modelo fazer algo que você não pediu). Uma aprovação humana é a última barreira entre "o modelo foi enganado" e "o estrago aconteceu".
 
-O MCP vai no mesmo sentido. A especificação diz que, por segurança, deve haver sempre um humano no circuito, com a capacidade de negar chamadas de tools, e que as aplicações devem mostrar indicadores claros quando uma tool é invocada e apresentar confirmações ao usuário. A documentação do tool runner da Anthropic também aponta o caminho: quando você precisa de aprovação humana, use o loop manual de tool use, e não o automático [5][6].
+O MCP vai no mesmo sentido. A especificação diz que, por segurança, <mark>deve haver sempre um humano no circuito, com a capacidade de negar chamadas de tools</mark>, e que as aplicações devem mostrar indicadores claros quando uma tool é invocada e apresentar confirmações ao usuário. A documentação do tool runner da Anthropic também aponta o caminho: quando você precisa de aprovação humana, use o loop manual de tool use, e não o automático [5][6].
 
 ## Como funciona
 
@@ -31,13 +31,13 @@ Vamos acompanhar um caso: um agente financeiro vai pagar uma fatura de R$ 1.200.
 4. **A pessoa decide:** aprovar, editar (por exemplo, trocar o valor para R$ 1.000) ou rejeitar.
 5. **O sistema retoma de onde parou, com a decisão.** Se aprovou, paga; se editou, paga o valor novo; se rejeitou, cancela.
 
-O ponto técnico difícil é o passo 2. A pessoa pode demorar minutos ou dias, então o processo não pode ficar esperando na memória: se o servidor reiniciar, a aprovação some. É o mesmo problema de estado durável do tópico de [workflows](05-workflows.md).
+O ponto técnico difícil é o passo 2. A pessoa pode demorar minutos ou dias, então <mark>o processo não pode ficar esperando na memória</mark>: se o servidor reiniciar, a aprovação some. É o mesmo problema de estado durável do tópico de [workflows](05-workflows.md).
 
 ![O caso "pagar fatura de R$ 1.200". 1: o agente prepara pagar_fatura(valor=1200) e nada foi pago. 2: o fluxo pausa e grava o estado em um checkpoint. 3: a pessoa vê o cartão "pagar fatura, R$ 1.200,00" e escolhe: aprovar leva a "pago R$ 1200.00"; editar para R$ 1.000 leva a "pago R$ 1000.00"; rejeitar leva a "cancelado pelo revisor". 4: o fluxo retoma de onde parou, com a decisão.](./img/hitl-pausa-e-retomada.png)
 
 ### Quais ações pedem aprovação
 
-Use este critério: a ação é irreversível, custa dinheiro, afeta terceiros ou lida com dados sensíveis? Pagar, apagar, enviar, publicar e alterar permissões entram. Ler e buscar normalmente não. Aprovar tudo é tão ruim quanto não aprovar nada, como veremos em "Decisões e trade-offs".
+Use este critério: <mark>a ação é irreversível, custa dinheiro, afeta terceiros ou lida com dados sensíveis</mark>? Pagar, apagar, enviar, publicar e alterar permissões entram. Ler e buscar normalmente não. Aprovar tudo é tão ruim quanto não aprovar nada, como veremos em "Decisões e trade-offs".
 
 ### Três formas de implementar
 
@@ -123,7 +123,7 @@ pausa: {'acao': 'pagar fatura', 'valor': 1200.0}
 
 ### A armadilha do nó que reinicia
 
-Um detalhe que pega muita gente: ao retomar, o nó **recomeça do início**. Tudo o que estava antes do `interrupt()` roda de novo [2]. Veja o que acontece com um nó que "envia um rascunho ao gerente" antes de pausar:
+Um detalhe que pega muita gente: <mark>ao retomar, o nó **recomeça do início**</mark>. Tudo o que estava antes do `interrupt()` roda de novo [2]. Veja o que acontece com um nó que "envia um rascunho ao gerente" antes de pausar:
 
 ```python
 def ruim(estado):
@@ -175,7 +175,7 @@ Atenção: o `canUseTool` é o **último** degrau de uma escada. Antes dele, a c
 
 ## Decisões e trade-offs
 
-- **Aprovar tudo cansa.** Se a pessoa clica "sim" 50 vezes, deixa de ler, e a aprovação vira ritual. Peça aprovação só no que é de risco e deixe leituras livres.
+- **Aprovar tudo cansa.** <mark>Se a pessoa clica "sim" 50 vezes, deixa de ler, e a aprovação vira ritual</mark>. Peça aprovação só no que é de risco e deixe leituras livres.
 - **Mostre o suficiente.** "Executar ação?" não ajuda. Mostre o comando, o destinatário, o valor. A especificação do MCP recomenda justamente que o cliente mostre os argumentos ao usuário antes de chamar o servidor [5].
 - **Aprovar, editar ou rejeitar.** Permitir editar os argumentos antes de executar (no SDK e no LangGraph) costuma ser mais útil que só sim ou não.
 - **Rejeição com motivo.** Devolver uma mensagem ao modelo o ajuda a propor alternativa em vez de insistir.

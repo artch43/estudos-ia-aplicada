@@ -13,7 +13,7 @@ Usar uma IA sem entender o básico é como dirigir sem saber o que o painel most
 
 Pense numa viagem de táxi. Você entra, diz o destino e o carro leva você. Mas quem dirige precisa saber coisas que o passageiro ignora: como o taxímetro cobra (por quilômetro, não por minuto de conversa), quanta gasolina cabe no tanque, o que o GPS enxerga e o que não enxerga, e por que, às vezes, ele insiste num caminho errado com toda a confiança. Esta etapa ensina isso sobre um modelo de linguagem, que é o tipo de IA que gera texto, como o Claude e o ChatGPT.
 
-Ela explica o que acontece entre o texto que você envia e o texto que volta. Sem isso, todo o resto do roadmap (RAG, agentes, evals, produção) vira tentativa e erro. Você não precisa ter experiência com IA: cada tópico começa pela ideia simples, explica os termos novos e traz um exemplo em código, as decisões e os erros mais comuns.
+Ela explica o que acontece entre o texto que você envia e o texto que volta. <mark>Sem isso, todo o resto do roadmap (RAG, agentes, evals, produção) vira tentativa e erro</mark>. Você não precisa ter experiência com IA: cada tópico começa pela ideia simples, explica os termos novos e traz um exemplo em código, as decisões e os erros mais comuns.
 
 O foco é o que você precisa para usar um modelo com critério. Em perguntas práticas:
 
@@ -26,7 +26,7 @@ O foco é o que você precisa para usar um modelo com critério. Em perguntas pr
 
 ## Como as peças se encaixam
 
-Cada tópico é uma peça de uma mesma máquina. O caminho de uma chamada é, mais ou menos, este: o seu texto é cortado em **tokens**; o modelo calcula as chances de cada próximo token e **sorteia** um (aí entram temperatura e top-p); o resultado depende do que está no **prompt** e na **janela de contexto**; se a informação necessária não está lá, o modelo pode **alucinar**; e a resposta pode ser forçada a seguir um formato (**structured output**). Dois tópicos ficam ao lado dessa linha: o **fine-tuning**, que mexe no próprio modelo, e os **embeddings**, que transformam texto em números para buscar por sentido e alimentar o RAG.
+<mark>Cada tópico é uma peça de uma mesma máquina</mark>. O caminho de uma chamada é, mais ou menos, este: o seu texto é cortado em **tokens**; o modelo calcula as chances de cada próximo token e **sorteia** um (aí entram temperatura e top-p); o resultado depende do que está no **prompt** e na **janela de contexto**; se a informação necessária não está lá, o modelo pode **alucinar**; e a resposta pode ser forçada a seguir um formato (**structured output**). Dois tópicos ficam ao lado dessa linha: o **fine-tuning**, que mexe no próprio modelo, e os **embeddings**, que transformam texto em números para buscar por sentido e alimentar o RAG.
 
 ![Fluxo da esquerda para a direita: texto, tokens (tópico 1), modelo com prompting (3), janela de contexto (5) e alucinação (6), próximo token sorteado com temperatura e top-p (2), e resposta com structured output (7). Abaixo, ligados por linhas pontilhadas: embeddings (8) saindo do texto e levando a busca semântica e RAG, da próxima etapa, e fine-tuning (4) apontando para o modelo.](./img/fundamentos-mapa-da-etapa.png)
 
@@ -58,9 +58,9 @@ Uma pergunta comum: "posso pular tokens e ir direto ao prompting?". Pode, mas va
 
 ## Como usar esta etapa
 
-Leia na ordem se estiver começando. Se já programa com LLMs, use a lista como mapa e vá direto ao que faltar. Todo tópico termina com fontes e um exercício curto; o hábito que mais compensa é medir antes e depois de cada mudança, o que a etapa de Evals aprofunda.
+Leia na ordem se estiver começando. Se já programa com LLMs, use a lista como mapa e vá direto ao que faltar. Todo tópico termina com fontes e um exercício curto; <mark>o hábito que mais compensa é medir antes e depois de cada mudança</mark>, o que a etapa de Evals aprofunda.
 
-Um ritmo possível para quem está começando: um tópico por dia, 20 a 30 minutos de leitura e 15 minutos no exercício. Em uma semana e meia você termina a etapa. O exercício importa mais do que a leitura: quase todos pedem para medir algo no seu próprio texto, e é medindo que a ideia deixa de ser abstrata.
+Um ritmo possível para quem está começando: um tópico por dia, 20 a 30 minutos de leitura e 15 minutos no exercício. Em uma semana e meia você termina a etapa. O exercício importa mais do que a leitura: quase todos pedem para medir algo no seu próprio texto, e <mark>é medindo que a ideia deixa de ser abstrata</mark>.
 
 ### Exercício de integração (opcional)
 

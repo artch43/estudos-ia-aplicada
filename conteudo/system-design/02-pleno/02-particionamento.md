@@ -9,11 +9,11 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Particionar (também chamado de sharding) é dividir um conjunto grande de dados em pedaços e entregar cada pedaço a uma máquina diferente. Pense em uma biblioteca com 3 milhões de livros: em vez de um prédio gigante, você abre quatro filiais e define uma regra para saber em qual filial está cada livro (por exemplo, pela primeira letra do título). Um leitor aplica a regra e vai direto à filial certa. O trabalho do engenheiro é escolher uma regra que distribua os livros por igual, que continue funcionando quando uma quinta filial abrir, e que não mande 90% dos leitores para a mesma porta.
+Particionar (também chamado de sharding) é <mark>dividir um conjunto grande de dados em pedaços e entregar cada pedaço a uma máquina diferente</mark>. Pense em uma biblioteca com 3 milhões de livros: em vez de um prédio gigante, você abre quatro filiais e define uma regra para saber em qual filial está cada livro (por exemplo, pela primeira letra do título). Um leitor aplica a regra e vai direto à filial certa. O trabalho do engenheiro é escolher uma regra que distribua os livros por igual, que continue funcionando quando uma quinta filial abrir, e que não mande 90% dos leitores para a mesma porta.
 
 ## Por que isso importa
 
-[Replicação](01-replicacao.md) copia os mesmos dados em várias máquinas. Isso ajuda com disponibilidade e leituras, mas cada cópia continua tendo tudo. Quando os dados não cabem em um disco, ou as escritas passam do que um líder aguenta, copiar não basta. É preciso dividir.
+[Replicação](01-replicacao.md) copia os mesmos dados em várias máquinas. Isso ajuda com disponibilidade e leituras, mas cada cópia continua tendo tudo. <mark>Quando os dados não cabem em um disco, ou as escritas passam do que um líder aguenta, copiar não basta</mark>. É preciso dividir.
 
 Exemplo: uma rede social com 500 milhões de usuários e 2 KB por perfil tem cerca de 1 TB só de perfis, sem contar posts. Um servidor sozinho tem limites de disco, memória e CPU para escritas. Dividir os usuários em 20 partições de 50 GB deixa cada máquina com folga, e as escritas se espalham por 20 líderes em vez de um.
 
@@ -23,7 +23,7 @@ A palavra "partição" muda de nome conforme o sistema: *shard* (MongoDB, Elasti
 
 ### O objetivo: espalhar dados e carga por igual
 
-Uma partição boa é aquela que recebe uma fatia justa dos dados **e** do tráfego. Se uma partição fica com muito mais que as outras, ela é uma **partição quente** (hot spot), e o sistema inteiro passa a ser tão rápido quanto essa máquina sobrecarregada. Todas as técnicas abaixo existem para evitar isso.
+<mark>Uma partição boa é aquela que recebe uma fatia justa dos dados **e** do tráfego</mark>. Se uma partição fica com muito mais que as outras, ela é uma **partição quente** (hot spot), e o sistema inteiro passa a ser tão rápido quanto essa máquina sobrecarregada. Todas as técnicas abaixo existem para evitar isso.
 
 ### Estratégia 1: por intervalo (range)
 
@@ -64,7 +64,7 @@ Com poucos pontos no anel, os trechos saem desiguais: uma máquina pode ficar do
 
 ### Chaves quentes (hot keys)
 
-Hash espalha bem **chaves diferentes**, mas não resolve uma **única chave** muito popular. Se um perfil de celebridade recebe 100 mil leituras por segundo, a partição dele derrete, não importa quão bom seja o hash.
+<mark>Hash espalha bem **chaves diferentes**, mas não resolve uma **única chave** muito popular</mark>. Se um perfil de celebridade recebe 100 mil leituras por segundo, a partição dele derrete, não importa quão bom seja o hash.
 
 Soluções típicas:
 
@@ -161,13 +161,13 @@ vnodes=10 : {'A': 1790, 'B': 1500, 'C': 3242, 'D': 3468}
 vnodes=200: {'A': 2640, 'B': 2375, 'C': 2436, 'D': 2549}
 ```
 
-Três leituras. Primeiro, o `hash % N` move 75% das chaves, o consistent hashing move 28% (perto do ideal de 25%). Segundo, **todas** as chaves que mudaram foram para a máquina nova, D: nenhuma troca entre máquinas antigas. Terceiro, com 1 vnode por máquina a distribuição é bem desigual (B ficou com 1.037 chaves e A com 3.102), e com 200 vnodes cada máquina fica perto das 2.500 esperadas.
+Três leituras. Primeiro, <mark>o `hash % N` move 75% das chaves, o consistent hashing move 28%</mark> (perto do ideal de 25%). Segundo, **todas** as chaves que mudaram foram para a máquina nova, D: nenhuma troca entre máquinas antigas. Terceiro, com 1 vnode por máquina a distribuição é bem desigual (B ficou com 1.037 chaves e A com 3.102), e com 200 vnodes cada máquina fica perto das 2.500 esperadas.
 
 ## Decisões e trade-offs
 
 - **Range ou hash.** Se você faz muitas consultas por faixa (séries temporais, listagens ordenadas), range. Se o foco é espalhar carga de leituras e escritas por chave, hash. Muitos sistemas misturam: hash no primeiro nível, ordem dentro da partição.
-- **Escolha da chave de partição.** É a decisão mais importante, e a mais difícil de mudar depois. Ela deve ter alta cardinalidade (muitos valores distintos), distribuir o tráfego por igual e manter juntos os dados lidos juntos. `user_id` costuma ser boa para dados de usuário; `país` costuma ser péssima (um país domina).
-- **Só particione quando precisar.** Particionar traz buscas entre partições, transações complicadas e operação mais difícil. Primeiro esgote opções mais simples: índices melhores, cache, réplicas de leitura e máquina maior (veja [escalabilidade](../01-junior/06-escalabilidade.md)).
+- **Escolha da chave de partição.** <mark>É a decisão mais importante, e a mais difícil de mudar depois</mark>. Ela deve ter alta cardinalidade (muitos valores distintos), distribuir o tráfego por igual e manter juntos os dados lidos juntos. `user_id` costuma ser boa para dados de usuário; `país` costuma ser péssima (um país domina).
+- <mark>**Só particione quando precisar.**</mark> Particionar traz buscas entre partições, transações complicadas e operação mais difícil. Primeiro esgote opções mais simples: índices melhores, cache, réplicas de leitura e máquina maior (veja [escalabilidade](../01-junior/06-escalabilidade.md)).
 - **Quantas partições.** Muitas pequenas facilitam o rebalanceamento, mas cada uma tem custo fixo de gerência. Poucas e grandes são difíceis de mover.
 - **O que se espera de cada nível.** Júnior: saber o que é sharding. Pleno: comparar range e hash, explicar o anel e os vnodes e dar um exemplo de chave quente. Sênior: escolher a chave de partição com base nos padrões de acesso, planejar rebalanceamento e saber quando não particionar.
 
@@ -175,7 +175,7 @@ Três leituras. Primeiro, o `hash % N` move 75% das chaves, o consistent hashing
 
 - Particionar por uma chave monotônica (data, ID auto-incremental) em um sistema por intervalo e criar uma partição quente na escrita.
 - Usar `hash(chave) % N` sem plano para crescer o cluster.
-- Confiar que o hash resolve chaves quentes: uma celebridade ainda derruba uma partição.
+- <mark>Confiar que o hash resolve chaves quentes</mark>: uma celebridade ainda derruba uma partição.
 - Escolher uma chave por conveniência do cadastro (por exemplo, `país`) e descobrir tarde que a carga é desigual.
 - Esquecer as consultas que cruzam partições e descobrir que a tela mais usada precisa tocar todas elas.
 

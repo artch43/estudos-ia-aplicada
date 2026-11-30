@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Pense na mesa de trabalho de alguém: com só os papéis certos por cima, a pessoa rende; com 200 papéis espalhados, se perde. Context engineering é arrumar a mesa do modelo, deixando nela o menor conjunto possível de informação realmente útil.
+Pense na mesa de trabalho de alguém: com só os papéis certos por cima, a pessoa rende; com 200 papéis espalhados, se perde. Context engineering é arrumar a mesa do modelo, <mark>deixando nela o menor conjunto possível de informação realmente útil</mark>.
 
 ## Por que isso importa
 
@@ -19,7 +19,7 @@ Agora imagine um agente (um programa em que o modelo decide os próprios passos)
 
 Custo é só metade do problema. A Anthropic chama de **context rot** ("apodrecimento do contexto") o efeito em que, conforme a janela enche, o modelo tende a lembrar pior das informações dela. A explicação deles é um "orçamento de atenção": cada token novo disputa atenção com todos os outros, e o modelo viu menos exemplos de sequências muito longas no treino [1]. Medições independentes apontam na mesma direção: o desempenho fica cada vez menos confiável conforme a entrada cresce, e um trecho que parece resposta mas não responde já atrapalha (os números estão em "Para ir além").
 
-A regra que sai disso é a do artigo de referência da Anthropic: ache o menor conjunto de tokens de alto sinal que maximiza a chance do resultado que você quer. [1] Contexto é recurso limitado, não lixeira.
+A regra que sai disso é a do artigo de referência da Anthropic: <mark>ache o menor conjunto de tokens de alto sinal que maximiza a chance do resultado que você quer</mark>. [1] <mark>Contexto é recurso limitado, não lixeira.</mark>
 
 ## Como funciona
 
@@ -45,7 +45,7 @@ poda=False: histórico no passo 40 =  80248 tokens | soma enviada nas 40 chamada
 poda=True : histórico no passo 40 =   6655 tokens | soma enviada nas 40 chamadas =    240326
 ```
 
-Sem poda, o agente envia no total 1,565 milhão de tokens de entrada; com poda, 240 mil, cerca de 85% menos. A 2 dólares por MTok (preço de entrada do Sonnet 5.5 em nov/2026), isso é aproximadamente US$ 3,13 contra US$ 0,48 por tarefa. O custo por passo, que era crescente, fica quase plano. Uma ressalva importante: essa conta ignora o cache de prompt, que muda a história, como veremos mais abaixo.
+Sem poda, o agente envia no total 1,565 milhão de tokens de entrada; <mark>com poda, 240 mil, cerca de 85% menos</mark>. A 2 dólares por MTok (preço de entrada do Sonnet 5.5 em nov/2026), isso é aproximadamente US$ 3,13 contra US$ 0,48 por tarefa. O custo por passo, que era crescente, fica quase plano. Uma ressalva importante: essa conta ignora o cache de prompt, que muda a história, como veremos mais abaixo.
 
 ![Gráfico de linhas com o passo do agente (1 a 40) no eixo horizontal e os tokens no histórico no vertical. A linha cinza, sem poda, sobe reta até 80.248 tokens no passo 40. A linha dourada, que mantém os 3 últimos resultados, sobe até 6.655 e fica quase plana. A soma enviada nas 40 chamadas é 1.565.000 contra 240.326 (menos 85%). Simulação com cerca de 2.000 tokens por resultado.](./img/crescimento-do-contexto.png)
 
@@ -89,13 +89,13 @@ Nomes e headers beta mudam; confirme na documentação antes de usar.
 
 ### Mas cada poda não quebra o cache?
 
-Quebra, e é o ponto mais traiçoeiro desta técnica. O [Prompt caching](04-prompt-caching.md) reaproveita o começo do prompt que não mudou. Se você altera uma mensagem antiga, tudo dali em diante deixa de bater com o cache. A doc de edição de contexto diz isso do jeito direto: limpar resultados de ferramentas invalida os trechos em cache a partir do ponto limpo, e por isso existe um parâmetro (`clear_at_least`) para que cada limpeza remova tokens suficientes para valer a pena pagar a escrita de um novo cache [3]. Na prática: limpe em saltos grandes e raros, não um pouquinho a cada turno. Isso também explica por que a simulação acima, que poda a cada passo, é um limite superior de economia: com cache, o ganho real é menor.
+Quebra, e é o ponto mais traiçoeiro desta técnica. O [Prompt caching](04-prompt-caching.md) reaproveita o começo do prompt que não mudou. Se você altera uma mensagem antiga, tudo dali em diante deixa de bater com o cache. A doc de edição de contexto diz isso do jeito direto: limpar resultados de ferramentas invalida os trechos em cache a partir do ponto limpo, e por isso existe um parâmetro (`clear_at_least`) para que cada limpeza remova tokens suficientes para valer a pena pagar a escrita de um novo cache [3]. Na prática: <mark>limpe em saltos grandes e raros, não um pouquinho a cada turno</mark>. Isso também explica por que a simulação acima, que poda a cada passo, é um limite superior de economia: com cache, o ganho real é menor.
 
 ## Na prática
 
 ### Sem código
 
-Abra o chat do Claude e faça uma conversa longa de verdade: peça uma tarefa em várias etapas (por exemplo, planejar uma viagem, depois mudar o destino, o orçamento e as datas, uma coisa por mensagem). Depois de umas 15 mensagens, faça uma pergunta que dependa de algo dito no começo. Observe se a resposta lembrou do detalhe. Agora abra uma conversa nova e cole só um resumo de cinco linhas do que importa, e repita a pergunta. Compare: o contexto curto e focado costuma bastar, e as respostas ficam mais diretas. É isso que "arrumar a mesa" quer dizer. Um segundo teste: cole um texto longo cheio de assuntos irrelevantes e faça uma pergunta sobre um trecho pequeno; depois cole só o trecho. Compare a precisão.
+Abra o chat do Claude e faça uma conversa longa de verdade: peça uma tarefa em várias etapas (por exemplo, planejar uma viagem, depois mudar o destino, o orçamento e as datas, uma coisa por mensagem). Depois de umas 15 mensagens, faça uma pergunta que dependa de algo dito no começo. Observe se a resposta lembrou do detalhe. Agora abra uma conversa nova e cole só um resumo de cinco linhas do que importa, e repita a pergunta. Compare: <mark>o contexto curto e focado costuma bastar, e as respostas ficam mais diretas</mark>. É isso que "arrumar a mesa" quer dizer. Um segundo teste: cole um texto longo cheio de assuntos irrelevantes e faça uma pergunta sobre um trecho pequeno; depois cole só o trecho. Compare a precisão.
 
 ### Com código
 
@@ -154,10 +154,10 @@ Para saber a hora de agir no cliente, olhe `usage.input_tokens` da última respo
 
 ## Decisões e trade-offs
 
-- **Podar ou resumir?** Podar resultado de ferramenta é barato e quase sem perda. Resumir preserva o fio da conversa, mas custa uma chamada e pode perder detalhes que só farão falta depois.
+- **Podar ou resumir?** <mark>Podar resultado de ferramenta é barato e quase sem perda.</mark> Resumir preserva o fio da conversa, mas custa uma chamada e pode perder detalhes que só farão falta depois.
 - **Quando limpar?** O padrão da doc de edição é alto (100.000 tokens), mas o ponto ideal depende do seu agente. Teste gatilhos diferentes e compare a nota nos evals.
 - **Subagentes:** valem quando o trabalho pode ser dividido ou é maior que uma janela. Numa sequência de passos dependentes que cabe em um contexto, a Anthropic mediu que um modelo só, com menos esforço, saiu na frente [7].
-- **Janela grande não é meta:** uma janela de 1M de tokens é um limite, não um convite para encher (preços em "Para ir além").
+- **Janela grande não é meta:** <mark>uma janela de 1M de tokens é um limite, não um convite para encher</mark> (preços em "Para ir além").
 - **Memória externa** (arquivos, banco de dados) serve para o que precisa durar entre sessões. Cuide da segurança: valide cada caminho para o modelo não sair do `/memories`, limite o tamanho dos arquivos e apague o que não é mais acessado [6].
 
 ## Erros comuns

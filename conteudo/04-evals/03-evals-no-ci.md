@@ -9,17 +9,17 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Evals no CI são o seu golden set rodando sozinho a cada mudança no projeto, como um segurança na porta que só deixa o código entrar se a qualidade não tiver caído.
+Evals no CI são o seu golden set rodando sozinho a cada mudança no projeto, como um segurança na porta que <mark>só deixa o código entrar se a qualidade não tiver caído</mark>.
 
 ## Por que isso importa
 
 CI (integração contínua) é o sistema que roda verificações automáticas toda vez que alguém propõe uma mudança no código. Essa proposta se chama pull request (PR): "estou sugerindo esta alteração, podem revisar?". Se as verificações falham, a alteração não entra.
 
-Agora imagine uma avaliação que só roda "quando alguém lembra". Numa sexta à tarde, alguém ajusta o prompt, testa duas perguntas na mão, tudo certo, e publica. A queda de qualidade só aparece na segunda-feira. É o mesmo problema que os testes automáticos resolvem no software comum: a verificação precisa ser automática e obrigatória.
+Agora imagine uma avaliação que só roda "quando alguém lembra". Numa sexta à tarde, alguém ajusta o prompt, testa duas perguntas na mão, tudo certo, e publica. A queda de qualidade só aparece na segunda-feira. É o mesmo problema que os testes automáticos resolvem no software comum: <mark>a verificação precisa ser automática e obrigatória</mark>.
 
 Hamel Husain descreve o primeiro nível de avaliação como testes rápidos e baratos, rodados a cada mudança de código [1]. É esse nível que cabe no CI: poucos minutos, custo previsível, resposta clara (passou ou não passou).
 
-Num sistema de IA, o que "muda o código" é mais amplo que no software comum. Trocar uma frase do prompt, subir a versão do modelo, mudar o tamanho dos chunks ou o `k` da busca são todos mudanças que podem piorar as respostas sem quebrar nenhum teste tradicional.
+Num sistema de IA, o que "muda o código" é mais amplo que no software comum. Trocar uma frase do prompt, subir a versão do modelo, mudar o tamanho dos chunks ou o `k` da busca são todos mudanças que <mark>podem piorar as respostas sem quebrar nenhum teste tradicional</mark>.
 
 ## Como funciona
 
@@ -52,7 +52,7 @@ aprovação: 75.0% (limite 70%) | falhas: ['c15', 'c16', 'c17', 'c18', 'c19']
 saida=0
 ```
 
-O CI não entende de IA: ele só olha o código de saída. Zero é sucesso, qualquer outro número é falha. Todo o "portão" é fazer o seu comando de avaliação terminar com um código diferente de zero quando a qualidade cai. O mesmo resultado (75%) passa ou falha dependendo do limite, o que mostra que **o limite é uma decisão sua**, não da ferramenta.
+<mark>O CI não entende de IA: ele só olha o código de saída.</mark> Zero é sucesso, qualquer outro número é falha. Todo o "portão" é fazer o seu comando de avaliação terminar com um código diferente de zero quando a qualidade cai. O mesmo resultado (75%) passa ou falha dependendo do limite, o que mostra que **o limite é uma decisão sua**, não da ferramenta.
 
 ### O que dispara a execução
 
@@ -62,7 +62,7 @@ Rodar evals custa dinheiro: cada caso chama o modelo, e o juiz chama de novo. Po
 
 O comando `promptfoo eval` termina com o código 100 quando pelo menos um caso falha, ou quando a taxa de aprovação fica abaixo do valor de `PROMPTFOO_PASS_RATE_THRESHOLD`. O limite padrão é 100%, ou seja, nenhuma falha é tolerada. Como o CI trata qualquer código diferente de zero como falha, o job quebra sozinho [3].
 
-Como avaliações com LLM têm um pouco de ruído (a mesma pergunta pode render respostas ligeiramente diferentes), exigir 100% costuma ser rígido. Um limite como 90% (`PROMPTFOO_PASS_RATE_THRESHOLD=90`) tolera casos instáveis. Onde pôr esse limite é uma decisão de produto [1].
+Como avaliações com LLM têm um pouco de ruído (a mesma pergunta pode render respostas ligeiramente diferentes), <mark>exigir 100% costuma ser rígido</mark>. Um limite como 90% (`PROMPTFOO_PASS_RATE_THRESHOLD=90`) tolera casos instáveis. Onde pôr esse limite é uma decisão de produto [1].
 
 ### Mas e o ruído? "Passou ontem, falhou hoje"
 
@@ -166,14 +166,14 @@ Uma alternativa sem a action é rodar o comando direto num passo do workflow: `n
 
 ### Para deixar o bloqueio "de verdade"
 
-Um workflow que falha só é um portão se o GitHub o tratar como obrigatório. No repositório, use a proteção de branch (*branch protection rules*) e marque o job `evaluate` como verificação obrigatória; sem isso, o PR fica vermelho mas o botão de merge continua clicável. Essa configuração é do GitHub, não do Promptfoo, e fica em Settings do repositório.
+<mark>Um workflow que falha só é um portão se o GitHub o tratar como obrigatório.</mark> No repositório, use a proteção de branch (*branch protection rules*) e marque o job `evaluate` como verificação obrigatória; sem isso, o PR fica vermelho mas o botão de merge continua clicável. Essa configuração é do GitHub, não do Promptfoo, e fica em Settings do repositório.
 
 ## Decisões e trade-offs
 
 - **Custo.** Cada PR gasta chamadas de API. Use um modelo menor para responder quando der, filtre por caminhos, mantenha o cache e considere a API de batch para execuções grandes (veja [Batch](../05-custo-e-latencia/05-batch.md)).
-- **Tamanho do conjunto no CI.** Um padrão comum: 20 casos críticos no PR e o conjunto completo à noite. Quanto menor o conjunto, mais ruidosa a taxa.
+- **Tamanho do conjunto no CI.** <mark>Um padrão comum: 20 casos críticos no PR e o conjunto completo à noite.</mark> Quanto menor o conjunto, mais ruidosa a taxa.
 - **Ruído.** Respostas de LLM variam. Use um limite de aprovação abaixo de 100%, repita casos instáveis (`--repeat`) e prefira verificações por código quando possível.
-- **Bloquear ou só avisar.** No começo, rode o eval em modo "só avisar" (comentário no PR sem bloquear) por algumas semanas, para aprender o ruído natural, e só depois ative o bloqueio.
+- **Bloquear ou só avisar.** No começo, rode o eval em modo "só avisar" (comentário no PR sem bloquear) por algumas semanas, <mark>para aprender o ruído natural, e só depois ative o bloqueio</mark>.
 - **Chaves em PRs de fork.** No GitHub Actions, os segredos do repositório não ficam disponíveis para forks por padrão. Pense nisso antes de aceitar contribuições externas.
 - **Alternativas.** Braintrust, DeepEval (rodando no pytest) e scripts próprios também funcionam no CI [7][8].
 

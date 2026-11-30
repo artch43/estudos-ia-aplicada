@@ -9,11 +9,11 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Pense em contratar pessoas: você não chama o especialista mais caro para separar correspondência. Com modelos de IA é igual: cada etapa do seu sistema deve usar o modelo mais barato e rápido que ainda faz o trabalho bem, e quem decide o que é "bem" é um teste seu, não a fama do modelo.
+Pense em contratar pessoas: você não chama o especialista mais caro para separar correspondência. Com modelos de IA é igual: <mark>cada etapa do seu sistema deve usar o modelo mais barato e rápido que ainda faz o trabalho bem</mark>, e quem decide o que é "bem" é um teste seu, não a fama do modelo.
 
 ## Por que isso importa
 
-Imagine um assistente de suporte que, para cada pergunta, faz quatro coisas: entende a intenção, reescreve a busca, escreve a resposta e confere o resultado. Se as quatro etapas usam o modelo mais poderoso, você paga caro por tarefas simples e ainda espera mais.
+Imagine um assistente de suporte que, para cada pergunta, faz quatro coisas: entende a intenção, reescreve a busca, escreve a resposta e confere o resultado. <mark>Se as quatro etapas usam o modelo mais poderoso, você paga caro por tarefas simples e ainda espera mais.</mark>
 
 A API cobra por **token**, que é um pedacinho de texto (algo como uma sílaba ou uma palavra curta; veja [Tokens](../01-fundamentos/01-tokens.md)). O preço é dado por milhão de tokens, abreviado MTok, com valores separados para o que você envia (entrada) e para o que o modelo escreve (saída). Em nov/2026, segundo a página de preços da Anthropic [1]:
 
@@ -33,7 +33,7 @@ opus-5-5    1 chamada (3000 in, 400 out): $0.0200 | 100 mil chamadas: $2,000.00
 fable-5-2   1 chamada (3000 in, 400 out): $0.0400 | 100 mil chamadas: $4,000.00
 ```
 
-De ponta a ponta, o Haiku sai 20 vezes mais barato que o Sonnet e 80 vezes mais barato que o Fable. Esse espalhamento não é novidade: o artigo FrugalGPT (Chen, Zaharia e Zou, Stanford, 2023) já apontava diferenças de até duas ordens de grandeza entre APIs de LLM e mostrou que dava para igualar o melhor modelo da época com até 98% menos custo, escolhendo qual modelo atende cada pergunta [6]. Os números daquele artigo são de 2023 e de outros modelos, mas a ideia continua valendo.
+De ponta a ponta, o Haiku sai 20 vezes mais barato que o Sonnet e 80 vezes mais barato que o Fable. Esse espalhamento não é novidade: o artigo FrugalGPT (Chen, Zaharia e Zou, Stanford, 2023) já apontava diferenças de até duas ordens de grandeza entre APIs de LLM e mostrou que <mark>dava para igualar o melhor modelo da época com até 98% menos custo, escolhendo qual modelo atende cada pergunta</mark> [6]. Os números daquele artigo são de 2023 e de outros modelos, mas a ideia continua valendo.
 
 ## Como funciona
 
@@ -41,7 +41,7 @@ A escolha de modelo tem três botões, nesta ordem de "barateza" para mexer: o *
 
 ### Passo 0: a régua (o eval)
 
-Um **eval** é um conjunto de perguntas suas, com respostas esperadas, usado para dar nota ao sistema. É a régua que diz se um modelo menor "ainda passa". A documentação da Anthropic é direta: ter um bom conjunto de avaliação é o passo mais importante da escolha, e ele deve usar os seus prompts e os seus dados reais [2]. Se você ainda não tem um, veja [Golden set](../04-evals/01-golden-set.md). Sem régua, qualquer troca de modelo é aposta.
+Um **eval** é um conjunto de perguntas suas, com respostas esperadas, usado para dar nota ao sistema. É a régua que diz se um modelo menor "ainda passa". A documentação da Anthropic é direta: ter um bom conjunto de avaliação é o passo mais importante da escolha, e ele deve usar os seus prompts e os seus dados reais [2]. Se você ainda não tem um, veja [Golden set](../04-evals/01-golden-set.md). <mark>Sem régua, qualquer troca de modelo é aposta.</mark>
 
 ### A família de modelos
 
@@ -63,7 +63,7 @@ A documentação sugere dois caminhos. Os dois terminam no mesmo lugar (o menor 
 
 ### O botão de esforço
 
-Antes de trocar de modelo, existe outro botão: o **esforço** (`effort`). Ele diz ao modelo quanto trabalho investir na resposta. Os níveis são `low`, `medium`, `high`, `xhigh` e `max`, e valem para todos os tokens da resposta: texto, argumentos de ferramentas e raciocínio interno. Esforço baixo também significa menos chamadas de ferramenta e mais diretas. A página de escolha de modelo diz que ajustar o esforço costuma ser uma alavanca melhor que trocar de modelo [2][3].
+Antes de trocar de modelo, existe outro botão: o **esforço** (`effort`). Ele diz ao modelo quanto trabalho investir na resposta. Os níveis são `low`, `medium`, `high`, `xhigh` e `max`, e valem para todos os tokens da resposta: texto, argumentos de ferramentas e raciocínio interno. Esforço baixo também significa menos chamadas de ferramenta e mais diretas. A página de escolha de modelo diz que <mark>ajustar o esforço costuma ser uma alavanca melhor que trocar de modelo</mark> [2][3].
 
 O padrão varia de modelo para modelo. Isso tem uma consequência prática: ao copiar um código que não define `effort` de um modelo para outro, o comportamento muda sem você mexer em nada. Além disso, os níveis são calibrados de modo diferente em cada modelo, então um `medium` do Sonnet não pensa o mesmo tanto que um `medium` do Opus. A doc pede um novo teste de esforço (um "sweep") nos seus evals sempre que você muda de modelo [3]. Os padrões e os pontos de partida de cada modelo estão em "Para ir além".
 
@@ -139,7 +139,7 @@ def responder(pergunta: str, contexto: str) -> str:
     return next((b.text for b in r.content if b.type == "text"), "")
 ```
 
-O porteiro também erra: se ele manda uma pergunta difícil para o modelo pequeno, a resposta sai pior sem aviso. Inclua-o no eval.
+<mark>O porteiro também erra: se ele manda uma pergunta difícil para o modelo pequeno, a resposta sai pior sem aviso.</mark> Inclua-o no eval.
 
 Para validar a troca, rode o mesmo conjunto de perguntas com cada modelo e compare nota, custo e tempo lado a lado. O custo de cada chamada sai do campo `usage` da resposta (`input_tokens` e `output_tokens`); multiplique pelos preços da tabela.
 
@@ -148,11 +148,11 @@ Sonnet 5.5 e Haiku 5.5 não aceitam `temperature`, `top_p` nem `top_k` (veja [Te
 ## Decisões e trade-offs
 
 - **Classificar, extrair dados, rotear, reescrever buscas:** comece pelo Haiku 5.5, em `low` ou `medium`.
-- **Resposta final de um RAG:** o Sonnet 5.5 costuma ser um bom meio-termo; teste o Haiku antes de descartá-lo, porque é aqui que está a maior parte da conta.
+- **Resposta final de um RAG:** o Sonnet 5.5 costuma ser um bom meio-termo; teste o Haiku antes de descartá-lo, porque <mark>é aqui que está a maior parte da conta</mark>.
 - **Raciocínio longo e código complexo:** Opus 5.5. Fable 5.2 só se os testes em `xhigh` ou `max` ainda ficarem aquém.
 - **Tokenizador:** modelos mais novos geram mais tokens para o mesmo texto. Ao comparar custos entre gerações, meça tokens reais com a contagem de cada modelo (detalhe em "Para ir além").
 - **Velocidade de escrita:** existe um modo rápido, a preço premium, em modelos selecionados. Só vale se a velocidade de escrita for o gargalo (detalhes em "Para ir além").
-- **Latência versus custo:** modelo menor e esforço menor reduzem as duas. Streaming só melhora a latência percebida; cache só barateia a entrada repetida (veja [Streaming](02-streaming.md) e [Prompt caching](04-prompt-caching.md)).
+- **Latência versus custo:** modelo menor e esforço menor reduzem as duas. <mark>Streaming só melhora a latência percebida; cache só barateia a entrada repetida</mark> (veja [Streaming](02-streaming.md) e [Prompt caching](04-prompt-caching.md)).
 
 ## Erros comuns
 

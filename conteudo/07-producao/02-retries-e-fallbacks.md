@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Retry é ligar de novo quando a linha cai; fallback é ligar para outro número quando o primeiro continua fora do ar. Os dois juntos mantêm seu produto respondendo, desde que cada um seja usado no momento certo.
+Retry é ligar de novo quando a linha cai; fallback é ligar para outro número quando o primeiro continua fora do ar. <mark>Os dois juntos mantêm seu produto respondendo, desde que cada um seja usado no momento certo</mark>.
 
 ## Por que isso importa
 
@@ -17,7 +17,7 @@ Todo provedor de IA fica lento, devolve erro ou sobrecarrega de vez em quando. S
 
 Mas insistir demais também faz mal. Pense numa loja com fila enorme: se todo mundo que não foi atendido volta correndo para o balcão ao mesmo tempo, a fila só cresce. A Amazon chama retries de "egoístas": cada um gasta capacidade do servidor para aumentar a chance de uma única requisição. E eles se multiplicam em camadas: num sistema com cinco camadas em que cada uma tenta três vezes, o banco de dados com problema pode receber 3^5 = 243 vezes a carga normal [4].
 
-Então a pergunta certa nunca é "devo repetir?", e sim: **este erro pode passar sozinho? Quem repete? Quantas vezes? Esperando quanto? E se não passar, qual é o plano B?** Este tópico responde cada uma dessas perguntas.
+Então a pergunta certa nunca é "devo repetir?", e sim: <mark>**este erro pode passar sozinho? Quem repete? Quantas vezes? Esperando quanto? E se não passar, qual é o plano B?**</mark> Este tópico responde cada uma dessas perguntas.
 
 ## Como funciona
 
@@ -36,7 +36,7 @@ Quando uma chamada falha, a Claude API responde com um JSON que traz `type`, `me
 | 504 | `timeout_error` | Repetir. Para respostas longas, use streaming. |
 | 529 | `overloaded_error` | Repetir com espera crescente; considerar fallback. |
 
-A regra de bolso: repita o que pode dar certo mais tarde (queda de rede, timeout, limite por minuto, erro 5xx) e não repita erros seus (família 4xx), que vão falhar do mesmo jeito [4].
+A regra de bolso: <mark>repita o que pode dar certo mais tarde (queda de rede, timeout, limite por minuto, erro 5xx) e não repita erros seus (família 4xx)</mark>, que vão falhar do mesmo jeito [4].
 
 ![Fluxograma de decisão para uma chamada que falhou. Erros 400, 401, 402, 403 e 413: não repetir, corrigir o pedido. Erro 429 com retry-after: esperar o tempo do header e repetir. Erro 429 de teto mensal: parar. Erro 500 com x-should-retry: false: parar. Erro 529: esperar com backoff e repetir até 2 vezes; se continuar, fallback para claude-haiku-5-5.](./img/retry-decisao.png)
 
@@ -76,7 +76,7 @@ Sempre limite o número de tentativas e ponha um **timeout** (tempo máximo de e
 
 ### Passo 4: retry ajuda quanto? Uma simulação
 
-Retry não é mágica: ele só ajuda quando a falha é **passageira**. Veja uma simulação (com `random`, sem API) de 100.000 requisições em que cada tentativa falha com 50% de chance, de forma independente, usando o backoff com jitter acima:
+Retry não é mágica: <mark>ele só ajuda quando a falha é **passageira**</mark>. Veja uma simulação (com `random`, sem API) de 100.000 requisições em que cada tentativa falha com 50% de chance, de forma independente, usando o backoff com jitter acima:
 
 ```
 falha por tentativa = 50% (erros independentes)
@@ -159,20 +159,20 @@ def perguntar(texto: str) -> tuple[str, str]:
     raise RuntimeError("Todos os modelos falharam") from ultimo_erro
 ```
 
-Repare na ordem dos `except`: o caso específico (`EnforcedSpendLimitReachedError`) vem antes do geral (`RateLimitError`), porque o teto de gasto também é um 429 e seria pego pelo ramo errado, já que `EnforcedSpendLimitReachedError` é subclasse de `RateLimitError` [2][3]. Registre no trace qual modelo respondeu e quantas tentativas houve (veja [Observabilidade](01-observabilidade.md)): sem isso, uma degradação silenciosa passa despercebida.
+Repare na ordem dos `except`: o caso específico (`EnforcedSpendLimitReachedError`) vem antes do geral (`RateLimitError`), porque o teto de gasto também é um 429 e seria pego pelo ramo errado, já que `EnforcedSpendLimitReachedError` é subclasse de `RateLimitError` [2][3]. Registre no trace qual modelo respondeu e quantas tentativas houve (veja [Observabilidade](01-observabilidade.md)): <mark>sem isso, uma degradação silenciosa passa despercebida</mark>.
 
 #### Como testar sem esperar o provedor cair
 
-O exercício mais útil é provocar a falha você mesmo. O truque usado na seção "O que o SDK já faz" funciona para qualquer teste: injetar um transporte HTTP falso no cliente, que devolve 529 nas N primeiras chamadas e 200 depois. Assim você confirma, em milissegundos e sem custo, que seu fallback é acionado, que erros 4xx não são repetidos e que o código não entra em loop.
+<mark>O exercício mais útil é provocar a falha você mesmo.</mark> O truque usado na seção "O que o SDK já faz" funciona para qualquer teste: injetar um transporte HTTP falso no cliente, que devolve 529 nas N primeiras chamadas e 200 depois. Assim você confirma, em milissegundos e sem custo, que seu fallback é acionado, que erros 4xx não são repetidos e que o código não entra em loop.
 
 ## Decisões e trade-offs
 
 - **Quantas tentativas**: 2 a 3 costuma bastar (a simulação acima mostra o ganho decrescente). Mais que isso raramente ajuda e aumenta a carga.
-- **Onde repetir**: em uma camada só. Se o SDK já repete e você põe outro loop por cima, as tentativas se multiplicam (3 x 3 = 9).
+- **Onde repetir**: <mark>em uma camada só. Se o SDK já repete e você põe outro loop por cima, as tentativas se multiplicam (3 x 3 = 9)</mark>.
 - **Fallback na mesma família** (Sonnet para Haiku) é mais fácil de validar que entre provedores, onde mensagens, tools e saída estruturada podem divergir.
 - **Gateway ou código próprio**: o gateway centraliza a política e as métricas e muda sem novo deploy; o código próprio dá controle fino sobre o que é "degradação aceitável".
 - **Degradar em vez de trocar**: às vezes o melhor plano B é um aviso ao usuário, um resultado em cache ou uma resposta mais simples.
-- **Idempotência** (repetir sem efeito duplicado): repetir uma chamada ao modelo é seguro, mas repetir uma tool com efeito colateral, como enviar e-mail ou cobrar, não é, a menos que exista uma chave de idempotência [4].
+- **Idempotência** (repetir sem efeito duplicado): repetir uma chamada ao modelo é seguro, mas <mark>repetir uma tool com efeito colateral, como enviar e-mail ou cobrar, não é, a menos que exista uma chave de idempotência</mark> [4].
 
 ## Erros comuns
 

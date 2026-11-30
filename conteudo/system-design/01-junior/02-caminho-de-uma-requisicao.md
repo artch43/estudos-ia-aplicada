@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Quando você digita `https://loja.exemplo.com/produtos` e aperta Enter, uma sequência de conversas acontece em poucas dezenas de milissegundos. A analogia é pedir uma pizza por telefone. Primeiro você procura o número da pizzaria na lista (DNS). Depois liga e espera alguém atender (conexão TCP). Os dois confirmam que estão falando com a pessoa certa e combinam um código para ninguém ouvir a conversa (TLS). Aí você diz o pedido (requisição HTTP), a cozinha prepara e o entregador traz (resposta). No caminho, pode haver um atendente que filtra e distribui chamadas (proxy). Entender cada etapa mostra onde o tempo vai e onde as coisas podem quebrar.
+Quando você digita `https://loja.exemplo.com/produtos` e aperta Enter, <mark>uma sequência de conversas acontece em poucas dezenas de milissegundos</mark>. A analogia é pedir uma pizza por telefone. Primeiro você procura o número da pizzaria na lista (DNS). Depois liga e espera alguém atender (conexão TCP). Os dois confirmam que estão falando com a pessoa certa e combinam um código para ninguém ouvir a conversa (TLS). Aí você diz o pedido (requisição HTTP), a cozinha prepara e o entregador traz (resposta). No caminho, pode haver um atendente que filtra e distribui chamadas (proxy). Entender cada etapa mostra onde o tempo vai e onde as coisas podem quebrar.
 
 ## Por que isso importa
 
-Cada etapa custa tempo e pode falhar. Se uma página demora 2 segundos para abrir, a pergunta útil é: em qual etapa? Resolver o nome do servidor, abrir a conexão, esperar o servidor processar ou baixar os dados? Cada resposta leva a uma solução diferente: DNS mais rápido, servidor mais perto do usuário, cache, compressão.
+<mark>Cada etapa custa tempo e pode falhar</mark>. Se uma página demora 2 segundos para abrir, a pergunta útil é: em qual etapa? Resolver o nome do servidor, abrir a conexão, esperar o servidor processar ou baixar os dados? Cada resposta leva a uma solução diferente: DNS mais rápido, servidor mais perto do usuário, cache, compressão.
 
-Quase todas as peças de system design (balanceador, cache, CDN, API gateway) se encaixam em algum ponto desse caminho. Saber o caminho de cor é o mapa para o resto da trilha.
+Quase todas as peças de system design (balanceador, cache, CDN, API gateway) se encaixam em algum ponto desse caminho. <mark>Saber o caminho de cor é o mapa para o resto da trilha</mark>.
 
 ## Como funciona
 
@@ -49,7 +49,7 @@ O navegador não pergunta direto à "lista inteira". Em geral:
 
 Tipos de registro mais comuns: **A** (nome para IPv4), **AAAA** (nome para IPv6), **CNAME** (apelido de outro nome). Um nome pode devolver vários IPs; é uma forma simples de distribuir tráfego, que vimos de relance e voltará no tópico de [load balancer](07-load-balancer.md).
 
-O ponto de desenho: DNS é cacheado em várias camadas. Isso o torna rápido, mas também significa que mudar um IP leva tempo para "pegar" em todo lugar (o TTL).
+O ponto de desenho: <mark>DNS é cacheado em várias camadas</mark>. Isso o torna rápido, mas também significa que mudar um IP leva tempo para "pegar" em todo lugar (o TTL).
 
 ### Passo 2: TCP (abrir a conexão)
 
@@ -67,7 +67,7 @@ A letra S de HTTPS vem do **TLS** (Transport Layer Security). Ele faz duas coisa
 
 O handshake do TLS 1.3 funciona em 1 RTT, de forma simplificada: o cliente envia as opções e uma parte da chave; o servidor responde com seu certificado e a outra parte; as duas pontas calculam uma chave compartilhada e passam a criptografar. A versão anterior (TLS 1.2) precisava de 2 RTTs [5][6].
 
-Resumo do custo até agora, com o servidor a 25 ms: DNS (se não estiver em cache) mais 1 RTT de TCP mais 1 RTT de TLS, antes de enviar um único byte do pedido. É por isso que o navegador tenta **reaproveitar a conexão** para várias requisições.
+Resumo do custo até agora, com o servidor a 25 ms: <mark>DNS (se não estiver em cache) mais 1 RTT de TCP mais 1 RTT de TLS, antes de enviar um único byte do pedido</mark>. É por isso que o navegador tenta **reaproveitar a conexão** para várias requisições.
 
 ### Passo 4: HTTP (fazer o pedido)
 
@@ -140,7 +140,7 @@ Para o seu código de aplicação, a boa notícia: o servidor web e o navegador 
 
 **Veja o caminho no navegador.** Abra um site qualquer, abra as ferramentas de desenvolvedor (F12) e vá à aba **Network** (Rede). Recarregue a página. Clique em uma requisição e abra a guia **Timing**. Você verá as barras que correspondem às etapas deste tópico: DNS lookup, Initial connection (TCP), SSL (TLS), Waiting (o servidor pensando) e Content download. Ative a coluna **Protocol** (clique com o direito no cabeçalho da tabela) e veja `h2` (HTTP/2) ou `h3` (HTTP/3) em muitos sites.
 
-O que observar: na segunda carga do mesmo site, as barras de DNS e conexão costumam sumir, porque a conexão foi reaproveitada. E a espera pelo servidor ("Waiting") costuma ser a barra maior.
+O que observar: na segunda carga do mesmo site, <mark>as barras de DNS e conexão costumam sumir, porque a conexão foi reaproveitada</mark>. E a espera pelo servidor ("Waiting") costuma ser a barra maior.
 
 **Veja o DNS no terminal.** Se você usa macOS ou Linux, rode `dig example.com A`. Na linha de resposta você verá o nome, o TTL (em segundos), o tipo `A` e um ou mais IPs. Rode de novo e repare que o TTL diminui: é o cache em ação.
 
@@ -199,7 +199,7 @@ Os números mudam a cada execução e dependem da sua rede. O padrão que import
 
 ## Decisões e trade-offs
 
-- **TTL do DNS: curto ou longo?** Curto (60 s) permite trocar de servidor rápido em uma emergência, mas aumenta as consultas. Longo (horas) reduz carga, mas atrasa mudanças. Muitos times baixam o TTL antes de uma migração planejada.
+- **TTL do DNS: curto ou longo?** <mark>Curto (60 s) permite trocar de servidor rápido em uma emergência, mas aumenta as consultas</mark>. Longo (horas) reduz carga, mas atrasa mudanças. Muitos times baixam o TTL antes de uma migração planejada.
 - **Terminar o TLS onde?** No reverse proxy ou balanceador (mais simples, e o tráfego interno vai sem criptografia) ou até o servidor da aplicação (mais seguro internamente, mais complexo). Em ambientes sensíveis, usa-se criptografia também entre serviços.
 - **Conexões persistentes.** Reaproveitar conexões economiza handshakes, mas conexões abertas consomem memória no servidor. Há um equilíbrio entre mantê-las e fechá-las.
 - **HTTP/3 vale a pena?** Ajuda mais em redes instáveis (celular). Muitos provedores de CDN já o oferecem; ligar costuma ser uma configuração, não uma reescrita.
@@ -208,7 +208,7 @@ Os números mudam a cada execução e dependem da sua rede. O padrão que import
 ## Erros comuns
 
 - Achar que "a internet" é um bloco só: cada etapa tem custo e falha própria.
-- Esquecer que o cache de DNS atrasa mudanças de IP.
+- <mark>Esquecer que o cache de DNS atrasa mudanças de IP</mark>.
 - Confundir 4xx com 5xx e procurar o bug no lugar errado.
 - Não ver a diferença entre forward e reverse proxy.
 - Abrir uma conexão nova para cada requisição entre serviços, pagando TCP e TLS toda vez.

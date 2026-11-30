@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Reranking (reordenação) é uma segunda passada: a busca rápida traz dezenas de candidatos, e um modelo mais preciso lê cada um junto com a pergunta e reordena, para que só os melhores sejam usados. Pense numa seleção de emprego. Primeiro, um filtro automático separa 50 currículos que parecem adequados (rápido, mas grosseiro). Depois, uma pessoa lê com atenção cada um desses 50 e escolhe os 5 melhores (lento, mas cuidadoso). O reranker é essa pessoa.
+Reranking (reordenação) é uma segunda passada: <mark>a busca rápida traz dezenas de candidatos, e um modelo mais preciso lê cada um junto com a pergunta e reordena</mark>, para que só os melhores sejam usados. Pense numa seleção de emprego. Primeiro, um filtro automático separa 50 currículos que parecem adequados (rápido, mas grosseiro). Depois, uma pessoa lê com atenção cada um desses 50 e escolhe os 5 melhores (lento, mas cuidadoso). O reranker é essa pessoa.
 
 ## Por que isso importa
 
-A busca vetorial calcula o vetor da pergunta e o de cada trecho separadamente, e compara os dois. Resumir um texto inteiro em um vetor perde nuances. O resultado comum: o trecho certo está entre os 30 primeiros, mas não entre os 5 primeiros.
+A busca vetorial calcula o vetor da pergunta e o de cada trecho separadamente, e compara os dois. <mark>Resumir um texto inteiro em um vetor perde nuances</mark>. O resultado comum: o trecho certo está entre os 30 primeiros, mas não entre os 5 primeiros.
 
-Se você entregar só 5 à IA, ela responde sem a informação. Se entregar 30, gasta mais tokens (mais dinheiro) e a IA se perde em texto irrelevante.
+<mark>Se você entregar só 5 à IA, ela responde sem a informação</mark>. Se entregar 30, gasta mais tokens (mais dinheiro) e a IA se perde em texto irrelevante.
 
 Exemplo: a pergunta é "Posso cancelar depois de 30 dias?". A busca devolve no topo trechos sobre cancelamento em geral e, mais abaixo, o trecho que fala do "prazo de 30 dias". Um reranker, que lê pergunta e trecho juntos, sobe esse trecho para o primeiro lugar. Mais adiante você vai ver isso acontecer num teste real.
 
@@ -31,7 +31,7 @@ Um bi-encoder transforma pergunta e documentos em vetores **separadamente**, e d
 
 Um cross-encoder passa pergunta e candidato **juntos**, como um único texto, pelo modelo e devolve uma nota de relevância. Como a atenção do modelo enxerga os dois textos ao mesmo tempo, ele percebe detalhes que o vetor perdeu. O preço: precisa rodar uma vez para cada par (pergunta, candidato), e não dá para guardar nada pronto de antemão. Por isso serve só para a lista curta.
 
-A Voyage diz o mesmo: rerankers são cross-encoders caros demais para rodar no corpus inteiro, e devem ser aplicados sobre candidatos vindos de uma busca por embedding, BM25 ou TF-IDF [2].
+A Voyage diz o mesmo: <mark>rerankers são cross-encoders caros demais para rodar no corpus inteiro</mark>, e devem ser aplicados sobre candidatos vindos de uma busca por embedding, BM25 ou TF-IDF [2].
 
 ![Duas colunas para a pergunta "Posso cancelar depois de 30 dias?". No bi-encoder, pergunta e trechos viram vetores separados e são comparados: "O cancelamento pode ser feito a qualquer momento, sem multa." fica em 1º (0,55) e "Reembolso integral só é possível em até 30 dias..." em 3º (0,495). No cross-encoder, pergunta e trecho entram juntos num único modelo, que dá uma nota por par: o trecho dos 30 dias sobe para 1º (0,913) e o do cancelamento cai para 2º (-2,809).](./img/rerank-bi-vs-cross.png)
 
@@ -173,14 +173,14 @@ def recuperar(pergunta):
 
 ## Decisões e trade-offs
 
-- **Quando usar:** quando o trecho certo costuma estar no top 20 a 50, mas não no top 5. Meça antes.
+- **Quando usar:** <mark>quando o trecho certo costuma estar no top 20 a 50, mas não no top 5</mark>. Meça antes.
 - **Quantos candidatos:** a Voyage aceita até 1.000, mas custo e latência crescem. A Anthropic usou 150 candidatos e 20 finais no estudo dela; o Sentence-Transformers usa cerca de 100 no exemplo [2][3][4]. Um começo comum é 30 a 100 candidatos e 3 a 10 finais, mas isso é uma hipótese a ajustar medindo.
 - **Custo e latência:** é uma chamada extra por pergunta, no caminho do usuário. Compare com o custo de mandar mais trechos à IA.
 - **Versões "lite" e "fast":** mais baratas e rápidas; a Voyage descreve a `rerank-3-lite` como otimizada para latência e custo.
 - **Português:** a Cohere informa que os modelos são treinados para mais de 100 idiomas e que o desempenho pode variar por idioma [1]. Teste no seu caso. O modelo local do exemplo é multilíngue.
 - **Alternativa local:** um cross-encoder open source (via Sentence-Transformers) evita enviar dados a terceiros, mas você opera o modelo.
 - **Alternativa em SQL:** o README do pgvector sugere, para juntar busca por palavras e vetorial, Reciprocal Rank Fusion ou um cross-encoder [5]. RRF é mais simples; o reranker é mais preciso e mais caro.
-- **Reranking não conserta recall:** ele só reordena o que recebe. Se o trecho certo nem veio entre os candidatos, não há o que subir.
+- **Reranking não conserta recall:** <mark>ele só reordena o que recebe</mark>. Se o trecho certo nem veio entre os candidatos, não há o que subir.
 
 ## Erros comuns
 

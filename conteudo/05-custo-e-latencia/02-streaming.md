@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Streaming é como uma conversa ao vivo em vez de uma carta: você recebe as palavras conforme são ditas, sem esperar o texto inteiro ficar pronto.
+Streaming é como uma conversa ao vivo em vez de uma carta: <mark>você recebe as palavras conforme são ditas, sem esperar o texto inteiro ficar pronto</mark>.
 
 ## Por que isso importa
 
@@ -17,9 +17,9 @@ Um modelo escreve um **token** por vez (um pedaço de texto, parecido com uma s�
 
 Com streaming, o primeiro texto aparece assim que o modelo o produz, e a pessoa começa a ler enquanto o resto é escrito. É a sensação que você tem no ChatGPT ou no Claude no navegador.
 
-Um aviso importante: streaming **não deixa a resposta mais rápida nem mais barata**. O tempo total e o custo são praticamente os mesmos. O que melhora é a latência *percebida*. A métrica que muda é o **TTFT** (time to first token, "tempo até o primeiro token"): quanto tempo passa entre apertar enviar e ver a primeira palavra.
+Um aviso importante: <mark>streaming **não deixa a resposta mais rápida nem mais barata**</mark>. O tempo total e o custo são praticamente os mesmos. O que melhora é a latência *percebida*. A métrica que muda é o **TTFT** (time to first token, "tempo até o primeiro token"): quanto tempo passa entre apertar enviar e ver a primeira palavra.
 
-Uma analogia: pedir uma pizza e esperar 30 minutos sem notícia é diferente de acompanhar "massa aberta, forno, saiu". A pizza chega na mesma hora, mas a espera é muito mais suportável.
+Uma analogia: pedir uma pizza e esperar 30 minutos sem notícia é diferente de acompanhar "massa aberta, forno, saiu". <mark>A pizza chega na mesma hora, mas a espera é muito mais suportável.</mark>
 
 ## Como funciona
 
@@ -77,7 +77,7 @@ Cada `content_block_delta` tem um tipo de `delta` que depende do bloco:
 - **`thinking_delta`:** um pedaço do raciocínio interno do modelo (quando o raciocínio está ligado).
 - **`input_json_delta`:** os argumentos de uma ferramenta que o modelo quer chamar. Eles chegam como **JSON incompleto** (por exemplo, `{"location": "San Fra`), e só viram um objeto válido no fim do bloco. Você acumula os pedaços e só interpreta o JSON ao receber o `content_block_stop`.
 
-Por que isso importa? Se você mostra "buscando documentos..." ao ver o início de um bloco de ferramenta, ganha uma interface viva. Se você tenta executar a ferramenta antes do `content_block_stop`, vai executá-la com argumentos pela metade.
+Por que isso importa? Se você mostra "buscando documentos..." ao ver o início de um bloco de ferramenta, ganha uma interface viva. <mark>Se você tenta executar a ferramenta antes do `content_block_stop`, vai executá-la com argumentos pela metade.</mark>
 
 ### Mas e o TTFT? De onde vem o tempo antes do primeiro token?
 
@@ -99,7 +99,7 @@ Em produção, guarde dois tempos por requisição: o TTFT (do envio até o prim
 
 ### E se a conexão cair no meio?
 
-Streaming tem um modo de falha novo: o HTTP já respondeu "200 ok" e a resposta ainda pode quebrar depois. A API pode mandar um evento `error` no meio do fluxo, por exemplo quando está sobrecarregada. Com o SDK, você não recebe o evento: o SDK encerra o stream e o seu código recebe uma exceção, que você precisa tratar.
+Streaming tem um modo de falha novo: <mark>o HTTP já respondeu "200 ok" e a resposta ainda pode quebrar depois</mark>. A API pode mandar um evento `error` no meio do fluxo, por exemplo quando está sobrecarregada. Com o SDK, você não recebe o evento: o SDK encerra o stream e o seu código recebe uma exceção, que você precisa tratar.
 
 Para retomar, guarde o que já chegou, monte uma nova requisição pedindo a continuação e siga em streaming. Blocos de ferramenta e de raciocínio não podem ser recuperados pela metade: retome a partir do último bloco de texto. A documentação detalha o formato dessa requisição [1].
 
@@ -161,7 +161,7 @@ texto final: Prompt caching guarda o começo do prompt já processado.
 stop_reason: end_turn | tokens: 25 -> 15
 ```
 
-Sem streaming, o usuário veria a tela vazia por 2,90 s e depois a frase inteira. Com streaming, a primeira palavra aparece em 0,86 s. O tempo total é o mesmo.
+Sem streaming, o usuário veria a tela vazia por 2,90 s e depois a frase inteira. <mark>Com streaming, a primeira palavra aparece em 0,86 s. O tempo total é o mesmo.</mark>
 
 Para ver os eventos crus, basta percorrer o próprio `stream` em vez de `text_stream`. Nessa execução, o SDK entregou:
 
@@ -198,11 +198,11 @@ Os nomes e as opções mudam entre versões, então confira a documentação da 
 ## Decisões e trade-offs
 
 - **Use streaming** sempre que uma pessoa espera a resposta na tela.
-- **Dispense** quando só código lê a resposta no final (extração, classificação): não há ganho. Se precisar de streaming só por causa do tempo limite, use `get_final_message`.
+- **Dispense** <mark>quando só código lê a resposta no final (extração, classificação): não há ganho</mark>. Se precisar de streaming só por causa do tempo limite, use `get_final_message`.
 - **Proxies e CDNs** que seguram a resposta num buffer anulam o efeito: o usuário continua vendo tudo de uma vez. Desligue o buffer nessa rota. Um sinal clássico é o stream "chegar de uma vez só" em produção, mas fluir bem no seu computador.
 - **Ferramentas:** como o JSON dos argumentos chega em pedaços, só execute a ferramenta depois do `content_block_stop`.
 - **Velocidade de escrita:** existe um modo rápido, a preço premium, que aumenta a velocidade depois do primeiro token e combina com streaming (detalhes em "Para ir além").
-- **Cancelamento:** quando o usuário fecha a aba ou clica em "parar", encerre a requisição. Senão você continua pagando pela geração que ninguém lê (no AI SDK, use o `abortSignal`; no SDK Python, feche o stream; confira na documentação do SDK como cancelar).
+- **Cancelamento:** quando o usuário fecha a aba ou clica em "parar", encerre a requisição. <mark>Senão você continua pagando pela geração que ninguém lê</mark> (no AI SDK, use o `abortSignal`; no SDK Python, feche o stream; confira na documentação do SDK como cancelar).
 - **Markdown pela metade:** durante o stream, um bloco de código ou uma lista ainda não fechou. Renderizar com cuidado (ou esperar fechar) evita a tela piscando.
 
 ## Erros comuns

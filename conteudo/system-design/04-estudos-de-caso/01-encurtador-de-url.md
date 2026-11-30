@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Um encurtador de URL é uma agenda de apelidos. Você entrega um endereço enorme (`https://loja.com/produtos/categoria/tenis?cor=azul&tam=42&utm_source=email...`) e recebe um apelido curto (`https://enc.to/aZ3kP9x`). Quando alguém procura pelo apelido, o sistema consulta a agenda, acha o endereço grande e manda a pessoa para lá. O trabalho de engenharia está em três coisas: gerar apelidos que nunca se repitam, achar o endereço em poucos milissegundos mesmo com bilhões de apelidos, e aguentar milhares de consultas por segundo.
+Um encurtador de URL é uma agenda de apelidos. Você entrega um endereço enorme (`https://loja.com/produtos/categoria/tenis?cor=azul&tam=42&utm_source=email...`) e recebe um apelido curto (`https://enc.to/aZ3kP9x`). <mark>Quando alguém procura pelo apelido, o sistema consulta a agenda, acha o endereço grande e manda a pessoa para lá</mark>. O trabalho de engenharia está em três coisas: gerar apelidos que nunca se repitam, achar o endereço em poucos milissegundos mesmo com bilhões de apelidos, e aguentar milhares de consultas por segundo.
 
 ## Por que isso importa
 
 É o caso clássico para treinar o roteiro de 8 passos, justamente porque o enunciado é curto e as decisões são limpas. Você vai praticar quase tudo da etapa Júnior em um problema só: [estimativa de capacidade](../01-junior/01-o-que-e-system-design.md), [API](../01-junior/03-apis.md), [banco de dados](../01-junior/04-bancos-de-dados.md), [cache](../01-junior/05-cache.md) e [balanceador](../01-junior/07-load-balancer.md).
 
-Ele ensina uma lição geral: antes de escolher tecnologia, descubra a forma da carga. Aqui é "muita leitura, pouquíssima escrita, poucos links concentrando os acessos".
+Ele ensina uma lição geral: <mark>antes de escolher tecnologia, descubra a forma da carga</mark>. Aqui é "muita leitura, pouquíssima escrita, poucos links concentrando os acessos".
 
 ## 1. Requisitos
 
@@ -36,7 +36,7 @@ Comece perguntando. Para este caso, vamos fixar o seguinte.
 - **Códigos únicos e difíceis de adivinhar.** Dois links não podem receber o mesmo código, e ninguém deveria conseguir listar todos os links apenas contando de 1 em 1.
 - **Consistência:** basta que um link novo funcione em poucos segundos. Não precisamos de consistência forte (veja [CAP e consistência](../02-pleno/03-cap-e-consistencia.md)). Mas um código nunca pode apontar para dois destinos.
 
-A disponibilidade vale mais para a leitura do que para a escrita: se criar links parar por um minuto, o prejuízo é pequeno; se redirecionar parar, tudo que já foi publicado quebra.
+<mark>A disponibilidade vale mais para a leitura do que para a escrita</mark>: se criar links parar por um minuto, o prejuízo é pequeno; se redirecionar parar, tudo que já foi publicado quebra.
 
 ## 2. Estimativas, com conta
 
@@ -59,7 +59,7 @@ Um mês tem cerca de 2,5 milhões de segundos (30 dias x 86.400 s), uma convers�
 
 **Quantos caracteres tem o código?** Usando letras maiúsculas, minúsculas e dígitos, temos 62 símbolos. Com 7 caracteres: 62^7 = 3.521.614.606.208, cerca de **3,5 trilhões** de códigos. Com 6 bilhões de links, usamos 0,17% do espaço. Sete caracteres é suficiente com folga; seis (56 bilhões) caberiam, mas com menos margem.
 
-A conclusão das contas: **o sistema é pequeno em escritas, moderado em leituras e dominado por cache.** Um banco bem escolhido com cache na frente resolve. Não precisamos começar com microsserviços.
+A conclusão das contas: <mark>**o sistema é pequeno em escritas, moderado em leituras e dominado por cache.**</mark> Um banco bem escolhido com cache na frente resolve. Não precisamos começar com microsserviços.
 
 ## 3. API
 
@@ -135,7 +135,7 @@ Este é o coração do problema. Há três abordagens comuns.
 
 **Opção C: contador e conversão para base 62.** Um número sequencial (o ID da linha, 1, 2, 3...) é convertido para base 62. Nunca colide, porque cada número é único. O defeito: previsível. Quem vê `aZ3kP9x` consegue achar o vizinho. Mitigação: embaralhar o contador com uma permutação reversível, ou começar de um número grande. Além disso, um contador central único é gargalo e ponto de falha. A saída clássica é **distribuir blocos**: um coordenador (veja [Consenso](../03-senior/01-consenso.md)) entrega a cada servidor um bloco de 1.000 IDs, que ele usa localmente. Se o servidor cai, perde-se o resto do bloco, o que é aceitável num espaço de 3,5 trilhões.
 
-**Qual escolher?** Com 40 criações por segundo, **a opção B (aleatório + restrição UNIQUE) é a mais simples e suficiente**. A opção C vence se você precisa de zero retries ou de ordenação por criação. Em entrevista, o ponto é mostrar que conhece as três e escolhe com motivo.
+**Qual escolher?** Com 40 criações por segundo, <mark>**a opção B (aleatório + restrição UNIQUE) é a mais simples e suficiente**</mark>. A opção C vence se você precisa de zero retries ou de ordenação por criação. Em entrevista, o ponto é mostrar que conhece as três e escolhe com motivo.
 
 ![Três opções para gerar o código. A: hash da URL cortado em 7 caracteres, colisão possível. B, escolhida: sorteio de 7 caracteres em base 62 com INSERT UNIQUE e novo sorteio em caso de erro, colisão rara (0,17% com 6 bilhões). C: contador em blocos por servidor, sem colisão mas previsível.](./img/encurtador-geracao-de-codigo.png)
 

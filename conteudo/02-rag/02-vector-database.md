@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Um vector database (banco de dados vetorial) guarda os embeddings dos seus textos junto de informações extras e consegue achar rapidamente os mais parecidos com uma pergunta. Pense numa biblioteca enorme em que os livros não estão em ordem alfabética, mas agrupados por assunto: livros parecidos ficam na mesma estante. Um bibliotecário muito rápido leva você até a estante certa em segundos. O banco vetorial é essa biblioteca, e as etiquetas nos livros (autor, ano, seção) são os metadados.
+Um vector database (banco de dados vetorial) guarda os embeddings dos seus textos junto de informações extras e consegue achar rapidamente os mais parecidos com uma pergunta. Pense numa biblioteca enorme em que os livros não estão em ordem alfabética, mas agrupados por assunto: livros parecidos ficam na mesma estante. Um bibliotecário muito rápido leva você até a estante certa em segundos. <mark>O banco vetorial é essa biblioteca</mark>, e as etiquetas nos livros (autor, ano, seção) são os metadados.
 
 ## Por que isso importa
 
@@ -17,9 +17,9 @@ Lembre: um embedding é uma lista de números que funciona como o "endereço" de
 
 Comparar a pergunta com todos, um por um, funciona para mil pedaços, mas fica lento demais com dez milhões. Além disso, um banco que só guarda números não ajuda muito: você precisa guardar de onde cada vetor veio (arquivo, página, texto original) e restringir a busca: "só documentos do cliente X", "só de 2026".
 
-Exemplo sério: um sistema atende várias empresas e indexa o manual de cada uma. A busca da empresa A nunca pode devolver um trecho da empresa B. Isso é filtro por metadado, e errar aqui vaza dados entre clientes.
+Exemplo sério: um sistema atende várias empresas e indexa o manual de cada uma. A busca da empresa A nunca pode devolver um trecho da empresa B. Isso é filtro por metadado, e <mark>errar aqui vaza dados entre clientes</mark>.
 
-"Mas eu preciso mesmo de um banco novo?" Nem sempre. Com poucos milhares de pedaços, uma lista de vetores na memória e uma conta de similaridade resolvem. O banco vetorial entra quando você precisa de persistência, filtros, atualização, escala e operação (backup, acesso, monitoramento). Este tópico mostra o que ele faz por dentro para você decidir.
+"Mas eu preciso mesmo de um banco novo?" Nem sempre. Com poucos milhares de pedaços, uma lista de vetores na memória e uma conta de similaridade resolvem. <mark>O banco vetorial entra quando você precisa de persistência, filtros, atualização, escala e operação</mark> (backup, acesso, monitoramento). Este tópico mostra o que ele faz por dentro para você decidir.
 
 ## Como funciona
 
@@ -47,7 +47,7 @@ O Pinecone descreve três etapas [3]:
 2. **Consulta.** O vetor da pergunta é comparado com os do índice por uma medida de proximidade (cosseno, produto interno ou distância euclidiana; veja [Busca vetorial](05-busca-vetorial.md)).
 3. **Pós-processamento.** O resultado pode ser reordenado com outra medida antes de voltar (é onde entra o [Reranking](03-reranking.md)).
 
-Como a busca é aproximada (ANN, approximate nearest neighbor), o acordo central é entre precisão e velocidade. Em vez de olhar cada livro, o banco olha só as estantes mais promissoras e aceita errar de vez em quando.
+Como a busca é aproximada (ANN, approximate nearest neighbor), <mark>o acordo central é entre precisão e velocidade</mark>. Em vez de olhar cada livro, o banco olha só as estantes mais promissoras e aceita errar de vez em quando.
 
 Entre as técnicas de índice, o HNSW constrói um grafo em camadas (como um mapa com vista de satélite, de cidade e de rua) e navega de cima para baixo. Foi proposto por Malkov e Yashunin [6] e o mecanismo está detalhado em [Busca vetorial](05-busca-vetorial.md).
 
@@ -70,7 +70,7 @@ O Qdrant resolve de outro jeito: recomenda criar **índices de payload** nos cam
 
 Multitenancy é atender vários clientes (tenants) com o mesmo sistema. O README do pgvector avisa que, num índice aproximado compartilhado, os vetores de um cliente podem afetar o recall dos outros, e sugere particionamento por lista ou tabelas separadas para isolar. O Pinecone aponta os namespaces como mecanismo de multitenancy. O Qdrant tem uma página inteira sobre o tema [1][2][3].
 
-Regra prática: o filtro de cliente é a linha mais importante de segurança do seu RAG. Coloque-o numa única função de busca, para ninguém esquecer.
+Regra prática: <mark>o filtro de cliente é a linha mais importante de segurança do seu RAG</mark>. Coloque-o numa única função de busca, para ninguém esquecer.
 
 ### Operação: o que vem junto de um banco "de verdade"
 
@@ -210,13 +210,13 @@ Se o filtro por cliente deixar poucos resultados, rode `SET hnsw.iterative_scan 
 
 ## Decisões e trade-offs
 
-- **Comece com pgvector** se já usa Postgres e tem de poucos milhares a alguns milhões de pedaços. É uma peça a menos para cuidar, e vetor e metadados ficam no mesmo lugar, com as mesmas transações e backups. O "alguns milhões" é uma regra prática, não um limite documentado: meça.
+- **Comece com pgvector** <mark>se já usa Postgres e tem de poucos milhares a alguns milhões de pedaços</mark>. É uma peça a menos para cuidar, e vetor e metadados ficam no mesmo lugar, com as mesmas transações e backups. O "alguns milhões" é uma regra prática, não um limite documentado: meça.
 - **Banco dedicado** entra quando escala, latência ou recursos específicos (vetores esparsos, quantização, fusão de rankings no servidor) justificam operar mais um sistema.
 - **Serviço gerenciado** (como o Pinecone) tira a operação das suas costas, em troca de custo e de depender do provedor [3].
 - **Espaço em disco:** dá para guardar vetores com menos precisão (o `halfvec` do pgvector, ou a quantização da Voyage) e usar dimensões menores, com economia e possível perda de qualidade [9].
 - **Métrica:** use a que o modelo recomenda. Os embeddings da Voyage são normalizados, então produto interno e cosseno dão o mesmo ranking.
 - **Botões do HNSW:** há parâmetros de construção e de consulta que trocam recall por velocidade [2].
-- **Mantenha o texto original ao lado do vetor.** Sem ele, você precisa de outro lugar para buscar o texto que vai para o prompt.
+- **Mantenha o texto original ao lado do vetor.** <mark>Sem ele, você precisa de outro lugar para buscar o texto que vai para o prompt</mark>.
 
 ## Erros comuns
 

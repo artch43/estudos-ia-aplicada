@@ -11,9 +11,9 @@ atualizado_em: 2026-11-29
 
 Imagine que você ajusta a receita de um bolo. Ficou melhor ou pior? Se você só "sente", pode se enganar: hoje o bolo estava com fome, amanhã com pressa. Se tem uma ficha de notas, vários provadores e a mesma receita-base para comparar, sabe com mais segurança.
 
-Evals ("avaliações") são isso para sistemas de IA. Você mudou o prompt (as instruções dadas ao modelo), o modelo ou o chunking (o jeito de picar os documentos em trechos): melhorou ou piorou? Evals trocam o palpite por números que dá para repetir.
+Evals ("avaliações") são isso para sistemas de IA. Você mudou o prompt (as instruções dadas ao modelo), o modelo ou o chunking (o jeito de picar os documentos em trechos): melhorou ou piorou? <mark>Evals trocam o palpite por números que dá para repetir.</mark>
 
-Por que isso é necessário? Porque um modelo de linguagem responde com texto livre, e cada resposta pode sair um pouco diferente. Um teste comum de software ("a função devolve 4") não basta: a resposta pode estar certa com palavras diferentes, ou errada de um jeito sutil. Além disso, uma melhoria num ponto costuma estragar outro, e você só descobre quando um cliente reclama. Evals são a rede de segurança que avisa antes.
+Por que isso é necessário? Porque um modelo de linguagem responde com texto livre, e cada resposta pode sair um pouco diferente. Um teste comum de software ("a função devolve 4") não basta: a resposta pode estar certa com palavras diferentes, ou errada de um jeito sutil. Além disso, <mark>uma melhoria num ponto costuma estragar outro, e você só descobre quando um cliente reclama</mark>. Evals são a rede de segurança que avisa antes.
 
 Um fio condutor, vindo de Hamel Husain: a falta de avaliação é o gargalo de muitos produtos de IA que travam, e o valor está tanto em olhar os dados com cuidado quanto nas ferramentas [1].
 
@@ -27,7 +27,7 @@ A etapa percorre cinco peças de um sistema de avaliação, e é bom enxergá-la
 4. **LLM-as-judge:** um modelo que aplica a rubrica em escala, nas respostas em texto livre que o código não consegue corrigir. Ele precisa ser conferido contra humanos (TPR e TNR) [8].
 5. **Evals no CI:** a execução automática (CI é a "integração contínua", o robô que roda a cada mudança) que barra uma mudança que piora os números.
 
-O ciclo fecha assim: o CI roda o golden set, as métricas e o juiz dizem o que falhou, você corrige, e as falhas reais viram casos novos no golden set. Quanto mais o sistema falha em produção, mais o conjunto de teste cresce.
+O ciclo fecha assim: o CI roda o golden set, as métricas e o juiz dizem o que falhou, você corrige, e as falhas reais viram casos novos no golden set. <mark>Quanto mais o sistema falha em produção, mais o conjunto de teste cresce.</mark>
 
 ![Ciclo de avaliação em cinco caixas. O golden set (50 perguntas, por exemplo "qual o prazo de reembolso?" com a fonte esperada politica-12) alimenta duas etapas: a busca, medida por recall@5 e MRR, e a resposta. A resposta passa pela rubrica com juiz, que dá critérios sim ou não. As medidas da busca e da rubrica chegam ao CI, que barra o PR se o recall@5 ficar abaixo do limite. Uma seta de volta indica que as falhas reais viram casos novos no golden set.](./img/evals-ciclo.png)
 
@@ -47,7 +47,7 @@ A ordem do roadmap funciona bem, porque cada tópico usa o anterior:
 4. [Métricas de retrieval](04-metricas-de-retrieval.md): como separar o erro da busca do erro da resposta.
 5. [Rubricas](05-rubricas.md): como escrever critérios que juiz e humano entendam igual.
 
-Se você tem pressa, leia 1, 4 e 3 primeiro. Casos de teste, recall@k e CI já pegam a maioria das regressões usando só código, sem juiz LLM. O juiz e as rubricas entram para as respostas que o código não consegue avaliar.
+Se você tem pressa, leia 1, 4 e 3 primeiro. <mark>Casos de teste, recall@k e CI já pegam a maioria das regressões usando só código</mark>, sem juiz LLM. O juiz e as rubricas entram para as respostas que o código não consegue avaliar.
 
 Pré-requisito: ter o RAG da etapa 02 funcionando, porque ele é o objeto do projeto prático.
 

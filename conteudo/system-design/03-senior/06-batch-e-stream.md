@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Imagine o setor de cartas de uma empresa. Num modelo, o carteiro junta tudo o que chegou no dia e, às 18h, o setor abre e processa a pilha inteira: isso é **batch** (lote). No outro, cada carta é lida e encaminhada assim que cai na caixa: isso é **stream** (fluxo). O lote é simples e eficiente para volume grande, mas você só sabe o resultado no fim do dia. O fluxo dá a resposta quase na hora, mas obriga você a lidar com cartas que chegam atrasadas, fora de ordem ou duplicadas. Este tópico mostra como cada modelo funciona e como escolher.
+Imagine o setor de cartas de uma empresa. Num modelo, o carteiro junta tudo o que chegou no dia e, às 18h, o setor abre e processa a pilha inteira: isso é **batch** (lote). No outro, cada carta é lida e encaminhada assim que cai na caixa: isso é **stream** (fluxo). <mark>O lote é simples e eficiente para volume grande, mas você só sabe o resultado no fim do dia</mark>. O fluxo dá a resposta quase na hora, mas obriga você a lidar com cartas que chegam atrasadas, fora de ordem ou duplicadas. Este tópico mostra como cada modelo funciona e como escolher.
 
 ## Por que isso importa
 
 Uma loja tem 10 mil pedidos por dia. O financeiro quer um relatório de faturamento por categoria, e o time antifraude quer bloquear um cartão suspeito em segundos. Os dois leem os mesmos pedidos, mas o primeiro pode esperar a madrugada e o segundo não pode esperar nada. Um sistema que tente atender os dois com a mesma ferramenta fica ruim em um dos lados.
 
-Dados também crescem para além do que cabe numa máquina. Contar acessos de um site com bilhões de linhas por dia não roda num laptop. Foi por isso que o Google publicou o MapReduce em 2004, ideia que originou todo o ecossistema de big data [1]. Hoje, a pergunta de design é: quanto atraso o negócio tolera, e quanta complexidade você aguenta pagar para reduzi-lo?
+Dados também crescem para além do que cabe numa máquina. Contar acessos de um site com bilhões de linhas por dia não roda num laptop. Foi por isso que o Google publicou o MapReduce em 2004, ideia que originou todo o ecossistema de big data [1]. Hoje, a pergunta de design é: <mark>quanto atraso o negócio tolera, e quanta complexidade você aguenta pagar para reduzi-lo</mark>?
 
 ## Como funciona
 
@@ -52,7 +52,7 @@ Aqui mora a ideia mais importante do tópico. Cada evento tem dois instantes:
 - **Tempo do evento** (event time): quando a coisa aconteceu, por exemplo a hora do clique no celular.
 - **Tempo de processamento** (processing time): quando o sistema a viu.
 
-Eles diferem. O celular do usuário ficou sem sinal no metrô, e o clique das 12h58 só chegou às 13h07. Se você agrupar por tempo de processamento, esse clique cai na hora errada. Por isso sistemas sérios agrupam por tempo do evento, o que gera o problema seguinte. O modelo Dataflow, do Google, popularizou essa distinção [2].
+Eles diferem. O celular do usuário ficou sem sinal no metrô, e o clique das 12h58 só chegou às 13h07. Se você agrupar por tempo de processamento, esse clique cai na hora errada. Por isso <mark>sistemas sérios agrupam por tempo do evento</mark>, o que gera o problema seguinte. O modelo Dataflow, do Google, popularizou essa distinção [2].
 
 #### Janelas
 
@@ -66,7 +66,7 @@ Como não dá para esperar o "fim" de um fluxo, você corta o fluxo em **janelas
 
 Se eventos podem chegar atrasados, quando você sabe que a janela das 13h00 a 13h01 está completa? A resposta é o **watermark** (marca d'água): uma estimativa do tipo "já vi todos os eventos até o instante T". Uma regra comum é watermark = maior tempo de evento visto menos um atraso tolerado. Quando o watermark passa do fim da janela, ela fecha e emite o resultado. O Flink documenta esse mecanismo em detalhe [3].
 
-O que fazer com o evento que chega depois da janela fechar? Há três saídas: descartar (e contar quantos foram descartados), reabrir a janela e corrigir o resultado (com "allowed lateness", atraso permitido), ou mandar para um canal de "tardios" para tratar à parte. Não existe opção grátis: tolerar mais atraso significa resposta mais lenta; tolerar menos significa perder dados.
+O que fazer com o evento que chega depois da janela fechar? Há três saídas: descartar (e contar quantos foram descartados), reabrir a janela e corrigir o resultado (com "allowed lateness", atraso permitido), ou mandar para um canal de "tardios" para tratar à parte. <mark>Não existe opção grátis: tolerar mais atraso significa resposta mais lenta; tolerar menos significa perder dados.</mark>
 
 No experimento mais abaixo você vê isso acontecer: um evento de R$ 100 chega tarde demais e é descartado.
 
@@ -101,7 +101,7 @@ O fluxo mais comum é **ELT**: extrair do sistema operacional, carregar bruto no
 
 ### Sem código
 
-Pense em três apps do seu dia a dia e classifique cada um como batch, stream ou os dois. A fatura do cartão (fecha uma vez por mês, batch). A notificação de "compra aprovada" no celular (stream). O extrato do banco, que mostra o saldo na hora mas só concilia tudo à noite (os dois). Para cada caso, escreva quanto atraso o usuário toleraria. Isso é a primeira coisa que um engenheiro pergunta antes de escolher a ferramenta.
+Pense em três apps do seu dia a dia e classifique cada um como batch, stream ou os dois. A fatura do cartão (fecha uma vez por mês, batch). A notificação de "compra aprovada" no celular (stream). O extrato do banco, que mostra o saldo na hora mas só concilia tudo à noite (os dois). Para cada caso, escreva quanto atraso o usuário toleraria. <mark>Isso é a primeira coisa que um engenheiro pergunta antes de escolher a ferramenta.</mark>
 
 Faça também um experimento com planilha: monte uma coluna com horários de vendas e outra com a hora em que cada uma foi "registrada", com algumas registradas bem depois. Some por hora do evento e depois por hora do registro. Compare os totais e observe como o atraso mexe nos números.
 
@@ -151,7 +151,7 @@ Leia assim: a primeira linha é o resultado do contador de palavras. A janela `[
 
 ## Decisões e trade-offs
 
-- **Latência exigida.** Se horas bastam, use batch: é mais simples, barato e fácil de reprocessar. Se precisa de segundos, stream. Sênior: perguntar o quanto de atraso o negócio de fato tolera, porque "tempo real" muitas vezes significa "a cada 5 minutos".
+- **Latência exigida.** <mark>Se horas bastam, use batch: é mais simples, barato e fácil de reprocessar.</mark> Se precisa de segundos, stream. Sênior: perguntar o quanto de atraso o negócio de fato tolera, <mark>porque "tempo real" muitas vezes significa "a cada 5 minutos"</mark>.
 - **Complexidade.** Stream traz estado, janelas, ordem, duplicatas e operação 24 horas. O Azure Architecture Center resume as opções de big data e seus custos [5].
 - **Micro-batch.** Um meio-termo é processar pequenos lotes a cada poucos segundos. Perde um pouco de latência e ganha simplicidade.
 - **Reprocessamento.** Corrigir um bug exige recalcular o passado. Batch faz isso naturalmente; stream precisa de log retido (Kappa) ou de trilha de lote (Lambda).

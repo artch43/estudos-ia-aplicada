@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Um **índice invertido** é o índice remissivo no fim de um livro: em vez de ler o livro inteiro para achar onde se fala de "ferrugem", você abre o índice, vê "ferrugem: páginas 12, 87, 140" e vai direto. Um motor de busca faz o mesmo com milhões de documentos: guarda, para cada palavra, a lista de documentos em que ela aparece. O segundo ingrediente é o **ranking**: quando 5 mil documentos contêm a palavra, qual vem primeiro? Fórmulas como o BM25 dão uma nota de relevância a cada um. Por fim, motores como Elasticsearch e OpenSearch empacotam tudo isso num serviço distribuído, ao lado do banco de dados principal.
+<mark>Um **índice invertido** é o índice remissivo no fim de um livro</mark>: em vez de ler o livro inteiro para achar onde se fala de "ferrugem", você abre o índice, vê "ferrugem: páginas 12, 87, 140" e vai direto. Um motor de busca faz o mesmo com milhões de documentos: guarda, para cada palavra, a lista de documentos em que ela aparece. O segundo ingrediente é o **ranking**: quando 5 mil documentos contêm a palavra, qual vem primeiro? Fórmulas como o BM25 dão uma nota de relevância a cada um. Por fim, motores como Elasticsearch e OpenSearch empacotam tudo isso num serviço distribuído, ao lado do banco de dados principal.
 
 ## Por que isso importa
 
 Imagine um catálogo com 2 milhões de produtos e o cliente digitando "tênis corrida leve". Com um banco relacional, você poderia escrever `WHERE descricao LIKE '%corrida%'`. Isso faz o banco ler **todas** as 2 milhões de linhas a cada busca, porque um índice B-tree comum (veja [Bancos de dados: SQL, NoSQL e índices](../01-junior/04-bancos-de-dados.md)) não ajuda quando o padrão começa com `%`. Além de lento, o resultado é só "contém ou não contém": sem ordem de relevância, sem tolerância a erros de digitação, sem entender que "correr" e "corrida" são parentes.
 
-Busca de texto é um problema próprio, com estrutura de dados própria. E ela aparece em quase todo produto: loja, rede social, documentação, suporte, logs. Para sistemas de IA, ela é a base do RAG, em que a busca por palavras se mistura à busca por significado (veja [Busca híbrida: BM25 e vetores](../../02-rag/06-busca-hibrida-bm25.md)).
+<mark>Busca de texto é um problema próprio, com estrutura de dados própria</mark>. E ela aparece em quase todo produto: loja, rede social, documentação, suporte, logs. Para sistemas de IA, ela é a base do RAG, em que a busca por palavras se mistura à busca por significado (veja [Busca híbrida: BM25 e vetores](../../02-rag/06-busca-hibrida-bm25.md)).
 
 O que se espera de cada nível: o júnior sabe que `LIKE '%x%'` não escala e que existem motores de busca. O pleno explica o índice invertido e o BM25 e planeja a sincronização com o banco. O sênior decide quando o banco já basta (busca de texto embutida), dimensiona shards e trata reindexação sem parada.
 
@@ -44,7 +44,7 @@ Vamos indexar cinco "documentos" (descrições de produtos):
 | 4 | bota de couro para trilha e corrida de montanha |
 | 5 | tênis de corrida de corrida de corrida |
 
-O índice invertido guarda, para cada termo, a lista de documentos onde ele aparece e quantas vezes (a "lista de postagens", posting list):
+<mark>O índice invertido guarda, para cada termo, a lista de documentos onde ele aparece</mark> e quantas vezes (a "lista de postagens", posting list):
 
 ```
 corrida -> {doc 1: 2 vezes, doc 4: 1, doc 5: 3}
@@ -96,7 +96,7 @@ Uma característica importante: a busca é **quase em tempo real** (near real-ti
 
 ### Passo 5: sincronizar o banco com o índice
 
-O índice de busca raramente é a fonte da verdade. A fonte é o banco de dados (PostgreSQL, por exemplo), e o índice é uma **cópia derivada**, otimizada para busca. O problema: como manter as duas em sintonia? Quatro abordagens, da mais simples à mais robusta:
+<mark>O índice de busca raramente é a fonte da verdade</mark>. A fonte é o banco de dados (PostgreSQL, por exemplo), e o índice é uma **cópia derivada**, otimizada para busca. O problema: como manter as duas em sintonia? Quatro abordagens, da mais simples à mais robusta:
 
 1. **Escrita dupla na aplicação.** O código grava no banco e depois chama o motor de busca. É simples, mas se a segunda chamada falhar, as duas bases divergem, e não há transação que cubra as duas (veja [Transações e níveis de isolamento](06-transacoes-e-isolamento.md)).
 2. **Reindexação periódica.** Um job lê tudo (ou o que mudou desde a última vez, com uma coluna `atualizado_em`) e recarrega o índice. Barato e robusto, mas com atraso de minutos a horas.
@@ -179,7 +179,7 @@ busca: 'tênis corrida leve'
   doc 4 nota 0.45  | bota de couro para trilha e corrida de montanha
 ```
 
-Note a linha `for d, f in indice.get(p, {}).items()`: o código só olha os documentos que contêm o termo, e esse é o ganho do índice invertido sobre ler tudo. Esta é uma versão didática da fórmula do BM25; o Lucene usa uma variante equivalente em essência, com detalhes de arredondamento diferentes [3][4].
+Note a linha `for d, f in indice.get(p, {}).items()`: <mark>o código só olha os documentos que contêm o termo</mark>, e esse é o ganho do índice invertido sobre ler tudo. Esta é uma versão didática da fórmula do BM25; o Lucene usa uma variante equivalente em essência, com detalhes de arredondamento diferentes [3][4].
 
 > ⚠ Precisa de Elasticsearch ou OpenSearch rodando. Consulta conferida com a documentação oficial, mas não executada.
 
@@ -198,14 +198,14 @@ O `match` aplica o analisador do campo à consulta e ordena por BM25.
 ## Decisões e trade-offs
 
 - **Busca no banco ou motor dedicado?** Comece pela busca de texto embutida no banco quando o volume e a qualidade exigida forem modestos. Migre quando precisar de ranking refinado, facetas, escala ou latência baixa sob alto tráfego.
-- **Frescor ou custo.** Refresh mais frequente deixa o documento visível mais rápido, mas gera mais segmentos pequenos e mais trabalho de mesclagem. Para cargas pesadas de indexação, aumentar o intervalo de refresh é uma otimização comum.
+- **Frescor ou custo.** <mark>Refresh mais frequente deixa o documento visível mais rápido</mark>, mas gera mais segmentos pequenos e mais trabalho de mesclagem. Para cargas pesadas de indexação, aumentar o intervalo de refresh é uma otimização comum.
 - **Número de shards.** Poucos limitam o paralelismo; muitos pequenos gastam memória e atrapalham. Mudar o número de shards depois exige reindexar, então planeje com folga.
-- **Palavras ou significado.** BM25 casa palavras exatas, e "sapato esportivo" pode não achar "tênis". Busca vetorial (embeddings) encontra significado semelhante, mas é mais cara e pior em termos raros e códigos. Muitos sistemas combinam as duas (veja o tópico de RAG sobre busca híbrida).
+- **Palavras ou significado.** <mark>BM25 casa palavras exatas</mark>, e "sapato esportivo" pode não achar "tênis". Busca vetorial (embeddings) encontra significado semelhante, mas é mais cara e pior em termos raros e códigos. Muitos sistemas combinam as duas (veja o tópico de RAG sobre busca híbrida).
 
 ## Erros comuns
 
 - Usar `LIKE '%termo%'` em tabelas grandes e esperar que o banco aguente.
-- Tratar o índice como fonte da verdade. Se ele for perdido ou corrompido, você precisa poder reconstruí-lo a partir do banco.
+- <mark>Tratar o índice como fonte da verdade</mark>. Se ele for perdido ou corrompido, você precisa poder reconstruí-lo a partir do banco.
 - Escrever no banco e no índice em dois passos, sem tratar a falha do segundo.
 - Esquecer o atraso de refresh e fazer testes automáticos que gravam e buscam de imediato, falhando de forma intermitente.
 - Aplicar analisadores diferentes na indexação e na consulta.

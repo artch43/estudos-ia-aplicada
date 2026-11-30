@@ -9,15 +9,15 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-LLM-as-judge ("modelo de linguagem como juiz") é pedir a uma IA que corrija as respostas de outra, seguindo critérios escritos, como um professor-assistente que corrige provas, mas só dá para confiar nele depois de conferir se concorda com o professor de verdade.
+LLM-as-judge ("modelo de linguagem como juiz") é pedir a uma IA que corrija as respostas de outra, seguindo critérios escritos, como um professor-assistente que corrige provas, mas <mark>só dá para confiar nele depois de conferir se concorda com o professor de verdade</mark>.
 
 ## Por que isso importa
 
 Existem coisas que código simples consegue conferir: o JSON está válido? A resposta contém "7 dias"? Mas "a resposta é clara e fiel ao documento?" não cabe numa verificação automática comum. E corrigir mil respostas à mão a cada mudança no prompt é inviável.
 
-Um juiz LLM faz essa correção em minutos e por poucos centavos. O risco é o juiz errar sempre do mesmo jeito e você decidir em cima de uma régua torta. Imagine um termômetro que marca 36 graus para todo mundo: ele nunca "erra" para quem está saudável, mas é inútil para achar quem tem febre.
+Um juiz LLM faz essa correção em minutos e por poucos centavos. <mark>O risco é o juiz errar sempre do mesmo jeito e você decidir em cima de uma régua torta.</mark> Imagine um termômetro que marca 36 graus para todo mundo: ele nunca "erra" para quem está saudável, mas é inútil para achar quem tem febre.
 
-Hamel Husain avisa que juízes prontos, sem validação, são pouco confiáveis, e que o valor do processo está em olhar os dados com cuidado, com o juiz como apoio. O artigo que fundou a técnica, de Zheng e colegas, mostrou que um juiz forte chegou a um nível de concordância com humanos parecido com o de duas pessoas entre si, e ao mesmo tempo listou os vícios do método: viés de posição, de verbosidade, de autopreferência e limite de raciocínio [1][3]. As duas coisas são verdade ao mesmo tempo: o juiz é útil e tem defeitos conhecidos.
+Hamel Husain avisa que juízes prontos, sem validação, são pouco confiáveis, e que o valor do processo está em olhar os dados com cuidado, com o juiz como apoio. O artigo que fundou a técnica, de Zheng e colegas, mostrou que um juiz forte chegou a um nível de concordância com humanos parecido com o de duas pessoas entre si, e ao mesmo tempo listou os vícios do método: viés de posição, de verbosidade, de autopreferência e limite de raciocínio [1][3]. As duas coisas são verdade ao mesmo tempo: <mark>o juiz é útil e tem defeitos conhecidos</mark>.
 
 ## Como funciona
 
@@ -43,7 +43,7 @@ No exemplo do artigo, a equipe da Honeycomb usou um prompt com informações sob
 
 ### Exemplo trabalhado: um juiz que "acerta 90%" e não serve para nada
 
-Aqui está a armadilha mais importante do tópico. Suponha 100 respostas que um especialista já avaliou: 90 boas e 10 ruins. Se o seu juiz aprovar tudo sem ler, ele concorda com o especialista em 90 casos. Parece ótimo, mas ele não pegou nenhum erro.
+Aqui está a armadilha mais importante do tópico. Suponha 100 respostas que um especialista já avaliou: 90 boas e 10 ruins. Se o seu juiz aprovar tudo sem ler, ele concorda com o especialista em 90 casos. <mark>Parece ótimo, mas ele não pegou nenhum erro.</mark>
 
 Por isso se medem duas taxas separadas:
 
@@ -79,7 +79,7 @@ Juízes LLM têm tendências que distorcem a nota [3][4]:
 - **Viés de verbosidade:** respostas mais longas ganham, mesmo sem serem melhores.
 - **Autopreferência:** modelos tendem a preferir texto parecido com o que eles mesmos escreveriam.
 
-Como reduzir: inverter a ordem das respostas e só aceitar o veredicto se for o mesmo nas duas ordens; usar um juiz diferente do modelo que gerou as respostas (a documentação da Anthropic faz a mesma recomendação [5]); vigiar o efeito do comprimento; e validar contra especialistas humanos.
+Como reduzir: <mark>inverter a ordem das respostas e só aceitar o veredicto se for o mesmo nas duas ordens</mark>; usar um juiz diferente do modelo que gerou as respostas (a documentação da Anthropic faz a mesma recomendação [5]); vigiar o efeito do comprimento; e validar contra especialistas humanos.
 
 ### Nota direta ou comparação
 
@@ -103,7 +103,7 @@ Dúvida natural: "o juiz não pode alucinar?". Pode, e por isso há três defesa
 
 Você pode testar um juiz no claude.ai. Cole um parágrafo de documento (por exemplo, uma regra de reembolso), uma pergunta e uma resposta que contenha um erro sutil, como um prazo trocado. Peça: "Avalie se a resposta é fiel ao documento. Escreva uma crítica de uma frase e depois diga pass ou fail." Observe se o juiz pegou o erro e se a crítica faz sentido.
 
-Agora teste o viés de posição. Em uma nova conversa, mostre duas respostas, A e B, e peça qual é melhor. Em outra conversa, repita com as mesmas respostas na ordem invertida. Se o veredicto mudar só porque a ordem mudou, você viu o viés. É por isso que um juiz precisa ser conferido, e não aceito de olhos fechados.
+Agora teste o viés de posição. Em uma nova conversa, mostre duas respostas, A e B, e peça qual é melhor. Em outra conversa, repita com as mesmas respostas na ordem invertida. <mark>Se o veredicto mudar só porque a ordem mudou, você viu o viés.</mark> É por isso que um juiz precisa ser conferido, e não aceito de olhos fechados.
 
 ### Com código
 
@@ -165,8 +165,8 @@ Ferramentas prontas também trazem juízes: o Promptfoo tem a verificação `llm
 
 - **Qual modelo usar como juiz.** Prefira um modelo diferente do que gerou a resposta [5]. Hamel aconselha o modelo mais capaz que você puder pagar durante o desenvolvimento do juiz. Teste com seus casos rotulados.
 - **Com ou sem raciocínio.** Pedir a crítica antes do veredicto ajuda no desenvolvimento, ao custo de mais tempo. Em produção, um classificador menor pode servir como guardrail (uma trava automática) [4].
-- **Um juiz por critério.** Um prompt que avalia cinco coisas se confunde. Prefira um juiz sim/não por critério (veja [Rubricas](05-rubricas.md)).
-- **Quando usar código no lugar.** Se uma verificação simples resolve (regex, formato, fato obrigatório), use-a: é grátis e não erra por "humor".
+- **Um juiz por critério.** <mark>Um prompt que avalia cinco coisas se confunde.</mark> Prefira um juiz sim/não por critério (veja [Rubricas](05-rubricas.md)).
+- **Quando usar código no lugar.** <mark>Se uma verificação simples resolve (regex, formato, fato obrigatório), use-a</mark>: é grátis e não erra por "humor".
 - **Painel de juízes.** Vários modelos menores votando podem se correlacionar melhor com humanos que um único juiz forte, por menos custo.
 - **Quantos exemplos para validar.** Hamel fala em cerca de 100 exemplos rotulados por modo de falha para validar um juiz [1]. Com poucos, trate a calibração como indício, não como prova.
 

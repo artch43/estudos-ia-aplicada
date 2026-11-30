@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Na etapa Júnior, o sistema era uma lanchonete com um balcão: um servidor, um banco, talvez um cache. Na etapa Pleno, a lanchonete virou uma rede de filiais. Há várias cozinhas (servidores), vários estoques com cópias do mesmo produto (réplicas), cada filial cuida de uma parte do cardápio (partições), um varal de pedidos liga o caixa à cozinha (filas) e uma catraca na porta evita que um cliente ocupe todas as mesas (rate limiting). O ganho é aguentar mais gente e sobreviver à falha de uma filial. O preço é que as filiais podem discordar entre si, o telefone entre elas pode cair, e ninguém tem uma visão completa e instantânea do todo. Esta etapa ensina a trabalhar nesse mundo.
+Na etapa Júnior, o sistema era uma lanchonete com um balcão: um servidor, um banco, talvez um cache. <mark>Na etapa Pleno, a lanchonete virou uma rede de filiais</mark>. Há várias cozinhas (servidores), vários estoques com cópias do mesmo produto (réplicas), cada filial cuida de uma parte do cardápio (partições), um varal de pedidos liga o caixa à cozinha (filas) e uma catraca na porta evita que um cliente ocupe todas as mesas (rate limiting). O ganho é aguentar mais gente e sobreviver à falha de uma filial. O preço é que as filiais podem discordar entre si, o telefone entre elas pode cair, e ninguém tem uma visão completa e instantânea do todo. Esta etapa ensina a trabalhar nesse mundo.
 
 ## O que esta etapa cobre
 
@@ -20,11 +20,11 @@ A etapa tem dez tópicos, agrupados em quatro ideias:
 - **Estrutura do sistema.** [Monólito e microsserviços](07-monolito-e-microsservicos.md) (como dividir o código e os times), [armazenamento de objetos e CDN](08-armazenamento-de-objetos-e-cdn.md) (arquivos grandes e conteúdo perto do usuário) e [busca](09-busca.md) (achar texto em volumes grandes).
 - **Operação.** [Observabilidade e SLOs](10-observabilidade-e-slos.md): como saber se tudo isso está funcionando e quanto de falha é aceitável.
 
-O fio condutor é um só: **tudo o que era simples em uma máquina vira um problema de coordenação quando há várias**. Ordem de eventos, "qual é o valor certo?", "quem está vivo?", "o que fazer se a mensagem chegou duas vezes?". Cada tópico trata uma faceta disso.
+O fio condutor é um só: <mark>**tudo o que era simples em uma máquina vira um problema de coordenação quando há várias**</mark>. Ordem de eventos, "qual é o valor certo?", "quem está vivo?", "o que fazer se a mensagem chegou duas vezes?". Cada tópico trata uma faceta disso.
 
 ## O que se espera de alguém neste nível
 
-Uma pessoa **júnior** sabe o que cada peça é (cache, balanceador, banco) e consegue desenhar um sistema com um servidor e um banco. Uma pessoa **pleno** projeta o sistema que cresce e discute o que pode dar errado. Uma pessoa **sênior** lida com as falhas difíceis e com a decisão entre alternativas em equipe e em escala (a etapa seguinte). Em termos concretos, para este nível se espera:
+Uma pessoa **júnior** sabe o que cada peça é (cache, balanceador, banco) e consegue desenhar um sistema com um servidor e um banco. <mark>Uma pessoa **pleno** projeta o sistema que cresce e discute o que pode dar errado</mark>. Uma pessoa **sênior** lida com as falhas difíceis e com a decisão entre alternativas em equipe e em escala (a etapa seguinte). Em termos concretos, para este nível se espera:
 
 - **Escolher entre cópia e divisão.** Saber quando replicar (disponibilidade e leitura) e quando particionar (volume e escrita), e explicar o que cada escolha custa.
 - **Explicar o atraso entre cópias.** Descrever lag de replicação, citar as anomalias (ler a própria escrita, leituras que voltam no tempo) e corrigi-las com roteamento de leituras.
@@ -63,7 +63,7 @@ Veja uma loja online que cresceu. O cliente chega por um [load balancer](../01-j
 
 ![Arquitetura de uma loja online: Cliente, CDN, rate limiter e load balancer levam a 3 servidores de aplicação, que usam cache Redis, banco particionado (8 partições, cada uma com 1 líder e 2 réplicas, índice de busca derivado) e fila de eventos com consumidores de e-mail, estoque e nota fiscal, cada um com DLQ. Uma faixa de observabilidade cobre tudo; cada bloco traz o número do tópico que o explica.](./img/visao-geral-pleno.png)
 
-Repare em como as decisões se influenciam. Particionar cria a pergunta das transações entre partições. Replicar cria o lag que o CAP descreve. Filas introduzem duplicatas, e a resposta é a idempotência. Nenhuma escolha é isolada, e é isso que se treina nesta etapa.
+Repare em como as decisões se influenciam. <mark>Particionar cria a pergunta das transações entre partições. Replicar cria o lag que o CAP descreve.</mark> Filas introduzem duplicatas, e a resposta é a idempotência. Nenhuma escolha é isolada, e é isso que se treina nesta etapa.
 
 ## Vídeos para estudar
 

@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Chunking é cortar um documento grande em pedaços menores (chamados de chunks, que em inglês quer dizer "pedaço") para que cada um possa ser guardado e encontrado separadamente. Pense num livro de receitas. Se você quer saber como fazer brigadeiro, não quer ler o livro todo: quer ir direto à página certa. O chunking é o que cria essas "páginas" para o computador. E, como numa página de livro, o corte precisa fazer sentido: uma receita cortada ao meio, com os ingredientes numa página e o modo de preparo na outra, atrapalha mais do que ajuda.
+Chunking é cortar um documento grande em pedaços menores (chamados de chunks, que em inglês quer dizer "pedaço") para que cada um possa ser guardado e encontrado separadamente. Pense num livro de receitas. Se você quer saber como fazer brigadeiro, não quer ler o livro todo: quer ir direto à página certa. O chunking é o que cria essas "páginas" para o computador. E, como numa página de livro, <mark>o corte precisa fazer sentido</mark>: uma receita cortada ao meio, com os ingredientes numa página e o modo de preparo na outra, atrapalha mais do que ajuda.
 
 ## Por que isso importa
 
@@ -19,9 +19,9 @@ Agora imagine guardar um manual de 80 páginas como um único endereço. Esse en
 
 O oposto também dá problema. Se você corta em pedaços minúsculos, uma frase como "o prazo é de 7 dias" fica separada de "para reembolso de plano anual". Sozinha, ela não diz de que prazo se trata.
 
-O Pinecone resume o equilíbrio: pedaços menores (128 ou 256 tokens) guardam informação mais granular, e pedaços maiores (512 ou 1024 tokens) guardam mais contexto [1]. Token é o pedacinho de texto que o modelo lê, mais ou menos uma sílaba ou palavra curta (veja [Tokens](../01-fundamentos/01-tokens.md)).
+O Pinecone resume o equilíbrio: <mark>pedaços menores (128 ou 256 tokens) guardam informação mais granular, e pedaços maiores (512 ou 1024 tokens) guardam mais contexto</mark> [1]. Token é o pedacinho de texto que o modelo lê, mais ou menos uma sílaba ou palavra curta (veja [Tokens](../01-fundamentos/01-tokens.md)).
 
-Uma regra prática do mesmo artigo: um bom chunk faz sentido para um humano mesmo sem o texto ao redor.
+Uma regra prática do mesmo artigo: <mark>um bom chunk faz sentido para um humano mesmo sem o texto ao redor</mark>.
 
 "Mas hoje os modelos aceitam textos enormes. Por que não mandar o documento inteiro?" Em alguns casos você pode. A Anthropic diz que, se a base de conhecimento tem menos de 200 mil tokens (cerca de 500 páginas), dá para colocar tudo no prompt e pular o RAG, com prompt caching para ficar mais rápido e barato. Mas o Pinecone lembra que entradas grandes aumentam latência e custo, e que o modelo pode se perder no meio do texto longo (o problema "lost in the middle"). Para bases maiores, o RAG, e portanto o chunking, continua necessário [1][2].
 
@@ -67,7 +67,7 @@ Veja um corte fixo a cada 60 tokens no Manual do Plano Aurora. Dois dos pedaços
 ' tem reembolso.\n\n## Conta e segurança\nPara trocar a senha, acesse Configurações e depois Segurança. Recomendamos ativar a verificação em duas etapas. Se você perder o acesso ao celular, use os códigos de recup'
 ```
 
-A frase "O plano mensal nunca tem reembolso" foi partida ao meio, e o segundo pedaço mistura o fim da seção de reembolso com o começo da seção de segurança. O corte fixo é simples e rápido, mas cego.
+A frase "O plano mensal nunca tem reembolso" foi partida ao meio, e o segundo pedaço mistura o fim da seção de reembolso com o começo da seção de segurança. <mark>O corte fixo é simples e rápido, mas cego</mark>.
 
 #### Recursiva: respeitar parágrafos e frases
 
@@ -82,7 +82,7 @@ A estratégia recursiva tem uma lista de separadores por ordem de preferência: 
 49 tok | 'O reembolso integral só é possível em até 7 dias após a compra do plano anual. Depois desse prazo, o plano anu...'
 ```
 
-Nenhuma frase foi partida, mas apareceu um problema novo e muito comum: títulos soltos. O pedaço `## Reembolso` tem 5 tokens e ficou separado do texto que ele explica, enquanto `## Cancelamento` ficou colado ao seu texto. Isso aconteceu porque, naquele ponto, o título e o parágrafo juntos passavam do tamanho alvo. Pedaços assim (5 a 8 tokens) são ruins para busca: têm pouquíssimo significado. A correção é cortar por estrutura, ou garantir que o título vá como metadado do pedaço seguinte.
+Nenhuma frase foi partida, mas apareceu um problema novo e muito comum: títulos soltos. O pedaço `## Reembolso` tem 5 tokens e ficou separado do texto que ele explica, enquanto `## Cancelamento` ficou colado ao seu texto. Isso aconteceu porque, naquele ponto, o título e o parágrafo juntos passavam do tamanho alvo. <mark>Pedaços assim (5 a 8 tokens) são ruins para busca</mark>: têm pouquíssimo significado. A correção é cortar por estrutura, ou garantir que o título vá como metadado do pedaço seguinte.
 
 #### Por estrutura: seções como chunks
 
@@ -94,7 +94,7 @@ Cortando pelos cabeçalhos do Markdown, cada seção vira um chunk e o título v
 {'titulo': 'Manual do Plano Aurora', 'secao': 'Reembolso'} | O reembolso integral só é possível em até 7 dias após a comp...
 ```
 
-Aqui o título virou etiqueta, não um pedaço órfão. Se uma seção for grande demais, você aplica a estratégia recursiva dentro dela. Essa combinação (estrutura primeiro, recursiva depois) é um padrão muito usado.
+Aqui o título virou etiqueta, não um pedaço órfão. Se uma seção for grande demais, você aplica a estratégia recursiva dentro dela. <mark>Essa combinação (estrutura primeiro, recursiva depois) é um padrão muito usado</mark>.
 
 ### Sobreposição (overlap)
 
@@ -218,7 +218,7 @@ Um detalhe da API de citações do Claude: documentos de texto simples e PDFs s�
 - **Limite do modelo de embedding:** o pedaço não pode ser maior do que o modelo aceita. Os limites variam bastante entre modelos; os modelos Voyage atuais listam contexto de 32 mil tokens [4].
 - **Texto curto não precisa de chunking:** um FAQ com uma pergunta por item já está "cortado".
 - **Estrutura vence contagem:** se o documento tem títulos, cortar por seção costuma ser melhor que cortar a cada N tokens. Sempre guarde o título como metadado.
-- **Técnicas caras (semântica, LLM, contextual):** só valem se a medição mostrar ganho. No estudo da Chroma, um cortador baseado em LLM teve o maior recall, mas o tempo de execução podia ir de quase instantâneo a dezenas de minutos [6].
+- **Técnicas caras (semântica, LLM, contextual):** <mark>só valem se a medição mostrar ganho</mark>. No estudo da Chroma, um cortador baseado em LLM teve o maior recall, mas o tempo de execução podia ir de quase instantâneo a dezenas de minutos [6].
 - **Quantos pedaços entregar:** no teste da Anthropic, passar 20 pedaços ao modelo foi melhor que 10 ou 5 [2]. Com reranking, você busca muitos e entrega poucos.
 
 ## Erros comuns

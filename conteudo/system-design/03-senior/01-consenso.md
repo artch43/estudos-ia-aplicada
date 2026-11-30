@@ -9,11 +9,11 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Consenso é o problema de fazer vários computadores concordarem sobre uma única decisão, mesmo quando alguns quebram e a rede perde ou atrasa mensagens. Pense num grupo de cinco amigos que precisa escolher o restaurante por mensagem de celular: alguns ficam sem sinal, outros respondem tarde, e ninguém pode "ver" a tela do outro. A regra que funciona é simples: só vale a escolha que a maioria (3 de 5) confirmou. Dois grupos separados nunca conseguem formar maioria ao mesmo tempo, então nunca há duas decisões em conflito. É isso que algoritmos como Raft e Paxos fazem, e é o que está por baixo de coisas como o etcd, o ZooKeeper e o Consul.
+Consenso é o problema de fazer vários computadores concordarem sobre uma única decisão, mesmo quando alguns quebram e a rede perde ou atrasa mensagens. Pense num grupo de cinco amigos que precisa escolher o restaurante por mensagem de celular: alguns ficam sem sinal, outros respondem tarde, e ninguém pode "ver" a tela do outro. A regra que funciona é simples: <mark>só vale a escolha que a maioria (3 de 5) confirmou</mark>. Dois grupos separados nunca conseguem formar maioria ao mesmo tempo, então nunca há duas decisões em conflito. É isso que algoritmos como Raft e Paxos fazem, e é o que está por baixo de coisas como o etcd, o ZooKeeper e o Consul.
 
 ## Por que isso importa
 
-No tópico de [replicação](../02-pleno/01-replicacao.md) você viu o modelo líder-seguidor: um servidor aceita as escritas e os outros copiam. Ficou uma pergunta em aberto: quem decide quem é o líder, e o que acontece quando o líder some? Se uma pessoa decide à mão, o sistema fica fora do ar até ela acordar. Se cada servidor decide sozinho, dois deles podem se achar líder ao mesmo tempo. Isso se chama **split brain** (cérebro dividido): dois "líderes" aceitam escritas diferentes, e os dados divergem de um jeito difícil de consertar.
+No tópico de [replicação](../02-pleno/01-replicacao.md) você viu o modelo líder-seguidor: um servidor aceita as escritas e os outros copiam. Ficou uma pergunta em aberto: quem decide quem é o líder, e o que acontece quando o líder some? Se uma pessoa decide à mão, o sistema fica fora do ar até ela acordar. Se cada servidor decide sozinho, dois deles podem se achar líder ao mesmo tempo. Isso se chama **split brain** (cérebro dividido): <mark>dois "líderes" aceitam escritas diferentes, e os dados divergem de um jeito difícil de consertar</mark>.
 
 Exemplo numérico. Uma loja usa 3 servidores: A (líder), B e C. A rede entre A e os outros cai por 30 segundos. B e C elegem B e aceitam pedidos, mas A também continua aceitando. Com 10 pedidos por segundo divididos entre os dois lados, são 150 pedidos de cada lado e dois estoques que não batem. O consenso impede isso.
 
@@ -29,7 +29,7 @@ Um resultado teórico famoso (FLP, 1985) mostra que, numa rede totalmente assín
 
 ### A ideia central: maioria (quórum)
 
-Um **quórum** é a quantidade mínima de nós que precisa concordar. Para consenso, usa-se a maioria: com N nós, são necessários N/2 + 1 (arredondando para baixo N/2). A conta fundamental: duas maiorias sempre se sobrepõem em pelo menos um nó. Esse nó em comum é a "memória" que impede duas decisões conflitantes.
+Um **quórum** é a quantidade mínima de nós que precisa concordar. Para consenso, usa-se a maioria: com N nós, são necessários N/2 + 1 (arredondando para baixo N/2). A conta fundamental: <mark>duas maiorias sempre se sobrepõem em pelo menos um nó</mark>. Esse nó em comum é a "memória" que impede duas decisões conflitantes.
 
 | Nós (N) | Maioria | Falhas toleradas |
 | --- | --- | --- |
@@ -164,7 +164,7 @@ Martin Kleppmann descreve a solução: o **fencing token** (token de cerca) [3].
 2. O lease expira. Worker 2 recebe a trava com token 34 e escreve com token 34. O recurso registra: "maior visto, 34".
 3. Worker 1 acorda e escreve com token 33. O recurso rejeita: 33 < 34.
 
-A lição de Kleppmann: trava baseada só em tempo nunca é segura sozinha, porque você não controla pausas de processo. A segurança vem de o recurso checar o token. O Redlock, do Redis, não gera tokens crescentes e por isso não dá essa garantia [3]. No etcd e no ZooKeeper, a revisão ou a versão do nó servem de token.
+A lição de Kleppmann: <mark>trava baseada só em tempo nunca é segura sozinha, porque você não controla pausas de processo</mark>. A segurança vem de o recurso checar o token. O Redlock, do Redis, não gera tokens crescentes e por isso não dá essa garantia [3]. No etcd e no ZooKeeper, a revisão ou a versão do nó servem de token.
 
 ![Linha do tempo em quatro faixas. O Worker 1 recebe a trava com token 33 e entra em pausa longa de GC. O lease expira e o Worker 2 recebe o token 34 e escreve; o armazenamento registra maior visto 34. Quando o Worker 1 acorda e escreve com 33, o armazenamento rejeita: 33 menor que 34.](./img/fencing-token.png)
 
@@ -181,7 +181,7 @@ Todos têm o mesmo perfil: 3 ou 5 nós, dados pequenos, escritas raras e consist
 
 ### Sem código
 
-Faça o experimento com cinco amigos num grupo de mensagens: só vale a escolha do restaurante que 3 pessoas confirmarem. Peça a duas pessoas para ficarem sem sinal e veja que o grupo ainda decide. Com três mudas, o grupo trava, mas não decide errado.
+Faça o experimento com cinco amigos num grupo de mensagens: só vale a escolha do restaurante que 3 pessoas confirmarem. Peça a duas pessoas para ficarem sem sinal e veja que o grupo ainda decide. <mark>Com três mudas, o grupo trava, mas não decide errado.</mark>
 
 Depois abra raft.github.io, onde você derruba nós e vê eleições e termos mudando [2].
 
@@ -220,11 +220,11 @@ Valor final: relatorio v2
 ## Decisões e trade-offs
 
 - **Júnior:** saber que existe um líder e que o sistema precisa de maioria viva. **Pleno:** saber por que 3 ou 5 nós. **Sênior:** saber quando não usar consenso.
-- **Consenso é caro por escrita.** Cada escrita espera a maioria, com ida e volta de rede e gravação em disco. Cluster espalhado por regiões diferentes paga dezenas ou centenas de milissegundos por escrita. Por isso o consenso fica no "plano de controle" (metadados), e os dados volumosos usam replicação mais simples.
+- **Consenso é caro por escrita.** Cada escrita espera a maioria, com ida e volta de rede e gravação em disco. Cluster espalhado por regiões diferentes paga dezenas ou centenas de milissegundos por escrita. Por isso <mark>o consenso fica no "plano de controle" (metadados)</mark>, e os dados volumosos usam replicação mais simples.
 - **3 ou 5 nós?** Três tolera 1 falha, cinco tolera 2, mas cada escrita espera mais respostas. Mais de 7 raramente compensa. Exigir resposta de todos os nós não é consenso: um nó caído para tudo.
 - **Reconfigurar com cuidado.** Trocar a lista de nós de uma vez pode criar duas maiorias disjuntas; use as ferramentas oficiais, como nós "learner" no etcd [6].
 - **Prefira serviço pronto.** Implementar consenso do zero é um dos projetos mais propensos a erro da área.
-- **Leases só têm segurança com fencing.** Se o recurso protegido não puder checar um token, trate a trava como uma otimização (evitar trabalho repetido), não como garantia de exclusão.
+- **Leases só têm segurança com fencing.** Se o recurso protegido não puder checar um token, <mark>trate a trava como uma otimização (evitar trabalho repetido), não como garantia de exclusão</mark>.
 
 ## Erros comuns
 

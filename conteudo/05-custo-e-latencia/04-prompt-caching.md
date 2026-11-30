@@ -9,19 +9,19 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-É como ler um manual de 50 páginas uma vez e deixar um marcador onde parou: nas próximas perguntas, você não relê tudo, só vai até o marcador. O modelo faz o mesmo com a parte repetida do seu prompt, e a API cobra bem menos por essa parte.
+É como ler um manual de 50 páginas uma vez e deixar um marcador onde parou: <mark>nas próximas perguntas, você não relê tudo, só vai até o marcador</mark>. O modelo faz o mesmo com a parte repetida do seu prompt, e a API cobra bem menos por essa parte.
 
 ## Por que isso importa
 
 **Prompt** é o texto que você envia ao modelo. Em um assistente de suporte, quase todo o prompt é igual em toda pergunta: as instruções, a lista de ferramentas e o manual do produto. Só a pergunta do cliente muda.
 
-Sem cache, o modelo reprocessa esse bloco repetido toda vez, e você paga por ele toda vez. Veja a conta no Sonnet 5.5, com 8.000 tokens fixos (o manual), 200 tokens novos (a pergunta) e 300 tokens de resposta. Um **token** é um pedacinho de texto, parecido com uma sílaba, e o preço é por milhão deles (MTok). Em nov/2026, o Sonnet 5.5 custa US$ 2 por MTok de entrada e US$ 10 por MTok de saída [1]:
+<mark>Sem cache, o modelo reprocessa esse bloco repetido toda vez, e você paga por ele toda vez.</mark> Veja a conta no Sonnet 5.5, com 8.000 tokens fixos (o manual), 200 tokens novos (a pergunta) e 300 tokens de resposta. Um **token** é um pedacinho de texto, parecido com uma sílaba, e o preço é por milhão deles (MTok). Em nov/2026, o Sonnet 5.5 custa US$ 2 por MTok de entrada e US$ 10 por MTok de saída [1]:
 
 - **Sem cache:** 8.200 tokens de entrada = US$ 0,0164, mais US$ 0,003 de saída. Total: cerca de **US$ 0,0194** por pergunta.
 - **Com cache (a partir da segunda pergunta):** 8.000 tokens lidos do cache a US$ 0,10 por MTok = US$ 0,0008, mais 200 tokens normais (US$ 0,0004), mais a saída (US$ 0,003). Total: cerca de **US$ 0,0042**.
 - **Primeira pergunta (grava o cache):** gravar 8.000 tokens custa 8.000 x US$ 2,50 / 1.000.000 = US$ 0,02. Total: cerca de **US$ 0,0234**, um pouco mais que sem cache.
 
-Em Python, a conta para 10 perguntas seguidas dá US$ 0,194 sem cache contra US$ 0,0612 com cache, cerca de 68% a menos.
+Em Python, a conta para 10 perguntas seguidas dá <mark>US$ 0,194 sem cache contra US$ 0,0612 com cache, cerca de 68% a menos</mark>.
 
 Há um segundo ganho, a velocidade. Como o modelo não reprocessa os 8.000 tokens, o **TTFT** (time to first token, o tempo até a primeira palavra da resposta aparecer) também cai. Os números de latência do anúncio do recurso estão em "Para ir além".
 
@@ -47,13 +47,13 @@ O cache funciona assim:
 4. **Segunda chamada: hit.** O prefixo é idêntico, a impressão bate, e o modelo retoma do cache. Só a pergunta nova (200 tokens) é processada de verdade.
 5. **Cada leitura renova o prazo.** Enquanto houver chamadas dentro do prazo, o cache continua vivo.
 
-O ponto central é o passo 2: o casamento exige que o prefixo seja **100% idêntico**, byte a byte, até o ponto de corte. Uma vírgula diferente produz outra impressão digital e o cache não vale.
+O ponto central é o passo 2: <mark>o casamento exige que o prefixo seja **100% idêntico**, byte a byte, até o ponto de corte</mark>. Uma vírgula diferente produz outra impressão digital e o cache não vale.
 
 ![Duas chamadas lado a lado do assistente de suporte, cada uma com pilha na ordem tools (600 tokens), system (7.400) e messages (200), separadas por um ponto de corte. Na chamada 1, o prefixo de 8.000 tokens é gravado no cache (1,25x) e a pergunta "Como redefino minha senha?" é normal. Na chamada 2, o mesmo prefixo é lido do cache (0,05x) e só a nova pergunta, "Como cancelo o plano?", é processada.](./img/prefixo-cache-suporte.png)
 
 ### A ordem do prompt manda
 
-O prefixo segue sempre a mesma ordem: primeiro `tools`, depois `system`, depois `messages`. Por isso, a regra de ouro é: **o que muda a cada chamada vai no fim; o que é fixo vai no começo.**
+O prefixo segue sempre a mesma ordem: primeiro `tools`, depois `system`, depois `messages`. Por isso, a regra de ouro é: <mark>**o que muda a cada chamada vai no fim; o que é fixo vai no começo.**</mark>
 
 Veja o que acontece se você colocar a hora no começo do `system`. Veja uma simulação em Python (um simulador didático, sem API, que calcula a impressão digital do prefixo):
 
@@ -164,13 +164,13 @@ escrito=0 lido=8000 normal=12
 corpo enviado: {'max_tokens': 500, 'messages': [{'role': 'user', 'content': 'Como redefino minha senha?'}], 'model': 'claude-sonnet-5-5', 'cache_control': {'type': 'ephemeral'}}
 ```
 
-Se os campos de gravação e de leitura vierem os dois em zero, o prompt não foi guardado. Em produção, acompanhe a proporção de leitura: é a métrica que diz se o cache funciona.
+Se os campos de gravação e de leitura vierem os dois em zero, o prompt não foi guardado. <mark>Em produção, acompanhe a proporção de leitura: é a métrica que diz se o cache funciona.</mark>
 
 ## Decisões e trade-offs
 
 - **Vale muito** com prefixo grande e estável e várias chamadas dentro do prazo: chatbots com instruções longas, RAG sobre um documento fixo, agentes com muitas ferramentas, conversas longas. A própria Anthropic lista esses casos no anúncio, e o time do Claude Code diz que constrói todo o seu ambiente em torno do prompt caching [6].
-- **Não vale** com prompts abaixo do mínimo ou com prefixo diferente a cada chamada: você paga a gravação (1,25x) e nunca lê.
-- **5 minutos ou 1 hora?** Com tráfego contínuo, o de 5 minutos se mantém vivo sozinho, porque cada leitura renova o prazo. Com tráfego esparso, ou tarefas demoradas, o de 1 hora custa mais para gravar (2x), mas evita regravar.
+- **Não vale** com prompts abaixo do mínimo ou <mark>com prefixo diferente a cada chamada: você paga a gravação (1,25x) e nunca lê</mark>.
+- **5 minutos ou 1 hora?** <mark>Com tráfego contínuo, o de 5 minutos se mantém vivo sozinho, porque cada leitura renova o prazo</mark>. Com tráfego esparso, ou tarefas demoradas, o de 1 hora custa mais para gravar (2x), mas evita regravar.
 - **Um ponto de corte ou vários?** Na maioria dos casos, um ponto no fim do conteúdo estável basta. Use vários quando partes diferentes mudam em ritmos diferentes, ou quando a conversa cresce muito entre requisições.
 - **Limites de taxa:** os tokens lidos do cache **não contam** no limite de tokens de entrada por minuto; só contam os não cacheados e os gravados. Ou seja, o cache também aumenta sua vazão (veja o exemplo em "Para ir além").
 - **Com batch:** os descontos se somam [1]. Como o lote é processado de forma assíncrona e em qualquer ordem, os acertos de cache acontecem "na medida do possível". Detalhes em [Batch](05-batch.md).

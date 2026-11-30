@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Rate limiting (limitação de taxa) é a catraca do seu serviço. Em um metrô, a catraca deixa passar uma pessoa por vez: não por maldade, mas porque a plataforma não aguenta mil pessoas de uma vez, e porque ninguém deve furar a fila inteira sozinho. Em uma API, o limitador conta quantas requisições cada cliente fez e, passando do limite, responde "espere um pouco" em vez de atender. Isso protege o sistema contra picos, contra clientes com bugs que entram em loop, contra abuso e contra custos descontrolados, e garante que um cliente barulhento não tire o serviço do ar para os demais.
+<mark>Rate limiting (limitação de taxa) é a catraca do seu serviço</mark>. Em um metrô, a catraca deixa passar uma pessoa por vez: não por maldade, mas porque a plataforma não aguenta mil pessoas de uma vez, e porque ninguém deve furar a fila inteira sozinho. Em uma API, o limitador conta quantas requisições cada cliente fez e, passando do limite, responde "espere um pouco" em vez de atender. Isso protege o sistema contra picos, contra clientes com bugs que entram em loop, contra abuso e contra custos descontrolados, e garante que um cliente barulhento não tire o serviço do ar para os demais.
 
 ## Por que isso importa
 
@@ -22,7 +22,7 @@ O rate limiting serve a quatro objetivos:
 - **Segurança**: dificultar força bruta em senhas, varredura de contas e raspagem de dados.
 - **Custo**: limitar o gasto em chamadas pagas (por exemplo, a um modelo de IA, veja [Rate limits em apps de IA](../../07-producao/03-rate-limits.md)).
 
-Um detalhe de vocabulário: o **rate limiter** olha **quem** pede e quanto pediu; o **load shedder** (descartador de carga) olha a **saúde do sistema** e descarta tráfego menos importante quando há sobrecarga. A Stripe usa ambos [2]. Este tópico foca o primeiro; o segundo aparece em [resiliência](../03-senior/04-resiliencia.md).
+Um detalhe de vocabulário: <mark>o **rate limiter** olha **quem** pede e quanto pediu</mark>; o **load shedder** (descartador de carga) olha a **saúde do sistema** e descarta tráfego menos importante quando há sobrecarga. A Stripe usa ambos [2]. Este tópico foca o primeiro; o segundo aparece em [resiliência](../03-senior/04-resiliencia.md).
 
 ## Como funciona
 
@@ -54,7 +54,7 @@ Um meio-termo aproximado: mantém o contador da janela atual e o da anterior, e 
 
 Imagine um balde que comporta no máximo **B fichas**. Cada requisição gasta **uma ficha**. Fichas são repostas a uma taxa constante de **r por segundo**, até o balde encher. Sem ficha, a requisição é rejeitada.
 
-Dois parâmetros, duas funções: **r** é a taxa média sustentada; **B** é a rajada permitida. Com B = 5 e r = 0,5 ficha/s, o cliente pode disparar 5 requisições de uma vez (esvaziando o balde), mas depois só uma a cada 2 segundos. Quem ficou quieto por um tempo "acumula" crédito até o limite B. É o algoritmo mais usado na indústria: a Stripe o usa [2], e o API Gateway da AWS, também, com a taxa (*rate*) e a rajada (*burst*) como configurações [4]. Implementação eficiente: não é preciso um temporizador repondo fichas; basta guardar o número de fichas e o horário da última consulta, e calcular a reposição **na hora do pedido**.
+Dois parâmetros, duas funções: <mark>**r** é a taxa média sustentada; **B** é a rajada permitida</mark>. Com B = 5 e r = 0,5 ficha/s, o cliente pode disparar 5 requisições de uma vez (esvaziando o balde), mas depois só uma a cada 2 segundos. Quem ficou quieto por um tempo "acumula" crédito até o limite B. É o algoritmo mais usado na indústria: a Stripe o usa [2], e o API Gateway da AWS, também, com a taxa (*rate*) e a rajada (*burst*) como configurações [4]. Implementação eficiente: não é preciso um temporizador repondo fichas; basta guardar o número de fichas e o horário da última consulta, e calcular a reposição **na hora do pedido**.
 
 ![Balde de fichas com capacidade B = 5 e reposição de r = 0,5 ficha/s. Cada requisição gasta uma ficha e recebe 200; com o balde vazio recebe 429 Too Many Requests. Linha do tempo: de t=0 a 0,4 s são 5 aceitas, em t=0,5 s vem 429 e em t=4 s uma requisição é aceita de novo.](./img/token-bucket.png)
 
@@ -74,7 +74,7 @@ Variante em que as requisições entram em um balde (uma fila) com um **furo** n
 
 Um único servidor guarda os contadores na memória. Mas seu serviço tem 10 servidores atrás de um [load balancer](../01-junior/07-load-balancer.md); se cada um conta sozinho, um cliente com limite de 100/s pode fazer 100/s em **cada** servidor, 1.000 no total. O estado do limitador precisa ser **compartilhado**.
 
-A solução comum é guardar os contadores em um armazenamento rápido compartilhado, tipicamente o **Redis** [6]. O padrão mais simples da janela fixa usa dois comandos: `INCR chave` (soma 1 e devolve o novo valor) e `EXPIRE chave 10` (apaga a chave em 10 segundos). Pontos de cuidado:
+<mark>A solução comum é guardar os contadores em um armazenamento rápido compartilhado</mark>, tipicamente o **Redis** [6]. O padrão mais simples da janela fixa usa dois comandos: `INCR chave` (soma 1 e devolve o novo valor) e `EXPIRE chave 10` (apaga a chave em 10 segundos). Pontos de cuidado:
 
 1. **Atomicidade.** Se o código lê o contador, soma em memória e grava de volta, duas requisições simultâneas podem ler o mesmo valor e uma "some" (condição de corrida). `INCR` é atômico, mas para algoritmos mais ricos (como o token bucket, que lê e altera vários campos) é preciso um **script Lua** executado dentro do Redis, que roda de forma indivisível [7].
 2. **Latência extra.** Cada requisição passa a fazer uma ida ao Redis. Uma otimização é usar contadores **locais** em cada servidor e sincronizá-los de vez em quando, aceitando uma pequena imprecisão em troca de velocidade.
@@ -170,7 +170,7 @@ token bucket (cap 5, 0,5/s):
   t=4    -> 200
 ```
 
-A janela fixa aceitou as 10 requisições em 1,8 segundo, o dobro do limite, porque 5 caíram na janela 0 e 5 na janela 1. A janela deslizante aceitou só 5. O token bucket deixou passar a rajada de 5, depois rejeitou até o balde se reabastecer. Aos 2 s ainda não havia uma ficha inteira, e aos 4 s já havia.
+<mark>A janela fixa aceitou as 10 requisições em 1,8 segundo, o dobro do limite</mark>, porque 5 caíram na janela 0 e 5 na janela 1. A janela deslizante aceitou só 5. O token bucket deixou passar a rajada de 5, depois rejeitou até o balde se reabastecer. Aos 2 s ainda não havia uma ficha inteira, e aos 4 s já havia.
 
 Agora a versão distribuída. O script Lua abaixo implementa o token bucket dentro do Redis, de forma atômica. Ele guarda as fichas e o horário em um *hash*, e o cliente Python só o chama.
 
@@ -205,16 +205,16 @@ print(aceita("ana"))   # True nas primeiras 5 chamadas seguidas
 
 ## Decisões e trade-offs
 
-- **Qual algoritmo.** Token bucket para a maioria das APIs: simples, barato e permite rajadas curtas legítimas. Janela deslizante quando o limite é uma regra de negócio ("no máximo 5 por 10 s") e a precisão importa. Leaky bucket para proteger um destino que exige ritmo constante. Janela fixa só quando um erro de até 2x na borda é aceitável.
+- **Qual algoritmo.** <mark>Token bucket para a maioria das APIs: simples, barato e permite rajadas curtas legítimas</mark>. Janela deslizante quando o limite é uma regra de negócio ("no máximo 5 por 10 s") e a precisão importa. Leaky bucket para proteger um destino que exige ritmo constante. Janela fixa só quando um erro de até 2x na borda é aceitável.
 - **Valor do limite.** Meça o uso real dos clientes bem-comportados (por exemplo, o percentil 99) e fixe o limite com folga acima disso. Limite baixo demais incomoda quem usa certo; alto demais não protege nada.
-- **Informe o cliente.** Cabeçalhos claros e 429 com `Retry-After` reduzem o suporte e as tempestades de retentativas.
+- **Informe o cliente.** <mark>Cabeçalhos claros e 429 com `Retry-After` reduzem o suporte e as tempestades de retentativas</mark>.
 - **Limite junto com fila.** Em vez de rejeitar, pode-se enfileirar a requisição ([filas e eventos](04-filas-e-eventos.md)), trocando erro por atraso, desde que o cliente aceite assíncrono.
 - **O que se espera de cada nível.** Júnior: saber o que é o 429 e por que existe. Pleno: explicar e implementar token bucket e janela deslizante e discutir fail open versus fail closed. Sênior: desenhar limites multi-inquilino justos, combinar rate limiting com load shedding e backpressure, e tratar a precisão do limite distribuído como trade-off.
 
 ## Erros comuns
 
 - Limitar só por IP e bloquear escritórios inteiros, ou deixar atacantes com vários IPs passarem.
-- Ler e gravar o contador em dois passos no Redis, criando condição de corrida.
+- <mark>Ler e gravar o contador em dois passos no Redis, criando condição de corrida</mark>.
 - Esquecer `EXPIRE` e deixar os contadores de clientes inativos acumularem para sempre.
 - Responder 429 sem `Retry-After` e sem mensagem, e ver os clientes reenviando em loop.
 

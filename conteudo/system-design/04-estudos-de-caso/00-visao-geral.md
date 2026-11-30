@@ -9,7 +9,7 @@ resumo: "Dois sistemas resolvidos passo a passo, do requisito ao desenho final, 
 
 ## Em um parágrafo
 
-Até aqui você aprendeu as peças: cache, banco, fila, balanceador, replicação. Um estudo de caso é a hora de montar o móvel. Pense em uma receita de bolo: saber o que é farinha, ovo e forno não basta, você precisa da ordem certa (misturar, assar, esfriar, cobrir). Em system design, a "ordem certa" é um roteiro de 8 passos que leva de uma frase vaga ("desenhe um encurtador de URL") a um desenho defensável, com contas que justificam cada escolha.
+Até aqui você aprendeu as peças: cache, banco, fila, balanceador, replicação. Um estudo de caso é a hora de montar o móvel. Pense em uma receita de bolo: saber o que é farinha, ovo e forno não basta, você precisa da ordem certa (misturar, assar, esfriar, cobrir). Em system design, <mark>a "ordem certa" é um roteiro de 8 passos</mark> que leva de uma frase vaga ("desenhe um encurtador de URL") a um desenho defensável, com contas que justificam cada escolha.
 
 ## O que esta etapa cobre
 
@@ -18,11 +18,11 @@ Dois casos completos, do mais simples ao mais exigente:
 - **Encurtador de URL.** Um sistema pequeno e muito bem definido: recebe um endereço longo, devolve um curto e, quando alguém abre o curto, redireciona. Parece trivial, e é por isso que serve para treinar o roteiro. Aparecem geração de código único, cache, leitura muito maior que escrita e a decisão entre um redirecionamento permanente ou temporário.
 - **Feed de rede social.** Um sistema em que o problema real é a forma dos dados: poucas contas têm milhões de seguidores e a maioria tem dezenas. Aparecem fan-out na escrita contra fan-out na leitura, o caso das celebridades, caixas de entrada em cache e ranking.
 
-Os dois casos não reexplicam cada conceito. Quando entra um cache, um particionamento ou uma fila, o texto diz por que ele entra ali e manda você para o tópico conceitual da trilha. Se algum termo estiver nebuloso, a ordem natural é voltar ao tópico, reler, e então retornar ao caso.
+Os dois casos não reexplicam cada conceito. Quando entra um cache, um particionamento ou uma fila, o texto diz por que ele entra ali e manda você para o tópico conceitual da trilha. Se algum termo estiver nebuloso, <mark>a ordem natural é voltar ao tópico, reler, e então retornar ao caso</mark>.
 
 ## Como resolver um problema de system design
 
-O roteiro abaixo é o mesmo nos dois casos e serve para qualquer outro problema (um chat, um sistema de upload de vídeo, um marcador de ingressos). Ele existe para uma coisa: impedir que você pule direto para "vou usar Kafka e Redis" sem saber o que o sistema precisa fazer.
+O roteiro abaixo é o mesmo nos dois casos e serve para qualquer outro problema (um chat, um sistema de upload de vídeo, um marcador de ingressos). Ele existe para uma coisa: <mark>impedir que você pule direto para "vou usar Kafka e Redis" sem saber o que o sistema precisa fazer</mark>.
 
 1. **Requisitos.** O que o sistema faz (funcionais) e quão bem precisa fazer (não funcionais: disponibilidade, latência, consistência). Também o que fica de fora. Pergunte antes de desenhar. O tópico [O que é system design](../01-junior/01-o-que-e-system-design.md) detalha a diferença.
 2. **Estimativas, com conta.** Quantos usuários, quantas requisições por segundo, quantos bytes por dia. A conta de guardanapo diz se o sistema cabe em uma máquina ou em mil, e isso muda o desenho inteiro. Os [números de latência](../01-junior/08-numeros-de-latencia.md) ajudam a calibrar.

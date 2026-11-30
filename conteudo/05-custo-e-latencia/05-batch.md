@@ -9,11 +9,11 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-É a diferença entre o correio expresso e o envio comum: se você não tem pressa, manda tudo junto no envio comum e paga a metade. A Message Batches API recebe milhares de pedidos de uma vez, processa depois e cobra 50% a menos [1].
+É a diferença entre o correio expresso e o envio comum: <mark>se você não tem pressa, manda tudo junto no envio comum e paga a metade</mark>. A Message Batches API recebe milhares de pedidos de uma vez, processa depois e cobra 50% a menos [1].
 
 ## Por que isso importa
 
-Nem toda chamada a um modelo tem uma pessoa esperando na tela. Gerar resumos de 20.000 documentos antes de indexá-los, classificar um histórico de tickets ou rodar todo o seu conjunto de testes depois de mudar um prompt são tarefas que podem esperar minutos ou horas. Fazê-las em chamadas normais é pagar preço de pressa sem ter pressa.
+Nem toda chamada a um modelo tem uma pessoa esperando na tela. Gerar resumos de 20.000 documentos antes de indexá-los, classificar um histórico de tickets ou rodar todo o seu conjunto de testes depois de mudar um prompt são tarefas que podem esperar minutos ou horas. <mark>Fazê-las em chamadas normais é pagar preço de pressa sem ter pressa.</mark>
 
 Veja a conta para 10.000 documentos, com 2.000 tokens de entrada e 300 de saída cada (preços de nov/2026). Um **token** é um pedacinho de texto, parecido com uma sílaba, e o preço é por milhão deles (MTok). A conta em Python:
 
@@ -22,13 +22,13 @@ Veja a conta para 10.000 documentos, com 2.000 tokens de entrada e 300 de saída
 - Haiku 5.5 em chamadas normais (US$ 0,10 / US$ 0,50, para prompts até 100 mil tokens): **US$ 3,50**.
 - Haiku 5.5 em lote (US$ 0,05 / US$ 0,25): **US$ 1,75**.
 
-Do primeiro para o último item, o custo cai 40 vezes. Metade vem do lote, o resto vem de escolher o modelo certo para a tarefa (veja [Escolha de modelo](01-escolha-de-modelo.md)).
+Do primeiro para o último item, o custo cai 40 vezes. <mark>Metade vem do lote, o resto vem de escolher o modelo certo para a tarefa</mark> (veja [Escolha de modelo](01-escolha-de-modelo.md)).
 
 ## Como funciona
 
 ### A intuição: do restaurante ao pedido por encomenda
 
-Numa chamada normal, você faz o pedido no balcão e espera o prato. No lote, você entrega uma lista de encomendas e volta mais tarde. Como a Anthropic escolhe quando processar (usando capacidade que estiver livre), ela cobra menos. Cada pedido é processado de forma independente dos outros.
+Numa chamada normal, você faz o pedido no balcão e espera o prato. No lote, você entrega uma lista de encomendas e volta mais tarde. <mark>Como a Anthropic escolhe quando processar (usando capacidade que estiver livre), ela cobra menos.</mark> Cada pedido é processado de forma independente dos outros.
 
 ### Passo a passo, com 10.000 documentos para resumir
 
@@ -83,7 +83,7 @@ Desconto de 50% na entrada e na saída [2]:
 | Haiku 5.5 (até 100 mil tokens) | $0,05 / MTok | $0,25 / MTok |
 | Haiku 5.5 (acima de 100 mil tokens) | $0,25 / MTok | $1,25 / MTok |
 
-O desconto do lote **se soma** ao do prompt caching. Por exemplo, ler 8.000 tokens do cache no Sonnet 5.5 em lote custa metade de US$ 0,10 por MTok, e o resultado final cai para cerca de 1/9 do da chamada normal sem cache (US$ 0,0021 contra US$ 0,0194 por pedido, no exemplo do tópico de [Prompt caching](04-prompt-caching.md)).
+<mark>O desconto do lote **se soma** ao do prompt caching</mark>. Por exemplo, ler 8.000 tokens do cache no Sonnet 5.5 em lote custa metade de US$ 0,10 por MTok, e o resultado final cai para cerca de 1/9 do da chamada normal sem cache (US$ 0,0021 contra US$ 0,0194 por pedido, no exemplo do tópico de [Prompt caching](04-prompt-caching.md)).
 
 ### Cache dentro do lote: "na medida do possível"
 
@@ -99,7 +99,7 @@ Há um truque da documentação de caching: junte os pedidos que têm o mesmo pr
 
 ### Sem código
 
-Não há um botão de "lote" no chat comum, mas você pode treinar o raciocínio que decide quando usar batch. Faça uma lista de dez tarefas que uma empresa poderia pedir a uma IA (por exemplo: responder um cliente que espera no chat, resumir 5.000 avaliações de produtos, gerar o relatório semanal, sugerir a próxima frase enquanto o usuário digita, classificar o histórico de tickets do ano). Para cada uma, pergunte: "alguém está esperando agora?". As que têm resposta "não" são candidatas a lote. Depois, no chat do Claude, peça uma tarefa em massa pequena (classificar dez frases curtas de uma vez) e observe como um único pedido agrupado já economiza o vaivém, mesmo que o desconto de 50% exista só na API.
+Não há um botão de "lote" no chat comum, mas você pode treinar o raciocínio que decide quando usar batch. Faça uma lista de dez tarefas que uma empresa poderia pedir a uma IA (por exemplo: responder um cliente que espera no chat, resumir 5.000 avaliações de produtos, gerar o relatório semanal, sugerir a próxima frase enquanto o usuário digita, classificar o histórico de tickets do ano). <mark>Para cada uma, pergunte: "alguém está esperando agora?"</mark>. As que têm resposta "não" são candidatas a lote. Depois, no chat do Claude, peça uma tarefa em massa pequena (classificar dez frases curtas de uma vez) e observe como um único pedido agrupado já economiza o vaivém, mesmo que o desconto de 50% exista só na API.
 
 ### Com código
 
@@ -167,9 +167,9 @@ Se os pedidos compartilham um trecho grande (instruções, documento de referên
 ## Decisões e trade-offs
 
 - **Use** para indexação, enriquecimento de dados, avaliação em massa (rodar o golden set), relatórios, moderação de conteúdo e tudo o que for agendado.
-- **Não use** quando há uma pessoa esperando ou o fluxo tem vários passos interativos: o resultado pode levar até 24 horas.
+- **Não use** <mark>quando há uma pessoa esperando ou o fluxo tem vários passos interativos: o resultado pode levar até 24 horas</mark>.
 - **Modelo menor + lote:** os dois descontos se acumulam. Para classificar e extrair dados, Haiku 5.5 em lote é a opção mais barata deste material.
-- **Fila própria ou lote?** Uma fila com trabalhadores em chamadas normais dá controle de ritmo e resposta mais rápida, mas a preço cheio. O lote troca tempo por 50% de desconto. Veja [Filas e picos](../07-producao/04-filas-e-picos.md).
+- **Fila própria ou lote?** Uma fila com trabalhadores em chamadas normais dá controle de ritmo e resposta mais rápida, mas a preço cheio. <mark>O lote troca tempo por 50% de desconto.</mark> Veja [Filas e picos](../07-producao/04-filas-e-picos.md).
 - **Antes de enviar 10.000 pedidos,** teste um pedido só na Messages API normal: a doc recomenda esse "ensaio" para pegar erros de validação.
 - **Privacidade:** a doc marca o batch como **não elegível** a zero data retention, com retenção de 29 dias [1]. É possível apagar um lote já processado (detalhe em "Para ir além"). Veja se isso serve para os seus dados.
 

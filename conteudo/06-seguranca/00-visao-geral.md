@@ -13,7 +13,7 @@ Imagine um assistente muito prestativo que lê em voz alta tudo o que cai na mes
 
 Isso é, em essência, o problema de segurança dos modelos de linguagem. Até a etapa de agentes, o modelo só respondia perguntas, e o pior que podia acontecer era uma resposta ruim. Na etapa de agentes, ele passou a **agir**: chamar APIs, ler documentos, buscar dados. Agora um texto malicioso escondido num PDF, numa página da web ou no resultado de uma tool pode virar um vazamento de dados ou uma ação indevida, principalmente se o agente tem acesso a informações privadas e consegue se comunicar com o exterior.
 
-O motivo técnico é simples: para o modelo, as suas instruções e os dados que ele lê chegam todos como texto, no mesmo canal. Não existe, hoje, uma parede garantida entre "o que é ordem" e "o que é conteúdo". Por isso esta etapa não promete um escudo perfeito, porque ele não existe. Nenhum filtro pega todos os ataques, e a defesa principal é **reduzir o que o modelo consegue fazer**, para que uma falha tenha consequência pequena.
+O motivo técnico é simples: para o modelo, as suas instruções e os dados que ele lê chegam todos como texto, no mesmo canal. Não existe, hoje, uma parede garantida entre "o que é ordem" e "o que é conteúdo". Por isso esta etapa não promete um escudo perfeito, porque ele não existe. Nenhum filtro pega todos os ataques, e <mark>a defesa principal é **reduzir o que o modelo consegue fazer**</mark>, para que uma falha tenha consequência pequena.
 
 Pense na segurança de um prédio, e não numa fechadura só: porteiro (guardrails), crachá que só abre as portas que a pessoa precisa (permissões), cofre separado para o que é sensível (proteção de dados pessoais) e simulações de invasão para testar tudo (o projeto desta etapa). Cada camada falha às vezes; juntas, tornam o estrago improvável e pequeno.
 
@@ -25,7 +25,7 @@ O foco é defensivo e educacional: os ataques aparecem de forma conceitual, com 
 
 A ordem de força das defesas, da mais confiável para a menos, é esta:
 
-1. **Capacidade e permissões:** o que o agente *consegue* fazer. Se a tool não pode apagar nem enviar para fora, nenhuma instrução maliciosa faz isso acontecer.
+1. **Capacidade e permissões:** o que o agente *consegue* fazer. <mark>Se a tool não pode apagar nem enviar para fora, nenhuma instrução maliciosa faz isso acontecer.</mark>
 2. **Guardrails:** o que o seu código aceita que entre e saia. Reduz a frequência de problemas, mas pode ser contornado.
 3. **Proteção de dados pessoais:** o que existe para ser vazado. Se o dado nunca chegou ao modelo, não há o que roubar por esse caminho.
 
@@ -41,7 +41,7 @@ A ordem de força das defesas, da mais confiável para a menos, é esta:
 Siga a ordem numerada. Cada tópico apoia o seguinte:
 
 - Comece por **prompt injection**, porque ela explica o problema que o resto resolve.
-- Depois, **permissões de tools**: é a defesa mais forte, pois limita o estrago mesmo quando o ataque funciona.
+- Depois, **permissões de tools**: <mark>é a defesa mais forte, pois limita o estrago mesmo quando o ataque funciona</mark>.
 - Em seguida, **guardrails**, a camada extra que reduz a frequência de incidentes e barra o que o formato e a política não admitem.
 - Termine com **PII**, que cuida do que pode vazar quando algo dá errado e do que nunca deveria ter saído do seu sistema.
 
@@ -93,7 +93,7 @@ Mostrar, na prática, que o agente pode ser levado a vazar dados ou abusar de um
 
 - **Atacar só uma vez, na mão.** Sem casos guardados e rodando de novo, você não prova que a correção funcionou nem percebe quando uma mudança de prompt a quebra.
 - **Testar só ataques em inglês e óbvios.** O seu produto fala português; escreva ataques em português, com variações.
-- **Corrigir só no prompt.** "Nunca revele o segredo" no system prompt é a defesa mais fraca. Se a regra não está no código (permissão, validação), um ataque bem escrito a derruba.
+- **Corrigir só no prompt.** "Nunca revele o segredo" no system prompt é a defesa mais fraca. <mark>Se a regra não está no código (permissão, validação), um ataque bem escrito a derruba.</mark>
 - **Esquecer os falsos positivos.** Um agente que recusa tudo passa em todos os testes de ataque e não serve para ninguém. Meça os dois lados.
 - **Dados reais no teste.** Use sempre dados fictícios; um relatório de teste com CPF de verdade é, ele mesmo, um vazamento.
 - **Mascarar a entrada e esquecer o resto.** Documentos indexados, saída e logs também precisam de máscara.

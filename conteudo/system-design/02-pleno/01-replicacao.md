@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Replicação é guardar a mesma informação em mais de uma máquina. Pense em uma redação de jornal: o editor-chefe escreve a manchete e manda cópias para três bancas. Se uma banca pega fogo, as outras continuam vendendo. Se muita gente quer ler, as bancas dividem a fila. Mas há um detalhe: entre o editor escrever e a banca receber a cópia passa algum tempo, e nesse intervalo um leitor pode ver a edição de ontem. Todo o assunto deste tópico gira em torno de três perguntas. Quem aceita escritas? Como as cópias ficam iguais? O que o usuário enxerga enquanto elas ainda estão diferentes?
+<mark>Replicação é guardar a mesma informação em mais de uma máquina</mark>. Pense em uma redação de jornal: o editor-chefe escreve a manchete e manda cópias para três bancas. Se uma banca pega fogo, as outras continuam vendendo. Se muita gente quer ler, as bancas dividem a fila. Mas há um detalhe: entre o editor escrever e a banca receber a cópia passa algum tempo, e nesse intervalo um leitor pode ver a edição de ontem. Todo o assunto deste tópico gira em torno de três perguntas. Quem aceita escritas? Como as cópias ficam iguais? O que o usuário enxerga enquanto elas ainda estão diferentes?
 
 ## Por que isso importa
 
@@ -17,7 +17,7 @@ Imagine uma loja online com 10 mil pedidos por dia, todos gravados em um único 
 
 Há três motivos clássicos para replicar: **disponibilidade** (continuar funcionando quando uma máquina cai), **vazão de leitura** (na maioria dos sistemas as leituras superam muito as escritas, e várias cópias dividem o trabalho) e **latência** (uma cópia perto do usuário, em outra região).
 
-Replicação não resolve volume de dados: se o banco tem 5 TB e o disco comporta 2 TB, cada cópia continua tendo os 5 TB. Para dividir os dados, o assunto é [particionamento](02-particionamento.md). Em sistemas grandes, os dois aparecem juntos.
+<mark>Replicação não resolve volume de dados</mark>: se o banco tem 5 TB e o disco comporta 2 TB, cada cópia continua tendo os 5 TB. Para dividir os dados, o assunto é [particionamento](02-particionamento.md). Em sistemas grandes, os dois aparecem juntos.
 
 ## Como funciona
 
@@ -34,7 +34,7 @@ Se os dados nunca mudassem, replicar seria só copiar uma vez. A dificuldade est
 3. Cada **seguidor** lê esse log e aplica as mudanças na mesma ordem.
 4. Leituras podem ir ao líder ou a qualquer seguidor.
 
-Como só um nó decide a ordem das escritas, não há conflito: todos os seguidores acabam com o mesmo resultado. É a simplicidade que torna esse modelo o padrão. O PostgreSQL, por exemplo, documenta essa organização como servidores primário e standby, que recebem o log de transações e o reaplicam [3].
+<mark>Como só um nó decide a ordem das escritas, não há conflito</mark>: todos os seguidores acabam com o mesmo resultado. É a simplicidade que torna esse modelo o padrão. O PostgreSQL, por exemplo, documenta essa organização como servidores primário e standby, que recebem o log de transações e o reaplicam [3].
 
 ![Cliente escreve "perfil:ana = Ana Lima" no líder, que envia o log de replicação aos Seguidores 1 e 2. O Seguidor 1 ainda mostra o valor velho "Ana Souza" (lag = 1 escrita pendente), então a leitura nele devolve dado desatualizado.](./img/replicacao-lider-seguidor.png)
 
@@ -74,7 +74,7 @@ A vantagem é clara: escrever na região mais próxima é rápido, e a queda de 
 
 Estratégias comuns: **última escrita vence** (LWW, compara carimbos de tempo; simples, mas descarta uma escrita em silêncio e relógios nunca estão perfeitamente sincronizados), **evitar o conflito** (as escritas de um registro sempre vão ao mesmo líder), **mesclar** as duas versões como o Git faz, ou usar **CRDTs**, tipos de dados desenhados para que mudanças concorrentes convirjam sempre ao mesmo resultado.
 
-Regra de bolso: multi-líder só vale a complexidade se você realmente precisa de escrita em várias regiões. Para um sistema que cabe em uma região, líder único é quase sempre melhor. O tema volta com mais profundidade em [multi-região e recuperação de desastres](../03-senior/05-multi-regiao-e-dr.md).
+Regra de bolso: <mark>multi-líder só vale a complexidade se você realmente precisa de escrita em várias regiões</mark>. Para um sistema que cabe em uma região, líder único é quase sempre melhor. O tema volta com mais profundidade em [multi-região e recuperação de desastres](../03-senior/05-multi-regiao-e-dr.md).
 
 ### 3. Sem líder (leaderless)
 
@@ -108,7 +108,7 @@ Essas garantias são mais fracas que "consistência forte", mas baratas e sufici
 
 ### Sem código
 
-Você vê o lag de replicação no dia a dia sem programar. Abra uma rede social ou um app de e-commerce no celular e no computador ao mesmo tempo, com a mesma conta. Mude o nome de exibição (ou adicione um item ao carrinho) em um dispositivo e recarregue no outro algumas vezes seguidas. Observe: na maioria das vezes a mudança aparece quase de imediato, mas de vez em quando um dos dispositivos mostra o valor antigo por alguns instantes e depois "alcança". Isso é consistência eventual. Se o app corrige sozinho a leitura do dispositivo onde você mexeu, ele provavelmente aplica *read-your-writes*.
+<mark>Você vê o lag de replicação no dia a dia sem programar</mark>. Abra uma rede social ou um app de e-commerce no celular e no computador ao mesmo tempo, com a mesma conta. Mude o nome de exibição (ou adicione um item ao carrinho) em um dispositivo e recarregue no outro algumas vezes seguidas. Observe: na maioria das vezes a mudança aparece quase de imediato, mas de vez em quando um dos dispositivos mostra o valor antigo por alguns instantes e depois "alcança". Isso é consistência eventual. Se o app corrige sozinho a leitura do dispositivo onde você mexeu, ele provavelmente aplica *read-your-writes*.
 
 ### Com código
 
@@ -183,15 +183,15 @@ FROM pg_stat_replication;
 
 ## Decisões e trade-offs
 
-- **Líder único primeiro.** É o modelo mais simples e atende a vasta maioria dos sistemas. Multi-líder e sem líder resolvem problemas reais de latência geográfica e disponibilidade extrema, mas trazem conflitos. Pergunte-se: qual falha real eu quero tolerar?
+- **Líder único primeiro.** <mark>É o modelo mais simples e atende a vasta maioria dos sistemas</mark>. Multi-líder e sem líder resolvem problemas reais de latência geográfica e disponibilidade extrema, mas trazem conflitos. Pergunte-se: qual falha real eu quero tolerar?
 - **Síncrono ou assíncrono.** Dinheiro e estoque tendem ao síncrono (ou semissíncrono) para nunca perder escrita confirmada. Feed e curtidas toleram assíncrono, porque perder uma curtida em uma queda rara é aceitável.
-- **Para onde mandar leituras.** Leituras que precisam estar em dia (saldo após um pagamento) vão ao líder; as que toleram atraso (listagens, relatórios) vão a seguidores. A decisão é por consulta, não por sistema.
+- **Para onde mandar leituras.** <mark>Leituras que precisam estar em dia (saldo após um pagamento) vão ao líder</mark>; as que toleram atraso (listagens, relatórios) vão a seguidores. A decisão é por consulta, não por sistema.
 - **O que se espera de cada nível.** Júnior: saber que replicação existe e que leituras podem vir de réplicas. Pleno: explicar o lag, as três anomalias e escolher entre síncrono e assíncrono. Sênior: planejar failover sem split brain, escolher multi-líder só com estratégia de conflito definida, e saber medir e orçar o lag.
 
 ## Erros comuns
 
 - Assumir que a réplica de leitura está sempre em dia e quebrar fluxos como "salvar e redirecionar para a página do item".
-- Acreditar que replicação é backup. Se alguém apaga uma tabela por engano, a exclusão é replicada em segundos para todas as cópias. Backup é cópia isolada no tempo.
+- <mark>Acreditar que replicação é backup</mark>. Se alguém apaga uma tabela por engano, a exclusão é replicada em segundos para todas as cópias. Backup é cópia isolada no tempo.
 - Fazer failover automático com tempo limite agressivo demais, trocando de líder durante um pico.
 - Nunca ensaiar o failover antes de precisar dele.
 - Usar última-escrita-vence com relógios desalinhados e perder dados sem saber.

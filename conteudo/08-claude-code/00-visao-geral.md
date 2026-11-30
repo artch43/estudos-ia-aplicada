@@ -9,23 +9,23 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-O Claude Code é um assistente de IA que trabalha dentro do seu projeto: lê arquivos, escreve código, roda comandos e testes. Quanto mais organizado o projeto, melhor ele trabalha. Pense num estagiário muito rápido que chega todo dia sem lembrar de nada do dia anterior. Se a casa estiver arrumada e houver um bilhete na porta explicando as regras, ele rende. Se não, ele perde a manhã adivinhando.
+O Claude Code é um assistente de IA que trabalha dentro do seu projeto: lê arquivos, escreve código, roda comandos e testes. <mark>Quanto mais organizado o projeto, melhor ele trabalha</mark>. Pense num estagiário muito rápido que chega todo dia sem lembrar de nada do dia anterior. Se a casa estiver arrumada e houver um bilhete na porta explicando as regras, ele rende. Se não, ele perde a manhã adivinhando.
 
 ## Por que isso importa
 
 Um **agente de código** é uma IA que não só responde perguntas, mas age: abre arquivos, edita, executa comandos e olha o resultado. A documentação descreve o Claude Code como uma ferramenta de código agêntica que lê a sua base de código, edita arquivos, roda comandos e se integra às suas ferramentas, disponível no terminal, em IDEs, no app desktop e no navegador [1].
 
-O problema: **cada sessão começa do zero**. O agente não lembra da conversa de ontem. Tudo que ele precisa saber (como rodar os testes, quais convenções seguir, o que ficou decidido) tem de estar escrito em algum lugar que ele leia sozinho.
+O problema: **cada sessão começa do zero**. O agente não lembra da conversa de ontem. Tudo que ele precisa saber (como rodar os testes, quais convenções seguir, o que ficou decidido) <mark>tem de estar escrito em algum lugar que ele leia sozinho</mark>.
 
 Exemplo concreto. Você pede "adicione login". Sem organização, o agente escolhe uma biblioteca qualquer, inventa um padrão de pastas e diz "pronto" sem rodar nada. Com um projeto organizado, ele lê suas regras, segue o padrão existente, roda os testes e só então avisa que terminou.
 
-Há ainda uma razão mais sutil. A documentação observa que o Claude tende a ler um pedido de forma conservadora e a construir o menor que o satisfaça [3]. Quanto mais você deixa por escrito (regras, visual, requisitos), menos o resultado depende de sorte.
+Há ainda uma razão mais sutil. A documentação observa que o Claude tende a ler um pedido de forma conservadora e a construir o menor que o satisfaça [3]. <mark>Quanto mais você deixa por escrito (regras, visual, requisitos), menos o resultado depende de sorte</mark>.
 
 ## Como funciona
 
 ### O ciclo do agente
 
-Por baixo, o Claude Code trabalha em três fases que se misturam: **juntar contexto, agir e verificar o resultado**. Ele usa ferramentas o tempo todo, seja para buscar arquivos e entender o código, editar, ou rodar testes e conferir o próprio trabalho. Cada passo dá informação nova que decide o próximo.
+Por baixo, o Claude Code trabalha em três fases que se misturam: **juntar contexto, agir e verificar o resultado**. Ele usa ferramentas o tempo todo, seja para buscar arquivos e entender o código, editar, ou rodar testes e conferir o próprio trabalho. <mark>Cada passo dá informação nova que decide o próximo</mark>.
 
 Isso explica a estrutura desta etapa. Para cada fase, o agente precisa de algo seu:
 
@@ -63,7 +63,7 @@ Nem tudo aqui é regra. A documentação da Anthropic define arquivos, comandos 
 
 ## Na prática
 
-Projeto prático: iniciar do zero um site de lista de tarefas. Você vai arrumar a casa antes de pedir qualquer código.
+Projeto prático: iniciar do zero um site de lista de tarefas. <mark>Você vai arrumar a casa antes de pedir qualquer código</mark>.
 
 1. **Instale o Claude Code.** Na documentação, o instalador nativo no macOS e Linux é `curl -fsSL https://claude.ai/install.sh | bash`; há também Homebrew (`brew install --cask claude-code`) e WinGet (`winget install Anthropic.ClaudeCode`). Abra um terminal novo e rode `claude --version`: se aparecer um número, funcionou [5]. Os comandos vêm do quickstart.
 2. **Crie a pasta e o git.** O git guarda o histórico e permite desfazer erros do agente.

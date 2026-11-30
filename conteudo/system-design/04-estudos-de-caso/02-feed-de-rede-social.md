@@ -9,11 +9,11 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-O feed é o jornal personalizado que cada pessoa recebe ao abrir o app. Imagine uma banca com 100 milhões de assinantes, cada um querendo um jornal só com o que seus amigos publicaram. Há duas formas de montar. Na **escrita**, assim que alguém publica, o sistema entrega uma cópia na caixa de correio de cada seguidor; abrir o feed é só pegar a caixa. Na **leitura**, nada é entregue antes; quando você abre o app, o sistema sai buscando as publicações de todos que você segue e monta o jornal na hora. A primeira torna a leitura rápida e a escrita cara; a segunda, o contrário. O difícil é que as contas reais não são parecidas: a maioria tem poucas centenas de seguidores e algumas têm milhões.
+O feed é o jornal personalizado que cada pessoa recebe ao abrir o app. Imagine uma banca com 100 milhões de assinantes, cada um querendo um jornal só com o que seus amigos publicaram. Há duas formas de montar. Na **escrita**, <mark>assim que alguém publica, o sistema entrega uma cópia na caixa de correio de cada seguidor</mark>; abrir o feed é só pegar a caixa. Na **leitura**, nada é entregue antes; quando você abre o app, o sistema sai buscando as publicações de todos que você segue e monta o jornal na hora. A primeira torna a leitura rápida e a escrita cara; a segunda, o contrário. O difícil é que as contas reais não são parecidas: a maioria tem poucas centenas de seguidores e algumas têm milhões.
 
 ## Por que isso importa
 
-É o caso avançado da etapa porque o problema não é o tamanho, é a **forma** dos dados. Em um encurtador, os acessos se espalham de modo razoavelmente previsível. Em uma rede social, a distribuição é extremamente desigual, e um único "post" de uma celebridade pode gerar mais trabalho que um milhão de posts comuns.
+É o caso avançado da etapa porque <mark>o problema não é o tamanho, é a **forma** dos dados</mark>. Em um encurtador, os acessos se espalham de modo razoavelmente previsível. Em uma rede social, a distribuição é extremamente desigual, e um único "post" de uma celebridade pode gerar mais trabalho que um milhão de posts comuns.
 
 Martin Kleppmann usa exatamente este caso (a linha do tempo do Twitter) no capítulo 1 do livro "Designing Data-Intensive Applications" para ensinar a ideia de **carga** e **parâmetros de carga**: o número que descreve o que realmente pressiona o sistema. Ali, o número decisivo não é "quantos tweets por segundo", e sim "quantos seguidores cada autor tem" [1]. Você vai usar aqui peças de quase todas as etapas: [cache](../01-junior/05-cache.md), [filas](../02-pleno/04-filas-e-eventos.md), [particionamento](../02-pleno/02-particionamento.md), [CDN](../02-pleno/08-armazenamento-de-objetos-e-cdn.md) e [resiliência](../03-senior/04-resiliencia.md).
 
@@ -58,7 +58,7 @@ Repare: o feed é **50 vezes** mais lido que escrito (12.000 / 230). Sistemas as
 
 **O caso das celebridades.** Uma conta com 10 milhões de seguidores publica um post. No fan-out na escrita, são 10 milhões de gravações para um único post. Se o sistema aguenta 50.000 gravações por segundo, só esse post leva **200 segundos** para chegar a todos. Com 10 celebridades postando na mesma hora, é uma tempestade.
 
-A conta nos diz: o fan-out na escrita é bom para a maioria e ruim para uma minoria que causa a maior parte do custo. Já temos a pista do desenho final.
+A conta nos diz: <mark>o fan-out na escrita é bom para a maioria e ruim para uma minoria que causa a maior parte do custo</mark>. Já temos a pista do desenho final.
 
 ## 3. API
 
@@ -95,7 +95,7 @@ Quatro entidades, com acessos bem diferentes (veja [Bancos de dados](../01-junio
 | Caixa de entrada (inbox) do feed: lista de `post_id` por usuário | Ler os 50 mais novos; inserir no topo | Cache em memória (Redis), com cópia em disco opcional |
 | Mídia | Por ID, leitura pesada | Armazenamento de objetos + CDN |
 
-A caixa guarda **IDs**, não posts inteiros: com cópias, apagar um post exigiria alterar milhões de caixas. Com IDs, o post fica em um só lugar e a leitura faz uma busca em lote.
+<mark>A caixa guarda **IDs**, não posts inteiros</mark>: com cópias, apagar um post exigiria alterar milhões de caixas. Com IDs, o post fica em um só lugar e a leitura faz uma busca em lote.
 
 A caixa de entrada é uma lista ou conjunto ordenado: o Redis tem exatamente esses tipos (listas e sorted sets), com inserção e leitura de faixas em tempo constante ou logarítmico [2]. Cada usuário tem uma chave `feed:<usuario_id>`, truncada nos últimos 800 itens.
 
@@ -122,7 +122,7 @@ Começamos pelo desenho híbrido que as contas apontam. Há dois caminhos.
 
 ![Dois caminhos. Escrita: cliente, servidor de posts e banco de posts (7 TB/ano); em paralelo, fila, fan-out workers e caixas de entrada no Redis (640 GB), com push só para autores com menos de 100 mil seguidores. Leitura: servidor de feed mescla a caixa de entrada com posts de celebridades, depois ranking, 20 itens e conteúdo por ID com mídia pela CDN.](./img/feed-alto-nivel.png)
 
-Essa combinação evita o pior dos dois mundos. A tabela resume:
+<mark>Essa combinação evita o pior dos dois mundos.</mark> A tabela resume:
 
 | Estratégia | Custo por post | Custo por abertura de feed | Problema |
 | --- | --- | --- | --- |
@@ -241,7 +241,7 @@ redução: 99.6%
 itens no feed antes de ranquear: 65 (50 da caixa + 15 puxados de 3 celebridades)
 ```
 
-Leia assim: 10 posts de celebridade, ou 1% do total, responderam por 99,6% das gravações no push puro. O custo está quase todo em quem tem mais seguidores. No híbrido, a mesma carga cai para menos de 200 mil gravações, e o preço é uma leitura que junta 65 itens de duas origens (aqui, 50 da caixa e 15 de celebridades) antes do ranking. Os 100 segundos são para um post de 5 milhões a 50 mil gravações por segundo (na seção 2, o exemplo era de 10 milhões, e levava 200).
+Leia assim: <mark>10 posts de celebridade, ou 1% do total, responderam por 99,6% das gravações no push puro</mark>. O custo está quase todo em quem tem mais seguidores. No híbrido, a mesma carga cai para menos de 200 mil gravações, e o preço é uma leitura que junta 65 itens de duas origens (aqui, 50 da caixa e 15 de celebridades) antes do ranking. Os 100 segundos são para um post de 5 milhões a 50 mil gravações por segundo (na seção 2, o exemplo era de 10 milhões, e levava 200).
 
 ## Erros comuns
 

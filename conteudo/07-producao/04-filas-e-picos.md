@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Uma fila é a senha da padaria: em vez de o cliente esperar no balcão enquanto o pão assa, ele pega um número, e a cozinha chama cada um na sua vez, no ritmo que consegue.
+Uma fila é a senha da padaria: em vez de o cliente esperar no balcão enquanto o pão assa, <mark>ele pega um número, e a cozinha chama cada um na sua vez, no ritmo que consegue</mark>.
 
 ## Por que isso importa
 
@@ -17,7 +17,7 @@ Suponha que um usuário envie um PDF de 300 páginas para o seu assistente index
 
 Agora imagine 500 usuários fazendo o mesmo às 9h da segunda. Sem fila, os 500 trabalhos disparam juntos, estouram o limite do provedor (veja [Rate limits](03-rate-limits.md)) e quase todos falham.
 
-Com fila, a requisição só diz "recebi, vou processar" em milissegundos, e um processo separado (o **consumidor**) pega as tarefas aos poucos. O pico vira uma fila mais longa, não uma enxurrada de erros.
+Com fila, a requisição só diz "recebi, vou processar" em milissegundos, e um processo separado (o **consumidor**) pega as tarefas aos poucos. <mark>O pico vira uma fila mais longa, não uma enxurrada de erros.</mark>
 
 ## Como funciona
 
@@ -39,7 +39,7 @@ com fila: 0 falhas; a última mensagem sai em 594 s (~9.9 min)
 idempotente (gravar por id): 2 registros; não idempotente (somar 1): contador=3
 ```
 
-Sem fila, com um balde de 10 fichas que ninguém repõe durante o pico, passam 10 e os outros 90 recebem 429. Com fila, o consumidor puxa 1 mensagem a cada 6 segundos (60 s ÷ 10): ninguém falha, e a centésima mensagem sai com 99 × 6 = 594 segundos, cerca de 10 minutos. Esse é o acordo: você troca **latência** (o último espera 10 minutos) por **confiabilidade** (nenhum erro). Para indexar documentos, é um ótimo negócio; para um chat, não é (veja "Decisões e trade-offs").
+Sem fila, com um balde de 10 fichas que ninguém repõe durante o pico, passam 10 e os outros 90 recebem 429. Com fila, o consumidor puxa 1 mensagem a cada 6 segundos (60 s ÷ 10): ninguém falha, e a centésima mensagem sai com 99 × 6 = 594 segundos, cerca de 10 minutos. <mark>Esse é o acordo: você troca **latência** (o último espera 10 minutos) por **confiabilidade** (nenhum erro).</mark> Para indexar documentos, é um ótimo negócio; para um chat, não é (veja "Decisões e trade-offs").
 
 A terceira linha mostra por que o consumidor precisa ser idempotente, explicado a seguir.
 
@@ -47,7 +47,7 @@ A terceira linha mostra por que o consumidor precisa ser idempotente, explicado 
 
 Quase toda fila oferece entrega "pelo menos uma vez" (at-least-once): se o consumidor falhar, a mensagem volta e é entregue de novo. O Amazon SQS afirma isso na documentação: pelo modelo de entrega at-least-once, não há garantia absoluta de que uma mensagem não será entregue mais de uma vez. A página do Cloudflare Queues não usa a expressão, mas descreve o comportamento: se uma mensagem do lote falha, o lote é repetido, exceto as mensagens que você confirmou com `ack()` [2][8].
 
-A consequência prática: o seu processamento precisa ser **idempotente**, isto é, rodar duas vezes deve dar o mesmo resultado que rodar uma. "Gravar o resumo do documento 42" é idempotente; "somar 1 ao contador" não é. Na simulação acima, o doc42 foi entregue duas vezes: gravando por id sobraram 2 registros (certo), somando 1 o contador foi a 3 (errado).
+A consequência prática: <mark>o seu processamento precisa ser **idempotente**, isto é, rodar duas vezes deve dar o mesmo resultado que rodar uma</mark>. "Gravar o resumo do documento 42" é idempotente; "somar 1 ao contador" não é. Na simulação acima, o doc42 foi entregue duas vezes: gravando por id sobraram 2 registros (certo), somando 1 o contador foi a 3 (errado).
 
 No **Cloudflare Queues**:
 
@@ -74,7 +74,7 @@ O Amazon SQS funciona com a mesma ideia, com palavras diferentes. Ao receber uma
 
 ### Sem código
 
-Faça a conta do pico no papel. Limite do provedor: 10 chamadas por minuto. Chegam 100 documentos de uma vez. Quanto tempo a fila leva para esvaziar? (10 minutos.) Agora mude os números: limite de 20 por minuto e 250 documentos (12,5 minutos). Depois observe filas no dia a dia, como a senha da padaria ou a "sala de espera" de uma venda de ingressos online: o sistema aceita o seu pedido na hora e chama cada um no ritmo que consegue. Note que ninguém é recusado, só espera.
+Faça a conta do pico no papel. Limite do provedor: 10 chamadas por minuto. Chegam 100 documentos de uma vez. Quanto tempo a fila leva para esvaziar? (10 minutos.) Agora mude os números: limite de 20 por minuto e 250 documentos (12,5 minutos). Depois observe filas no dia a dia, como a senha da padaria ou a "sala de espera" de uma venda de ingressos online: o sistema aceita o seu pedido na hora e chama cada um no ritmo que consegue. <mark>Note que ninguém é recusado, só espera.</mark>
 
 ### Com código
 
@@ -145,7 +145,7 @@ E a configuração (`wrangler.jsonc`), com o binding do produtor e o consumidor 
 }
 ```
 
-O 202 retornado pelo produtor é o contrato certo: "aceitei, ainda não terminei". O front-end consulta o status depois (polling) ou recebe um aviso quando acabar.
+<mark>O 202 retornado pelo produtor é o contrato certo: "aceitei, ainda não terminei"</mark>. O front-end consulta o status depois (polling) ou recebe um aviso quando acabar.
 
 #### Um consumidor idempotente, em miniatura
 
@@ -159,10 +159,10 @@ banco.set("doc42", "resumo de doc42");   // reentrega: sobrescreve com o mesmo v
 
 ## Decisões e trade-offs
 
-- **Fila ou requisição direta.** Se o usuário precisa da resposta agora (chat), use streaming direto. Se pode esperar (indexar, transcrever, rodar evals), use fila.
+- **Fila ou requisição direta.** <mark>Se o usuário precisa da resposta agora (chat), use streaming direto. Se pode esperar (indexar, transcrever, rodar evals), use fila.</mark>
 - **Concurrency.** Mais consumidores terminam mais rápido, mas esbarram nos limites do provedor. Ajuste olhando 429 e latência, e lembre que a Cloudflare recomenda deixar o autoscaling agir, salvo quando um sistema externo é o gargalo [5].
 - **Tamanho do lote.** Lotes maiores reduzem o custo por mensagem; lotes pequenos escalam melhor.
-- **Quantos retries.** 3 é o padrão da Cloudflare; trabalho que falha sempre merece ir para a DLQ e ser analisado, não insistir.
+- **Quantos retries.** 3 é o padrão da Cloudflare; <mark>trabalho que falha sempre merece ir para a DLQ e ser analisado, não insistir</mark>.
 - **Outras filas.** Amazon SQS, Redis com BullMQ e outras seguem a mesma ideia; o roadmap cita Cloudflare Queues e SQS. Troque a ferramenta sem trocar o desenho.
 - **Mostrar o progresso.** Guarde o estado ("na fila", "processando", "pronto", "falhou") para o usuário não ficar no escuro.
 - **Fila ou workflow.** Se o trabalho tem vários passos com estado (extrair, dividir, embedar, gravar), um workflow durável pode ser melhor que uma fila simples (veja [Workflows](../03-agentes/05-workflows.md)).

@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Escalabilidade é a capacidade de um sistema continuar bom quando a carga cresce. Pense numa padaria. Quando a fila aumenta, você pode contratar um padeiro mais rápido e comprar um forno maior (escalar na vertical, "para cima"), ou abrir mais balcões com mais atendentes iguais (escalar na horizontal, "para os lados"). O forno maior é simples, mas tem um limite: não existe forno infinito, e se ele quebra a padaria para. Mais balcões escalam muito mais e aguentam a falha de um, mas só funcionam se qualquer atendente conseguir atender qualquer cliente, sem depender de um caderninho pessoal. Esse "caderninho pessoal" é o que chamamos de estado.
+<mark>Escalabilidade é a capacidade de um sistema continuar bom quando a carga cresce</mark>. Pense numa padaria. Quando a fila aumenta, você pode contratar um padeiro mais rápido e comprar um forno maior (escalar na vertical, "para cima"), ou abrir mais balcões com mais atendentes iguais (escalar na horizontal, "para os lados"). O forno maior é simples, mas tem um limite: não existe forno infinito, e se ele quebra a padaria para. Mais balcões escalam muito mais e aguentam a falha de um, mas só funcionam se qualquer atendente conseguir atender qualquer cliente, sem depender de um caderninho pessoal. Esse "caderninho pessoal" é o que chamamos de estado.
 
 ## Por que isso importa
 
@@ -17,7 +17,7 @@ Uma loja online começa com 10 mil pedidos por dia e um único servidor. Tudo ce
 
 Escalar é a resposta a esse problema. Mas há duas armadilhas. A primeira é escalar cedo demais, montando uma arquitetura enorme para um site com 50 usuários. A segunda é descobrir tarde que o sistema foi escrito de um jeito que não dá para escalar, por exemplo, guardando dados de login na memória de um servidor só. Entender os dois caminhos e a condição para o segundo funcionar evita as duas.
 
-Um ponto de vocabulário: escalabilidade não é "ser rápido". Um sistema pode ser rápido com 10 usuários e desabar com 10 mil. Escalável é o que mantém o desempenho aceitável ao crescer, e que cresce com custo razoável.
+Um ponto de vocabulário: escalabilidade não é "ser rápido". <mark>Um sistema pode ser rápido com 10 usuários e desabar com 10 mil</mark>. Escalável é o que mantém o desempenho aceitável ao crescer, e que cresce com custo razoável.
 
 ## Como funciona
 
@@ -87,7 +87,7 @@ Com 3 servidores, a chance de o próximo pedido cair no mesmo servidor é de 1 e
 
 ### A solução: servidores stateless
 
-Um servidor **stateless** (sem estado) não guarda nada entre pedidos que não possa ser reconstruído. Tudo o que precisa lembrar vem no próprio pedido (um token) ou mora num lugar compartilhado que todos os servidores acessam. Com isso, qualquer servidor atende qualquer pedido, e você pode adicionar, remover ou reiniciar máquinas à vontade.
+<mark>Um servidor **stateless** (sem estado) não guarda nada entre pedidos que não possa ser reconstruído</mark>. Tudo o que precisa lembrar vem no próprio pedido (um token) ou mora num lugar compartilhado que todos os servidores acessam. Com isso, qualquer servidor atende qualquer pedido, e você pode adicionar, remover ou reiniciar máquinas à vontade.
 
 A metodologia Twelve-Factor App, usada para apps em nuvem, formula a regra assim: processos são stateless e não compartilham nada; dados que precisam persistir vão para um serviço de apoio, como banco ou Redis. Ela chama "sessões grudentas" (sticky sessions) de violação, algo que não se deve usar nem depender [2].
 
@@ -102,7 +102,7 @@ Em resumo: as máquinas viram "descartáveis", e o estado vai para quem foi feit
 
 ### Mas e o banco de dados? Prévia de réplicas de leitura
 
-Escalar servidores de aplicação é a parte fácil, porque eles são stateless. O banco é difícil, porque ele **é** o estado.
+Escalar servidores de aplicação é a parte fácil, porque eles são stateless. <mark>O banco é difícil, porque ele **é** o estado</mark>.
 
 O primeiro passo comum é a **réplica de leitura**: cópias do banco que recebem os dados do banco principal e atendem só consultas. Como muitos sistemas leem muito mais do que escrevem (uma loja tem 100 visitas para cada compra, por exemplo), mandar as leituras para réplicas tira peso do principal. O preço é que a cópia pode estar alguns instantes atrasada. Esse tema, com seus problemas, é o assunto de [Replicação](../02-pleno/01-replicacao.md); para dividir também as escritas, existe o [Particionamento](../02-pleno/02-particionamento.md).
 
@@ -135,7 +135,7 @@ Faça um experimento de papel com a padaria. Desenhe 1 balcão que atende um cli
 1. Opção vertical: um atendente 2 vezes mais rápido (1 minuto por cliente). Quanto ele dá conta? 60 por hora. E se a demanda for 120? Falta.
 2. Opção horizontal: dois balcões de 2 minutos cada. 60 por hora. Para 120, quatro balcões.
 
-Observe: o vertical depende de existir um atendente "duas vezes mais rápido" (e de quanto custa). O horizontal sempre tem a opção seguinte: mais um balcão. Agora acrescente a regra "cada cliente só pode ser atendido pelo atendente que anotou o pedido dele". Os balcões extras deixam de ajudar, porque os clientes ficam presos. É o problema do estado.
+Observe: o vertical depende de existir um atendente "duas vezes mais rápido" (e de quanto custa). <mark>O horizontal sempre tem a opção seguinte: mais um balcão</mark>. Agora acrescente a regra "cada cliente só pode ser atendido pelo atendente que anotou o pedido dele". Os balcões extras deixam de ajudar, porque os clientes ficam presos. É o problema do estado.
 
 Para ver o conceito num app real, abra um serviço que você usa, faça login, abra a aba Application (Aplicativo) do DevTools do navegador (F12) e olhe Cookies. Você vai ver um identificador de sessão ou um token. Ele é o que permite qualquer servidor reconhecer você.
 
@@ -152,7 +152,7 @@ n = math.ceil(carga / (por_servidor * (1 - folga)))
 print(f"Servidores necessários: {n}")   # 1100 / 140 = 7,86 -> 8
 ```
 
-Saída: `Servidores necessários: 8`. A folga importa: com 6 servidores (6 x 200 = 1200), o sistema "cabe" no papel, mas qualquer falha ou pico o derruba.
+Saída: `Servidores necessários: 8`. <mark>A folga importa</mark>: com 6 servidores (6 x 200 = 1200), o sistema "cabe" no papel, mas qualquer falha ou pico o derruba.
 
 ## Decisões e trade-offs
 
@@ -164,8 +164,8 @@ Saída: `Servidores necessários: 8`. A folga importa: com 6 servidores (6 x 200
 | Custo | Cresce mais que a capacidade | Mais linear, com mais peças |
 | Bom para | Bancos, começar rápido | Camada de aplicação, tráfego variável |
 
-- **Comece simples.** Muitos sistemas rodam anos em uma máquina bem dimensionada. Escalar na vertical primeiro é uma decisão legítima.
-- **Mas projete stateless desde o início**, porque é barato fazer no começo e caro consertar depois.
+- **Comece simples.** Muitos sistemas rodam anos em uma máquina bem dimensionada. <mark>Escalar na vertical primeiro é uma decisão legítima</mark>.
+- <mark>**Mas projete stateless desde o início**</mark>, porque é barato fazer no começo e caro consertar depois.
 - **Escala automática** (autoscaling) ajusta o número de servidores à carga, e economiza em horários vazios. Exige subida rápida de novas instâncias e métricas confiáveis [1].
 - **O que se espera de cada nível:** júnior explica a diferença e por que stateless importa; pleno identifica gargalos e escolhe o próximo degrau; sênior sabe quando não escalar e planeja a capacidade com margem.
 

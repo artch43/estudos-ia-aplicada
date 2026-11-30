@@ -9,11 +9,11 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Agente é um sistema em que o modelo dirige o próprio trabalho: a cada volta ele escolhe qual ferramenta usar, olha o resultado e decide se continua ou se já terminou. Compare com uma receita e um cozinheiro experiente. Uma receita diz cada passo na ordem (isso é um workflow, assunto do tópico 5). Um cozinheiro experiente prova, ajusta o tempero e decide o próximo passo sozinho. O agente é o cozinheiro: mais flexível, porém menos previsível.
+<mark>Agente é um sistema em que o modelo dirige o próprio trabalho</mark>: a cada volta ele escolhe qual ferramenta usar, olha o resultado e decide se continua ou se já terminou. Compare com uma receita e um cozinheiro experiente. Uma receita diz cada passo na ordem (isso é um workflow, assunto do tópico 5). Um cozinheiro experiente prova, ajusta o tempero e decide o próximo passo sozinho. O agente é o cozinheiro: mais flexível, porém menos previsível.
 
 ## Por que isso importa
 
-Algumas tarefas não têm roteiro fixo. "Descubra por que o teste X falha e corrija" pode exigir ler três arquivos ou trinta, rodar comandos, mudar de hipótese no meio. Não dá para escrever esse caminho antes em `if/else`. Um agente resolve isso deixando o modelo escolher os passos.
+<mark>Algumas tarefas não têm roteiro fixo</mark>. "Descubra por que o teste X falha e corrija" pode exigir ler três arquivos ou trinta, rodar comandos, mudar de hipótese no meio. Não dá para escrever esse caminho antes em `if/else`. Um agente resolve isso deixando o modelo escolher os passos.
 
 Mas liberdade custa caro. O texto "Building effective agents", da Anthropic, separa os dois conceitos: em **workflows**, modelos e tools seguem caminhos de código definidos de antemão; em **agentes**, o próprio modelo controla o processo e o uso das tools. E dá um conselho que vale ouro: use a solução mais simples que funcione. Muitas vezes, uma única chamada bem feita, com busca de contexto e alguns exemplos, já basta [1].
 
@@ -23,7 +23,7 @@ O artigo também avisa que os agentes, por serem autônomos, custam mais e podem
 
 ### A intuição: um loop
 
-Você já viu o loop no tópico anterior: o modelo pede uma tool, você executa, devolve o resultado. Um agente é esse mesmo loop com mais responsabilidade nas mãos do modelo.
+Você já viu o loop no tópico anterior: o modelo pede uma tool, você executa, devolve o resultado. <mark>Um agente é esse mesmo loop com mais responsabilidade nas mãos do modelo</mark>.
 
 O documento do Agent SDK descreve o ciclo em cinco passos [4]:
 
@@ -60,7 +60,7 @@ Leia a sequência como um detetive trabalhando:
 - **Turno 4, verificar.** Roda os testes de novo. "OK" é o sinal de que avançou de verdade.
 - **Turno 5, terminar.** Responde em texto, sem pedir tool: é o fim do loop.
 
-Note como o caminho foi decidido no meio da execução, a partir do que cada resultado mostrou. Com um workflow, você teria de prever essa sequência no código.
+<mark>Note como o caminho foi decidido no meio da execução, a partir do que cada resultado mostrou</mark>. Com um workflow, você teria de prever essa sequência no código.
 
 ![Loop de um agente com o objetivo "corrigir o teste de desconto" e o modelo decidindo a cada turno. Turno 1 de 10: run_tests, falhou, devolveu 10.0 e o esperado era 90. Turno 2: read_file desconto.py. Turno 3: edit_file desconto.py. Turno 4: run_tests, OK. Turno 5: resposta final em texto, e o loop acaba. Ao lado de cada turno, uma barra mostra o contexto crescendo: 53, 101, 173, 180 e 182 caracteres.](./img/agente-loop-desconto.png)
 
@@ -75,7 +75,7 @@ turno 3: edit_file({"path": "desconto.py", "old": "p * 0.1   # BUG: deveria dev)
 resultado: error_max_turns
 ```
 
-O agente foi cortado depois de editar, antes de verificar: ficou com o trabalho pela metade. No Agent SDK, isso é exatamente o que acontece: se o limite de turnos (`max_turns`) é atingido, a execução termina com um resultado de subtipo `error_max_turns`, sem resposta final. Existe também um limite de gasto, que corta a execução quando o custo estimado atinge o teto [4]. O número de turnos conta cada turno com tools mais um para a resposta final em texto, então escolha o limite com folga.
+<mark>O agente foi cortado depois de editar, antes de verificar: ficou com o trabalho pela metade</mark>. No Agent SDK, isso é exatamente o que acontece: se o limite de turnos (`max_turns`) é atingido, a execução termina com um resultado de subtipo `error_max_turns`, sem resposta final. Existe também um limite de gasto, que corta a execução quando o custo estimado atinge o teto [4]. O número de turnos conta cada turno com tools mais um para a resposta final em texto, então escolha o limite com folga.
 
 ### O que faz um agente funcionar bem
 
@@ -96,7 +96,7 @@ Antes de escolher um agente, vale conhecer o que a Anthropic descreve como alter
 | Orchestrator-workers | Um modelo divide a tarefa e delega a outros (parente do multi-agente) |
 | Evaluator-optimizer | Um modelo gera, outro avalia, e repetem |
 
-Eles são o assunto do [tópico de workflows](05-workflows.md). A regra de bolso do artigo: se os passos são conhecidos de antemão, use workflow; agente é para problemas abertos, em que o número de passos não dá para prever [1].
+Eles são o assunto do [tópico de workflows](05-workflows.md). A regra de bolso do artigo: <mark>se os passos são conhecidos de antemão, use workflow</mark>; agente é para problemas abertos, em que o número de passos não dá para prever [1].
 
 ### Frameworks e SDKs
 
@@ -166,7 +166,7 @@ Quatro avisos tirados da documentação do SDK [4][6]. Primeiro, ele não carreg
 
 - **Workflow ou agente?** Se você consegue desenhar os passos antes, use workflow: é mais barato, testável e previsível. Agente é para quando o número de passos não dá para prever [1].
 - **Custo e latência.** Cada volta é uma chamada de API com o histórico crescendo. A Anthropic mediu que, no seu sistema de pesquisa, agentes usam cerca de 4 vezes os tokens de uma conversa comum [7].
-- **Erros que se acumulam.** Um erro numa volta contamina as seguintes. Por isso: teste em sandbox, use guardrails e, para tarefas longas, grave checkpoints para retomar do meio em vez de reiniciar.
+- **Erros que se acumulam.** <mark>Um erro numa volta contamina as seguintes</mark>. Por isso: teste em sandbox, use guardrails e, para tarefas longas, grave checkpoints para retomar do meio em vez de reiniciar.
 - **Escolha de modelo.** Modelos maiores planejam melhor; os menores servem para etapas simples. No Agent SDK, também dá para ajustar quanto o modelo raciocina por turno. Valide com evals.
 - **Permissões.** Comece com o mínimo (só leitura) e libere escrita e execução aos poucos. O SDK tem modos de permissão: comece pelo mais restrito, e use o mais permissivo só em ambiente isolado, como contêiner ou CI [4].
 - **Observabilidade.** Acompanhe o custo e o número de turnos de cada execução; o SDK devolve esses dados no resultado.

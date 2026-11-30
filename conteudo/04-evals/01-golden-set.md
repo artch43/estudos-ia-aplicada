@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Golden set é a sua "prova de vestibular" para o sistema de IA: uma lista fixa de perguntas com a resposta esperada, que você aplica toda vez que muda algo, para saber com números se melhorou ou piorou.
+Golden set é a sua "prova de vestibular" para o sistema de IA: uma lista fixa de perguntas com a resposta esperada, <mark>que você aplica toda vez que muda algo, para saber com números se melhorou ou piorou</mark>.
 
 ## Por que isso importa
 
 Imagine um professor que, a cada semana, muda o jeito de dar aula mas nunca aplica a mesma prova. Ele não tem como saber se os alunos estão aprendendo mais ou menos. Com sistemas de IA acontece igual.
 
-Você troca o prompt (o texto de instruções que você manda ao modelo), testa três perguntas na mão, gosta das respostas e publica. Dois dias depois, um usuário reclama de uma pergunta que funcionava na semana passada. Sem casos fixos, você não sabe se a sua mudança quebrou algo, e cada ajuste conserta uma coisa e estraga outra sem ninguém perceber.
+Você troca o prompt (o texto de instruções que você manda ao modelo), testa três perguntas na mão, gosta das respostas e publica. Dois dias depois, um usuário reclama de uma pergunta que funcionava na semana passada. <mark>Sem casos fixos, você não sabe se a sua mudança quebrou algo</mark>, e cada ajuste conserta uma coisa e estraga outra sem ninguém perceber.
 
 Hamel Husain, que ajudou várias empresas a construir produtos de IA, aponta que a falta de um sistema de avaliação robusto é a causa mais comum de produtos de IA que não vingam. Para ele, o ritmo do progresso depende de quão rápido você consegue avaliar a qualidade, depurar problemas e mudar o sistema [1].
 
@@ -76,7 +76,7 @@ v2: 8/10 = 80%   (IC 95%: 49% a 94%)
 piorou (v1 passava, v2 falha): ['reembolso-02', 'nao-sei-01']
 ```
 
-Repare em três coisas. Primeiro, o número geral (100% para 80%) diz que algo piorou, mas é a lista dos casos que mudaram que diz o quê: a v2 passou a inventar que aceita criptomoeda (`nao-sei-01`) e deixou de reconhecer "devolver" como pedido de reembolso (`reembolso-02`). Segundo, as tags apontam a área do problema. Terceiro, o "IC 95%" é o intervalo de confiança: a faixa em que a taxa real provavelmente está. Com 10 casos, 80% poderia ser qualquer coisa entre 49% e 94%.
+Repare em três coisas. Primeiro, <mark>o número geral (100% para 80%) diz que algo piorou, mas é a lista dos casos que mudaram que diz o quê</mark>: a v2 passou a inventar que aceita criptomoeda (`nao-sei-01`) e deixou de reconhecer "devolver" como pedido de reembolso (`reembolso-02`). Segundo, as tags apontam a área do problema. Terceiro, o "IC 95%" é o intervalo de confiança: a faixa em que a taxa real provavelmente está. Com 10 casos, 80% poderia ser qualquer coisa entre 49% e 94%.
 
 Isso responde à dúvida do começo: "36 de 40 contra 38 de 40" são 90% contra 95%. Veja os intervalos de confiança para essas taxas:
 
@@ -87,7 +87,7 @@ Isso responde à dúvida do começo: "36 de 40 contra 38 de 40" são 90% contra 
 380/400: 95%, IC 95% 92.4% a 96.7%
 ```
 
-Com 40 casos, os intervalos se sobrepõem bastante: a diferença pode ser ruído. Com 400, já não se sobrepõem. Moral: 30 a 50 casos servem para pegar regressões grandes e para descobrir tipos de falha; para distinguir 2 ou 3 pontos percentuais, você precisa de centenas.
+Com 40 casos, os intervalos se sobrepõem bastante: a diferença pode ser ruído. Com 400, já não se sobrepõem. <mark>Moral: 30 a 50 casos servem para pegar regressões grandes e para descobrir tipos de falha</mark>; para distinguir 2 ou 3 pontos percentuais, você precisa de centenas.
 
 ### Níveis de avaliação
 
@@ -103,7 +103,7 @@ Nenhum número substitui ler as respostas. Hamel recomenda montar um visualizado
 
 Faça um golden set de papel. Escreva 5 perguntas que você faria a um assistente (por exemplo, sobre um assunto que você domina), com o fato que a resposta correta precisa conter. Inclua uma pergunta fora do assunto, em que o certo é recusar ou dizer "não sei". Envie cada pergunta, numa conversa nova, ao claude.ai e marque cada resposta como passou ou falhou.
 
-Depois mude uma coisa, como acrescentar no começo "Responda em uma frase" a cada pergunta, e repita o teste. Compare caso a caso. Observe que a nota geral pode ficar igual enquanto um caso melhora e outro piora, e que a pergunta fora de escopo costuma ser a que mais revela diferença.
+Depois mude uma coisa, como acrescentar no começo "Responda em uma frase" a cada pergunta, e repita o teste. Compare caso a caso. Observe que <mark>a nota geral pode ficar igual enquanto um caso melhora e outro piora</mark>, e que a pergunta fora de escopo costuma ser a que mais revela diferença.
 
 ### Com código
 
@@ -160,11 +160,11 @@ Ferramentas como Promptfoo (casos num arquivo YAML, com `tests` e `assert`) e Br
 ## Decisões e trade-offs
 
 - **Resposta exata ou critérios?** Para classificar ou extrair dados, compare com a resposta exata (a documentação da Anthropic mostra um *exact match* que normaliza espaços e caixa antes de comparar [3]). Para texto livre, liste fatos obrigatórios ou use um [juiz LLM](02-llm-as-judge.md) com [rubrica](05-rubricas.md).
-- **Aprovado/reprovado ou nota?** Comece com aprovado/reprovado. Notas de 1 a 5 parecem precisas, mas geram inconsistência entre notas vizinhas [4].
+- **Aprovado/reprovado ou nota?** <mark>Comece com aprovado/reprovado.</mark> Notas de 1 a 5 parecem precisas, mas geram inconsistência entre notas vizinhas [4].
 - **Tamanho.** 30 a 50 casos detectam regressões grandes; diferenças pequenas se perdem no ruído (veja os intervalos acima).
 - **Gerar casos com o mesmo modelo avaliado.** Cuidado: perguntas criadas por um modelo tendem a ser fáceis para ele mesmo. Misture com perguntas de produção.
 - **Atualização.** O golden set vive e cresce, mas guarde a versão de cada execução para poder comparar com as antigas. Se mudar um caso, o histórico antigo deixa de ser comparável.
-- **Conjunto de ajuste e conjunto "escondido".** Se você usa os mesmos casos para melhorar o prompt e para medir, está decorando a prova. Reserve uma fatia que você nunca usa para ajustar.
+- **Conjunto de ajuste e conjunto "escondido".** <mark>Se você usa os mesmos casos para melhorar o prompt e para medir, está decorando a prova.</mark> Reserve uma fatia que você nunca usa para ajustar.
 - **Meta de aprovação.** Não precisa ser 100%: a taxa aceitável é uma decisão de produto.
 
 ## Erros comuns

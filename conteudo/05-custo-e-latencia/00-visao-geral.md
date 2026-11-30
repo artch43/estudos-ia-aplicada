@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Imagine um restaurante que serve comida boa, mas cobra caro e demora. Você não resolveria isso trocando o cardápio inteiro: pediria ao dono que usasse o cozinheiro certo para cada prato, deixasse o molho base pronto de manhã, avisasse o cliente de que o prato já está saindo e preparasse as encomendas grandes de madrugada. Esta etapa é isso para sistemas de IA: fazer o mesmo prato custar menos e chegar mais rápido, sem piorar o sabor, medindo antes e depois.
+Imagine um restaurante que serve comida boa, mas cobra caro e demora. Você não resolveria isso trocando o cardápio inteiro: pediria ao dono que usasse o cozinheiro certo para cada prato, deixasse o molho base pronto de manhã, avisasse o cliente de que o prato já está saindo e preparasse as encomendas grandes de madrugada. Esta etapa é isso para sistemas de IA: <mark>fazer o mesmo prato custar menos e chegar mais rápido, sem piorar o sabor, medindo antes e depois</mark>.
 
 ## O que esta etapa cobre
 
-Dois termos para começar. **Custo** é quanto você paga à API; ela cobra por **token**, um pedacinho de texto (parecido com uma sílaba), com um preço para o que entra e outro, maior, para o que sai. **Latência** é o tempo entre a pergunta e a resposta. Um sistema que funciona na demonstração costuma ficar caro e lento quando muita gente usa, e é nessa hora que esta etapa entra.
+Dois termos para começar. **Custo** é quanto você paga à API; ela cobra por **token**, um pedacinho de texto (parecido com uma sílaba), com um preço para o que entra e outro, maior, para o que sai. **Latência** é o tempo entre a pergunta e a resposta. <mark>Um sistema que funciona na demonstração costuma ficar caro e lento quando muita gente usa</mark>, e é nessa hora que esta etapa entra.
 
-A etapa vem depois de ter algo funcionando e avaliado. Otimizar um sistema que ainda erra é como ajustar a velocidade de um carro sem freio: sem os [evals](../04-evals/00-visao-geral.md) da etapa 4, você não sabe se a economia custou qualidade.
+A etapa vem depois de ter algo funcionando e avaliado. <mark>Otimizar um sistema que ainda erra é como ajustar a velocidade de um carro sem freio</mark>: sem os [evals](../04-evals/00-visao-geral.md) da etapa 4, você não sabe se a economia custou qualidade.
 
 ### Como as cinco peças se encaixam
 
@@ -45,7 +45,7 @@ Os números citados nesta etapa (preços, descontos, TTLs e limites) são da doc
 
 - **Custo por pergunta:** a soma do custo de todas as chamadas feitas para responder uma pergunta de usuário, incluindo as de classificação, reescrita e validação.
 - **TTFT** (time to first token): o tempo até a primeira palavra aparecer. É o que o usuário sente quando há streaming.
-- **p95:** o valor abaixo do qual ficam 95% das medições. A média esconde os piores casos; o p95 mostra a experiência dos usuários mais azarados.
+- **p95:** o valor abaixo do qual ficam 95% das medições. <mark>A média esconde os piores casos; o p95 mostra a experiência dos usuários mais azarados.</mark>
 
 ## Ordem sugerida de estudo
 
@@ -75,7 +75,7 @@ Em palavras simples: você vai pegar o sistema que já fez, medir quanto ele cus
 8. **Mova o que dá para batch:** rodar o próprio golden set e a indexação de conteúdo novo.
 9. **Rode os mesmos evals** e compare com o baseline.
 
-Faça uma mudança por vez, anotando o efeito de cada uma. Assim você sabe qual alavanca rendeu, e consegue desfazer a que piorou.
+<mark>Faça uma mudança por vez, anotando o efeito de cada uma.</mark> Assim você sabe qual alavanca rendeu, e consegue desfazer a que piorou.
 
 ### Como medir
 

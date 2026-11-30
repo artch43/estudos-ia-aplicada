@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Uma fila de mensagens é como o balcão de pedidos de uma lanchonete. O caixa anota o pedido num papel e o prende no varal; a cozinha puxa um papel de cada vez, no seu ritmo. O caixa não precisa esperar o lanche ficar pronto para atender o próximo cliente, e se chegar uma onda de 50 pedidos, o varal segura os papéis até a cozinha dar conta. Se um cozinheiro passa mal, outro pega o papel. Isso é **desacoplar**: quem pede e quem faz o trabalho passam a ser independentes no tempo, na velocidade e nas falhas. Este tópico apresenta três formas desse varal (fila, pub/sub e log), as garantias de entrega e os problemas práticos de ordem, duplicatas e mensagens que quebram o consumidor.
+<mark>Uma fila de mensagens é como o balcão de pedidos de uma lanchonete</mark>. O caixa anota o pedido num papel e o prende no varal; a cozinha puxa um papel de cada vez, no seu ritmo. O caixa não precisa esperar o lanche ficar pronto para atender o próximo cliente, e se chegar uma onda de 50 pedidos, o varal segura os papéis até a cozinha dar conta. Se um cozinheiro passa mal, outro pega o papel. Isso é **desacoplar**: quem pede e quem faz o trabalho passam a ser independentes no tempo, na velocidade e nas falhas. Este tópico apresenta três formas desse varal (fila, pub/sub e log), as garantias de entrega e os problemas práticos de ordem, duplicatas e mensagens que quebram o consumidor.
 
 ## Por que isso importa
 
 Considere uma loja com 10 mil pedidos por dia. Ao finalizar uma compra, o sistema precisa cobrar o cartão, reservar estoque, enviar e-mail, emitir nota fiscal e avisar o setor de entrega. Se tudo isso acontecer **dentro** da requisição do cliente, ele espera segundos, e se o serviço de e-mail estiver fora do ar, a compra inteira falha por causa de algo que nem era essencial naquele instante.
 
-Com uma fila, a requisição faz o essencial (cobrar e gravar o pedido) e publica a mensagem "pedido 8231 criado". Os outros passos consomem essa mensagem depois, cada um no seu tempo. O cliente recebe a resposta em 200 ms, o e-mail pode atrasar sem ninguém notar, e na Black Friday, quando chegam 50 vezes mais pedidos por segundo, a fila cresce em vez de o sistema cair. É o que a Microsoft chama de padrão de nivelamento de carga (*queue-based load leveling*) [1].
+<mark>Com uma fila, a requisição faz o essencial (cobrar e gravar o pedido)</mark> e publica a mensagem "pedido 8231 criado". Os outros passos consomem essa mensagem depois, cada um no seu tempo. O cliente recebe a resposta em 200 ms, o e-mail pode atrasar sem ninguém notar, e na Black Friday, quando chegam 50 vezes mais pedidos por segundo, a fila cresce em vez de o sistema cair. É o que a Microsoft chama de padrão de nivelamento de carga (*queue-based load leveling*) [1].
 
 ## Como funciona
 
@@ -64,7 +64,7 @@ Mensagens viajam pela rede, e a rede perde e repete coisas. Um consumidor recebe
 2. **Pelo menos uma vez** (at-least-once). Processa e só depois confirma. Se cair antes da confirmação, a fila entrega **de novo**. Nada se perde, mas pode haver **duplicata**. É o padrão da maioria dos sistemas.
 3. **Exatamente uma vez** (exactly-once). O efeito acontece uma única vez. Atenção: sobre uma rede que falha, entregar a mensagem exatamente uma vez é, em geral, impossível. O que se oferece é **exatamente uma vez no efeito**, combinando entrega pelo menos uma vez com **deduplicação** ou **idempotência**.
 
-**Idempotência** significa que repetir a operação dá o mesmo resultado que fazê-la uma vez. "Definir o saldo para R$ 50" é idempotente; "somar R$ 10 ao saldo" não é, pois duas execuções somariam R$ 20. A maneira prática de tornar um consumidor idempotente é registrar o **ID de cada mensagem já processada** e ignorar repetidos.
+<mark>**Idempotência** significa que repetir a operação dá o mesmo resultado que fazê-la uma vez</mark>. "Definir o saldo para R$ 50" é idempotente; "somar R$ 10 ao saldo" não é, pois duas execuções somariam R$ 20. A maneira prática de tornar um consumidor idempotente é registrar o **ID de cada mensagem já processada** e ignorar repetidos.
 
 O Kafka oferece apoio próprio: produtor idempotente (evita duplicatas causadas por reenvio) e transações, que permitem gravar resultados e avançar o offset de forma atômica dentro do próprio Kafka [4][8]. Mas assim que o efeito sai do Kafka (um e-mail enviado, uma cobrança), a idempotência volta a ser responsabilidade do seu consumidor. Esse tema aprofundado fica em [transações distribuídas](../03-senior/02-transacoes-distribuidas.md).
 
@@ -80,7 +80,7 @@ Para falhas temporárias (o banco está lento), o ideal é tentar de novo com es
 
 ### Ordem
 
-Garantir ordem global entre todas as mensagens exige um único consumidor sequencial, o que mata o paralelismo. Por isso, sistemas oferecem **ordem por chave**: o Kafka, dentro de cada partição; o SQS FIFO, dentro de um **grupo de mensagens** (*message group ID*) [7]. Se você precisa que "pedido criado" venha antes de "pedido cancelado" **do mesmo pedido**, use o ID do pedido como chave. Entre pedidos diferentes, a ordem não importa, e o paralelismo é preservado.
+<mark>Garantir ordem global entre todas as mensagens exige um único consumidor sequencial, o que mata o paralelismo</mark>. Por isso, sistemas oferecem **ordem por chave**: o Kafka, dentro de cada partição; o SQS FIFO, dentro de um **grupo de mensagens** (*message group ID*) [7]. Se você precisa que "pedido criado" venha antes de "pedido cancelado" **do mesmo pedido**, use o ID do pedido como chave. Entre pedidos diferentes, a ordem não importa, e o paralelismo é preservado.
 
 ### Backpressure e tamanho da fila
 
@@ -147,7 +147,7 @@ consumidor idempotente: 60
 DLQ: [{'id': 3, 'valor': 40}]
 ```
 
-As mensagens 0 e 2 foram processadas, tiveram o ack perdido e voltaram. O consumidor ingênuo somou duas vezes cada uma e chegou a 100, errado. O idempotente reconheceu os IDs repetidos e ficou nos 60 corretos. A mensagem 3 foi tentada 3 vezes e acabou na DLQ, sem travar as demais.
+As mensagens 0 e 2 foram processadas, tiveram o ack perdido e voltaram. <mark>O consumidor ingênuo somou duas vezes cada uma e chegou a 100, errado</mark>. O idempotente reconheceu os IDs repetidos e ficou nos 60 corretos. A mensagem 3 foi tentada 3 vezes e acabou na DLQ, sem travar as demais.
 
 Com uma fila real, o equivalente em SQS usa `receive_message`, e só `delete_message` depois de processar com sucesso.
 
@@ -171,9 +171,9 @@ for m in resp.get("Messages", []):
 
 ## Decisões e trade-offs
 
-- **Fila, pub/sub ou log.** Tarefa a ser feita por um trabalhador: fila. Fato a ser anunciado a vários: pub/sub. Histórico que se reprocessa, ou fluxo de altíssimo volume: log.
+- **Fila, pub/sub ou log.** <mark>Tarefa a ser feita por um trabalhador: fila. Fato a ser anunciado a vários: pub/sub.</mark> Histórico que se reprocessa, ou fluxo de altíssimo volume: log.
 - **Kafka ou SQS/RabbitMQ.** Kafka exige operar um cluster (ou pagar um serviço gerenciado) e pensar em partições, mas ganha vazão e reprocessamento. SQS elimina a operação e atende a maior parte das filas de tarefas.
-- **Assíncrono tem custo.** O cliente não recebe o resultado final na hora; você precisa de um jeito de avisá-lo (polling, webhook, notificação) e de acompanhar o estado. Se o usuário precisa da resposta agora, uma chamada síncrona é mais simples.
+- <mark>**Assíncrono tem custo.**</mark> O cliente não recebe o resultado final na hora; você precisa de um jeito de avisá-lo (polling, webhook, notificação) e de acompanhar o estado. Se o usuário precisa da resposta agora, uma chamada síncrona é mais simples.
 - **Tamanho do lote e do paralelismo.** Lotes maiores aumentam a vazão e a latência por mensagem; mais consumidores aumentam a pressão sobre o banco do qual dependem.
 - **O que se espera de cada nível.** Júnior: saber o que é uma fila e por que desacoplar. Pleno: distinguir fila, pub/sub e log, explicar at-least-once com idempotência, DLQ e ordem por chave. Sênior: desenhar o fluxo completo com outbox, reprocessamento seguro e evolução de esquema de mensagens, e saber quando uma chamada síncrona basta.
 
@@ -181,7 +181,7 @@ for m in resp.get("Messages", []):
 
 - Consumidor não idempotente com entrega pelo menos uma vez, gerando cobranças ou e-mails duplicados.
 - Apagar (ack) a mensagem antes de processar, perdendo trabalho em uma queda.
-- Sem DLQ, uma mensagem venenosa trava a fila ou fica em ciclo eterno.
+- <mark>Sem DLQ, uma mensagem venenosa trava a fila ou fica em ciclo eterno</mark>.
 - Pedir ordem global e acabar com um consumidor só.
 - Gravar no banco e publicar a mensagem como duas ações separadas: se a segunda falhar, o banco e o resto do mundo divergem (a solução é o padrão *outbox*, veja [transações distribuídas](../03-senior/02-transacoes-distribuidas.md)).
 - Não monitorar profundidade da fila e idade da mensagem mais antiga.

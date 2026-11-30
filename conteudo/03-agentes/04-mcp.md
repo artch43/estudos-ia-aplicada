@@ -9,15 +9,15 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-MCP (Model Context Protocol) é um padrão aberto que define como aplicações de IA conversam com ferramentas e fontes de dados, para que cada integração seja escrita uma única vez. A analogia oficial é a porta USB-C: antes dela, cada aparelho tinha um carregador diferente. Com um conector padrão, qualquer cabo serve em qualquer aparelho [1][10]. O MCP faz isso entre aplicações de IA (Claude, ChatGPT, editores de código) e sistemas externos (arquivos, bancos, calendários).
+<mark>MCP (Model Context Protocol) é um padrão aberto que define como aplicações de IA conversam com ferramentas e fontes de dados, para que cada integração seja escrita uma única vez</mark>. A analogia oficial é a porta USB-C: antes dela, cada aparelho tinha um carregador diferente. Com um conector padrão, qualquer cabo serve em qualquer aparelho [1][10]. O MCP faz isso entre aplicações de IA (Claude, ChatGPT, editores de código) e sistemas externos (arquivos, bancos, calendários).
 
 ## Por que isso importa
 
 Imagine que você escreveu uma função `search_notes`, que busca nas suas anotações. Você quer usá-la no Claude Desktop, no Claude Code e num editor de código. Sem padrão, cada aplicativo tem o seu jeito de receber ferramentas, e você acaba escrevendo três integrações. Se aparecer um quarto aplicativo, são quatro.
 
-Com MCP, você escreve **um servidor** e todos os clientes que falam MCP passam a usá-lo. Do outro lado, quem constrói um aplicativo de IA ganha acesso a um ecossistema inteiro de ferramentas prontas sem programar cada uma. Para o usuário final, o resultado são assistentes mais capazes, que acessam seus dados e agem em seu nome [10].
+Com MCP, você escreve **um servidor** <mark>e todos os clientes que falam MCP passam a usá-lo</mark>. Do outro lado, quem constrói um aplicativo de IA ganha acesso a um ecossistema inteiro de ferramentas prontas sem programar cada uma. Para o usuário final, o resultado são assistentes mais capazes, que acessam seus dados e agem em seu nome [10].
 
-Um ponto que confunde: o MCP **não** é um modelo nem um agente. É só o "encaixe" entre as duas pontas, e não dita como a aplicação usa o modelo [5].
+Um ponto que confunde: o MCP **não** é um modelo nem um agente. <mark>É só o "encaixe" entre as duas pontas, e não dita como a aplicação usa o modelo</mark> [5].
 
 ## Como funciona
 
@@ -93,7 +93,7 @@ A autorização (login) é opcional e muda conforme o transporte. Para HTTP, a e
 
 ### "Stateless": o que mudou na versão mais recente
 
-A especificação mais recente (nov/2026) tem uma mudança central: o protocolo é **stateless** (sem estado de conexão). Cada requisição leva as informações de que o servidor precisa, e ele não deduz nada de pedidos anteriores. Na prática, isso facilita escalar servidores remotos [5].
+A especificação mais recente (nov/2026) tem uma mudança central: <mark>o protocolo é **stateless** (sem estado de conexão)</mark>. Cada requisição leva as informações de que o servidor precisa, e ele não deduz nada de pedidos anteriores. Na prática, isso facilita escalar servidores remotos [5].
 
 Atenção: SDKs e hosts não atualizam todos ao mesmo tempo, e alguns ainda usam versões antigas do protocolo. Confira sempre a versão da documentação que está seguindo.
 
@@ -101,7 +101,7 @@ Sem sessão no protocolo, um servidor que precisa lembrar algo entre chamadas (u
 
 ### Segurança está no desenho
 
-A especificação é direta: tools representam execução arbitrária de código e devem ser tratadas com cuidado. Os princípios [2][7]:
+A especificação é direta: <mark>tools representam execução arbitrária de código e devem ser tratadas com cuidado</mark>. Os princípios [2][7]:
 
 - O usuário deve consentir e entender o que será feito. A especificação diz que deve haver sempre um humano no circuito, com poder de negar a chamada.
 - Os clientes devem (a especificação diz "SHOULD", recomendado) mostrar ao usuário os argumentos antes de chamar o servidor, para evitar vazamento acidental ou malicioso de dados.
@@ -193,11 +193,11 @@ Dica: o MCP Inspector (`npx @modelcontextprotocol/inspector`) é a ferramenta of
 
 ## Decisões e trade-offs
 
-- **MCP ou tool direta?** Se a tool só existe dentro do seu app, uma função comum no loop de tool use basta, e é mais simples. MCP compensa quando a mesma capacidade precisa funcionar em vários clientes, ou ser compartilhada com outras pessoas.
+- **MCP ou tool direta?** <mark>Se a tool só existe dentro do seu app, uma função comum no loop de tool use basta</mark>, e é mais simples. MCP compensa quando a mesma capacidade precisa funcionar em vários clientes, ou ser compartilhada com outras pessoas.
 - **stdio ou HTTP.** stdio para uso local; HTTP remoto para compartilhar, com OAuth.
 - **Tool, resource ou prompt?** Se o modelo deve decidir quando usar: tool. Se é dado que a aplicação injeta como contexto: resource. Se é um atalho que o usuário aciona: prompt.
 - **Poucas tools, bem descritas.** Valem as regras do tool use: nomes claros, descrição do quando usar. Clientes que juntam vários servidores podem ter colisão de nomes (dois servidores com uma tool `search`) e devem prefixar com o nome do servidor [7].
-- **Servidor de terceiros é código de terceiros.** Só conecte servidores em que você confia e revise o que cada tool faz [9].
+- **Servidor de terceiros é código de terceiros.** <mark>Só conecte servidores em que você confia e revise o que cada tool faz</mark> [9].
 - **Exemplo real.** O second-brain-mcp, do autor do roadmap, é um servidor remoto em Cloudflare Workers que serve as mesmas notas em Markdown a vários clientes, com busca por palavra-chave e por significado e login OAuth 2.1 [3].
 
 ## Erros comuns

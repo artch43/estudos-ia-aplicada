@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Observabilidade é a capacidade de entender o que acontece dentro de um sistema olhando apenas para o que ele emite para fora: métricas, logs e traces. É o painel do carro. Você não abre o motor para saber se algo vai mal: vê a velocidade, a temperatura e a luz de alerta. Já **SLI**, **SLO** e **SLA** respondem a outra pergunta: "bom o bastante" é quanto? O SLI é a medida (por exemplo, a fração de pedidos que deram certo), o SLO é a meta para essa medida (99,9%) e o SLA é o contrato com consequências caso a meta seja descumprida. Com o SLO vem um **orçamento de erro**: o quanto você pode falhar sem quebrar a promessa, e isso vira uma moeda para decidir entre lançar rápido e ter cuidado.
+<mark>Observabilidade é a capacidade de entender o que acontece dentro de um sistema olhando apenas para o que ele emite para fora</mark>: métricas, logs e traces. É o painel do carro. Você não abre o motor para saber se algo vai mal: vê a velocidade, a temperatura e a luz de alerta. Já **SLI**, **SLO** e **SLA** respondem a outra pergunta: "bom o bastante" é quanto? O SLI é a medida (por exemplo, a fração de pedidos que deram certo), o SLO é a meta para essa medida (99,9%) e o SLA é o contrato com consequências caso a meta seja descumprida. Com o SLO vem um **orçamento de erro**: o quanto você pode falhar sem quebrar a promessa, e isso vira uma moeda para decidir entre lançar rápido e ter cuidado.
 
 ## Por que isso importa
 
@@ -17,7 +17,7 @@ Num monólito pequeno, você abre o log e acha o problema. Com vários serviços
 
 Imagine uma loja com 10 mil pedidos por dia. Às 14h, as reclamações começam. Sem observabilidade: alguém reinicia servidores "para ver se melhora". Com observabilidade: um gráfico mostra que o p99 do checkout subiu de 300 ms para 4 s às 13h52, um trace revela que a chamada ao serviço de frete está esperando 3,5 s, e os logs mostram um erro de conexão com o provedor externo. Dez minutos, causa encontrada.
 
-A segunda parte, SLOs, resolve um conflito antigo: produto quer lançar funcionalidades, operação quer estabilidade. A abordagem do Google SRE é dar um **número** para a confiabilidade, e deixar que ele arbitre. Se há orçamento de erro sobrando, lance. Se acabou, estabilize [1].
+<mark>A segunda parte, SLOs, resolve um conflito antigo: produto quer lançar funcionalidades, operação quer estabilidade</mark>. A abordagem do Google SRE é dar um **número** para a confiabilidade, e deixar que ele arbitre. Se há orçamento de erro sobrando, lance. Se acabou, estabilize [1].
 
 O que se espera de cada nível: o júnior sabe ler um log e um gráfico. O pleno instrumenta um serviço, escolhe bons SLIs, define um SLO e cria alertas que não acordam ninguém à toa. O sênior negocia SLOs com o negócio, conecta o orçamento de erro às decisões de release e desenha a observabilidade do sistema inteiro.
 
@@ -39,7 +39,7 @@ Os três funcionam juntos. Exemplo de investigação, em passos:
 2. Você abre um **trace** de uma requisição lenta e vê que 3,5 s dos 4 s estão no span "chamar serviço de frete".
 3. Você vai aos **logs** desse serviço, filtrando pelo trace ID, e encontra "timeout ao conectar no provedor X".
 
-O truque que liga tudo é colocar o trace ID em cada linha de log. O padrão aberto para coletar os três sinais é o OpenTelemetry, que define APIs e formatos independentes de fornecedor [4].
+<mark>O truque que liga tudo é colocar o trace ID em cada linha de log</mark>. O padrão aberto para coletar os três sinais é o OpenTelemetry, que define APIs e formatos independentes de fornecedor [4].
 
 ![Uma requisição POST /checkout passa por API, Frete e Pagamento. Métricas mostram que está lento (p99 subindo); traces mostram onde (API 4,0 s, Frete 3,5 s, Pagamento 0,3 s); logs mostram por quê ("timeout ao conectar no provedor X", trace=ab12). O mesmo trace ID liga os três.](./img/tres-pilares.png)
 
@@ -74,7 +74,7 @@ Os três termos se confundem com frequência. Vamos separá-los, com a pergunta 
 - **SLO (Service Level Objective):** a **meta** para o SLI, numa janela de tempo. Exemplo: "99,9% das requisições bem-sucedidas e rápidas nos últimos 30 dias".
 - **SLA (Service Level Agreement):** o **contrato** com o cliente, com consequências (devolução de dinheiro, créditos) se o nível não for atingido. O SLA é, em geral, mais frouxo que o SLO interno, para dar margem.
 
-Bons SLIs medem a experiência do **usuário**, não só da máquina. "CPU a 40%" não é um bom SLI; "99,5% dos checkouts completam em menos de 2 s" é. E o SLO nunca deveria ser 100%: é impossível e caríssimo, e o próprio usuário não percebe a diferença entre 99,99% e 100% (a sua rede doméstica já falha mais do que isso) [1].
+<mark>Bons SLIs medem a experiência do **usuário**, não só da máquina</mark>. "CPU a 40%" não é um bom SLI; "99,5% dos checkouts completam em menos de 2 s" é. E o SLO nunca deveria ser 100%: é impossível e caríssimo, e o próprio usuário não percebe a diferença entre 99,99% e 100% (a sua rede doméstica já falha mais do que isso) [1].
 
 ### Orçamento de erro, com conta
 
@@ -158,7 +158,7 @@ erro 1.44% -> burn rate  14.4 -> orçamento de 30 dias acaba em   2.1 dias (50 h
 erro 5.00% -> burn rate  50.0 -> orçamento de 30 dias acaba em   0.6 dias (14 h)
 ```
 
-Note que o p99 (2.244 ms) está na faixa lenta porque 2% das requisições são lentas, mais que o 1% que o p99 isola. A média de 123 ms esconde isso.
+Note que <mark>o p99 (2.244 ms) está na faixa lenta porque 2% das requisições são lentas</mark>, mais que o 1% que o p99 isola. A média de 123 ms esconde isso.
 
 > ⚠ Precisa de Prometheus. Consulta conferida com a documentação oficial, mas não executada.
 
@@ -176,15 +176,15 @@ histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket[
 
 ## Decisões e trade-offs
 
-- **Quantos SLOs?** Poucos, por jornada crítica do usuário (login, checkout, busca), não um por microsserviço. Muitos SLOs viram ruído.
-- **Rigor do SLO.** Cada nove a mais custa muito (redundância, multi-região, mais gente de plantão) e deixa pouquíssimo espaço para lançar mudanças. Escolha o SLO que o usuário realmente percebe, não o maior possível.
+- **Quantos SLOs?** <mark>Poucos, por jornada crítica do usuário (login, checkout, busca), não um por microsserviço</mark>. Muitos SLOs viram ruído.
+- **Rigor do SLO.** <mark>Cada nove a mais custa muito</mark> (redundância, multi-região, mais gente de plantão) e deixa pouquíssimo espaço para lançar mudanças. Escolha o SLO que o usuário realmente percebe, não o maior possível.
 - **Custo de observabilidade.** Guardar tudo é caro. Use amostragem em traces (guardar, por exemplo, 1% das requisições normais e todas as com erro), retenção curta para logs detalhados e agregação em métricas. Cuidado com métricas de **alta cardinalidade** (um rótulo por usuário gera milhões de séries e derruba o armazenamento de métricas).
 - **Observabilidade na IA.** Aplicações com modelos de linguagem somam sinais próprios (tokens, custo, qualidade das respostas); veja [Observabilidade em apps de IA](../../07-producao/01-observabilidade.md).
 
 ## Erros comuns
 
 - Alertar sobre CPU alta e acordar alguém sem que nenhum usuário tenha sido afetado.
-- Olhar só médias e perder a cauda lenta, onde moram os usuários mais irritados.
+- <mark>Olhar só médias e perder a cauda lenta</mark>, onde moram os usuários mais irritados.
 - Logs em texto livre, sem trace ID, impossíveis de ligar a uma requisição.
 - SLO de 100%, ou escolhido "por chute" sem olhar o histórico e o que o usuário percebe.
 - Medir só a saúde dos servidores e não o resultado do usuário (a requisição voltou certa, rápida e completa?).

@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-São cinco ferramentas para ensinar coisas novas ao agente ou impor regras a ele: **skills** (receitas), **subagentes** (ajudantes com contexto próprio), **comandos** (atalhos), **hooks** (gatilhos automáticos) e **MCP** (conexões com serviços externos).
+São cinco ferramentas para <mark>ensinar coisas novas ao agente ou impor regras a ele</mark>: **skills** (receitas), **subagentes** (ajudantes com contexto próprio), **comandos** (atalhos), **hooks** (gatilhos automáticos) e **MCP** (conexões com serviços externos).
 
 ## Por que isso importa
 
@@ -18,9 +18,9 @@ Imagine uma cozinha. A **skill** é uma ficha de receita que o cozinheiro consul
 Sem isso, você repete as mesmas instruções em todo prompt, ou torce para o agente lembrar uma regra do `CLAUDE.md`. A documentação separa dois tipos de instrução:
 
 - **Não determinística:** você escreve e o modelo decide o que fazer com ela (seu prompt, o `CLAUDE.md`, uma skill). Ele costuma seguir, mas não há garantia.
-- **Determinística:** você configura e o Claude Code (o programa, não o modelo) executa sempre: um hook, uma regra `deny`, uma configuração gerenciada.
+- **Determinística:** você configura e <mark>o Claude Code (o programa, não o modelo) executa sempre</mark>: um hook, uma regra `deny`, uma configuração gerenciada.
 
-A regra de bolso da documentação: se você fica reforçando uma linha do `CLAUDE.md` e o Claude continua errando, essa linha provavelmente pertence a um hook. O inverso também vale: hooks para o que é só preferência devem ser apagados. [1]
+A regra de bolso da documentação: se você fica reforçando uma linha do `CLAUDE.md` e o Claude continua errando, <mark>essa linha provavelmente pertence a um hook</mark>. O inverso também vale: hooks para o que é só preferência devem ser apagados. [1]
 
 ## Como funciona
 
@@ -56,7 +56,7 @@ Uma **skill** é uma pasta com um arquivo `SKILL.md`: um cabeçalho de configura
 
 ### Subagentes
 
-Um **subagente** é um assistente com a própria janela de contexto, prompt de sistema e acesso a ferramentas; o resultado volta à sua conversa como um resumo, o que mantém saídas longas (buscas, logs, leituras de arquivo) fora do seu contexto. [4]
+Um **subagente** é um assistente com a própria janela de contexto, prompt de sistema e acesso a ferramentas; <mark>o resultado volta à sua conversa como um resumo</mark>, o que mantém saídas longas (buscas, logs, leituras de arquivo) fora do seu contexto. [4]
 
 O Claude Code traz subagentes embutidos que ele usa sozinho, como o **Explore** (somente leitura, para busca e análise de código).
 
@@ -112,7 +112,7 @@ Um contraponto da comunidade: Armin Ronacher conta que prefere ferramentas comun
 
 ### Como escolher
 
-Regra prática: o que tem de acontecer sempre vira hook (ou regra `deny`); convenção de toda sessão vai para `CLAUDE.md` ou `rules`; procedimento ocasional vira skill; saída longa ou revisão independente vai para subagente; dados em outro sistema pedem CLI ou MCP.
+Regra prática: <mark>o que tem de acontecer sempre vira hook (ou regra `deny`)</mark>; convenção de toda sessão vai para `CLAUDE.md` ou `rules`; procedimento ocasional vira skill; saída longa ou revisão independente vai para subagente; dados em outro sistema pedem CLI ou MCP.
 
 A página oficial "Extend Claude Code" propõe gatilhos: o Claude erra a mesma convenção duas vezes, vira `CLAUDE.md`; você cola o mesmo procedimento pela terceira vez, vira skill; algo precisa acontecer toda vez, vira hook. Elas se combinam: um subagente pode carregar skills (`skills:`), uma skill pode rodar isolada (`context: fork`), uma skill ensina como usar bem um servidor MCP, e um hook `PostToolUse` pode rodar o linter e mandar os erros ao Claude. [2]
 
@@ -120,7 +120,7 @@ A página oficial "Extend Claude Code" propõe gatilhos: o Claude erra a mesma c
 
 ### Sem código
 
-No Claude Code, digite `/` e veja a lista de comandos e skills disponíveis. Rode `/hooks` para ver os hooks ativos e `/mcp` para o status dos servidores MCP. Depois peça: "use um subagente para ler a pasta `src` e me dizer o que ela faz". Observe que a conversa principal recebe só o resumo, sem a leitura de cada arquivo.
+No Claude Code, digite `/` e veja a lista de comandos e skills disponíveis. Rode `/hooks` para ver os hooks ativos e `/mcp` para o status dos servidores MCP. Depois peça: "use um subagente para ler a pasta `src` e me dizer o que ela faz". <mark>Observe que a conversa principal recebe só o resumo</mark>, sem a leitura de cada arquivo.
 
 ### Com código
 
@@ -243,8 +243,8 @@ Para o time, o `.mcp.json` aceita variáveis como `${API_KEY}` no lugar do valor
 
 - **Subagente ou conversa principal?** Subagente quando a saída é longa e você só quer o resumo, ou para um revisor que não viu seu raciocínio. Para tarefas curtas é mais lento e caro. [1]
 - **Modelo do subagente:** `haiku` para trabalhos simples; modelos maiores para julgamento.
-- **Quantidade de hooks:** mantenha pequeno o conjunto imposto; cada hook ou regra vai disparar uma vez quando não devia, e alguém precisa mantê-lo.
-- **Segurança:** servidores MCP externos acessam seus dados; instale só os que confia. Uma skill de projeto pode liberar ferramentas por `allowed-tools` mesmo em pasta não confiável, então revise skills de repositórios alheios. [3]
+- **Quantidade de hooks:** <mark>mantenha pequeno o conjunto imposto</mark>; cada hook ou regra vai disparar uma vez quando não devia, e alguém precisa mantê-lo.
+- **Segurança:** <mark>servidores MCP externos acessam seus dados; instale só os que confia</mark>. Uma skill de projeto pode liberar ferramentas por `allowed-tools` mesmo em pasta não confiável, então revise skills de repositórios alheios. [3]
 - **Plugins:** quando a mesma combinação serve a vários repositórios, ela pode ser empacotada como plugin.
 
 ## Erros comuns

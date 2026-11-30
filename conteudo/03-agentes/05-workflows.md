@@ -9,11 +9,11 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Um workflow é uma sequência de passos desenhada por você em código, em que o modelo entra só em pontos escolhidos, em vez de decidir sozinho o caminho todo. Pense numa linha de montagem. Cada estação faz uma tarefa fixa, na ordem, e uma delas pode usar um especialista (o modelo). Um agente seria um artesão que decide a cada momento o que fazer. A linha de montagem é menos flexível, mas muito mais previsível.
+<mark>Um workflow é uma sequência de passos desenhada por você em código, em que o modelo entra só em pontos escolhidos</mark>, em vez de decidir sozinho o caminho todo. Pense numa linha de montagem. Cada estação faz uma tarefa fixa, na ordem, e uma delas pode usar um especialista (o modelo). Um agente seria um artesão que decide a cada momento o que fazer. A linha de montagem é menos flexível, mas muito mais previsível.
 
 ## Por que isso importa
 
-Muita gente começa direto por um agente porque parece mais "inteligente". Só que a maioria das aplicações reais tem passos que você já conhece. Veja o atendimento de suporte por e-mail: receber a mensagem, classificar o assunto, buscar o pedido do cliente, redigir a resposta, enviar. Esse caminho é sempre o mesmo. Deixar o modelo improvisar a ordem só adiciona custo, demora e chance de erro.
+Muita gente começa direto por um agente porque parece mais "inteligente". Só que <mark>a maioria das aplicações reais tem passos que você já conhece</mark>. Veja o atendimento de suporte por e-mail: receber a mensagem, classificar o assunto, buscar o pedido do cliente, redigir a resposta, enviar. Esse caminho é sempre o mesmo. Deixar o modelo improvisar a ordem só adiciona custo, demora e chance de erro.
 
 O texto "Building effective agents", da Anthropic, define a diferença assim: **workflows** orquestram modelos e ferramentas por caminhos de código predefinidos; **agentes** são sistemas em que o modelo dirige dinamicamente o próprio processo e o uso de ferramentas. O conselho é buscar a solução mais simples possível e só aumentar a complexidade quando necessário, porque sistemas com agentes costumam trocar latência e custo por desempenho na tarefa. Workflows servem para tarefas bem definidas que pedem previsibilidade; agentes, para problemas abertos em que o número de passos não dá para prever [1].
 
@@ -51,7 +51,7 @@ resumo: MCP e um padrao aberto em que um servidor atende varios clientes via JSO
 ordem das chamadas: ['Liste 3 pontos principais:', 'Resuma em uma frase:']
 ```
 
-O que importa aqui é o **controle**: a ordem das duas chamadas foi decidida por você, não pelo modelo. Se o resultado sair ruim, você sabe qual passo olhar.
+O que importa aqui é o **controle**: <mark>a ordem das duas chamadas foi decidida por você, não pelo modelo</mark>. Se o resultado sair ruim, você sabe qual passo olhar.
 
 Os outros padrões saem do mesmo molde. No **roteamento**, uma função devolve o nome do próximo nó. Na **paralelização**, dois nós saem do mesmo ponto e um campo do estado (aqui, uma lista) junta o que cada ramo devolveu. Veja os dois (o classificador de rota é uma regra de brinquedo, no lugar de uma chamada ao modelo):
 
@@ -65,7 +65,7 @@ Os outros padrões saem do mesmo molde. No **roteamento**, uma função devolve 
 
 Agora a parte que separa um script de um sistema de produção. Duas ideias:
 
-- **Estado durável:** o progresso é gravado, e o fluxo retoma de onde parou, mesmo depois de uma queda.
+- **Estado durável:** <mark>o progresso é gravado, e o fluxo retoma de onde parou, mesmo depois de uma queda</mark>.
 - **Retry por passo:** se um passo falha, só ele é repetido, com espera crescente entre as tentativas (backoff).
 
 Veja o problema com um exemplo pequeno. O fluxo de um pedido tem dois nós: `cobrar` (cobra R$ 50) e `enviar_email`. O segundo falha de propósito ("servidor de e-mail fora do ar"), com um **checkpointer** (o componente que grava o estado depois de cada nó) ligado:
@@ -81,7 +81,7 @@ Leia a última linha: `cobrar` rodou **uma vez**, e `enviar_email` rodou duas (u
 
 ![Dois cenários do pedido 10482. Sem checkpoint: cobrar R$ 50, enviar_email falha, o fluxo recomeça e cobrar roda de novo, causando cobrança dupla de R$ 100; execuções: cobrar, enviar_email, cobrar, enviar_email. Com checkpoint: cobrar R$ 50 fica gravado, enviar_email falha e a retomada acontece só em enviar_email, então cobrar roda uma vez; execuções: cobrar, enviar_email, enviar_email.](./img/workflow-falha-e-retomada.png)
 
-Repare que isso só funciona porque o estado do passo anterior foi gravado. Mesmo assim, o passo que falhou **roda de novo**. Por isso existe a regra de ouro: passos com efeito no mundo (cobrar, enviar, publicar) precisam ser **idempotentes**, ou seja, rodar duas vezes deve ter o mesmo efeito de rodar uma (por exemplo, usando uma chave de idempotência na API de pagamento).
+Repare que isso só funciona porque o estado do passo anterior foi gravado. <mark>Mesmo assim, o passo que falhou **roda de novo**</mark>. Por isso existe a regra de ouro: passos com efeito no mundo (cobrar, enviar, publicar) precisam ser **idempotentes**, ou seja, rodar duas vezes deve ter o mesmo efeito de rodar uma (por exemplo, usando uma chave de idempotência na API de pagamento).
 
 O retry automático também existe no LangGraph. No teste abaixo, um nó levanta `ConnectionError` nas duas primeiras tentativas, e a política `RetryPolicy(max_attempts=4, ...)` o repete:
 
@@ -187,9 +187,9 @@ await step.do("call an API",
 ## Decisões e trade-offs
 
 - **Passos conhecidos: workflow. Passos desconhecidos: agente.** Muitos sistemas bons são híbridos, com um agente dentro de um passo do fluxo.
-- **Comece direto pela API.** A Anthropic alerta que frameworks escondem prompts e respostas e dificultam a depuração. O conselho é começar chamando a API diretamente e, se usar um framework, entender o código por baixo [1].
+- **Comece direto pela API.** <mark>A Anthropic alerta que frameworks escondem prompts e respostas e dificultam a depuração</mark>. O conselho é começar chamando a API diretamente e, se usar um framework, entender o código por baixo [1].
 - **Um modelo por etapa.** Num workflow é fácil usar modelo pequeno onde basta e grande só onde precisa, e medir cada etapa separadamente (veja [escolha de modelo](../05-custo-e-latencia/01-escolha-de-modelo.md)).
-- **Testes.** Cada passo tem entrada e saída conhecidas, então dá para testar e avaliar separadamente, o que é bem mais difícil num agente.
+- **Testes.** <mark>Cada passo tem entrada e saída conhecidas, então dá para testar e avaliar separadamente</mark>, o que é bem mais difícil num agente.
 - **Qual ferramenta?** LangGraph quando o foco é orquestrar chamadas de modelo e agentes. Cloudflare Workflows se você já está no ecossistema Workers. Temporal quando o processo é crítico e longo e exige confiabilidade forte.
 - **Checkpoints crescem.** Em conversas longas, os checkpoints se acumulam e podem aumentar latência e armazenamento, então planeje poda ou retenção [8].
 - **Preços e limites mudam.** Confira as páginas de limites e preços de cada plataforma antes de dimensionar; a documentação consultada não detalha valores de custo.

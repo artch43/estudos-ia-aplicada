@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Uma transação é um pacote de operações no banco de dados que o sistema trata como um bloco só: ou tudo acontece, ou nada acontece. Pense numa transferência bancária. Tirar R$ 100 da conta A e pôr R$ 100 na conta B são dois passos, mas, para você, é um único "movimento". Se o sistema cair no meio, o dinheiro não pode sumir nem aparecer do nada. Já o **isolamento** responde a outra pergunta: quando duas pessoas mexem nos mesmos dados ao mesmo tempo, o que cada uma pode enxergar do trabalho da outra? É como dois caixas de banco atendendo clientes da mesma conta. Quanto mais cuidado para um não atrapalhar o outro, mais lento o balcão.
+Uma transação é um pacote de operações no banco de dados que o sistema trata como um bloco só: <mark>ou tudo acontece, ou nada acontece</mark>. Pense numa transferência bancária. Tirar R$ 100 da conta A e pôr R$ 100 na conta B são dois passos, mas, para você, é um único "movimento". Se o sistema cair no meio, o dinheiro não pode sumir nem aparecer do nada. Já o **isolamento** responde a outra pergunta: quando duas pessoas mexem nos mesmos dados ao mesmo tempo, o que cada uma pode enxergar do trabalho da outra? É como dois caixas de banco atendendo clientes da mesma conta. Quanto mais cuidado para um não atrapalhar o outro, mais lento o balcão.
 
 ## Por que isso importa
 
 Imagine uma loja com 10 mil pedidos por dia. Em horário de pico, centenas de pessoas compram ao mesmo tempo, e várias querem o último par de tênis em estoque. Sem regras claras sobre concorrência, duas compras leem "estoque: 1", as duas aprovam e a loja vende um produto que não tem. O mesmo vale para saldo de conta, vaga em evento, assento em voo.
 
-O bug quase nunca aparece em teste: com uma pessoa por vez, tudo funciona. Ele surge quando duas requisições se cruzam por milissegundos, em produção, sem deixar rastro. Entender transações é saber onde estão esses buracos e como fechá-los sem pagar mais desempenho que o necessário.
+O bug quase nunca aparece em teste: com uma pessoa por vez, tudo funciona. <mark>Ele surge quando duas requisições se cruzam por milissegundos, em produção</mark>, sem deixar rastro. Entender transações é saber onde estão esses buracos e como fechá-los sem pagar mais desempenho que o necessário.
 
 Este tópico trata de transações **dentro de um único banco**. Quando uma operação precisa atravessar vários bancos ou serviços, o problema muda de natureza e aparece em [Transações distribuídas, sagas e idempotência](../03-senior/02-transacoes-distribuidas.md).
 
@@ -57,7 +57,7 @@ Se as transações rodassem uma de cada vez, não haveria o que discutir. Para t
 4. **Atualização perdida (lost update):** duas transações leem o mesmo valor, cada uma calcula o novo e grava, e a segunda escrita apaga a primeira.
 5. **Write skew:** duas transações leem o mesmo conjunto, cada uma decide algo válido **sozinha** e escreve em linhas **diferentes**, e o conjunto viola uma regra. Exemplo: um hospital exige pelo menos um médico de plantão. Ana e Bia estão de plantão. Cada uma consulta "quantos estão de plantão?", vê 2 e pede folga. Agora há zero.
 
-O write skew é o mais difícil de ver: nenhuma linha foi sobrescrita, o conflito está na regra que liga as duas.
+<mark>O write skew é o mais difícil de ver: nenhuma linha foi sobrescrita, o conflito está na regra que liga as duas</mark>.
 
 ### Os níveis de isolamento
 
@@ -89,7 +89,7 @@ Veja um exemplo passo a passo com MVCC. A linha `saldo` vale 100 na versão v1:
 3. T1 lê de novo. Em **Read Committed**, cada consulta tira uma foto nova, então T1 vê 80. Em **Repeatable Read**, a foto é uma só, do começo da transação, então T1 continua vendo 100.
 4. Quando nenhuma transação precisa mais da v1, uma rotina de limpeza a descarta (no PostgreSQL, o *vacuum*).
 
-Esta é a diferença prática entre os dois níveis: **quando** a foto é tirada.
+<mark>Esta é a diferença prática entre os dois níveis: **quando** a foto é tirada</mark>.
 
 ![Linha do tempo do saldo com a versão v1 = 100 e a v2 = 80, criada quando T2 confirma. Em Read Committed, T1 lê 100 e depois 80 (duas fotos). Em Repeatable Read, T1 lê 100 nas duas leituras (uma foto só).](./img/mvcc-fotos.png)
 
@@ -207,15 +207,15 @@ estado final: {'ana': 'folga', 'bia': 'folga'}
 médicos de plantão: 0 (regra exigia >= 1)
 ```
 
-Cada decisão estava certa com a foto que cada transação via. A regra só quebrou quando as duas foram somadas. Em um banco real, o remédio seria `SELECT ... FOR UPDATE` nas duas linhas ou o nível Serializable.
+<mark>Cada decisão estava certa com a foto que cada transação via</mark>. A regra só quebrou quando as duas foram somadas. Em um banco real, o remédio seria `SELECT ... FOR UPDATE` nas duas linhas ou o nível Serializable.
 
 Em um banco real, o remédio seria `SELECT ... FOR UPDATE` nas duas linhas ou o nível Serializable.
 
 ## Decisões e trade-offs
 
-- **Qual nível usar?** Comece no padrão do seu banco (Read Committed no PostgreSQL). Suba o nível, ou use `FOR UPDATE`, só nas transações que tomam decisões com base no que leram. Serializable em tudo é seguro, mas custa tentativas repetidas e mais memória para rastrear dependências.
+- **Qual nível usar?** <mark>Comece no padrão do seu banco (Read Committed no PostgreSQL)</mark>. Suba o nível, ou use `FOR UPDATE`, só nas transações que tomam decisões com base no que leram. Serializable em tudo é seguro, mas custa tentativas repetidas e mais memória para rastrear dependências.
 - **Lock pessimista ou controle otimista?** Lock pessimista (`FOR UPDATE`) é melhor quando o conflito é frequente, por exemplo o último ingresso de um show. Controle otimista (coluna de versão) é melhor quando conflitos são raros, por exemplo duas pessoas editando o mesmo perfil. No segundo caso, travar é desperdício.
-- **Transação curta.** Quanto mais tempo aberta, mais versões o MVCC guarda e mais conflitos surgem. Nunca chame uma API externa dentro de uma transação.
+- **Transação curta.** <mark>Quanto mais tempo aberta, mais versões o MVCC guarda e mais conflitos surgem</mark>. Nunca chame uma API externa dentro de uma transação.
 - **Aceitar a anomalia às vezes é válido.** Um contador de visualizações pode perder um incremento. Saldo, estoque e vaga não podem.
 - **Quando sair do ACID.** Com dados em bancos ou serviços diferentes, a transação única deixa de existir: o caminho é saga, outbox e idempotência, ou consistência eventual.
 
@@ -224,7 +224,7 @@ Em um banco real, o remédio seria `SELECT ... FOR UPDATE` nas duas linhas ou o 
 - Ler, calcular na aplicação e gravar, em vez de deixar o banco calcular (`saldo = saldo + x`).
 - Supor que "Repeatable Read" é igual em todos os bancos. A mesma palavra tem garantias diferentes no PostgreSQL, no MySQL e no SQL Server.
 - Usar nível Serializable sem tratar o erro de serialização e sem repetir a transação.
-- Deixar a transação aberta durante uma chamada de rede, e travar linhas por segundos.
+- <mark>Deixar a transação aberta durante uma chamada de rede, e travar linhas por segundos</mark>.
 - Travar linhas em ordens diferentes em partes diferentes do código, o que cria deadlocks. Padronize a ordem (por exemplo, sempre pelo menor id primeiro).
 - Confundir a C do ACID (regras de integridade) com a C do CAP (réplicas concordando).
 

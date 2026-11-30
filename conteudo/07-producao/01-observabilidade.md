@@ -9,15 +9,15 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Observabilidade é a "caixa-preta de avião" do seu sistema de IA: um registro de tudo o que aconteceu em cada requisição, para você poder investigar depois, com calma, quando algo der errado.
+Observabilidade é a "caixa-preta de avião" do seu sistema de IA: <mark>um registro de tudo o que aconteceu em cada requisição, para você poder investigar depois</mark>, com calma, quando algo der errado.
 
 ## Por que isso importa
 
 Imagine um restaurante em que o cliente reclama: "o prato veio ruim". Se ninguém anotou o pedido, quem cozinhou, quais ingredientes foram usados e quanto tempo o prato ficou no fogo, não dá para saber o que consertar. Pode ter sido o ingrediente, a receita ou o cozinheiro.
 
-Num sistema de IA é igual. Um usuário diz: "o assistente respondeu errado ontem". A falha pode estar na **busca** (trouxe o documento errado), no **prompt** (a instrução ficou ambígua), numa **tool** (uma ferramenta devolveu erro e o modelo seguiu em frente como se nada tivesse acontecido) ou no **modelo** em si. Cada causa tem um conserto diferente, e sem registro você só chuta.
+Num sistema de IA é igual. Um usuário diz: "o assistente respondeu errado ontem". A falha pode estar na **busca** (trouxe o documento errado), no **prompt** (a instrução ficou ambígua), numa **tool** (uma ferramenta devolveu erro e o modelo seguiu em frente como se nada tivesse acontecido) ou no **modelo** em si. <mark>Cada causa tem um conserto diferente, e sem registro você só chuta.</mark>
 
-Há um agravante. Em software comum, "deu 200 OK" quase sempre quer dizer que funcionou. Com LLM (modelo de linguagem), a chamada pode terminar sem erro nenhum e mesmo assim entregar uma resposta ruim. Por isso é preciso guardar o **conteúdo** (o que entrou e o que saiu), não só o status e o tempo.
+Há um agravante. Em software comum, "deu 200 OK" quase sempre quer dizer que funcionou. Com LLM (modelo de linguagem), <mark>a chamada pode terminar sem erro nenhum e mesmo assim entregar uma resposta ruim</mark>. Por isso é preciso guardar o **conteúdo** (o que entrou e o que saiu), não só o status e o tempo.
 
 E há um bônus. As respostas ruins reais viram os melhores casos para o seu conjunto de testes (veja [Golden set](../04-evals/01-golden-set.md)). Hamel Husain, em "Your AI Product Needs Evals", trata o registro de traces como pré-requisito para qualquer avaliação e recomenda ler traces até parar de aprender coisas novas. A própria documentação do Langfuse resume a motivação: sistemas com LLM não são determinísticos (a mesma entrada pode gerar saídas diferentes), então depurar sem registro é adivinhação, e os traces também dão dados reais de produção para as avaliações [1][3].
 
@@ -52,7 +52,7 @@ Os tempos e tokens acima são ilustrativos. Leia de cima para baixo: é a linha 
 3. **O prompt o incluiu?** Veja a entrada da generation: o trecho chegou ao modelo ou foi cortado por falta de espaço?
 4. **O modelo o ignorou?** Se o trecho estava no prompt e a resposta o ignorou, o problema é a instrução (prompt) ou o modelo.
 
-Sem o trace, as quatro hipóteses parecem igualmente prováveis. Com ele, você elimina três em dois minutos. Esse é o ganho real da observabilidade.
+Sem o trace, as quatro hipóteses parecem igualmente prováveis. <mark>Com ele, você elimina três em dois minutos.</mark> Esse é o ganho real da observabilidade.
 
 ![Trace da pergunta "Como cancelo minha assinatura?" (usuário u_123, conversa_9) desenhado como barras numa linha do tempo, na escala. Reescrever consulta: 12 ms. Busca híbrida: 180 ms, 20 trechos. Reranking: 240 ms, 5 trechos, marcado com "trecho certo sumiu aqui". Generation com claude-sonnet-5-5: 2,1 s, 3 400 tokens de entrada e 310 de saída.](./img/obs-trace-rag.png)
 
@@ -74,7 +74,7 @@ Há dois níveis de olhar. O **trace individual** responde "o que aconteceu naqu
 
 ### OpenTelemetry: um padrão para não ficar preso a uma ferramenta
 
-OpenTelemetry (OTel) é um padrão aberto de telemetria: um "formato de tomada universal" para dados de monitoramento. Você instrumenta o código uma vez e pode enviar os dados para várias ferramentas, trocando de ferramenta sem reescrever a instrumentação.
+OpenTelemetry (OTel) é um padrão aberto de telemetria: um "formato de tomada universal" para dados de monitoramento. <mark>Você instrumenta o código uma vez e pode enviar os dados para várias ferramentas, trocando de ferramenta sem reescrever a instrumentação.</mark>
 
 As convenções de GenAI do OTel definem nomes padronizados para chamadas de modelo: qual operação, qual provedor, qual modelo, quantos tokens entraram e saíram. O texto das mensagens só é gravado se você pedir explicitamente [4][6]. Os nomes exatos estão em "Para ir além".
 
@@ -88,7 +88,7 @@ O trace continua sendo uma árvore: spans irmãos podem se sobrepor no tempo. O 
 
 ### Sem código
 
-Faça um trace no papel. Escolha qualquer chatbot (por exemplo, o claude.ai) e faça uma pergunta que dependa de um texto: cole um parágrafo de um manual e pergunte algo sobre ele. Anote numa tabela de quatro colunas (etapa, o que entrou, o que saiu, quanto demorou) o que aconteceu: a sua pergunta, o texto colado, a resposta. Agora peça a mesma coisa sem colar o texto e compare. Se a resposta piorar, você acabou de ver, numa "etapa" só, como saber onde a resposta ruim nasce depende de ter o registro do que entrou.
+Faça um trace no papel. Escolha qualquer chatbot (por exemplo, o claude.ai) e faça uma pergunta que dependa de um texto: cole um parágrafo de um manual e pergunte algo sobre ele. Anote numa tabela de quatro colunas (etapa, o que entrou, o que saiu, quanto demorou) o que aconteceu: a sua pergunta, o texto colado, a resposta. Agora peça a mesma coisa sem colar o texto e compare. Se a resposta piorar, você acabou de ver, numa "etapa" só, <mark>como saber onde a resposta ruim nasce depende de ter o registro do que entrou</mark>.
 
 ### Com código
 
@@ -211,7 +211,7 @@ Com o registro rodando, o hábito que gera valor é este:
 | Payload grande | Capturar ou não | Documentos inteiros inflam o armazenamento. O Langfuse permite desligar a captura de entrada e saída por função (`capture_input=False`, `capture_output=False`). |
 | Latência extra | Síncrono ou em lote | O Langfuse envia os dados de forma assíncrona e em lotes, para não somar latência à resposta. Por isso o `flush()` importa. |
 
-Hamel sugere começar pelas ferramentas que você já tem, em vez de comprar algo específico de início [3]. Para um projeto pequeno, uma tabela no Postgres com o JSON de cada etapa já resolve. O importante é o hábito de olhar, não a marca da ferramenta.
+Hamel sugere começar pelas ferramentas que você já tem, em vez de comprar algo específico de início [3]. <mark>Para um projeto pequeno, uma tabela no Postgres com o JSON de cada etapa já resolve.</mark> <mark>O importante é o hábito de olhar, não a marca da ferramenta.</mark>
 
 ## Erros comuns
 

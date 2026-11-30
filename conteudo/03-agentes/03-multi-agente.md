@@ -9,14 +9,14 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Em um sistema multi-agente, um agente líder (o orquestrador) divide uma tarefa grande em partes, entrega cada parte a um subagente com contexto próprio e junta as respostas no final. Imagine um editor de jornal que precisa de uma reportagem sobre dez empresas. Em vez de apurar tudo sozinho, ele manda dez repórteres, cada um investigando uma empresa. Cada repórter volta com um resumo de uma página, e o editor escreve a matéria. O editor nunca lê as milhares de páginas que os repórteres leram.
+Em um sistema multi-agente, <mark>um agente líder (o orquestrador) divide uma tarefa grande em partes, entrega cada parte a um subagente com contexto próprio e junta as respostas no final</mark>. Imagine um editor de jornal que precisa de uma reportagem sobre dez empresas. Em vez de apurar tudo sozinho, ele manda dez repórteres, cada um investigando uma empresa. Cada repórter volta com um resumo de uma página, e o editor escreve a matéria. O editor nunca lê as milhares de páginas que os repórteres leram.
 
 ## Por que isso importa
 
-Todo modelo tem uma janela de contexto: o limite de texto que ele consegue "ter na cabeça" de uma vez. Uma pesquisa grande estoura esse limite, e quanto mais cheio o contexto, pior o modelo trabalha. Subagentes resolvem isso de duas formas:
+Todo modelo tem uma janela de contexto: o limite de texto que ele consegue "ter na cabeça" de uma vez. <mark>Uma pesquisa grande estoura esse limite</mark>, e quanto mais cheio o contexto, pior o modelo trabalha. Subagentes resolvem isso de duas formas:
 
 - **Isolamento de contexto.** O subagente lê dezenas de páginas, mas só o resumo final volta ao líder. A documentação do Agent SDK diz isso com todas as letras: as chamadas de tool e os resultados intermediários ficam dentro do subagente, e só a mensagem final volta ao agente pai [3].
-- **Paralelismo.** Várias partes independentes andam ao mesmo tempo: as tarefas terminam no tempo da mais lenta, e não na soma de todas.
+- **Paralelismo.** Várias partes independentes andam ao mesmo tempo: <mark>as tarefas terminam no tempo da mais lenta, e não na soma de todas</mark>.
 
 A Anthropic descreve isso no seu sistema de pesquisa: um agente líder analisa a pergunta, planeja e dispara subagentes que pesquisam em paralelo. Na avaliação interna, um líder Claude Opus 4 com subagentes Claude Sonnet 4 superou um único Claude Opus 4 em 90,2% [1]. É um número da própria empresa, em um teste interno de pesquisa, e não um resultado que se aplica a qualquer tarefa.
 
@@ -44,7 +44,7 @@ multi-agente:  0.5 s | contexto do lider: 259 caracteres | maior subagente: 120,
 material lido no total: 600,000 caracteres (o mesmo trabalho, so que repartido)
 ```
 
-Dois efeitos aparecem. O tempo cai de 2,5 s para 0,5 s, porque os 5 subagentes rodam juntos. E o contexto do líder fica em 259 caracteres, em vez de acumular 600.000: cada subagente carrega no máximo 120.000. A simulação não mostra o preço dessa divisão: na vida real, cada subagente também recebe instruções e gera texto, e o total de tokens gastos sobe, como você vai ver em "O custo".
+Dois efeitos aparecem. <mark>O tempo cai de 2,5 s para 0,5 s, porque os 5 subagentes rodam juntos</mark>. E o contexto do líder fica em 259 caracteres, em vez de acumular 600.000: cada subagente carrega no máximo 120.000. A simulação não mostra o preço dessa divisão: na vida real, cada subagente também recebe instruções e gera texto, e o total de tokens gastos sobe, como você vai ver em "O custo".
 
 ![O líder recebe a tarefa "Compare o risco regulatório de 5 empresas". Cinco subagentes (Alfa, Beta, Gama, Delta e Epsilon) leem 40 páginas cada, 120.000 caracteres no próprio contexto, e devolvem ao líder uma linha: "receita cresceu, risco = regulação". O líder junta as 5 linhas, 259 caracteres, na resposta final. Um relógio compara o tempo: 2,5 segundos com um agente só, em sequência, e 0,5 segundo com 5 subagentes em paralelo.](./img/multi-agente-5-empresas.png)
 
@@ -53,14 +53,14 @@ Dois efeitos aparecem. O tempo cai de 2,5 s para 0,5 s, porque os 5 subagentes r
 Os números abaixo vêm do artigo da Anthropic sobre o sistema de pesquisa [1].
 
 - **Gaste esforço de acordo com a dificuldade.** Para fatos simples, um agente basta. Para comparações diretas, poucos subagentes. Para pesquisa complexa, muitos subagentes com responsabilidades divididas.
-- **Delegue com detalhe.** Instruções vagas geraram trabalho duplicado e lacunas. Cada subagente precisa de objetivo, formato de saída, dicas de ferramentas e limites da tarefa.
+- **Delegue com detalhe.** <mark>Instruções vagas geraram trabalho duplicado e lacunas</mark>. Cada subagente precisa de objetivo, formato de saída, dicas de ferramentas e limites da tarefa.
 - **Tools bem descritas importam.** Um agente testador de ferramentas reescreveu descrições ruins e encurtou o tempo das tarefas.
 - **Paralelize.** O líder usa vários subagentes ao mesmo tempo, e cada subagente usa várias tools em paralelo, o que reduziu bastante o tempo de pesquisa.
 - **Comece amplo, depois afunile.** Buscas curtas e genéricas primeiro, detalhes depois.
 
 ### O custo
 
-Segundo o mesmo artigo, agentes usam cerca de 4 vezes mais tokens que uma conversa comum, e sistemas multi-agente cerca de 15 vezes. Ou seja: parte do ganho vem simplesmente de gastar mais. Por isso o texto conclui que multi-agente só compensa em tarefas de alto valor [1].
+Segundo o mesmo artigo, <mark>agentes usam cerca de 4 vezes mais tokens que uma conversa comum, e sistemas multi-agente cerca de 15 vezes</mark>. Ou seja: parte do ganho vem simplesmente de gastar mais. Por isso o texto conclui que multi-agente só compensa em tarefas de alto valor [1].
 
 ### A crítica: quando divide e perde
 
@@ -68,7 +68,7 @@ A Cognition (empresa do agente de código Devin) publicou o texto "Don't Build M
 
 O exemplo do texto: a tarefa é fazer um clone do jogo Flappy Bird, e ela é dividida em dois subagentes, um para o fundo e outro para o pássaro. O primeiro faz um fundo no estilo Super Mario; o segundo faz um pássaro que não se parece nem se move como o do Flappy Bird. O agente final precisa juntar duas coisas que não combinam. A recomendação deles é um agente único e linear por padrão, com um modelo extra que comprime o histórico, se a tarefa for muito longa [4].
 
-As duas visões se conciliam. A própria Anthropic diz que multi-agente é ruim para tarefas que exigem contexto compartilhado ou têm muitas dependências entre as partes, e que a maior parte das tarefas de programação cai nesse grupo. Funciona melhor em trabalho **paralelizável**, com informação além de uma janela de contexto e muitas ferramentas [1].
+As duas visões se conciliam. A própria Anthropic diz que <mark>multi-agente é ruim para tarefas que exigem contexto compartilhado ou têm muitas dependências entre as partes</mark>, e que a maior parte das tarefas de programação cai nesse grupo. Funciona melhor em trabalho **paralelizável**, com informação além de uma janela de contexto e muitas ferramentas [1].
 
 ### Mas e se...?
 

@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Busca vetorial transforma a pergunta num embedding (uma lista de números que representa o significado) e devolve os k textos cujos embeddings estão mais próximos dele. Pense num mapa onde cada texto tem um endereço, e textos com assuntos parecidos ficam no mesmo bairro. Sua pergunta também ganha um endereço, e a busca devolve os vizinhos mais próximos. É por isso que "encerrar meu plano" encontra "cancelamento de assinatura": são vizinhos de bairro, mesmo sem nenhuma palavra em comum.
+Busca vetorial transforma a pergunta num embedding (uma lista de números que representa o significado) e <mark>devolve os k textos cujos embeddings estão mais próximos dele</mark>. Pense num mapa onde cada texto tem um endereço, e textos com assuntos parecidos ficam no mesmo bairro. Sua pergunta também ganha um endereço, e a busca devolve os vizinhos mais próximos. É por isso que "encerrar meu plano" encontra "cancelamento de assinatura": são vizinhos de bairro, mesmo sem nenhuma palavra em comum.
 
 ## Por que isso importa
 
-Esta é a parte de busca (retrieval) do RAG, a técnica de buscar trechos relevantes e entregá-los ao modelo junto com a pergunta. Se a busca falha, a IA nunca vê a informação certa, e nenhum prompt conserta isso.
+Esta é a parte de busca (retrieval) do RAG, a técnica de buscar trechos relevantes e entregá-los ao modelo junto com a pergunta. <mark>Se a busca falha, a IA nunca vê a informação certa</mark>, e nenhum prompt conserta isso.
 
-Uma busca comum por palavras não acha "cancelar assinatura" quando o manual diz "encerrar plano". A busca vetorial acha, porque compara significados, não letras. O preço: para ser rápida com milhões de textos, ela costuma aceitar errar de vez em quando. Entender esse acordo é o centro deste tópico.
+Uma busca comum por palavras não acha "cancelar assinatura" quando o manual diz "encerrar plano". <mark>A busca vetorial acha, porque compara significados, não letras</mark>. O preço: para ser rápida com milhões de textos, ela costuma aceitar errar de vez em quando. Entender esse acordo é o centro deste tópico.
 
 ## Como funciona
 
@@ -33,7 +33,7 @@ Na **consulta** (a cada pergunta):
 2. O índice devolve os k vetores mais próximos do vetor da pergunta.
 3. Os pedaços de texto correspondentes seguem para o modelo de linguagem.
 
-O mesmo modelo de embedding precisa ser usado nos dois lados, senão os endereços vêm de mapas diferentes. Alguns provedores pedem informar se o texto é pergunta ou documento: a documentação da Voyage manda sempre passar `input_type` ("query" ou "document") em tarefas de busca e não omiti-lo, porque o modelo prefixa um prompt diferente em cada caso [6].
+<mark>O mesmo modelo de embedding precisa ser usado nos dois lados</mark>, senão os endereços vêm de mapas diferentes. Alguns provedores pedem informar se o texto é pergunta ou documento: a documentação da Voyage manda sempre passar `input_type` ("query" ou "document") em tarefas de busca e não omiti-lo, porque o modelo prefixa um prompt diferente em cada caso [6].
 
 ### Um exemplo trabalhado, em um mapa de 2 dimensões
 
@@ -75,11 +75,11 @@ A documentação da Voyage afirma que os embeddings dela já são normalizados, 
 
 ### Busca exata e aproximada
 
-A busca exata compara a pergunta com todos os vetores. É precisa, mas o tempo cresce junto com o tamanho da base. Bancos como o pgvector fazem isso por padrão, com recall perfeito [3].
+A busca exata compara a pergunta com todos os vetores. <mark>É precisa, mas o tempo cresce junto com o tamanho da base</mark>. Bancos como o pgvector fazem isso por padrão, com recall perfeito [3].
 
 A busca aproximada (ANN, approximate nearest neighbors) usa uma estrutura de índice para olhar só parte dos vetores, e às vezes perde o vizinho verdadeiro. No pgvector, criar um índice aproximado muda os resultados das consultas, ao contrário de um índice comum.
 
-A nota dessa troca chama-se **recall**: das k respostas que a busca exata daria, quantas a aproximada também achou. Recall 0,95 significa que 95% foram encontradas.
+A nota dessa troca chama-se **recall**: <mark>das k respostas que a busca exata daria, quantas a aproximada também achou</mark>. Recall 0,95 significa que 95% foram encontradas.
 
 ### HNSW, passo a passo
 
@@ -209,7 +209,7 @@ Se você usa o Cloudflare Vectorize (consultado a partir de um Worker), confira 
 - **Recall contra latência:** subir `ef_search` melhora o recall e deixa a consulta mais lenta (veja a tabela acima). Olhe as duas coisas.
 - **Filtros:** com índice aproximado, o `WHERE` roda depois da varredura do índice. Por isso podem voltar menos resultados que o `LIMIT`. Opções: índice comum na coluna filtrada, índice parcial, particionamento, ou o scan iterativo [3].
 - **Dimensão do embedding:** mais dimensões podem capturar mais nuance, mas custam memória e tempo. Confira os limites do seu banco.
-- **Ponto cego:** a busca vetorial é fraca em nomes próprios, códigos, siglas e números exatos. A solução está em [Busca híbrida (BM25)](06-busca-hibrida-bm25.md).
+- **Ponto cego:** <mark>a busca vetorial é fraca em nomes próprios, códigos, siglas e números exatos</mark>. A solução está em [Busca híbrida (BM25)](06-busca-hibrida-bm25.md).
 - **Quando não precisa de ANN:** com poucos milhares de pedaços, a busca exata basta e elimina o risco de perder resultados.
 - **IVFFlat como alternativa:** em vez de um grafo, divide o espaço em listas e consulta só algumas.
 

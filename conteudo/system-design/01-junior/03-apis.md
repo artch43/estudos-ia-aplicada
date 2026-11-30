@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-API (Application Programming Interface) é o contrato que diz como um programa pede algo a outro: o que pode pedir, em que formato e o que recebe de volta. Pense no cardápio e no garçom de um restaurante. Você não entra na cozinha: escolhe um item do cardápio, o garçom leva o pedido e traz o prato. O cardápio é o contrato (o que existe e como pedir), o garçom é o canal. Estilos de API diferentes são formas diferentes de montar o cardápio e de conversar com o garçom. Um desenho de API ruim é caro de corrigir, porque outras pessoas e programas passam a depender dele.
+API (Application Programming Interface) é <mark>o contrato que diz como um programa pede algo a outro</mark>: o que pode pedir, em que formato e o que recebe de volta. Pense no cardápio e no garçom de um restaurante. Você não entra na cozinha: escolhe um item do cardápio, o garçom leva o pedido e traz o prato. O cardápio é o contrato (o que existe e como pedir), o garçom é o canal. Estilos de API diferentes são formas diferentes de montar o cardápio e de conversar com o garçom. Um desenho de API ruim é caro de corrigir, porque outras pessoas e programas passam a depender dele.
 
 ## Por que isso importa
 
-A API é a parte do seu sistema que os outros enxergam. O app de celular, o site, o parceiro que integra, o time vizinho: todos dependem dela. Duas características fazem dela uma decisão de peso:
+<mark>A API é a parte do seu sistema que os outros enxergam</mark>. O app de celular, o site, o parceiro que integra, o time vizinho: todos dependem dela. Duas características fazem dela uma decisão de peso:
 
-1. **É difícil de mudar.** Se mil apps já usam o formato atual, trocar um campo quebra todos. Por isso uma API se desenha com cuidado e evolui com compatibilidade.
+1. **É difícil de mudar.** Se mil apps já usam o formato atual, trocar um campo quebra todos. <mark>Por isso uma API se desenha com cuidado e evolui com compatibilidade</mark>.
 2. **Ela molda o desempenho.** Uma tela que precisa de 8 chamadas para montar, num celular em rede ruim, fica lenta. Uma API que devolve 3 MB quando o app só precisa de 3 KB desperdiça banda e bateria.
 
 Exemplo: uma loja com 10 mil pedidos por dia. O app mostra a lista de pedidos de um cliente. A API precisa dizer como pedir (`GET /clientes/42/pedidos`), como paginar (50 por vez), o que acontece se o cliente não existir (404) e o que fazer quando o pedido é criado duas vezes por um toque duplo.
@@ -98,7 +98,7 @@ Exemplo: 10 mil usuários com a tela de acompanhamento de entrega aberta. Com po
 | Chat, jogo, cursor compartilhado | WebSocket | Bidirecional e baixa latência |
 | Notificações ou progresso, só servidor para cliente | SSE | Mais simples que WebSocket |
 
-Uma empresa real mistura: REST na borda, gRPC entre serviços, WebSocket para o chat.
+<mark>Uma empresa real mistura: REST na borda, gRPC entre serviços, WebSocket para o chat</mark>.
 
 ### Paginação: não devolva tudo de uma vez
 
@@ -114,7 +114,7 @@ Quando a API precisa mudar de forma incompatível (renomear um campo, mudar um f
 
 ### Idempotência: repetir sem estragar
 
-Uma operação é **idempotente** se executá-la várias vezes dá o mesmo resultado que executá-la uma vez. Isso importa porque redes falham: o cliente envia um pedido, a resposta se perde e ele não sabe se o servidor recebeu. Se for seguro repetir, ele repete.
+<mark>Uma operação é **idempotente** se executá-la várias vezes dá o mesmo resultado que executá-la uma vez</mark>. Isso importa porque redes falham: o cliente envia um pedido, a resposta se perde e ele não sabe se o servidor recebeu. Se for seguro repetir, ele repete.
 
 Pela especificação de HTTP, `GET`, `PUT` e `DELETE` são idempotentes por definição; `POST` não é [6][7]. Exemplo: `PUT /pedidos/7` com o mesmo corpo, três vezes, deixa o pedido 7 no mesmo estado. `POST /pedidos` três vezes cria três pedidos, ou seja, cobra o cliente três vezes.
 
@@ -128,7 +128,7 @@ Para tornar um `POST` seguro de repetir, a técnica é a **chave de idempotênci
 
 **Veja uma API REST no navegador.** Abra a URL `https://api.github.com/users/octocat` numa aba. O navegador faz um `GET` e mostra o JSON. Depois abra a aba Network das ferramentas de desenvolvedor (F12), recarregue e clique na requisição: veja o método, o código de status 200 e os cabeçalhos da resposta. Se você usa um app como o Postman ou o Insomnia, tente mandar um `GET` para a mesma URL e depois para um usuário que não existe (por exemplo `/users/usuario-que-nao-existe-12345`): você vai ver um 404.
 
-O que observar: a URL é um substantivo, o método é o verbo e o status resume o resultado. Também note, na resposta, links para outros recursos, que é o REST apontando o caminho para a próxima chamada.
+O que observar: <mark>a URL é um substantivo, o método é o verbo e o status resume o resultado</mark>. Também note, na resposta, links para outros recursos, que é o REST apontando o caminho para a próxima chamada.
 
 **Experimento mental de idempotência.** Pense em apertar o botão do elevador quatro vezes: é idempotente, o elevador vem uma vez. Agora pense em apertar "Comprar" quatro vezes numa loja sem proteção: quatro pedidos. Você acaba de entender por que `POST` precisa de cuidado.
 
@@ -198,11 +198,11 @@ Repare em dois detalhes. A última página traz só 5 itens, então o servidor d
 
 ## Decisões e trade-offs
 
-- **REST por padrão.** Para a maioria das APIs públicas e de produto, REST é a escolha segura: simples e universal. Mude quando houver uma razão concreta.
+- **REST por padrão.** Para a maioria das APIs públicas e de produto, <mark>REST é a escolha segura: simples e universal</mark>. Mude quando houver uma razão concreta.
 - **gRPC entre serviços.** Faz sentido quando há muitos serviços internos, alta frequência de chamadas e vontade de contratos fortes. Para uma API pública aberta ao mundo, costuma ser desvantajoso.
 - **GraphQL com cuidado.** Vale quando clientes diferentes precisam de recortes diferentes dos mesmos dados. Exige limites de profundidade e de custo, e atenção ao N+1.
 - **Tempo real: SSE antes de WebSocket.** Se só o servidor empurra dados, SSE é mais simples e passa melhor por proxies. WebSocket é para quando o cliente também envia com frequência.
-- **Paginação.** Cursor para listas longas e que mudam; offset quando a lista é curta e o usuário precisa "pular para a página 5".
+- **Paginação.** <mark>Cursor para listas longas e que mudam</mark>; offset quando a lista é curta e o usuário precisa "pular para a página 5".
 - **O que se espera de cada nível?** Júnior: usar e descrever REST, saber os métodos e códigos de status. Pleno: desenhar a API de um serviço, com paginação, versionamento e idempotência. Sênior: saber quando não usar GraphQL ou gRPC, desenhar APIs que evoluem sem quebrar clientes, e definir limites e contratos entre times.
 
 ## Erros comuns

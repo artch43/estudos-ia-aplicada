@@ -9,15 +9,15 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Latência é o tempo que um pedido leva do começo ao fim; throughput (vazão) é quantos pedidos o sistema atende por segundo. Imagine uma estrada. A latência é o tempo para um carro ir de uma ponta à outra; o throughput é quantos carros passam por hora. Uma estrada de 10 faixas não deixa nenhum carro individual mais rápido, mas deixa passar muito mais carros. Para projetar sistemas, você precisa de duas habilidades: saber a ordem de grandeza do custo de cada operação (ler da memória, do disco, atravessar a rede) e saber medir a lentidão do jeito certo, com percentis e não com médias.
+<mark>Latência é o tempo que um pedido leva do começo ao fim; throughput (vazão) é quantos pedidos o sistema atende por segundo</mark>. Imagine uma estrada. A latência é o tempo para um carro ir de uma ponta à outra; o throughput é quantos carros passam por hora. Uma estrada de 10 faixas não deixa nenhum carro individual mais rápido, mas deixa passar muito mais carros. Para projetar sistemas, você precisa de duas habilidades: saber a ordem de grandeza do custo de cada operação (ler da memória, do disco, atravessar a rede) e saber medir a lentidão do jeito certo, com percentis e não com médias.
 
 ## Por que isso importa
 
-Em system design, quase toda decisão é uma conta de cabeça. "Vale colocar um cache?" depende de a leitura do cache ser 20 vezes mais rápida que a do banco. "Dá para chamar esse serviço 50 vezes por página?" depende de cada chamada custar 0,5 ms ou 50 ms. Quem conhece os números faz essas contas em segundos e descarta designs que nunca funcionariam.
+Em system design, <mark>quase toda decisão é uma conta de cabeça</mark>. "Vale colocar um cache?" depende de a leitura do cache ser 20 vezes mais rápida que a do banco. "Dá para chamar esse serviço 50 vezes por página?" depende de cada chamada custar 0,5 ms ou 50 ms. Quem conhece os números faz essas contas em segundos e descarta designs que nunca funcionariam.
 
 Os números também protegem de erros de intuição: a diferença entre 100 nanossegundos e 10 milissegundos é de cem mil vezes, e humanos não a sentem.
 
-E há o segundo problema: a média engana. Se 98 pedidos em 100 levam 50 ms e 2 levam 1,5 segundo, a média é cerca de 80 ms e parece ótima. Mas 1 usuário em 50 está tendo uma experiência ruim, e é frequentemente o seu cliente mais ativo. A seção de monitoramento do livro de SRE do Google chama atenção para exatamente isso: olhar só a média esconde a cauda da distribuição [1].
+<mark>E há o segundo problema: a média engana</mark>. Se 98 pedidos em 100 levam 50 ms e 2 levam 1,5 segundo, a média é cerca de 80 ms e parece ótima. Mas 1 usuário em 50 está tendo uma experiência ruim, e é frequentemente o seu cliente mais ativo. A seção de monitoramento do livro de SRE do Google chama atenção para exatamente isso: olhar só a média esconde a cauda da distribuição [1].
 
 ## Como funciona
 
@@ -54,7 +54,7 @@ A coluna da direita é o truque que faz o número "sentir". Se um acesso à RAM 
 
 ### O que os números ensinam
 
-1. **Memória é muito mais rápida que disco e que rede.** Por isso o cache em RAM (Redis) funciona: uma ida a ele custa uns 500 µs de rede mais o acesso, contra milissegundos de um banco lendo disco.
+1. <mark>**Memória é muito mais rápida que disco e que rede.**</mark> Por isso o cache em RAM (Redis) funciona: uma ida a ele custa uns 500 µs de rede mais o acesso, contra milissegundos de um banco lendo disco.
 2. **Leitura sequencial é muito mais barata que aleatória.** Ler 1 MB em sequência do disco (20 ms) é bem melhor do que fazer muitos seeks (10 ms cada). É por isso que bancos e logs preferem gravar em sequência (e por isso o Kafka é rápido).
 3. **A rede dentro do datacenter não é de graça.** Cada chamada entre serviços custa na casa de 0,5 ms só de ida e volta. Uma página que faz 100 chamadas em sequência gasta 50 ms só de rede.
 4. **A distância física importa.** A velocidade da luz impõe um piso: Califórnia, Holanda e volta leva 150 ms, e nenhum software muda isso. Daí vêm CDNs e regiões múltiplas.
@@ -86,7 +86,7 @@ média 79 ms | p50 51 ms | p95 65 ms | p99 1582 ms | máx 1867 ms
 
 A média (79 ms) e o p50 (51 ms) dizem que está tudo bem [6]. O p95 também. Mas o p99, 1,6 segundo, mostra o problema: 1 pedido em 100 é trinta vezes mais lento que o normal. Quem mede só a média não vê.
 
-Por que olhar a cauda (tail latency)? Porque ela é multiplicada. Uma página que faz 100 chamadas internas, cada uma com 1% de chance de ser lenta, tem 63% de chance de pelo menos uma lenta atrasar a página inteira. A conta é `1 - 0,99^100`. Este é o argumento do artigo "The Tail at Scale", de Jeffrey Dean e Luiz André Barroso (Google): em sistemas com muito fan-out (um pedido que dispara muitos outros), o p99 de cada peça vira a experiência típica do usuário [4].
+Por que olhar a cauda (tail latency)? <mark>Porque ela é multiplicada</mark>. Uma página que faz 100 chamadas internas, cada uma com 1% de chance de ser lenta, tem 63% de chance de pelo menos uma lenta atrasar a página inteira. A conta é `1 - 0,99^100`. Este é o argumento do artigo "The Tail at Scale", de Jeffrey Dean e Luiz André Barroso (Google): em sistemas com muito fan-out (um pedido que dispara muitos outros), o p99 de cada peça vira a experiência típica do usuário [4].
 
 ```python
 # Probabilidade de pegar pelo menos 1 lento numa página com N chamadas (cada uma com 1% de chance de ser lenta)
@@ -160,14 +160,14 @@ def pct(q): return tempos[min(len(tempos) - 1, int(q / 100 * len(tempos)))]
 print(f"média {statistics.mean(tempos):.0f} ms | p50 {pct(50):.0f} | p95 {pct(95):.0f} | p99 {pct(99):.0f}")
 ```
 
-Com 50 amostras, o p99 é praticamente o maior valor medido. Para um p99 confiável, você precisa de centenas ou milhares de amostras.
+<mark>Com 50 amostras, o p99 é praticamente o maior valor medido</mark>. Para um p99 confiável, você precisa de centenas ou milhares de amostras.
 
 ## Decisões e trade-offs
 
 - **Latência ou throughput:** muitas vezes um sobe à custa do outro. Agrupar pedidos em lote (batching) aumenta o throughput, mas faz cada pedido esperar o lote encher.
-- **Meça percentis, não médias.** Escolha qual percentil representa a experiência que você quer garantir (p95 para uso geral, p99 ou p99,9 para serviços críticos).
+- <mark>**Meça percentis, não médias.**</mark> Escolha qual percentil representa a experiência que você quer garantir (p95 para uso geral, p99 ou p99,9 para serviços críticos).
 - **Orçamento de latência:** divida a meta (por exemplo, 300 ms) entre as etapas: rede, balanceador, aplicação, banco. Se uma etapa gasta tudo, as outras não têm margem.
-- **Reduzir chamadas costuma ganhar de acelerar chamadas:** cinquenta chamadas de 1 ms perdem para uma única de 5 ms.
+- **Reduzir chamadas costuma ganhar de acelerar chamadas:** <mark>cinquenta chamadas de 1 ms perdem para uma única de 5 ms</mark>.
 
 ## Erros comuns
 

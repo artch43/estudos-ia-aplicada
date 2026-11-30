@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Multi-região é ter o seu sistema rodando em mais de um "bairro" do mundo, para que um incêndio num bairro não feche a loja. Pense numa rede de padarias. Uma padaria só é barata, mas se faltar luz na rua, você vende zero. Com uma segunda padaria em outro bairro, você ainda vende. A questão difícil é o estoque e o caixa: se as duas anotam pedidos ao mesmo tempo, como garantir que os cadernos batam? Recuperação de desastres (DR, de disaster recovery) é o plano para esse dia ruim: o que você guarda, onde, e quão rápido volta a funcionar.
+<mark>Multi-região é ter o seu sistema rodando em mais de um "bairro" do mundo, para que um incêndio num bairro não feche a loja</mark>. Pense numa rede de padarias. Uma padaria só é barata, mas se faltar luz na rua, você vende zero. Com uma segunda padaria em outro bairro, você ainda vende. A questão difícil é o estoque e o caixa: se as duas anotam pedidos ao mesmo tempo, como garantir que os cadernos batam? Recuperação de desastres (DR, de disaster recovery) é o plano para esse dia ruim: o que você guarda, onde, e quão rápido volta a funcionar.
 
 ## Por que isso importa
 
-Uma **região** é um grupo de data centers numa área geográfica, como `sa-east-1` (São Paulo) na AWS. Dentro de uma região há várias **zonas de disponibilidade** (AZs), prédios separados com energia e rede próprias. Uma boa arquitetura já sobrevive à queda de uma AZ. Só que regiões inteiras também falham: erro de configuração do provedor, falha de rede, desastre natural. E o pior desastre costuma ser humano, como um `DELETE` sem `WHERE` ou um deploy ruim, que se replica para todo lugar.
+Uma **região** é um grupo de data centers numa área geográfica, como `sa-east-1` (São Paulo) na AWS. Dentro de uma região há várias **zonas de disponibilidade** (AZs), prédios separados com energia e rede próprias. Uma boa arquitetura já sobrevive à queda de uma AZ. Só que regiões inteiras também falham: erro de configuração do provedor, falha de rede, desastre natural. E <mark>o pior desastre costuma ser humano</mark>, como um `DELETE` sem `WHERE` ou um deploy ruim, que se replica para todo lugar.
 
-Imagine uma loja com 10 mil pedidos por dia, em média R$ 120 cada. Uma hora de queda no pico custa uns R$ 50 mil em vendas perdidas, fora a reputação. Multi-região pode custar o dobro da infraestrutura e muito mais em complexidade. O trabalho do sênior é saber quando esse seguro vale o preço, e que nível de seguro comprar.
+Imagine uma loja com 10 mil pedidos por dia, em média R$ 120 cada. Uma hora de queda no pico custa uns R$ 50 mil em vendas perdidas, fora a reputação. Multi-região pode custar o dobro da infraestrutura e muito mais em complexidade. <mark>O trabalho do sênior é saber quando esse seguro vale o preço, e que nível de seguro comprar.</mark>
 
 ## Como funciona
 
@@ -47,9 +47,9 @@ Em **backup e restauração**, você copia dados para outra região e, no desast
 
 ### Backup não é o mesmo que replicação
 
-Muita gente acha que ter um banco replicado em outra região substitui backup. Não substitui. Replicação copia tudo, inclusive o erro. Se alguém apaga uma tabela, o apagamento é replicado em milissegundos. Backup com **point-in-time recovery** (PITR, recuperar até um instante) é o que permite voltar a 14h58, antes do estrago. Replicação protege contra falha de hardware e de região. Backup protege contra erro humano e corrupção.
+Muita gente acha que ter um banco replicado em outra região substitui backup. Não substitui. <mark>Replicação copia tudo, inclusive o erro.</mark> Se alguém apaga uma tabela, o apagamento é replicado em milissegundos. Backup com **point-in-time recovery** (PITR, recuperar até um instante) é o que permite voltar a 14h58, antes do estrago. Replicação protege contra falha de hardware e de região. Backup protege contra erro humano e corrupção.
 
-Duas regras de ouro sobre backup. Primeira: um backup que ninguém restaurou não é backup, é esperança. Teste a restauração em calendário fixo. Segunda: guarde cópias isoladas e imutáveis, de forma que um invasor com acesso à conta principal não consiga apagá-las.
+Duas regras de ouro sobre backup. Primeira: <mark>um backup que ninguém restaurou não é backup, é esperança</mark>. Teste a restauração em calendário fixo. Segunda: guarde cópias isoladas e imutáveis, de forma que um invasor com acesso à conta principal não consiga apagá-las.
 
 ### Active-passive: uma região manda
 
@@ -147,14 +147,14 @@ Last-write-wins fica com: ['tenis'] (perdeu o outro)
 Merge (união) fica com: ['camisa', 'tenis']
 ```
 
-Leia assim: quando a replicação atrasa em média 50 ms, a queda perde cerca de 5 pedidos; quando atrasa 5 segundos (rede congestionada, por exemplo), perde quase 500, e o RPO real vira meio minuto. Isso acontece justamente em desastres, quando a rede já está ruim. Ou seja, o RPO que você mede em dia normal é otimista. As duas últimas linhas mostram o LWW descartando "camisa" sem avisar, enquanto o merge preserva os dois itens.
+Leia assim: quando a replicação atrasa em média 50 ms, a queda perde cerca de 5 pedidos; quando atrasa 5 segundos (rede congestionada, por exemplo), perde quase 500, e o RPO real vira meio minuto. Isso acontece justamente em desastres, quando a rede já está ruim. Ou seja, <mark>o RPO que você mede em dia normal é otimista</mark>. As duas últimas linhas mostram o LWW descartando "camisa" sem avisar, enquanto o merge preserva os dois itens.
 
 ## Decisões e trade-offs
 
-- **Precisa mesmo de multi-região?** Para muitos produtos, multi-AZ numa região, com bons backups, basta. Comece pelo RPO e RTO exigidos, e só então escolha o degrau. Júnior: saber o que é uma região. Pleno: desenhar multi-AZ. Sênior: saber quando multi-região não compensa.
+- **Precisa mesmo de multi-região?** <mark>Para muitos produtos, multi-AZ numa região, com bons backups, basta.</mark> Comece pelo RPO e RTO exigidos, e só então escolha o degrau. Júnior: saber o que é uma região. Pleno: desenhar multi-AZ. Sênior: saber quando multi-região não compensa.
 - **Custo.** Active-active pode custar mais que o dobro, por causa da infraestrutura em duplicidade, da transferência de dados entre regiões e da engenharia extra. Pilot light e warm standby são o meio-termo comum.
 - **Consistência.** Quanto mais forte entre regiões, mais lenta a escrita e mais difícil continuar disponível durante partições. Você está no terreno do [CAP e PACELC](../02-pleno/03-cap-e-consistencia.md).
-- **Simplicidade operacional.** Um failover automático que dispara por engano pode causar mais dano que a falha. Muitas equipes preferem failover manual com um runbook (roteiro passo a passo) bem ensaiado.
+- **Simplicidade operacional.** <mark>Um failover automático que dispara por engano pode causar mais dano que a falha.</mark> Muitas equipes preferem failover manual com um runbook (roteiro passo a passo) bem ensaiado.
 - **Alternativa: células.** Em vez de "tudo em duas regiões", divida os clientes em grupos isolados (células), cada um com seu pedaço completo da infraestrutura. Uma falha afeta só uma fração dos usuários [2].
 
 ## Erros comuns

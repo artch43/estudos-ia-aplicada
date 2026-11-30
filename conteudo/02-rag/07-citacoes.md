@@ -9,21 +9,21 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Citação é a resposta apontar de onde tirou cada informação (o documento, a página ou o minuto do vídeo), para que qualquer pessoa possa conferir. Pense num trabalho escolar com referências. "A fotossíntese produz oxigênio" sem fonte é só uma afirmação; com "(Livro X, p. 42)" você pode ir lá e verificar. Com IA isso é ainda mais importante, porque ela escreve com a mesma segurança quando acerta e quando erra.
+<mark>Citação é a resposta apontar de onde tirou cada informação (o documento, a página ou o minuto do vídeo), para que qualquer pessoa possa conferir</mark>. Pense num trabalho escolar com referências. "A fotossíntese produz oxigênio" sem fonte é só uma afirmação; com "(Livro X, p. 42)" você pode ir lá e verificar. Com IA isso é ainda mais importante, porque ela escreve com a mesma segurança quando acerta e quando erra.
 
 ## Por que isso importa
 
 Modelos de linguagem geram texto provável, não necessariamente verdadeiro (é a [alucinação](../01-fundamentos/06-alucinacao.md)). Mesmo com RAG, o modelo pode misturar o trecho recuperado com coisas que "sabe" do treino, ou responder com segurança algo que o documento não diz.
 
-Uma resposta sem fonte obriga o usuário a confiar. Uma resposta com citação permite:
+<mark>Uma resposta sem fonte obriga o usuário a confiar</mark>. Uma resposta com citação permite:
 
 - **Verificar** em segundos, abrindo o trecho original;
-- **Detectar falhas:** se o modelo afirma algo e não consegue apontar o trecho, é um sinal de alerta;
+- **Detectar falhas:** <mark>se o modelo afirma algo e não consegue apontar o trecho, é um sinal de alerta</mark>;
 - **Depurar:** ver qual pedaço foi usado ajuda a descobrir se o erro foi da busca ou da geração.
 
 Exemplo que vamos usar na página toda: pergunta "Qual o prazo de reembolso do plano anual?". Resposta: "O prazo é de 7 dias corridos [Política de reembolso, p. 3]". O usuário clica, vê a página 3 e confirma. A Pinecone resume bem a ideia: sem RAG o modelo em geral não aponta de onde tirou a resposta, e com RAG as citações dão rastreabilidade que as pessoas podem revisar [5].
 
-Um aviso honesto: citação torna a alucinação **detectável**, não impossível. Ela diz "estou afirmando isto com base naquele trecho"; alguém ainda precisa conferir se o trecho sustenta mesmo a afirmação. Veremos como automatizar parte dessa checagem.
+Um aviso honesto: <mark>citação torna a alucinação **detectável**, não impossível</mark>. Ela diz "estou afirmando isto com base naquele trecho"; alguém ainda precisa conferir se o trecho sustenta mesmo a afirmação. Veremos como automatizar parte dessa checagem.
 
 ## Como funciona
 
@@ -48,7 +48,7 @@ validar("O prazo é de 7 dias corridos [1]. A renovação é anual [2][5].", 3)
 # ([1, 2, 5], [5])   -> o [5] não existe: a resposta inventou uma fonte
 ```
 
-Isso pega números inexistentes, mas não pega o caso pior: um número que existe e **não sustenta** a frase. Para isso é preciso um segundo passo (um modelo-juiz ou uma amostragem manual), veja [LLM-as-judge](../04-evals/02-llm-as-judge.md).
+<mark>Isso pega números inexistentes, mas não pega o caso pior</mark>: um número que existe e **não sustenta** a frase. Para isso é preciso um segundo passo (um modelo-juiz ou uma amostragem manual), veja [LLM-as-judge](../04-evals/02-llm-as-judge.md).
 
 ### 2. Citations da Claude API (nativa)
 
@@ -178,7 +178,7 @@ O prazo é de 7 dias corridos após a compra [1]. Ele vale para o plano anual.
 [1] Política de reembolso, p. 3
 ```
 
-Repare no que a segunda frase ("Ele vale para o plano anual.") **não** tem: citação. Frase sem citação é a candidata a revisão: ou é só ligação de texto, ou é algo que o modelo disse sem base. É um bom sinal para a interface (mostrar normal, mas marcar o que não tem fonte) e para a avaliação.
+Repare no que a segunda frase ("Ele vale para o plano anual.") **não** tem: citação. <mark>Frase sem citação é a candidata a revisão</mark>: ou é só ligação de texto, ou é algo que o modelo disse sem base. É um bom sinal para a interface (mostrar normal, mas marcar o que não tem fonte) e para a avaliação.
 
 Se preferir `document` com `source` do tipo `content` (conteúdo personalizado), cada elemento de `content` também vira uma unidade e a citação vem como `content_block_location` (com `start_block_index`). O princípio é o mesmo: guarde a origem de cada pedaço desde o [Chunking](01-chunking.md).
 
@@ -186,7 +186,7 @@ Se preferir `document` com `source` do tipo `content` (conteúdo personalizado),
 
 - **Granularidade:** citação por frase (texto simples ou PDF) é mais precisa; por pedaço (`search_result` ou conteúdo personalizado) é mais simples e fácil de mostrar na interface. A documentação sugere: se quiser citar frases dos seus pedaços de RAG, ponha cada pedaço num documento de texto simples; se não quiser mais cortes, use conteúdo personalizado [1].
 - **Citação nativa ou por prompt:** a nativa dá ponteiros válidos e `cited_text` sem custo de saída; por prompt serve para modelos sem o recurso ou formatos sob seu controle total.
-- **Permitir "não sei":** instrua o modelo a recusar quando os trechos não respondem. Citação sem essa regra não impede invenção. Teste com perguntas sem resposta na base.
+- **Permitir "não sei":** instrua o modelo a recusar quando os trechos não respondem. <mark>Citação sem essa regra não impede invenção</mark>. Teste com perguntas sem resposta na base.
 - **Mostrar na interface:** link para o documento, página ou minuto, com o trecho destacado. Citação escondida não serve.
 - **Custo:** a documentação informa um pequeno aumento de tokens de entrada, por causa do prompt de sistema adicional e do corte dos documentos. Citações funcionam junto com [prompt caching](../05-custo-e-latencia/04-prompt-caching.md), contagem de tokens e [batch](../05-custo-e-latencia/05-batch.md) [1].
 - **Quantos pedaços enviar:** só os melhores. A documentação de search results aconselha devolver apenas os resultados mais relevantes, para não estourar o contexto.

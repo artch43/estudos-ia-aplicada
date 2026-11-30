@@ -9,11 +9,11 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Uma transação distribuída é uma operação que precisa mudar dados em mais de um lugar e dar certo em todos ou em nenhum. Imagine reservar uma viagem: passagem, hotel e carro, cada um numa empresa diferente. Você não quer o hotel confirmado sem a passagem. Existem duas famílias de solução. Na primeira, um coordenador pergunta a todos "podem confirmar?" e só então manda confirmar (commit em duas fases). Na segunda, cada empresa confirma na hora e, se algo falhar depois, você cancela o que já foi feito (saga). A segunda é a que quase todo sistema moderno usa, e vem acompanhada de dois truques essenciais: o outbox e a idempotência.
+Uma transação distribuída é uma operação que precisa mudar dados em mais de um lugar e dar certo em todos ou em nenhum. Imagine reservar uma viagem: passagem, hotel e carro, cada um numa empresa diferente. Você não quer o hotel confirmado sem a passagem. Existem duas famílias de solução. Na primeira, um coordenador pergunta a todos "podem confirmar?" e só então manda confirmar (commit em duas fases). Na segunda, <mark>cada empresa confirma na hora e, se algo falhar depois, você cancela o que já foi feito (saga)</mark>. A segunda é a que quase todo sistema moderno usa, e vem acompanhada de dois truques essenciais: o outbox e a idempotência.
 
 ## Por que isso importa
 
-No tópico de [transações e isolamento](../02-pleno/06-transacoes-e-isolamento.md) você viu o ACID dentro de **um** banco: tudo ou nada. Ao dividir um sistema em [microsserviços](../02-pleno/07-monolito-e-microsservicos.md), cada serviço passa a ter seu banco, e o pedido de uma loja atravessa Pedidos, Estoque, Pagamento e Envio. Não existe um `BEGIN ... COMMIT` que cubra os quatro. O padrão "um banco por serviço" tira essa ferramenta de você [1].
+No tópico de [transações e isolamento](../02-pleno/06-transacoes-e-isolamento.md) você viu o ACID dentro de **um** banco: tudo ou nada. Ao dividir um sistema em [microsserviços](../02-pleno/07-monolito-e-microsservicos.md), cada serviço passa a ter seu banco, e o pedido de uma loja atravessa Pedidos, Estoque, Pagamento e Envio. Não existe um `BEGIN ... COMMIT` que cubra os quatro. <mark>O padrão "um banco por serviço" tira essa ferramenta de você</mark> [1].
 
 O custo de errar é concreto. Numa loja com 10 mil pedidos por dia, se 0,1% deles ficar numa situação inconsistente (cobrou e não reservou estoque), são 10 clientes por dia com dinheiro retido e um time de suporte atrás de cada caso. Este tópico mostra como reduzir isso a quase zero sem prender o sistema.
 
@@ -44,7 +44,7 @@ Exemplo, pedido de 40 reais:
 2. Pagamento: cobra 40. (compensação: estornar 40)
 3. Envio: agenda a entrega. (sem compensação necessária se for o último passo)
 
-Se o passo 3 falha, a saga executa o estorno e a liberação. Compensar não é voltar no tempo: é uma **nova operação** que desfaz o efeito de negócio. Você não "apaga" a cobrança, você faz um estorno, que aparece no extrato. Alguns passos nem têm desfazer perfeito (um e-mail enviado não volta), então pense nas compensações desde o desenho e deixe passos irreversíveis para o fim.
+Se o passo 3 falha, a saga executa o estorno e a liberação. <mark>Compensar não é voltar no tempo: é uma **nova operação** que desfaz o efeito de negócio</mark>. Você não "apaga" a cobrança, você faz um estorno, que aparece no extrato. Alguns passos nem têm desfazer perfeito (um e-mail enviado não volta), então pense nas compensações desde o desenho e deixe passos irreversíveis para o fim.
 
 ![Caminho feliz: Estoque, T1, Pagamento, T2, Envio. Caminho de falha: Envio falha no passo T3, e setas voltam para a esquerda com C2 estornar 40 e C1 liberar camiseta.](./img/saga-pedido.png)
 
@@ -95,7 +95,7 @@ Dois lugares onde ela aparece:
 
 "Entregar exatamente uma vez" não existe como propriedade da rede: ou você aceita perder mensagens (at-most-once) ou aceita duplicá-las (at-least-once). O que existe é o **efeito** exactly-once, obtido assim:
 
-> entrega at-least-once + processamento idempotente = efeito exactly-once
+> <mark>entrega at-least-once + processamento idempotente = efeito exactly-once</mark>
 
 É isso que as ofertas de "exactly-once" de sistemas como o Kafka fazem por baixo dos panos, dentro do seu perímetro: chaves de produtor e transações. Fora desse perímetro (chamar uma API de terceiros, mandar e-mail), a responsabilidade é sua, com chave de idempotência.
 
@@ -103,7 +103,7 @@ Dois lugares onde ela aparece:
 
 ### Sem código
 
-Procure no seu dia a dia uma operação que quase foi duplicada. Abra um app de pedido de comida ou de pagamento e toque duas vezes rápido no botão "pagar" com o Wi-Fi ruim (ou ative o modo avião logo depois do toque e volte). Observe: um bom app mostra uma só cobrança, porque usa chave de idempotência ou desabilita o botão. Depois, confira o extrato. Estornos aparecem como linhas novas, não como apagamento: é uma compensação.
+Procure no seu dia a dia uma operação que quase foi duplicada. Abra um app de pedido de comida ou de pagamento e toque duas vezes rápido no botão "pagar" com o Wi-Fi ruim (ou ative o modo avião logo depois do toque e volte). Observe: um bom app mostra uma só cobrança, porque usa chave de idempotência ou desabilita o botão. Depois, confira o extrato. <mark>Estornos aparecem como linhas novas, não como apagamento: é uma compensação.</mark>
 
 Outro exercício, no papel: desenhe a saga de uma reserva de viagem (passagem, hotel, carro) e escreva ao lado de cada passo qual é a compensação. Marque os passos sem compensação perfeita.
 
@@ -235,10 +235,10 @@ A mensagem foi entregue duas vezes (at-least-once), mas a fatura foi gerada uma 
 ## Decisões e trade-offs
 
 - **Júnior:** saber que um banco por serviço quebra o ACID. **Pleno:** saber o que é uma saga. **Sênior:** decidir quando aceitar inconsistência temporária e quando juntar os dados num serviço só.
-- **A melhor transação distribuída é a que você não precisa.** Se dois serviços sempre mudam juntos, talvez sejam um serviço. Ajustar as fronteiras evita a saga inteira.
+- <mark>**A melhor transação distribuída é a que você não precisa.**</mark> Se dois serviços sempre mudam juntos, talvez sejam um serviço. Ajustar as fronteiras evita a saga inteira.
 - **Consistência eventual precisa de aceitação do negócio.** Pergunte: é aceitável o cliente ver "processando" por 3 segundos? Se sim, saga. Se a regra exige verdade imediata (saldo bancário entre contas do mesmo banco), mantenha os dados no mesmo banco.
 - **Orquestrador próprio ou engine de workflow?** Para fluxos longos, motores de workflow duráveis (Temporal, AWS Step Functions e similares) guardam o estado da saga e fazem os retries por você. Para três passos, uma tabela de estado e um worker bastam.
-- **Compensação também pode falhar.** O estorno precisa ser idempotente e repetido até dar certo; ao esgotar as tentativas, a saga cai numa fila de intervenção humana.
+- **Compensação também pode falhar.** <mark>O estorno precisa ser idempotente e repetido até dar certo</mark>; ao esgotar as tentativas, a saga cai numa fila de intervenção humana.
 - **Outbox por polling ou CDC?** Polling é simples; CDC tem menos latência e menos carga no banco, ao custo de operar mais uma peça.
 
 ## Erros comuns

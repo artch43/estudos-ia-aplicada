@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-PII (do inglês *personally identifiable information*, "informação que identifica uma pessoa") é qualquer dado que aponta para alguém, como nome, CPF, e-mail e telefone. Pense numa folha de papel com seus dados que passa de mão em mão: cada fotocópia é mais um lugar de onde ela pode vazar. Em sistemas com IA, esses dados se espalham por prompts, logs, caches e bancos de busca. O caminho seguro é detectar e mascarar (trocar por um rótulo) antes de enviar ao modelo e antes de gravar.
+PII (do inglês *personally identifiable information*, "informação que identifica uma pessoa") é qualquer dado que aponta para alguém, como nome, CPF, e-mail e telefone. Pense numa folha de papel com seus dados que passa de mão em mão: cada fotocópia é mais um lugar de onde ela pode vazar. Em sistemas com IA, esses dados se espalham por prompts, logs, caches e bancos de busca. <mark>O caminho seguro é detectar e mascarar (trocar por um rótulo) antes de enviar ao modelo e antes de gravar.</mark>
 
 ## Por que isso importa
 
 Um usuário cola no chat de suporte: "meu CPF é 529.982.247-25 e meu cartão final 4242 não passa". Esse texto vai para o provedor do modelo, para o log da aplicação, para a ferramenta de observabilidade, talvez para o conjunto de testes e, se o chat for indexado, para o banco vetorial.
 
-Em cada cópia, o dado fica fora do seu controle, é difícil de apagar e aumenta o dano de qualquer vazamento. Pior: se um documento com dados pessoais entra num índice de RAG, qualquer pessoa cuja busca recupere aquele trecho pode vê-lo, mesmo sem ter direito.
+<mark>Em cada cópia, o dado fica fora do seu controle, é difícil de apagar e aumenta o dano de qualquer vazamento.</mark> Pior: se um documento com dados pessoais entra num índice de RAG, qualquer pessoa cuja busca recupere aquele trecho pode vê-lo, mesmo sem ter direito.
 
 A OWASP lista a divulgação de informação sensível (LLM02:2025) entre os principais riscos de aplicações com modelos de linguagem. Os cenários que ela descreve incluem um usuário que recebe dados pessoais de outro por falta de sanitização, um atacante que burla filtros de entrada para extrair dados e dados sensíveis incluídos por descuido em treinamento [1]. Isso se soma à [Prompt injection](01-prompt-injection.md): um atacante pode induzir o agente a repetir o que ele viu.
 
@@ -54,7 +54,7 @@ Antes de falar de ferramenta, desenhe o caminho. Uma mensagem de usuário costum
 3. **Saída do modelo**, antes de mostrar ou gravar.
 4. **Logs e traces**, antes de enviar à observabilidade (veja [Observabilidade](../07-producao/01-observabilidade.md)).
 
-A OWASP resume as defesas em: sanitizar e mascarar antes do uso, aplicar menor privilégio, publicar políticas claras de retenção e usar redação por tokenização e padrões. Ela avisa também que restrições no system prompt sobre que dados devolver podem ser burladas por prompt injection [1]. Ou seja: não peça ao modelo para "não repetir o CPF"; tire o CPF antes.
+A OWASP resume as defesas em: sanitizar e mascarar antes do uso, aplicar menor privilégio, publicar políticas claras de retenção e usar redação por tokenização e padrões. Ela avisa também que restrições no system prompt sobre que dados devolver podem ser burladas por prompt injection [1]. Ou seja: <mark>não peça ao modelo para "não repetir o CPF"; tire o CPF antes</mark>.
 
 ### Detecção, passo a passo
 
@@ -67,7 +67,7 @@ Acompanhe um exemplo com a mensagem "Oi, sou Maria Souza, CPF 529.982.247-25, te
 3. **Decidir.** Você escolhe quais tipos mascarar e qual pontuação mínima aceitar.
 4. **Anonimizar.** O anonymizer troca cada trecho por um rótulo.
 
-O resultado, no teste (veja a seção "Na prática"): CPF, e-mail, nome e telefone foram achados e trocados; o "cartão final 4242" ficou intacto, porque ninguém pediu para procurar cartão e quatro dígitos soltos não formam um número de cartão. Esse é um aprendizado importante: **detector só acha o que você mandou procurar**.
+O resultado, no teste (veja a seção "Na prática"): CPF, e-mail, nome e telefone foram achados e trocados; o "cartão final 4242" ficou intacto, porque ninguém pediu para procurar cartão e quatro dígitos soltos não formam um número de cartão. Esse é um aprendizado importante: <mark>**detector só acha o que você mandou procurar**</mark>.
 
 | Técnica | Bom para | Falha em |
 |---|---|---|
@@ -85,7 +85,7 @@ Se o modelo precisa saber que existe um e-mail, mas não qual, use *pseudonimiza
 
 ### Sem código
 
-Abra o chat do Claude e escreva uma mensagem de suporte fictícia, com dados inventados (nunca use os seus): "Oi, sou João Exemplo, CPF 000.000.000-00, e-mail joao@exemplo.com, meu pedido 123 atrasou". Peça: "Reescreva esta mensagem trocando todo dado pessoal por um rótulo entre colchetes, como [NOME]". Observe o que o modelo achou e o que deixou passar. Repita com um texto mais difícil (um endereço no meio da frase, um apelido, um número de telefone escrito por extenso) e veja onde ele falha. A lição: detectar dado pessoal nunca é perfeito, e é por isso que se mede. Depois, no papel, desenhe o caminho de uma mensagem do seu produto (ou de um app que você usa): onde ela é gravada ou enviada? Cada ponto do desenho é um lugar onde o dado pode vazar.
+Abra o chat do Claude e escreva uma mensagem de suporte fictícia, com dados inventados (nunca use os seus): "Oi, sou João Exemplo, CPF 000.000.000-00, e-mail joao@exemplo.com, meu pedido 123 atrasou". Peça: "Reescreva esta mensagem trocando todo dado pessoal por um rótulo entre colchetes, como [NOME]". Observe o que o modelo achou e o que deixou passar. Repita com um texto mais difícil (um endereço no meio da frase, um apelido, um número de telefone escrito por extenso) e veja onde ele falha. <mark>A lição: detectar dado pessoal nunca é perfeito, e é por isso que se mede.</mark> Depois, no papel, desenhe o caminho de uma mensagem do seu produto (ou de um app que você usa): onde ela é gravada ou enviada? Cada ponto do desenho é um lugar onde o dado pode vazar.
 
 ### Com código
 
@@ -158,7 +158,7 @@ Três observações do teste:
 
 - O telefone brasileiro foi achado com confiança baixa (0,4). Se você exigir confiança mínima de 0,5, ele passa em branco. Calibre o limiar com exemplos seus.
 - Um CPF válido também pode ser sinalizado como telefone: o rótulo do tipo pode sair errado (detalhe em "Para ir além").
-- O número de protocolo `111.111.111-11`, que tem o formato de CPF mas não passa no checksum, **não** foi mascarado. É o efeito desejado do validador, e também um lembrete: um CPF digitado com um dígito errado deixa de ser detectado.
+- O número de protocolo `111.111.111-11`, que tem o formato de CPF mas não passa no checksum, **não** foi mascarado. É o efeito desejado do validador, e também um lembrete: <mark>um CPF digitado com um dígito errado deixa de ser detectado</mark>.
 
 #### 2. Pseudonimizar e restaurar
 
@@ -194,8 +194,8 @@ Mascarar a mensagem não resolve o documento já indexado. Passe o mesmo `mascar
 
 ## Decisões e trade-offs
 
-- **Mascarar tudo vs. só o necessário:** mascarar demais tira contexto e piora a resposta ("o cliente <PII> pediu reembolso de <PII>"). Mascare o que o modelo não precisa e mantenha o resto com pseudonimização.
-- **Recall vs. precisão:** em PII, deixar um dado passar (falso negativo) costuma custar mais que mascarar demais (falso positivo). Ajuste o limiar do detector com isso em mente e meça com exemplos rotulados. O telefone com confiança 0,4 do nosso teste mostra por quê.
+- **Mascarar tudo vs. só o necessário:** <mark>mascarar demais tira contexto e piora a resposta</mark> ("o cliente <PII> pediu reembolso de <PII>"). Mascare o que o modelo não precisa e mantenha o resto com pseudonimização.
+- **Recall vs. precisão:** em PII, <mark>deixar um dado passar (falso negativo) costuma custar mais que mascarar demais (falso positivo)</mark>. Ajuste o limiar do detector com isso em mente e meça com exemplos rotulados. O telefone com confiança 0,4 do nosso teste mostra por quê.
 - **Detector local vs. serviço de terceiros:** rodar local evita mandar o dado a mais um fornecedor só para detectá-lo. O Presidio roda na sua máquina.
 - **Provedor do modelo:** leia os termos de retenção e uso de dados e considere contratos de não retenção. Isso complementa, não substitui, o mascaramento. E lembre da transferência internacional (art. 33).
 - **Dados sensíveis (saúde, biometria):** exigem cuidado redobrado (art. 11); avalie se precisam mesmo passar por um modelo.

@@ -9,11 +9,11 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-RAG multimodal é fazer a busca funcionar também com conteúdo que não é texto (áudio, vídeo, imagens, slides), convertendo-o em texto ou usando modelos que entendem mais de um tipo de mídia. "Multimodal" quer dizer "mais de um modo": texto, som, imagem. Pense numa pessoa que ouve uma gravação e escreve a ata da reunião: a gravação vira texto, e o texto você consegue procurar com Ctrl+F. Boa parte do RAG multimodal é exatamente isso. A outra parte é ensinar o índice a "olhar" para imagens sem precisar escrever a ata.
+<mark>RAG multimodal é fazer a busca funcionar também com conteúdo que não é texto (áudio, vídeo, imagens, slides)</mark>, convertendo-o em texto ou usando modelos que entendem mais de um tipo de mídia. "Multimodal" quer dizer "mais de um modo": texto, som, imagem. Pense numa pessoa que ouve uma gravação e escreve a ata da reunião: a gravação vira texto, e o texto você consegue procurar com Ctrl+F. Boa parte do RAG multimodal é exatamente isso. A outra parte é ensinar o índice a "olhar" para imagens sem precisar escrever a ata.
 
 ## Por que isso importa
 
-Muito conhecimento não está em texto: reuniões gravadas, podcasts, aulas em vídeo, diagramas, capturas de tela, PDFs escaneados. Se o seu RAG só lê texto, essas fontes ficam invisíveis, e a pergunta "o que combinamos sobre o prazo na reunião de março?" simplesmente não tem resposta.
+Muito conhecimento não está em texto: reuniões gravadas, podcasts, aulas em vídeo, diagramas, capturas de tela, PDFs escaneados. <mark>Se o seu RAG só lê texto, essas fontes ficam invisíveis</mark>, e a pergunta "o que combinamos sobre o prazo na reunião de março?" simplesmente não tem resposta.
 
 Vamos usar um exemplo ao longo da página. Você tem um canal com 200 episódios de podcast. Quem pergunta não quer uma lista de títulos: quer a resposta e o ponto exato ("episódio 87, minuto 1:23"). Para chegar lá, o áudio precisa virar algo que o índice entende, e cada pedaço precisa lembrar de onde veio.
 
@@ -25,7 +25,7 @@ Há três abordagens, que podem ser combinadas. Vá da mais simples para a mais 
 
 ### 1. Converter para texto antes de indexar
 
-É a abordagem mais simples e a recomendada como ponto de partida: você transforma tudo em texto, e o resto do pipeline (chunking, embeddings, busca, reranking) continua exatamente igual. Passo a passo, com o episódio 87:
+<mark>É a abordagem mais simples e a recomendada como ponto de partida</mark>: você transforma tudo em texto, e o resto do pipeline (chunking, embeddings, busca, reranking) continua exatamente igual. Passo a passo, com o episódio 87:
 
 1. **Transcrever o áudio.** Um modelo de reconhecimento de fala ouve o arquivo e devolve texto. O Whisper, da OpenAI, é um modelo de código aberto (licença MIT, no código e nos pesos) feito para isso. Ele lê o áudio em janelas deslizantes de 30 segundos e devolve uma lista de trechos curtos, cada um com `start`, `end` (em segundos) e `text` [1][2].
 2. **Juntar os trechos em pedaços maiores.** Trechos de 3 a 10 segundos são pequenos demais para uma busca boa. Você agrupa trechos vizinhos em blocos de cerca de 1 minuto, guardando o início do primeiro e o fim do último.
@@ -51,13 +51,13 @@ Para imagens e quadros de vídeo, o truque é o mesmo: um modelo com visão escr
 
 PDFs escaneados seguem o mesmo caminho: OCR (leitura de texto em imagem) ou um modelo com visão.
 
-**Mas e se a transcrição errar?** Vai errar, de vez em quando, principalmente com nomes próprios, siglas e números. Erro de transcrição vira erro de busca: se o Whisper escrever "Anthropic" de outro jeito, a pergunta com o nome certo pode não encontrar nada (a [busca híbrida](06-busca-hibrida-bm25.md) ajuda aqui, mas não resolve tudo). Por isso, revise uma amostra, sobretudo no vocabulário do seu domínio.
+**Mas e se a transcrição errar?** Vai errar, de vez em quando, principalmente com nomes próprios, siglas e números. <mark>Erro de transcrição vira erro de busca</mark>: se o Whisper escrever "Anthropic" de outro jeito, a pergunta com o nome certo pode não encontrar nada (a [busca híbrida](06-busca-hibrida-bm25.md) ajuda aqui, mas não resolve tudo). Por isso, revise uma amostra, sobretudo no vocabulário do seu domínio.
 
-A vantagem desta abordagem: é fácil de montar e de depurar, porque você pode ler o texto gerado. A desvantagem: a conversão perde informação (tom de voz, o layout de uma tabela, o que uma foto mostra além do texto).
+A vantagem desta abordagem: é fácil de montar e de depurar, porque você pode ler o texto gerado. <mark>A desvantagem: a conversão perde informação</mark> (tom de voz, o layout de uma tabela, o que uma foto mostra além do texto).
 
 ### 2. Embeddings multimodais
 
-Lembre que embedding é o "endereço num mapa de significados" ([Embeddings](../01-fundamentos/08-embeddings.md)). Um modelo de embedding multimodal coloca texto e imagem **no mesmo mapa**. Assim, a pergunta "gráfico de vendas por trimestre" fica perto, no mapa, do próprio gráfico, sem passar por uma descrição escrita.
+Lembre que embedding é o "endereço num mapa de significados" ([Embeddings](../01-fundamentos/08-embeddings.md)). <mark>Um modelo de embedding multimodal coloca texto e imagem **no mesmo mapa**</mark>. Assim, a pergunta "gráfico de vendas por trimestre" fica perto, no mapa, do próprio gráfico, sem passar por uma descrição escrita.
 
 O CLIP, da OpenAI (2021), é a referência clássica. Ele foi treinado com imagens e textos da internet para ligar cada imagem ao texto que a acompanhava. A própria OpenAI reporta os limites: contar objetos e estimar distâncias fica perto do chute, tarefas muito finas ficam atrás de modelos especializados, e o desempenho em OCR é descrito como "misto" [3]. Por isso o CLIP puro não é bom para páginas com muito texto ou tabelas.
 
@@ -76,7 +76,7 @@ Dois cuidados práticos, ambos da documentação de visão [5]:
 
 ### Metadados tornam a fonte citável
 
-Para áudio e vídeo, guarde com cada pedaço o arquivo e o intervalo de tempo. Para imagens e PDFs, a página. Sem isso, a resposta não consegue apontar "episódio 87, 0:00". Esse é o elo com [Citações](07-citacoes.md): quem cita é o seu código, convertendo o pedaço recuperado de volta em arquivo e minuto.
+Para áudio e vídeo, guarde com cada pedaço o arquivo e o intervalo de tempo. Para imagens e PDFs, a página. <mark>Sem isso, a resposta não consegue apontar "episódio 87, 0:00"</mark>. Esse é o elo com [Citações](07-citacoes.md): quem cita é o seu código, convertendo o pedaço recuperado de volta em arquivo e minuto.
 
 ## Na prática
 

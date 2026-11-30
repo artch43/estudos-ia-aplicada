@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Um **armazenamento de objetos** (como o Amazon S3) é um depósito gigante de arquivos: você guarda "objetos" (uma foto, um vídeo, um PDF) dentro de "baldes" (buckets), cada um com um nome, e pede de volta pelo nome. Ele não é um banco de dados nem um disco: não edita um pedaço do arquivo, só guarda e devolve o arquivo inteiro. Uma **CDN** (Content Delivery Network, rede de entrega de conteúdo) é uma rede de cópias espalhadas pelo mundo. Pense num livro raro guardado numa biblioteca central (o armazenamento) e em filiais de bairro que mantêm cópias dos livros mais pedidos (a CDN). Quem mora longe da central pega o livro na filial mais próxima.
+<mark>Um **armazenamento de objetos** (como o Amazon S3) é um depósito gigante de arquivos</mark>: você guarda "objetos" (uma foto, um vídeo, um PDF) dentro de "baldes" (buckets), cada um com um nome, e pede de volta pelo nome. Ele não é um banco de dados nem um disco: não edita um pedaço do arquivo, só guarda e devolve o arquivo inteiro. Uma **CDN** (Content Delivery Network, rede de entrega de conteúdo) é uma rede de cópias espalhadas pelo mundo. Pense num livro raro guardado numa biblioteca central (o armazenamento) e em filiais de bairro que mantêm cópias dos livros mais pedidos (a CDN). Quem mora longe da central pega o livro na filial mais próxima.
 
 ## Por que isso importa
 
@@ -17,7 +17,7 @@ Quase todo produto tem arquivos: fotos de perfil, comprovantes, vídeos, anexos.
 
 Pense numa rede de fotos com 1 milhão de usuários enviando 2 fotos por dia, de 3 MB cada. São 2 milhões de uploads por dia, cerca de 6 TB por dia. Nenhum banco comum aguenta isso de forma barata. Um armazenamento de objetos foi projetado exatamente para isso: capacidade praticamente ilimitada, custo baixo por GB e durabilidade alta, com réplicas em vários locais.
 
-Há um segundo problema, a distância. Se o seu servidor está em São Paulo e o usuário está em Tóquio, cada arquivo viaja milhares de quilômetros, e a latência não tem como diminuir só com código (veja [Latência, throughput e números que todo dev deve saber](../01-junior/08-numeros-de-latencia.md)). A CDN resolve isso trazendo o arquivo para perto.
+<mark>Há um segundo problema, a distância</mark>. Se o seu servidor está em São Paulo e o usuário está em Tóquio, cada arquivo viaja milhares de quilômetros, e a latência não tem como diminuir só com código (veja [Latência, throughput e números que todo dev deve saber](../01-junior/08-numeros-de-latencia.md)). A CDN resolve isso trazendo o arquivo para perto.
 
 O que se espera de cada nível: o júnior sabe que arquivos não vão no banco e o que é uma CDN. O pleno desenha o fluxo de upload direto com URL pré-assinada e escolhe a política de cache. O sênior projeta invalidação, custos de saída de dados e comportamento em falha da origem.
 
@@ -33,13 +33,13 @@ Outros recursos comuns: **versionamento** (guarda versões antigas de cada chave
 
 ### O padrão: banco guarda o ponteiro, o objeto vive no storage
 
-Uma regra prática: o banco guarda **metadados e a chave** (quem enviou, quando, nome original, `chave = fotos/u42/gato.jpg`), e o armazenamento de objetos guarda os **bytes**. O banco continua pequeno e rápido; o storage cresce sem limite.
+Uma regra prática: <mark>o banco guarda **metadados e a chave**</mark> (quem enviou, quando, nome original, `chave = fotos/u42/gato.jpg`), e o armazenamento de objetos guarda os **bytes**. O banco continua pequeno e rápido; o storage cresce sem limite.
 
 ### Upload com URL pré-assinada
 
 A forma ingênua de receber um upload é: o cliente envia o arquivo ao seu servidor, e o servidor o repassa ao storage. Funciona, mas o seu servidor vira um funil por onde passam todos os bytes, consumindo banda, memória e conexões. Com 6 TB por dia, você precisaria de uma frota só para repassar bytes.
 
-A solução é o **upload direto** com **URL pré-assinada** (presigned URL). Veja o fluxo, passo a passo:
+<mark>A solução é o **upload direto** com **URL pré-assinada** (presigned URL)</mark>. Veja o fluxo, passo a passo:
 
 1. O cliente (app) pede ao seu servidor: "quero enviar `gato.jpg`".
 2. O servidor, que tem as credenciais do storage, confere se o usuário pode enviar e gera uma URL especial para **aquele** objeto, **aquele** método (`PUT`) e **um prazo curto** (por exemplo, 15 minutos). A URL carrega uma assinatura criptográfica.
@@ -167,7 +167,7 @@ borda guarda  500 de 10000 arquivos: taxa de acerto = 59%
 borda guarda 2000 de 10000 arquivos: taxa de acerto = 76%
 ```
 
-Duas lições. A assinatura amarra método, caminho e prazo: mudar qualquer um invalida. E guardar só 20% dos arquivos na borda resolve 76% dos pedidos, porque a popularidade é desigual. Os números dependem da distribuição simulada; em tráfego real, meça a taxa de acerto no painel da CDN.
+Duas lições. <mark>A assinatura amarra método, caminho e prazo: mudar qualquer um invalida</mark>. E guardar só 20% dos arquivos na borda resolve 76% dos pedidos, porque a popularidade é desigual. Os números dependem da distribuição simulada; em tráfego real, meça a taxa de acerto no painel da CDN.
 
 > ⚠ Precisa de conta na AWS. Código conferido com a documentação oficial, mas não executado.
 
@@ -186,9 +186,9 @@ url = s3.generate_presigned_url(
 
 ## Decisões e trade-offs
 
-- **Banco ou storage?** Arquivos acima de poucas centenas de KB vão para o storage. Metadados e chaves ficam no banco.
+- **Banco ou storage?** <mark>Arquivos acima de poucas centenas de KB vão para o storage</mark>. Metadados e chaves ficam no banco.
 - **Upload pelo servidor ou direto?** Direto, quase sempre, quando os arquivos são grandes ou numerosos. Pelo servidor só vale se você precisa processar cada byte na hora (e, mesmo assim, uma fila e um worker costumam ser melhores).
-- **TTL longo com nome versionado ou TTL curto?** Nome com hash e TTL de um ano para ativos estáticos; TTL curto para o que muda de lugar. Evite depender de purge como rotina.
+- **TTL longo com nome versionado ou TTL curto?** <mark>Nome com hash e TTL de um ano para ativos estáticos</mark>; TTL curto para o que muda de lugar. Evite depender de purge como rotina.
 - **Custos escondidos.** Em nuvem, o gasto costuma estar no tráfego de saída (egress) e no número de requisições, não só nos GB guardados. Uma CDN reduz o egress da origem, mas cobra o seu. Confira a tabela de preços do provedor em nov/2026 antes de estimar.
 - **Segurança.** Buckets privados por padrão, URLs assinadas curtas, validação de tipo e tamanho do arquivo, e varredura antes de servir arquivos de usuários a outros usuários.
 
@@ -199,7 +199,7 @@ url = s3.generate_presigned_url(
 - Não limitar tamanho e tipo do upload, deixando qualquer um encher o storage.
 - Usar a mesma URL para um arquivo que muda e depois tentar limpar o cache à mão, em vez de versionar o nome.
 - Cachear na CDN respostas personalizadas (por usuário) sem `private`, e servir os dados de uma pessoa a outra.
-- Não monitorar a taxa de acerto: uma CDN com 20% de hits quase não ajuda.
+- Não monitorar a taxa de acerto: <mark>uma CDN com 20% de hits quase não ajuda</mark>.
 - Esquecer uploads multipart incompletos, que continuam ocupando espaço; uma regra de ciclo de vida pode limpá-los.
 
 ## Resumo para fixar

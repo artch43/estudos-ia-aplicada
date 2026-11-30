@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Trabalhe em ciclos curtos (entender, planejar, construir, conferir, guardar) e, acima de tudo, dê ao agente algo que ele possa rodar para saber se o trabalho está mesmo pronto.
+Trabalhe em ciclos curtos (entender, planejar, construir, conferir, guardar) e, acima de tudo, <mark>dê ao agente algo que ele possa rodar para saber se o trabalho está mesmo pronto</mark>.
 
 ## Por que isso importa
 
-Um pedreiro que levanta a parede sem prumo nem nível só descobre o desvio quando a casa está torta. O prumo é barato e avisa na hora. Para o agente de código, o prumo é um teste, um build ou um linter.
+Um pedreiro que levanta a parede sem prumo nem nível só descobre o desvio quando a casa está torta. O prumo é barato e avisa na hora. <mark>Para o agente de código, o prumo é um teste, um build ou um linter</mark>.
 
-A documentação oficial resume o problema em poucas linhas: o Claude para quando o trabalho "parece pronto"; se ele não tem nada para rodar que diga se está pronto de verdade, "parece pronto" é tudo o que ele tem, e na prática você vira o conjunto de testes. Quase toda reclamação do tipo "ele disse que terminou e não funcionava" vem daí. [1]
+A documentação oficial resume o problema em poucas linhas: o Claude para quando o trabalho "parece pronto"; se ele não tem nada para rodar que diga se está pronto de verdade, "parece pronto" é tudo o que ele tem, e <mark>na prática você vira o conjunto de testes</mark>. Quase toda reclamação do tipo "ele disse que terminou e não funcionava" vem daí. [1]
 
 Este tópico é o "como se trabalha" depois que a estrutura está montada ([tópico 03](03-estrutura-do-projeto.md)) e antes de automatizar com skills e hooks ([tópico 05](05-skills-subagentes-e-hooks.md)).
 
@@ -51,7 +51,7 @@ Cada sessão tem um **modo de permissão**, que define o que roda sem perguntar.
 
 ### Dar uma forma de verificação
 
-O "prumo" do agente é qualquer coisa que ele rode e que dê "passou" ou "falhou": um arquivo de teste, o código de saída do build, um linter, um script que compara saídas, uma captura de tela ao lado do mockup. Se o repositório já tem uma dessas coisas, a linha mais útil do `CLAUDE.md` é o comando que a roda. [1]
+O "prumo" do agente é qualquer coisa que ele rode e que dê "passou" ou "falhou": um arquivo de teste, o código de saída do build, um linter, um script que compara saídas, uma captura de tela ao lado do mockup. Se o repositório já tem uma dessas coisas, <mark>a linha mais útil do `CLAUDE.md` é o comando que a roda</mark>. [1]
 
 A documentação descreve quatro níveis de rigor, do mais solto ao mais firme:
 
@@ -92,7 +92,7 @@ Os controles que você tem:
 - `/rewind` (ou `Esc` duas vezes com o prompt vazio): volta código, conversa ou ambos a um ponto anterior. Os checkpoints cobrem arquivos editados pelas ferramentas de edição do Claude, não os alterados por comandos Bash, e não substituem o git. [1]
 - `claude --continue` retoma a sessão mais recente do diretório; `claude --resume` deixa escolher.
 
-Há uma regra de ouro da documentação para correções: se você corrigiu a mesma coisa duas vezes e continua errado, **não faça uma terceira correção**: rode `/clear` e escreva um prompt melhor que incorpore o que aprendeu. A conversa com duas tentativas fracassadas tem justamente isso para o Claude reler. [1]
+Há uma regra de ouro da documentação para correções: <mark>se você corrigiu a mesma coisa duas vezes e continua errado, **não faça uma terceira correção**</mark>: rode `/clear` e escreva um prompt melhor que incorpore o que aprendeu. A conversa com duas tentativas fracassadas tem justamente isso para o Claude reler. [1]
 
 ### Prompts melhores: dizer o que ele não enxerga
 
@@ -126,7 +126,7 @@ Para duas tarefas ao mesmo tempo sem colisão, use worktrees: `claude --worktree
 
 ### Sem código
 
-No Claude Code, abra um projeto seu e pressione `Shift+Tab` até a barra mostrar "plan mode on". Peça: "como as tarefas são salvas hoje?" e depois "proponha um plano para marcar tarefa como concluída". Observe que ele lê e escreve o plano, mas não edita nenhum arquivo de código antes de você aprovar. Rode `/clear` ao terminar e note que a conversa recomeça do zero, sem o histórico anterior.
+No Claude Code, abra um projeto seu e pressione `Shift+Tab` até a barra mostrar "plan mode on". Peça: "como as tarefas são salvas hoje?" e depois "proponha um plano para marcar tarefa como concluída". <mark>Observe que ele lê e escreve o plano, mas não edita nenhum arquivo de código antes de você aprovar</mark>. Rode `/clear` ao terminar e note que a conversa recomeça do zero, sem o histórico anterior.
 
 ### Com código
 
@@ -164,9 +164,9 @@ Para a mesma sessão em modo não interativo (CI, scripts), a documentação mos
 ## Decisões e trade-offs
 
 - **Plano sempre?** Não. Plano em mudanças de vários arquivos ou território desconhecido; dispense em correções de uma linha.
-- **Nível de verificação:** quanto mais firme (hook `Stop`), menos você vigia, mas mais configuração e mais manutenção. A documentação aconselha manter pequeno o conjunto de regras impostas: se você chegar a quarenta, a maioria provavelmente são preferências que o Claude poderia ponderar sozinho. [1]
+- **Nível de verificação:** quanto mais firme (hook `Stop`), menos você vigia, mas mais configuração e mais manutenção. A documentação aconselha <mark>manter pequeno o conjunto de regras impostas</mark>: se você chegar a quarenta, a maioria provavelmente são preferências que o Claude poderia ponderar sozinho. [1]
 - **Modo de permissão:** Manual é seguro, mas depois do décimo pedido você aprova sem ler; `bypassPermissions` só em ambiente descartável. `auto` fica no meio, com um classificador, que é um julgamento de modelo e pode errar: regras que não podem falhar vão em `deny` ou hook. [1]
-- **Sessão longa ou várias curtas?** Várias curtas, uma por tarefa, com `/clear` entre elas. Com janela de 1M de tokens e compactação automática, ficar sem espaço é raro, mas contexto focado dá respostas melhores e custa menos.
+- **Sessão longa ou várias curtas?** <mark>Várias curtas, uma por tarefa, com `/clear` entre elas</mark>. Com janela de 1M de tokens e compactação automática, ficar sem espaço é raro, mas contexto focado dá respostas melhores e custa menos.
 - **Subagente ou conversa principal?** Subagente para saída longa ou revisor independente; para tarefa curta, é mais lento e caro.
 
 ## Erros comuns

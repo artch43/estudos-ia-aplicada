@@ -13,7 +13,7 @@ RAG significa "geração aumentada por recuperação" (Retrieval-Augmented Gener
 
 Com IA é igual. O modelo não conhece os dados da sua empresa, e esses dados não cabem todos de uma vez na janela de contexto (o espaço de texto que o modelo lê em cada chamada). Então, antes de responder, o sistema busca só os trechos relevantes e os entrega ao modelo junto com a pergunta.
 
-Repare que isso muda onde está o problema. Se a resposta saiu errada, a pergunta útil quase nunca é "o modelo é ruim?", e sim "o trecho certo chegou até ele?". Esta etapa inteira existe para você controlar essa chegada: cortar bem, guardar bem, buscar bem, reordenar e provar de onde veio.
+Repare que isso muda onde está o problema. Se a resposta saiu errada, <mark>a pergunta útil quase nunca é "o modelo é ruim?", e sim "o trecho certo chegou até ele?"</mark>. Esta etapa inteira existe para você controlar essa chegada: cortar bem, guardar bem, buscar bem, reordenar e provar de onde veio.
 
 Um exemplo que vai reaparecer nos tópicos: um cliente pergunta "Qual o prazo de reembolso do plano anual?". O sistema busca na base de documentos o trecho "O reembolso do plano anual pode ser pedido em até 7 dias corridos", entrega esse trecho ao modelo e a resposta sai com a fonte: "7 dias corridos [Política de reembolso, p. 3]".
 
@@ -57,16 +57,16 @@ A ordem do roadmap agrupa por tema. Para aprender, funciona melhor seguir o cami
 
 ![Diagrama do caminho completo do RAG. Fase 1, preparar: documentos, chunking, embedding e banco vetorial. Fase 2, responder: pergunta, embedding, busca dos k trechos mais próximos no banco, reranking opcional, prompt com pergunta e trechos, e o modelo respondendo com citação da fonte.](./img/rag-caminho-completo.png)
 
-- O chunking decide o que pode ser encontrado. Se o pedaço está mal cortado, nenhuma etapa seguinte o conserta.
+- <mark>O chunking decide o que pode ser encontrado</mark>. Se o pedaço está mal cortado, nenhuma etapa seguinte o conserta.
 - A busca vetorial e a BM25 trazem muitos candidatos (por exemplo, 50). O reranking reduz a poucos (por exemplo, 5).
 - Os metadados guardados no banco (documento, página, minuto) são o que permite citar a fonte no final.
-- Cada etapa pode ser medida separadamente. Isso será tema da etapa de Evals: quando o RAG erra, quase sempre é na busca, e não na geração.
+- Cada etapa pode ser medida separadamente. Isso será tema da etapa de Evals: <mark>quando o RAG erra, quase sempre é na busca, e não na geração</mark>.
 
 ## Projeto prático: RAG de uma base de conhecimento
 
 ### Objetivo
 
-Construir um sistema que responde perguntas sobre um conteúdo real que você conhece, citando de onde tirou cada resposta. O projeto percorre todos os tópicos da etapa, e a regra de ouro é mudar **uma coisa por vez** e medir.
+Construir um sistema que responde perguntas sobre um conteúdo real que você conhece, citando de onde tirou cada resposta. O projeto percorre todos os tópicos da etapa, e <mark>a regra de ouro é mudar **uma coisa por vez** e medir</mark>.
 
 ### Escolha o conteúdo
 
@@ -96,7 +96,7 @@ O número de 80% é uma meta de partida sugerida, não um padrão da indústria;
 
 ### Armadilhas comuns
 
-- **Mexer no prompt quando o problema é a busca.** Antes de reescrever o prompt, olhe os pedaços que voltaram. Se o trecho certo não está entre eles, o modelo não tem como acertar.
+- **Mexer no prompt quando o problema é a busca.** Antes de reescrever o prompt, olhe os pedaços que voltaram. <mark>Se o trecho certo não está entre eles, o modelo não tem como acertar</mark>.
 - **Mudar várias coisas de uma vez.** Se você troca o tamanho do pedaço e o banco juntos, não sabe qual dos dois ajudou.
 - **Perguntas de teste fáceis demais.** Se todas usam as palavras do texto, a busca vetorial parecerá perfeita e você só descobrirá o problema em produção. Inclua sinônimos, siglas e perguntas sem resposta.
 - **Perder a origem dos pedaços.** Sem documento e página em cada chunk, não há citação possível depois.

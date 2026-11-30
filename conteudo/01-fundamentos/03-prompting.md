@@ -9,21 +9,21 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Prompt é o texto com que você pede algo ao modelo. Pense nele como o briefing que você daria a um estagiário muito rápido, mas que não sabe nada sobre a sua empresa: quanto mais claro o briefing, melhor o resultado.
+Prompt é o texto com que você pede algo ao modelo. Pense nele como o briefing que você daria a um estagiário muito rápido, mas que não sabe nada sobre a sua empresa: <mark>quanto mais claro o briefing, melhor o resultado</mark>.
 
 ## Por que isso importa
 
 Você escreve "resuma esse ticket" e, a cada chamada, recebe um resumo de tamanho e estilo diferentes. O seu programa tenta ler o resultado e quebra. O modelo não errou: a tarefa é que estava mal explicada.
 
-Antes de pensar em técnicas mais caras, como RAG (dar documentos ao modelo) ou fine-tuning (treiná-lo), o prompt é a primeira coisa a ajustar. É rápido, não exige dados de treino e dá para desfazer. A Anthropic avisa, porém, que nem toda falha se resolve com prompt (às vezes trocar de modelo melhora custo e velocidade mais fácil) e que o guia dela pressupõe que você já tem critérios de sucesso, uma forma de testá-los e um primeiro rascunho [1].
+Antes de pensar em técnicas mais caras, como RAG (dar documentos ao modelo) ou fine-tuning (treiná-lo), <mark>o prompt é a primeira coisa a ajustar</mark>. É rápido, não exige dados de treino e dá para desfazer. A Anthropic avisa, porém, que nem toda falha se resolve com prompt (às vezes trocar de modelo melhora custo e velocidade mais fácil) e que o guia dela pressupõe que você já tem critérios de sucesso, uma forma de testá-los e um primeiro rascunho [1].
 
 ## Como funciona
 
 ### A ideia central: o modelo só enxerga o que está no texto
 
-O modelo não conhece a sua empresa, o seu cliente nem o que você pensou ao escrever. Ele só tem o texto que você manda. O que não está lá, ele precisa adivinhar, e um bom palpite ainda é um palpite.
+O modelo não conhece a sua empresa, o seu cliente nem o que você pensou ao escrever. <mark>Ele só tem o texto que você manda</mark>. O que não está lá, ele precisa adivinhar, e um bom palpite ainda é um palpite.
 
-Imagine entregar a um freelancer este bilhete: "Resuma esse ticket." Ele pode escrever uma linha, um parágrafo ou uma lista. Agora imagine este: "Resuma em até 3 frases, para um gerente que não conhece o produto, destacando o impacto no cliente." A segunda versão não é mais "inteligente", é só mais completa. Os guias oficiais repetem poucas técnicas simples, que formam o resto desta seção.
+Imagine entregar a um freelancer este bilhete: "Resuma esse ticket." Ele pode escrever uma linha, um parágrafo ou uma lista. Agora imagine este: "Resuma em até 3 frases, para um gerente que não conhece o produto, destacando o impacto no cliente." <mark>A segunda versão não é mais "inteligente", é só mais completa</mark>. Os guias oficiais repetem poucas técnicas simples, que formam o resto desta seção.
 
 ### As partes de um bom prompt
 
@@ -48,7 +48,7 @@ Compare:
 
 ### 2. Mostre exemplos (few-shot)
 
-Se você quer um formato, mostre um. A documentação diz que exemplos são uma das formas mais confiáveis de controlar formato, tom e estrutura. O guia recomenda incluir de 3 a 5 exemplos, relevantes e variados, dentro de tags `<example>` (vários juntos dentro de `<examples>`) para o modelo separá-los das instruções [2].
+Se você quer um formato, mostre um. A documentação diz que <mark>exemplos são uma das formas mais confiáveis de controlar formato, tom e estrutura</mark>. O guia recomenda incluir de 3 a 5 exemplos, relevantes e variados, dentro de tags `<example>` (vários juntos dentro de `<examples>`) para o modelo separá-los das instruções [2].
 
 Isso funciona porque os modelos aprendem a tarefa só olhando demonstrações no texto, sem treino adicional, como mostrou o artigo do GPT-3, que chama isso de *few-shot learning* ("aprender com poucos exemplos") [5]. Os nomes vêm da quantidade de exemplos: *zero-shot* é sem exemplo nenhum, *one-shot* é com um, *few-shot* é com alguns.
 
@@ -82,11 +82,11 @@ Veja uma evolução típica para a tarefa "classificar tickets":
 2. **Versão 2:** "Classifique o ticket em uma destas categorias: cobranca, bug, duvida, cancelamento. Responda só com a categoria." Melhor, mas casos de fronteira ("a fatura veio errada e quero cancelar") ficam inconsistentes.
 3. **Versão 3:** a versão 2 mais três exemplos, incluindo um caso de fronteira com a regra de desempate ("se o cliente quer cancelar, é cancelamento, mesmo que fale de cobrança").
 
-Cada versão resolve uma falha que você viu nos dados. Essa é a regra: o prompt cresce a partir dos erros observados, não de um palpite.
+Cada versão resolve uma falha que você viu nos dados. Essa é a regra: <mark>o prompt cresce a partir dos erros observados, não de um palpite</mark>.
 
 ### Medir, não sentir
 
-Um prompt é como uma receita: só dá para saber se melhorou provando várias vezes. O ciclo é: definir o que é "bom", montar casos de teste, rodar, mudar **uma** coisa e rodar de novo. A OpenAI descreve o mesmo ciclo: escrever *evals* (testes automáticos) para ter uma linha de base, ajustar o prompt, rodar os testes de novo, e só depois considerar fine-tuning [6]. A etapa de [Evals](../04-evals/01-golden-set.md) deste roadmap aprofunda isso.
+Um prompt é como uma receita: <mark>só dá para saber se melhorou provando várias vezes</mark>. O ciclo é: definir o que é "bom", montar casos de teste, rodar, mudar **uma** coisa e rodar de novo. A OpenAI descreve o mesmo ciclo: escrever *evals* (testes automáticos) para ter uma linha de base, ajustar o prompt, rodar os testes de novo, e só depois considerar fine-tuning [6]. A etapa de [Evals](../04-evals/01-golden-set.md) deste roadmap aprofunda isso.
 
 Veja uma versão em miniatura do ciclo, em Python, sem API: um "modelo" simulado por regras (apenas para mostrar o mecanismo de medição), duas versões dele e 8 tickets com a categoria certa:
 
@@ -171,7 +171,7 @@ Exercício de medição: guarde 20 tickets reais com a categoria certa, rode o p
 
 ## Erros comuns
 
-- Ajustar o prompt olhando 2 ou 3 casos, sem conjunto de teste.
+- <mark>Ajustar o prompt olhando 2 ou 3 casos, sem conjunto de teste</mark>.
 - Mudar várias coisas de uma vez e não saber o que melhorou.
 - Pedir muitas tarefas diferentes num prompt só.
 - Misturar a entrada do usuário com as instruções, sem delimitar, o que confunde o modelo e facilita ataques de prompt injection.

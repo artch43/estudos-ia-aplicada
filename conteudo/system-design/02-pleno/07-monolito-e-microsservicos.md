@@ -9,15 +9,15 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Um **monólito** é uma aplicação que roda como uma unidade só: todo o código vai junto, é publicado junto e, em geral, usa um único banco de dados. Os **microsserviços** dividem a aplicação em vários programas pequenos, cada um dono de uma parte do negócio, que conversam pela rede. Pense numa cozinha. O monólito é um restaurante com uma cozinha só, onde todos se esbarram, mas a comunicação é um grito. Os microsserviços são uma praça de alimentação: cada banca toca o próprio negócio e pode crescer sozinha, mas agora é preciso combinar tudo por bilhetes, filas no caixa e entregadores. Não existe "melhor". Existe o que combina com o tamanho do seu time e do seu problema.
+<mark>Um **monólito** é uma aplicação que roda como uma unidade só</mark>: todo o código vai junto, é publicado junto e, em geral, usa um único banco de dados. Os **microsserviços** dividem a aplicação em vários programas pequenos, cada um dono de uma parte do negócio, que conversam pela rede. Pense numa cozinha. O monólito é um restaurante com uma cozinha só, onde todos se esbarram, mas a comunicação é um grito. Os microsserviços são uma praça de alimentação: cada banca toca o próprio negócio e pode crescer sozinha, mas agora é preciso combinar tudo por bilhetes, filas no caixa e entregadores. Não existe "melhor". Existe o que combina com o tamanho do seu time e do seu problema.
 
 ## Por que isso importa
 
-Esta é uma das decisões mais caras de reverter em software. Dividir cedo demais cria um sistema distribuído sem necessidade: toda chamada vira uma chamada de rede, que pode falhar, demorar e chegar duplicada. Dividir tarde demais deixa um time de 80 pessoas pisando no mesmo código, com cada publicação travada pela mais lenta.
+<mark>Esta é uma das decisões mais caras de reverter em software</mark>. Dividir cedo demais cria um sistema distribuído sem necessidade: toda chamada vira uma chamada de rede, que pode falhar, demorar e chegar duplicada. Dividir tarde demais deixa um time de 80 pessoas pisando no mesmo código, com cada publicação travada pela mais lenta.
 
 Há também muito modismo. Martin Fowler observou que quase todos os sistemas de microsserviços bem-sucedidos começaram como um monólito que ficou grande demais, e que os que começaram como microsserviços do zero costumam ter sérios problemas [1]. Por isso a recomendação deste tópico: monólito primeiro, e microsserviços como uma evolução motivada, não como ponto de partida.
 
-Exemplo para ancorar. Uma loja com 10 mil pedidos por dia e um time de 6 pessoas cabe com folga em um monólito. Um marketplace com 400 engenheiros e um milhão de pedidos por dia tem outro problema, principalmente de organização de pessoas, e é aí que a divisão começa a compensar.
+Exemplo para ancorar. <mark>Uma loja com 10 mil pedidos por dia e um time de 6 pessoas cabe com folga em um monólito</mark>. Um marketplace com 400 engenheiros e um milhão de pedidos por dia tem outro problema, principalmente de organização de pessoas, e é aí que a divisão começa a compensar.
 
 O que se espera de cada nível: o júnior explica a diferença entre os dois estilos. O pleno sabe propor um monólito modular, escolher fronteiras e explicar a comunicação síncrona e assíncrona. O sênior sabe **quando não dividir** e planeja a migração sem parar o negócio.
 
@@ -71,7 +71,7 @@ Se um pedido precisa passar por vários serviços **em sequência síncrona**, a
 10 serviços em cadeia, cada um 99,9%: disponibilidade = 99.00%  (~430 min fora do ar por mês)
 ```
 
-Cada serviço novo na cadeia síncrona piora o conjunto. Por isso a comunicação entre serviços importa tanto quanto a divisão.
+<mark>Cada serviço novo na cadeia síncrona piora o conjunto</mark>. Por isso a comunicação entre serviços importa tanto quanto a divisão.
 
 ![Cadeia síncrona Cliente, Gateway, Pedidos, Estoque, Pagamento e E-mail, cada serviço com 99,9%: 5 serviços em sequência dão 99,5%. Na versão alternativa o E-mail fica atrás de uma fila, fora da resposta, e só 4 serviços contam para o cliente.](./img/cadeia-disponibilidade.png)
 
@@ -115,7 +115,7 @@ O catálogo é mantido com **health checks**, que tiram instâncias com defeito 
 
 Uma regra de decisão que funciona bem:
 
-1. **Comece por um monólito modular**, com fronteiras pelo negócio ("pedidos", "pagamentos"), não por camada técnica.
+1. <mark>**Comece por um monólito modular**</mark>, com fronteiras pelo negócio ("pedidos", "pagamentos"), não por camada técnica.
 2. **Meça** o que dói: tempo de build, conflitos de deploy, um módulo que precisa de escala diferente, um time que trava outro.
 3. **Extraia um módulo por vez**, começando pelo que tem fronteira mais clara e menos dados compartilhados.
 4. **Dê ao novo serviço seu próprio banco** e migre os dados com cuidado. Serviços que compartilham o mesmo banco são um monólito distribuído: os piores dos dois mundos.
@@ -160,14 +160,14 @@ print(f"\nSíncrono : {ok_sync} de {PEDIDOS} pedidos concluídos")
 print(f"Assíncrono: {ok_async} de {PEDIDOS} pedidos concluídos; {len(fila_email)} e-mails esperam reenvio")
 ```
 
-O ponto é conceitual: a fila transforma "falha do e-mail" em "e-mail atrasado", sem tirar a compra do cliente. Em produção, essa fila precisa de reenvio com limite e de uma fila de mensagens mortas, como visto em [Filas, pub/sub e eventos](04-filas-e-eventos.md).
+O ponto é conceitual: <mark>a fila transforma "falha do e-mail" em "e-mail atrasado"</mark>, sem tirar a compra do cliente. Em produção, essa fila precisa de reenvio com limite e de uma fila de mensagens mortas, como visto em [Filas, pub/sub e eventos](04-filas-e-eventos.md).
 
 ## Decisões e trade-offs
 
-- **Monólito, modular ou microsserviços?** Time pequeno, produto novo: monólito modular. Vários times, domínios claros, necessidades de escala e deploy diferentes: serviços. A decisão é tanto sobre pessoas quanto sobre tecnologia (a ideia de que a arquitetura reflete a estrutura da organização é conhecida como lei de Conway).
+- **Monólito, modular ou microsserviços?** <mark>Time pequeno, produto novo: monólito modular</mark>. Vários times, domínios claros, necessidades de escala e deploy diferentes: serviços. A decisão é tanto sobre pessoas quanto sobre tecnologia (a ideia de que a arquitetura reflete a estrutura da organização é conhecida como lei de Conway).
 - **Tamanho do serviço.** "Micro" não quer dizer "minúsculo". Um serviço deve ser grande o bastante para ser dono de uma capacidade de negócio completa. Serviços pequenos demais criam conversas excessivas entre si.
 - **Síncrono ou assíncrono.** Síncrono quando o chamador precisa da resposta agora; assíncrono quando pode esperar ou quando o acoplamento temporal é um risco. Misturar os dois é normal.
-- **Banco por serviço ou compartilhado.** Banco compartilhado parece prático e destrói a independência: qualquer mudança de esquema vira um problema de todos. O banco por serviço custa em consultas entre serviços, que viram APIs, eventos ou cópias de leitura.
+- **Banco por serviço ou compartilhado.** <mark>Banco compartilhado parece prático e destrói a independência</mark>: qualquer mudança de esquema vira um problema de todos. O banco por serviço custa em consultas entre serviços, que viram APIs, eventos ou cópias de leitura.
 - **Gateway único ou BFFs.** Um gateway só é simples, mas vira gargalo de equipe. Um por tipo de cliente dá autonomia, com mais peças para manter.
 
 ## Erros comuns

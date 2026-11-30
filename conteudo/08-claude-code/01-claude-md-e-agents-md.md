@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-O `CLAUDE.md` é o bilhete que você deixa na porta para o agente ler no começo de toda sessão, com o que ele não consegue descobrir sozinho olhando o código. O `AGENTS.md` é a mesma ideia num formato aberto, que várias ferramentas entendem.
+O `CLAUDE.md` é o bilhete que você deixa na porta para o agente ler no começo de toda sessão, <mark>com o que ele não consegue descobrir sozinho olhando o código</mark>. O `AGENTS.md` é a mesma ideia num formato aberto, que várias ferramentas entendem.
 
 ## Por que isso importa
 
 Imagine um professor substituto que chega todo dia sem saber nada da turma. Se houver uma folha na mesa dizendo "a prova é na sexta, a Ana precisa sentar na frente", o dia corre bem. Sem a folha, ele pergunta tudo de novo, ou pior: decide sozinho e erra.
 
-O Claude Code funciona assim. Cada sessão nova começa com a "memória" vazia (o Claude trabalha em um ciclo de juntar contexto, agir e verificar, mas não carrega a conversa de ontem), e o `CLAUDE.md` é lido no início de toda sessão. Ele é o jeito de você escrever uma vez o que, senão, teria de repetir toda manhã. A documentação observa que a maioria das pessoas só edita o `CLAUDE.md` e o `settings.json`, e que o resto da pasta `.claude/` é opcional. [1][4][5]
+O Claude Code funciona assim. Cada sessão nova começa com a "memória" vazia (o Claude trabalha em um ciclo de juntar contexto, agir e verificar, mas não carrega a conversa de ontem), e o `CLAUDE.md` é lido no início de toda sessão. <mark>Ele é o jeito de você escrever uma vez o que, senão, teria de repetir toda manhã</mark>. A documentação observa que a maioria das pessoas só edita o `CLAUDE.md` e o `settings.json`, e que o resto da pasta `.claude/` é opcional. [1][4][5]
 
 A documentação dá um critério simples para decidir quando escrever uma linha nele. Adicione algo quando:
 
@@ -32,7 +32,7 @@ Exemplo: o seu projeto roda testes com `pnpm vitest run`, mas o agente tenta `np
 
 O `CLAUDE.md` é um arquivo de texto comum em Markdown (a formatação simples com `#` para títulos e `-` para listas), sem campos obrigatórios.
 
-O ponto mais importante da página inteira: **o `CLAUDE.md` é contexto, não trava**. A documentação explica que o conteúdo chega ao Claude como uma mensagem do usuário depois do prompt de sistema (o conjunto de instruções interno do Claude Code), e que "não há garantia de obediência estrita", principalmente para instruções vagas ou conflitantes. O Claude lê, tenta seguir e, quase sempre, segue. Mas a decisão, a cada turno, continua sendo dele. [1][2]
+O ponto mais importante da página inteira: <mark>**o `CLAUDE.md` é contexto, não trava**</mark>. A documentação explica que o conteúdo chega ao Claude como uma mensagem do usuário depois do prompt de sistema (o conjunto de instruções interno do Claude Code), e que "não há garantia de obediência estrita", principalmente para instruções vagas ou conflitantes. O Claude lê, tenta seguir e, quase sempre, segue. Mas a decisão, a cada turno, continua sendo dele. [1][2]
 
 Quando uma regra não admite exceção ("nunca editar a pasta `migrations/`"), o caminho certo é um **hook** (um comando que o Claude Code executa automaticamente em momentos fixos, como "antes de usar uma ferramenta") ou uma regra de permissão, que o programa aplica independentemente do que o modelo decida. Se você já escreveu uma linha em maiúsculas e o Claude continua ignorando, a documentação diz que "IMPORTANTE" provavelmente não resolve: ou o arquivo ficou longo e a linha se perdeu, ou a regra é daquelas sem exceção e deveria ser um hook. [1][2]
 
@@ -57,7 +57,7 @@ Uma garantia útil: o `CLAUDE.md` da raiz sobrevive ao `/compact` (o comando que
 
 ### O que colocar e o que não colocar
 
-A regra de ouro da documentação: coloque no arquivo só o que o Claude **não consegue descobrir lendo o código**. Cada linha custa um pouco da atenção do modelo em toda tarefa, seja relevante ou não. [2]
+A regra de ouro da documentação: <mark>coloque no arquivo só o que o Claude **não consegue descobrir lendo o código**</mark>. Cada linha custa um pouco da atenção do modelo em toda tarefa, seja relevante ou não. [2]
 
 **Coloque:**
 
@@ -184,7 +184,7 @@ Vamos montar as regras do projeto "lista de tarefas" no formato que serve a vár
 - Visual: siga o @DESIGN.md (cores e fontes).
 ```
 
-Repare: o `AGENTS.md` não descreve a arquitetura (o Claude lê o código), e os comandos são exatos, para o Claude conferir o próprio trabalho. O formato curto segue o exemplo da página de boas práticas, e o `@AGENTS.md` seguido de uma seção "Claude Code" é o padrão da documentação de memória. [1][2]
+Repare: o `AGENTS.md` não descreve a arquitetura (o Claude lê o código), e <mark>os comandos são exatos, para o Claude conferir o próprio trabalho</mark>. O formato curto segue o exemplo da página de boas práticas, e o `@AGENTS.md` seguido de uma seção "Claude Code" é o padrão da documentação de memória. [1][2]
 
 Alternativa sem conteúdo específico do Claude: `ln -s AGENTS.md CLAUDE.md` cria um link simbólico (um "atalho" de arquivo). Mas a documentação lista duas ressalvas: as ferramentas de edição do Claude se recusam a escrever através do link e mandam editar o alvo, `AGENTS.md`; e no Windows criar o link exige privilégios de administrador ou o Modo Desenvolvedor, e o Git pode baixar o link como um arquivo de texto de uma linha, deixando o `CLAUDE.md` vazio de instruções. Se alguém do time usa Windows, prefira o import. [1]
 
@@ -192,16 +192,16 @@ Depois de criar, abra uma sessão nova e rode `/context all` para confirmar que 
 
 ## Decisões e trade-offs
 
-- **Um arquivo ou vários?** Comece com um. Quando crescer, divida em `.claude/rules/*.md`, um assunto por arquivo. Regras com `paths:` no cabeçalho (como `src/api/**/*.ts`) só entram quando o Claude mexe em arquivo que combina. [1]
+- **Um arquivo ou vários?** <mark>Comece com um. Quando crescer, divida</mark> em `.claude/rules/*.md`, um assunto por arquivo. Regras com `paths:` no cabeçalho (como `src/api/**/*.ts`) só entram quando o Claude mexe em arquivo que combina. [1]
 - **Só usa Claude Code?** O `CLAUDE.md` basta. **Usa várias ferramentas?** `AGENTS.md` como fonte única e um `CLAUDE.md` que o importa (ou o ajuste `claude-md-and-agents-md`).
 - **Preferências pessoais** vão em `CLAUDE.local.md` (no `.gitignore`) ou em `~/.claude/CLAUDE.md`.
-- **Regra que não pode falhar:** hook ou permissão, não `CLAUDE.md`. [1][2]
+- **Regra que não pode falhar:** <mark>hook ou permissão, não `CLAUDE.md`</mark>. [1][2]
 - **Procedimento longo e raro** (como "publicar uma versão"): skill, que pesa menos no contexto, pois só nome e descrição ficam sempre visíveis.
 - **Prática da comunidade, não regra oficial:** tratar o arquivo como um "diário de erros", com uma linha nova a cada falha do agente. Funciona, desde que você também apague linhas obsoletas.
 
 ## Erros comuns
 
-- Aceitar o arquivo do `/init` sem podar. Acima de 200 linhas a documentação avisa que a obediência cai. [1]
+- Aceitar o arquivo do `/init` sem podar. <mark>Acima de 200 linhas a documentação avisa que a obediência cai</mark>. [1]
 - Instruções vagas ("escreva código limpo") em vez de verificáveis.
 - Contradições entre o arquivo global e o do projeto: o Claude pode seguir qualquer um.
 - Descrever o que o código já mostra (árvore de pastas, lista de dependências).

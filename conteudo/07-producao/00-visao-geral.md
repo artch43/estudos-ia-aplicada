@@ -11,14 +11,14 @@ atualizado_em: 2026-11-29
 
 Até aqui, você construiu coisas que funcionam na sua máquina, com você de único usuário. Colocar no ar é outro jogo, parecido com abrir um restaurante depois de só ter cozinhado em casa. Na sua cozinha, se o prato queimou, você percebe na hora, e ninguém mais está esperando. No restaurante, aparecem clientes que pedem tudo ao mesmo tempo, fornecedores que atrasam e pratos que saem errados sem que ninguém na cozinha saiba por quê.
 
-Produção é isso: o mesmo código, mas agora com pessoas de verdade, em horários que você não escolhe, dependendo de um serviço externo (o provedor do modelo) que você não controla. Com usuários reais surgem quatro problemas, e cada tópico desta etapa resolve um:
+Produção é isso: o mesmo código, mas agora com pessoas de verdade, em horários que você não escolhe, <mark>dependendo de um serviço externo (o provedor do modelo) que você não controla</mark>. Com usuários reais surgem quatro problemas, e cada tópico desta etapa resolve um:
 
 1. **Respostas ruins sem explicação.** Uma resposta errada pode vir da busca, do prompt, de uma ferramenta ou do próprio modelo. Sem um registro do que aconteceu, é impossível investigar. A solução é a **observabilidade**: registrar cada etapa de cada requisição.
 2. **O provedor falha.** O modelo fica lento ou fora do ar por alguns minutos. A solução são **retries** (tentar de novo o que é passageiro) e **fallbacks** (o plano B, como trocar de modelo).
 3. **Os limites estouram.** Todo provedor limita quanto você pode usar por minuto, e um usuário pode esgotar a cota de todos. A solução é entender os **rate limits**, controlar o consumo por usuário e saber reagir ao erro 429 ("muitas requisições").
 4. **Picos de tráfego.** Trabalho pesado, como indexar um PDF grande, não pode rodar dentro da requisição. A solução é uma **fila** que absorve o pico e processa no ritmo que os limites permitem.
 
-Repare numa coisa: nenhum desses quatro problemas existe quando só você usa o sistema. Eles só aparecem com volume, e por isso ficam escondidos até o dia do lançamento. Esta etapa é sobre se antecipar a eles.
+Repare numa coisa: <mark>nenhum desses quatro problemas existe quando só você usa o sistema</mark>. Eles só aparecem com volume, e por isso ficam escondidos até o dia do lançamento. Esta etapa é sobre se antecipar a eles.
 
 ### Como as peças se encaixam
 
@@ -33,7 +33,7 @@ Pense no fluxo de uma pergunta, da esquerda para a direita:
 
 ## Ordem sugerida de estudo
 
-Comece por observabilidade, porque ela é a "lanterna": com ela ligada, você enxerga o efeito de tudo o que vem depois (cada retry, cada 429, cada mensagem na fila). Depois estude retries e fallbacks, que lidam com falhas do provedor. Em seguida, rate limits, que explicam por que o 429 acontece e como evitá-lo. Termine com filas, que juntam tudo: absorvem picos, respeitam limites e repetem tarefas com paciência.
+Comece por observabilidade, <mark>porque ela é a "lanterna": com ela ligada, você enxerga o efeito de tudo o que vem depois</mark> (cada retry, cada 429, cada mensagem na fila). Depois estude retries e fallbacks, que lidam com falhas do provedor. Em seguida, rate limits, que explicam por que o 429 acontece e como evitá-lo. Termine com filas, que juntam tudo: absorvem picos, respeitam limites e repetem tarefas com paciência.
 
 Se você já está com um projeto no ar e sofrendo de um problema específico, pode pular direto ao tópico correspondente: cada um funciona sozinho. A ordem acima é a que constrói o raciocínio do jeito mais natural.
 
@@ -59,7 +59,7 @@ Publicar o RAG que você construiu nas etapas anteriores de modo que ele aguente
 3. **Crie o limite por usuário.** Implemente um balde de fichas por usuário e responda 429 com `Retry-After` quando passar do limite. Leia os headers `anthropic-ratelimit-*` e registre-os. *Armadilha:* guardar o balde só na memória de uma instância; com duas instâncias, o limite efetivo dobra. Use um armazenamento compartilhado.
 4. **Trate falhas do provedor.** Defina timeout, retries com espera crescente (deixe o SDK cuidar disso) e um modelo reserva para erros 5xx, 529 e 429 persistente. Registre no trace qual modelo respondeu e quantas tentativas foram feitas. *Armadilha:* repetir o 429 do teto mensal de gasto, que não se resolve com tentativa.
 5. **Mova a indexação para uma fila.** Uma rota recebe o documento novo, enfileira e responde 202. Um consumidor divide, gera embeddings e grava no índice, de forma idempotente. Configure retries com atraso e uma dead letter queue. *Armadilha:* consumidor não idempotente; uma reentrega duplica os chunks no índice.
-6. **Teste sob pressão.** Simule 50 usuários simultâneos, um deles abusivo, e envie 100 documentos de uma vez. Force falhas do provedor. Observe os traces. *Armadilha:* testar só o caminho feliz. O objetivo aqui é quebrar de propósito.
+6. **Teste sob pressão.** Simule 50 usuários simultâneos, um deles abusivo, e envie 100 documentos de uma vez. Force falhas do provedor. Observe os traces. *Armadilha:* testar só o caminho feliz. <mark>O objetivo aqui é quebrar de propósito.</mark>
 7. **Feche o ciclo.** Pegue as três piores respostas dos traces e acrescente ao seu golden set. *Armadilha:* olhar os traces só quando algo pega fogo; reserve um horário fixo para revisá-los.
 
 ### Critérios de pronto

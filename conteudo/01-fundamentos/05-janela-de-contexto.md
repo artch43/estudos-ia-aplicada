@@ -9,19 +9,19 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-A janela de contexto é a mesa onde o modelo espalha tudo o que precisa para responder: suas instruções, a conversa até agora, os documentos que você mandou e a própria resposta. O que não está sobre a mesa, o modelo não enxerga, e a mesa tem tamanho fixo.
+A janela de contexto é a mesa onde o modelo espalha tudo o que precisa para responder: suas instruções, a conversa até agora, os documentos que você mandou e a própria resposta. <mark>O que não está sobre a mesa, o modelo não enxerga</mark>, e a mesa tem tamanho fixo.
 
 ## Por que isso importa
 
 Imagine um colega muito inteligente que, toda vez que você fala com ele, acorda sem lembrar de nada. Para ele ajudar, você entrega uma pasta com tudo: o que vocês combinaram antes, os documentos relevantes e a pergunta nova. A pasta tem um tamanho máximo.
 
-É exatamente assim que um modelo de linguagem (o "cérebro" por trás de chatbots como o Claude e o ChatGPT) funciona. Ele não guarda memória entre uma chamada e outra. A sensação de conversa vem de o programa reenviar o histórico inteiro a cada mensagem nova. A documentação da Anthropic descreve a janela como a "memória de trabalho" do modelo, diferente do enorme conjunto de textos com que ele foi treinado.
+É exatamente assim que um modelo de linguagem (o "cérebro" por trás de chatbots como o Claude e o ChatGPT) funciona. <mark>Ele não guarda memória entre uma chamada e outra</mark>. A sensação de conversa vem de o programa reenviar o histórico inteiro a cada mensagem nova. A documentação da Anthropic descreve a janela como a "memória de trabalho" do modelo, diferente do enorme conjunto de textos com que ele foi treinado.
 
 Isso traz três consequências práticas:
 
 - **Custo e demora crescem a cada turno.** Num chat com 40 mensagens, cada nova pergunta reenvia as 39 anteriores.
 - **Existe um limite duro.** Se a pasta não cabe, a chamada falha ou a resposta é cortada.
-- **Mais papel na mesa nem sempre ajuda.** Quanto mais texto na janela, mais a precisão e a lembrança de detalhes diminuem. A documentação chama isso de *context rot* ("apodrecimento do contexto") e conclui que escolher o que entra na janela é tão importante quanto o espaço disponível [1].
+- **Mais papel na mesa nem sempre ajuda.** Quanto mais texto na janela, mais a precisão e a lembrança de detalhes diminuem. A documentação chama isso de *context rot* ("apodrecimento do contexto") e conclui que <mark>escolher o que entra na janela é tão importante quanto o espaço disponível</mark> [1].
 
 Um caso real: você cola o manual inteiro de 300 páginas em todo prompt de um assistente de suporte. Cabe, mas cada pergunta fica cara e lenta, e às vezes o modelo responde com base na seção errada. Entender a janela ajuda você a decidir o que entra em cada chamada.
 
@@ -42,7 +42,7 @@ A medida de espaço é o *token*, um pedaço de texto parecido com uma sílaba (
 
 ### O mecanismo, turno a turno
 
-O ponto mais importante: **a API não guarda a conversa**. Quem guarda é o seu código. A cada turno acontece o seguinte:
+O ponto mais importante: **<mark>a API não guarda a conversa</mark>**. Quem guarda é o seu código. A cada turno acontece o seguinte:
 
 1. **Você monta a entrada.** System prompt + todas as mensagens anteriores (suas e do modelo) + a mensagem nova.
 2. **A API envia tudo ao modelo.** Os turnos anteriores são preservados por inteiro.
@@ -67,7 +67,7 @@ turno | tokens enviados nesta chamada | total pago em entrada até aqui
    10 |                           630 |                           3375
 ```
 
-Repare em duas colunas. A do meio cresce em linha reta: cada turno reenvia 65 tokens a mais (pergunta mais resposta anteriores). A da direita, o que você paga de entrada no total, cresce muito mais rápido: no turno 10 você já enviou 3.375 tokens, embora a conversa "nova" tenha só uns 650. Conversas longas custam mais do que o tamanho final sugere, porque o início é reenviado de novo e de novo.
+Repare em duas colunas. A do meio cresce em linha reta: cada turno reenvia 65 tokens a mais (pergunta mais resposta anteriores). A da direita, o que você paga de entrada no total, cresce muito mais rápido: no turno 10 você já enviou 3.375 tokens, embora a conversa "nova" tenha só uns 650. <mark>Conversas longas custam mais do que o tamanho final sugere</mark>, porque o início é reenviado de novo e de novo.
 
 ![Três barras horizontais mostram a mesma janela de contexto do assistente de suporte da loja Lumo nos turnos 1, 5 e 10. No turno 1, a barra tem 45 tokens: system de 25 e a pergunta nova de 20. No turno 5, tem 305 tokens: system de 25, quatro pares de pergunta e resposta de 65 tokens cada e a pergunta nova. No turno 10, tem 630 tokens: system, nove pares de 65 e a pergunta nova. Depois de cada pergunta nova há um espaço tracejado reservado para a resposta de 45 tokens, e uma linha tracejada à direita marca o limite da janela, em escala ilustrativa.](./img/janela-acumulando-turnos.png)
 
@@ -90,11 +90,11 @@ O `stop_reason` é o campo que diz por que a resposta terminou. A documentação
 
 ### A qualidade cai antes do limite
 
-Ter espaço não significa que o modelo vai usar bem tudo o que está ali. Um estudo conhecido, "Lost in the Middle" (Liu e colegas, 2023, publicado na TACL), mediu isso em tarefas de perguntas sobre vários documentos e de recuperação de pares chave-valor. O desempenho foi melhor quando a informação relevante estava no começo ou no fim do texto e caiu quando ela estava no meio, mesmo em modelos feitos para contextos longos [2]. O estudo é de 2023 e os modelos melhoraram desde então, mas o aprendizado se mantém: posição e quantidade de texto afetam o resultado, e o jeito de saber o efeito no seu caso é medir.
+Ter espaço não significa que o modelo vai usar bem tudo o que está ali. Um estudo conhecido, "Lost in the Middle" (Liu e colegas, 2023, publicado na TACL), mediu isso em tarefas de perguntas sobre vários documentos e de recuperação de pares chave-valor. O desempenho foi melhor quando a informação relevante estava no começo ou no fim do texto e caiu quando ela estava no meio, mesmo em modelos feitos para contextos longos [2]. O estudo é de 2023 e os modelos melhoraram desde então, mas o aprendizado se mantém: <mark>posição e quantidade de texto afetam o resultado</mark>, e o jeito de saber o efeito no seu caso é medir.
 
 ![Uma curva em forma de U, em desenho ilustrativo, mostra o acerto do modelo conforme a posição da informação entre 20 documentos: alto nas posições 1 a 3 e 18 a 20, baixo no meio. Abaixo, duas fileiras numeradas de 1 a 20 mostram o mesmo fato, 'reembolso em até 7 dias'. No cenário A ele está no documento 1 e a resposta sai certa. No cenário B está no documento 10 e a resposta sai errada.](./img/perdido-no-meio.png)
 
-Por que isso acontece? A Anthropic dá uma explicação intuitiva: nos modelos baseados em *transformers* (a arquitetura da maioria dos LLMs), cada token pode "olhar" para todos os outros, o que cria n² relações entre pares para n tokens. Quanto mais tokens, mais esse "orçamento de atenção" se espalha, e cada token novo gasta um pouco dele. A conclusão prática do artigo: trate o contexto como recurso finito, com retorno decrescente, e procure o menor conjunto de tokens úteis que produz o resultado desejado [3].
+Por que isso acontece? A Anthropic dá uma explicação intuitiva: nos modelos baseados em *transformers* (a arquitetura da maioria dos LLMs), cada token pode "olhar" para todos os outros, o que cria n² relações entre pares para n tokens. Quanto mais tokens, mais esse "orçamento de atenção" se espalha, e cada token novo gasta um pouco dele. A conclusão prática do artigo: <mark>trate o contexto como recurso finito, com retorno decrescente</mark>, e procure o menor conjunto de tokens úteis que produz o resultado desejado [3].
 
 ### O que fazer quando a conversa cresce
 
@@ -174,7 +174,7 @@ Para acompanhar a conversa em código, o padrão é este: guardar a lista `mensa
 | Conversa ou agente longo | Resumir, limpar resultados antigos, usar memória externa |
 | Mesmo prefixo repetido em toda chamada | [Prompt caching](../05-custo-e-latencia/04-prompt-caching.md): reduz custo e tempo, mas o espaço continua ocupado |
 
-- **Janela grande não substitui busca.** Ela responde "cabe?", não "o modelo vai achar?" nem "quanto custa?".
+- **<mark>Janela grande não substitui busca</mark>.** Ela responde "cabe?", não "o modelo vai achar?" nem "quanto custa?".
 - **Se cabe, ainda pergunte se vale.** Colocar tudo "por garantia" gasta atenção do modelo e dinheiro. Um prompt enxuto costuma ser melhor e mais barato.
 - **Organize bem.** Em documentos longos, a Anthropic recomenda pedir primeiro que o modelo extraia os trechos relevantes e só depois execute a tarefa [5].
 - **Reserve espaço para a resposta.** O `max_tokens` também sai da janela, e com thinking ativo a conta é maior.

@@ -11,9 +11,9 @@ atualizado_em: 2026-11-29
 
 Imagine a diferença entre um consultor e um assistente. O consultor ouve seu problema e dá conselhos. O assistente também pega o telefone, consulta a agenda e marca a reunião. Até aqui, o modelo era só o consultor: respondia texto. Nesta etapa ele vira o assistente e passa a **agir**: consultar uma API, buscar um dado, criar uma nota, abrir uma issue.
 
-Agir traz uma pergunta nova: **quem decide cada passo?** Se é o seu código, você tem um workflow. Se é o modelo, você tem um agente. E quando o passo é arriscado (pagar, apagar, enviar), uma pessoa precisa aprovar antes. A etapa responde a essas perguntas em seis tópicos.
+Agir traz uma pergunta nova: **quem decide cada passo?** <mark>Se é o seu código, você tem um workflow. Se é o modelo, você tem um agente.</mark> E quando o passo é arriscado (pagar, apagar, enviar), uma pessoa precisa aprovar antes. A etapa responde a essas perguntas em seis tópicos.
 
-Um detalhe tranquiliza quem está começando: **o modelo nunca executa nada sozinho.** Ele só devolve um pedido ("quero chamar esta função com estes dados"), e quem executa é o seu programa. Todo o resto da etapa, de agentes a MCP, é variação desse mesmo combinado. Entender isso tira o mistério e mostra onde pôr os freios.
+Um detalhe tranquiliza quem está começando: <mark>**o modelo nunca executa nada sozinho.**</mark> Ele só devolve um pedido ("quero chamar esta função com estes dados"), e quem executa é o seu programa. Todo o resto da etapa, de agentes a MCP, é variação desse mesmo combinado. Entender isso tira o mistério e mostra onde pôr os freios.
 
 ## Ordem sugerida de estudo
 
@@ -26,7 +26,7 @@ Siga a ordem abaixo: cada tópico usa o anterior.
 5. [Workflows](05-workflows.md): quando os passos são conhecidos, um fluxo fixo vence um agente, e o estado durável evita refazer trabalho depois de uma falha.
 6. [Human-in-the-loop](06-human-in-the-loop.md): pausar e pedir aprovação antes de ações irreversíveis.
 
-Se tiver pouco tempo, faça 1, 2 e 6 primeiro: eles dão o essencial para construir algo útil e seguro. Para a decisão central da etapa (agente ou workflow), leia 2 e 5 em sequência.
+<mark>Se tiver pouco tempo, faça 1, 2 e 6 primeiro</mark>: eles dão o essencial para construir algo útil e seguro. Para a decisão central da etapa (agente ou workflow), leia 2 e 5 em sequência.
 
 ## Como as peças se encaixam
 
@@ -47,7 +47,7 @@ MCP (ferramentas padronizadas)   workflow (você decide os passos)
                     human-in-the-loop (uma pessoa aprova o que é arriscado)
 ```
 
-Uma regra que atravessa todos os tópicos, vinda da Anthropic: encontre a solução mais simples possível e só aumente a complexidade quando necessário. Na prática: chamada única, depois workflow, e só então agente [3].
+Uma regra que atravessa todos os tópicos, vinda da Anthropic: <mark>encontre a solução mais simples possível e só aumente a complexidade quando necessário</mark>. Na prática: chamada única, depois workflow, e só então agente [3].
 
 ## Vídeos para estudar
 
@@ -61,7 +61,7 @@ Uma regra que atravessa todos os tópicos, vinda da Anthropic: encontre a soluç
 
 Pegar o RAG que você construiu na etapa 02 e expô-lo como uma **tool MCP**, de modo que o Claude Desktop ou o Claude Code consiga buscar na sua base de conhecimento. Depois, adicionar uma segunda tool que **age** (criar uma nota ou abrir uma issue) e exigir aprovação humana antes de ela executar.
 
-Ao terminar, você terá usado a etapa inteira: tool use (o modelo pede), MCP (o encaixe padrão) e human-in-the-loop (a barreira antes da ação). Repare que o projeto **não precisa de um agente**: uma tool de leitura e uma de ação bastam, e esse é o ponto da regra "o mais simples que resolve".
+Ao terminar, você terá usado a etapa inteira: tool use (o modelo pede), MCP (o encaixe padrão) e human-in-the-loop (a barreira antes da ação). Repare que <mark>o projeto **não precisa de um agente**</mark>: uma tool de leitura e uma de ação bastam, e esse é o ponto da regra "o mais simples que resolve".
 
 ### Passos sugeridos
 

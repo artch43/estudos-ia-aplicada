@@ -9,11 +9,11 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Um banco de dados é um sistema especializado em guardar informação de forma duradoura e achá-la rápido. A analogia é uma biblioteca. Os livros são os dados. O jeito de organizar as prateleiras (por assunto, por autor, por cor) é o modelo de dados. O catálogo com fichas ordenadas, que diz em que prateleira está cada livro, é o índice. Sem catálogo, achar um livro exige passar por todas as prateleiras. Com catálogo, você vai direto. Existem tipos diferentes de bibliotecas, cada um bom em um uso: o relacional (fichas e tabelas bem organizadas), o de documentos (pastas com tudo de um assunto junto), o chave-valor (um armário de gavetas numeradas), o colunar (para somar uma coluna inteira) e o de grafos (para seguir ligações entre coisas).
+Um banco de dados é um sistema especializado em <mark>guardar informação de forma duradoura e achá-la rápido</mark>. A analogia é uma biblioteca. Os livros são os dados. O jeito de organizar as prateleiras (por assunto, por autor, por cor) é o modelo de dados. O catálogo com fichas ordenadas, que diz em que prateleira está cada livro, é o índice. Sem catálogo, achar um livro exige passar por todas as prateleiras. Com catálogo, você vai direto. Existem tipos diferentes de bibliotecas, cada um bom em um uso: o relacional (fichas e tabelas bem organizadas), o de documentos (pastas com tudo de um assunto junto), o chave-valor (um armário de gavetas numeradas), o colunar (para somar uma coluna inteira) e o de grafos (para seguir ligações entre coisas).
 
 ## Por que isso importa
 
-O banco de dados costuma ser o ponto mais difícil de mudar e o primeiro a virar gargalo. Aplicações são fáceis de multiplicar: sobem-se 10 cópias do servidor e pronto. Os dados são uma coisa só, e todas as cópias dependem deles. Por isso duas decisões aparecem cedo e custam caro:
+<mark>O banco de dados costuma ser o ponto mais difícil de mudar e o primeiro a virar gargalo</mark>. Aplicações são fáceis de multiplicar: sobem-se 10 cópias do servidor e pronto. Os dados são uma coisa só, e todas as cópias dependem deles. Por isso duas decisões aparecem cedo e custam caro:
 
 1. **Qual tipo de banco usar**, o que define como você modela os dados e o que consegue perguntar a eles.
 2. **Como indexar**, o que define se as consultas respondem em microssegundos ou em segundos.
@@ -92,7 +92,7 @@ Para mostrar o pedido, uma leitura traz tudo, sem JOINs. É a ideia de guardar j
 
 ### Modelando os dados
 
-**Modelar** é decidir que tabelas (ou documentos) existem e como se ligam. Uma regra útil: **modele pelas perguntas que você fará**. Liste as consultas mais importantes ("pedidos de um cliente por data", "produtos mais vendidos no mês") e desenhe a estrutura para responder a elas bem.
+**Modelar** é decidir que tabelas (ou documentos) existem e como se ligam. Uma regra útil: <mark>**modele pelas perguntas que você fará**</mark>. Liste as consultas mais importantes ("pedidos de um cliente por data", "produtos mais vendidos no mês") e desenhe a estrutura para responder a elas bem.
 
 Em relacional, você parte do mundo real (clientes, pedidos, itens) e normaliza; as perguntas ganham flexibilidade com JOINs. Em NoSQL, você parte das consultas e **desnormaliza**: copia dados para que cada pergunta seja respondida lendo um lugar só. Desnormalizar troca espaço e simplicidade de leitura por trabalho extra na escrita (manter as cópias coerentes).
 
@@ -138,7 +138,7 @@ A ferramenta para checar é o **plano de execução** (`EXPLAIN`), que mostra co
 
 ### Quando usar cada um
 
-Uma regra de bolso: **comece com um relacional**, em geral PostgreSQL. Ele resolve a grande maioria dos problemas, tem consultas flexíveis e garantias fortes. Procure outra coisa quando houver uma necessidade concreta:
+Uma regra de bolso: <mark>**comece com um relacional**, em geral PostgreSQL</mark>. Ele resolve a grande maioria dos problemas, tem consultas flexíveis e garantias fortes. Procure outra coisa quando houver uma necessidade concreta:
 
 | Necessidade | Considere |
 | --- | --- |
@@ -197,21 +197,21 @@ com índice:    0.003 ms  resultado 14 linhas
 plano com cliente_id + 0: SCAN pedidos
 ```
 
-Resultado: a mesma resposta (14 linhas), cerca de 17 ms sem índice e menos de 0,01 ms com índice, uma diferença de milhares de vezes. E na última linha, a função aplicada à coluna fez o banco voltar ao `SCAN`. Os tempos variam com a máquina, mas a ordem de grandeza se mantém. Para o PostgreSQL, o equivalente é `EXPLAIN` (ou `EXPLAIN ANALYZE`) antes da consulta [5].
+Resultado: a mesma resposta (14 linhas), <mark>cerca de 17 ms sem índice e menos de 0,01 ms com índice, uma diferença de milhares de vezes</mark>. E na última linha, a função aplicada à coluna fez o banco voltar ao `SCAN`. Os tempos variam com a máquina, mas a ordem de grandeza se mantém. Para o PostgreSQL, o equivalente é `EXPLAIN` (ou `EXPLAIN ANALYZE`) antes da consulta [5].
 
 ## Decisões e trade-offs
 
-- **Relacional por padrão.** Flexibilidade de consulta e integridade valem mais do que o ganho de desempenho teórico de outras famílias, na maioria dos sistemas pequenos e médios.
+- **Relacional por padrão.** <mark>Flexibilidade de consulta e integridade valem mais do que o ganho de desempenho teórico de outras famílias</mark>, na maioria dos sistemas pequenos e médios.
 - **NoSQL por um motivo concreto.** Escala de escrita, estrutura variável, latência mínima, grafo. "É moderno" não é motivo.
 - **Normalizar ou desnormalizar?** Normalize por padrão. Desnormalize onde uma leitura quente exigir, ciente de que as cópias precisam ser mantidas coerentes.
-- **Quantos índices?** Os que cobrem as consultas frequentes. Mais índices aceleram leituras e freiam escritas. Revise periodicamente quais não são usados.
+- **Quantos índices?** Os que cobrem as consultas frequentes. <mark>Mais índices aceleram leituras e freiam escritas</mark>. Revise periodicamente quais não são usados.
 - **Um banco ou vários?** Vários dão ferramentas certas para cada tarefa, mas multiplicam a operação e o risco de dados fora de sincronia.
 - **O que se espera de cada nível?** Júnior: explicar as famílias, escrever SQL com JOIN e criar um índice para uma consulta lenta. Pleno: modelar pelas consultas, ler planos de execução e escolher entre bancos. Sênior: decidir quando um banco único não basta, planejar migrações de modelo sem parar o sistema, e saber quando *não* introduzir outro banco.
 
 ## Erros comuns
 
 - Escolher o banco pela moda e depois descobrir que a consulta principal é impossível nele.
-- Não ter índice em chaves estrangeiras e em colunas de filtro frequentes.
+- <mark>Não ter índice em chaves estrangeiras e em colunas de filtro frequentes</mark>.
 - Criar índice em toda coluna.
 - Aplicar função na coluna do `WHERE` e perder o índice.
 - Guardar arquivos grandes (imagens, vídeos) dentro do banco, em vez de um armazenamento de objetos com a referência no banco.

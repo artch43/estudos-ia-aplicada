@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Cache é uma cópia de um dado guardada num lugar mais rápido e mais próximo de quem vai usá-lo. Pense numa cozinha de restaurante. O estoque grande fica no depósito, no fim do corredor. Mas o cozinheiro deixa sal, azeite e cebola na bancada, ao alcance da mão, porque os usa o tempo todo. A bancada é pequena e só cabe o que é mais usado; o depósito tem tudo, mas custa uma caminhada. Em software, o depósito é o banco de dados (ou uma API externa, ou um cálculo pesado) e a bancada é uma memória rápida, como o Redis. O preço: a cópia pode ficar velha se o original mudar.
+<mark>Cache é uma cópia de um dado guardada num lugar mais rápido e mais próximo de quem vai usá-lo</mark>. Pense numa cozinha de restaurante. O estoque grande fica no depósito, no fim do corredor. Mas o cozinheiro deixa sal, azeite e cebola na bancada, ao alcance da mão, porque os usa o tempo todo. A bancada é pequena e só cabe o que é mais usado; o depósito tem tudo, mas custa uma caminhada. Em software, o depósito é o banco de dados (ou uma API externa, ou um cálculo pesado) e a bancada é uma memória rápida, como o Redis. O preço: a cópia pode ficar velha se o original mudar.
 
 ## Por que isso importa
 
@@ -17,7 +17,7 @@ Imagine uma loja online com 10 mil pedidos de página por dia. Cada vez que algu
 
 Isso é desperdício: cada consulta ocupa uma conexão e leva talvez 20 ms. Se você guardar a resposta na memória por alguns minutos, a segunda pessoa a pedir o produto 42 recebe tudo em 1 ms, e o banco nem fica sabendo.
 
-Os ganhos são três: menor latência (tempo de resposta), menor carga no banco (que é a peça mais difícil de escalar) e menor custo. Um cache também aguenta pequenas quedas do banco, porque continua servindo o que já tem. A própria Amazon relata esse padrão: o cache entra, a latência cai, o banco é reduzido, e depois ninguém lembra como era a vida antes dele [1].
+Os ganhos são três: <mark>menor latência (tempo de resposta), menor carga no banco (que é a peça mais difícil de escalar) e menor custo</mark>. Um cache também aguenta pequenas quedas do banco, porque continua servindo o que já tem. A própria Amazon relata esse padrão: o cache entra, a latência cai, o banco é reduzido, e depois ninguém lembra como era a vida antes dele [1].
 
 
 ## Como funciona
@@ -37,7 +37,7 @@ A métrica central é a **taxa de acerto** (hit rate): de cada 100 pedidos, quan
 | 90% | 3 ms | 100 |
 | 99% | 1,2 ms | 10 |
 
-Ir de 90% para 99% parece pouco, mas o banco passa a receber um décimo das consultas. Em sistemas grandes, isso decide se o banco aguenta ou cai.
+<mark>Ir de 90% para 99% parece pouco, mas o banco passa a receber um décimo das consultas</mark>. Em sistemas grandes, isso decide se o banco aguenta ou cai.
 
 ![Fluxo cache-aside entre aplicação, cache Redis e banco de dados para o produto 42: 1 a aplicação pergunta ao cache; 2a se acerto, o cache devolve o dado em 1 ms (seta dourada); 2b se erro, o cache responde vazio, 3 a aplicação consulta o banco em 20 ms e 4 grava no cache com TTL de 5 minutos.](./img/cache-aside-fluxo.png)
 
@@ -64,7 +64,7 @@ Há cinco padrões clássicos, e o que muda entre eles é quem fala com o banco 
 | Write-back | (n/a) | Grava só no cache; o banco recebe depois, em lote |
 | Write-around | (n/a) | Grava só no banco; o cache só enche na leitura |
 
-**Cache-aside (carregamento sob demanda)** é o padrão mais usado, e o que você deve saber de cor. Funciona assim, passo a passo, com o produto 42:
+**Cache-aside (carregamento sob demanda)** <mark>é o padrão mais usado, e o que você deve saber de cor</mark>. Funciona assim, passo a passo, com o produto 42:
 
 1. A aplicação pede `produto:42` ao cache.
 2. Erro: o cache não tem.
@@ -131,7 +131,7 @@ Você pode ver o cache do navegador funcionando agora.
 3. Clique em um arquivo, como uma imagem ou um `.js`, e abra os **Headers** (Cabeçalhos) da resposta. Procure `Cache-Control` (ele diz por quanto tempo guardar) e `ETag` (um carimbo de versão).
 4. Agora recarregue forçando (Ctrl+Shift+R, ou Cmd+Shift+R no Mac). O navegador ignora o cache e baixa tudo de novo; compare a coluna Time.
 
-O que observar: arquivos que mudam pouco ficam em cache por muito tempo; a página em si, quase nunca. É a regra do TTL aplicada a uma camada que você usa todo dia.
+O que observar: <mark>arquivos que mudam pouco ficam em cache por muito tempo; a página em si, quase nunca</mark>. É a regra do TTL aplicada a uma camada que você usa todo dia.
 
 ### Com código
 
@@ -251,14 +251,14 @@ Num sistema com vários servidores, a trava precisa ser distribuída (por exempl
 
 ## Decisões e trade-offs
 
-- **Cachear:** dado lido muito mais do que escrito, caro de obter e que tolera defasagem (catálogo, perfil público). **Não cachear:** dado que muda o tempo todo, que exige valor exato (saldo, estoque final) ou lido uma vez só.
+- **Cachear:** <mark>dado lido muito mais do que escrito, caro de obter e que tolera defasagem</mark> (catálogo, perfil público). **Não cachear:** dado que muda o tempo todo, que exige valor exato (saldo, estoque final) ou lido uma vez só.
 - **TTL curto ou longo:** TTL curto reduz defasagem e aumenta carga no banco; TTL longo faz o oposto. Comece com o maior valor que o negócio aceita.
 - **Cache local ou compartilhado:** local é mais rápido, porém cada servidor tem o seu e eles podem divergir; compartilhado (Redis) dá uma visão única, ao custo de uma ida à rede. Muitos sistemas usam os dois em camadas.
-- **O cache vira dependência crítica.** Se o banco só aguenta 10% do tráfego e o cache absorve 90%, uma queda ou reinício do cache derruba o banco. Planeje aquecimento, limite de carga e alternativas, tema que reaparece em resiliência na etapa Sênior [1].
+- <mark>**O cache vira dependência crítica.**</mark> Se o banco só aguenta 10% do tráfego e o cache absorve 90%, uma queda ou reinício do cache derruba o banco. Planeje aquecimento, limite de carga e alternativas, tema que reaparece em resiliência na etapa Sênior [1].
 
 ## Erros comuns
 
-- Cachear sem TTL e sem plano de invalidação, e descobrir dados velhos meses depois.
+- <mark>Cachear sem TTL e sem plano de invalidação</mark>, e descobrir dados velhos meses depois.
 - Guardar dados de um usuário numa chave que serve a todos (por exemplo, `perfil` sem o ID), mostrando o dado de uma pessoa a outra. É um problema de segurança, não só de bug.
 - Esquecer de cachear a ausência: pedir um ID que não existe faz o banco ser consultado toda vez. Guarde também o "não existe", por pouco tempo.
 - Tratar o cache como fonte da verdade e guardar nele o único exemplar de um dado.

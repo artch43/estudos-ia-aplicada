@@ -9,15 +9,15 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Um `DESIGN.md` descreve como o produto deve parecer (cores, fontes, espaçamentos, componentes). Uma spec descreve o que construir. Os dois tiram do agente a tarefa de adivinhar.
+Um `DESIGN.md` descreve como o produto deve parecer (cores, fontes, espaçamentos, componentes). Uma spec descreve o que construir. <mark>Os dois tiram do agente a tarefa de adivinhar</mark>.
 
 ## Por que isso importa
 
 Se você pede a um pintor "pinte a sala de um tom bonito", cada tentativa sai diferente. Se entrega a paleta com o código de cada tinta, o resultado se repete, mesmo que quem pinta mude.
 
-Com agentes é igual. Sem um guia visual, cada tela nova sai com um azul ligeiramente diferente, e o botão da página de login não combina com o da lista. Sem spec, o agente "entende" o pedido do jeito mais conservador: a documentação do Claude Code observa que o Claude tende a ler um pedido de forma conservadora e a construir o menor que o satisfaça, porque não sabe o quanto você esperava. Quem escreve "adicione tarefas" pode receber só um campo de texto, sem validação, sem tratamento de lista vazia e sem testes. [3]
+Com agentes é igual. <mark>Sem um guia visual, cada tela nova sai com um azul ligeiramente diferente</mark>, e o botão da página de login não combina com o da lista. Sem spec, o agente "entende" o pedido do jeito mais conservador: a documentação do Claude Code observa que o Claude tende a ler um pedido de forma conservadora e a construir o menor que o satisfaça, porque não sabe o quanto você esperava. Quem escreve "adicione tarefas" pode receber só um campo de texto, sem validação, sem tratamento de lista vazia e sem testes. [3]
 
-Um aviso de honestidade: **nada disso é recurso oficial do Claude Code**. O Claude Code lê arquivos que você aponta; ele não conhece a palavra "DESIGN.md". O formato `DESIGN.md` é um projeto aberto do Google Labs, em versão alpha. A técnica de gerar uma spec pedindo ao Claude que entreviste você, essa sim, está na documentação oficial. Cada trecho abaixo diz de qual lado está. [1][2]
+Um aviso de honestidade: <mark>**nada disso é recurso oficial do Claude Code**</mark>. O Claude Code lê arquivos que você aponta; ele não conhece a palavra "DESIGN.md". O formato `DESIGN.md` é um projeto aberto do Google Labs, em versão alpha. A técnica de gerar uma spec pedindo ao Claude que entreviste você, essa sim, está na documentação oficial. Cada trecho abaixo diz de qual lado está. [1][2]
 
 ## Como funciona
 
@@ -30,7 +30,7 @@ Segundo a especificação, um `DESIGN.md` é uma representação em texto simple
 1. **Tokens** em YAML. Um "token de design" é um valor com nome, como `primary: "#2F5D50"`. YAML é um formato de texto para listas e pares nome-valor, indentado com espaços. Os tokens são os valores **normativos**: se prosa e token discordam, vale o token.
 2. **Prosa** em Markdown. Explica o porquê e como aplicar, em seções. A prosa pode usar nomes descritivos ("verde-floresta") que correspondem aos nomes dos tokens (`primary`).
 
-Resumindo: os tokens dão ao agente o valor exato, e a prosa dá o julgamento para os casos que nenhum token cobre. [2]
+Resumindo: <mark>os tokens dão ao agente o valor exato, e a prosa dá o julgamento para os casos que nenhum token cobre</mark>. [2]
 
 ![Diagrama de um DESIGN.md do app Lista de Tarefas em duas faixas. A faixa de cima traz os tokens em YAML: primary "#2F5D50", on-primary "#FFFFFF", danger "#B8422E" e o componente button-primary com backgroundColor referenciando {colors.primary}. A faixa de baixo traz a prosa: "Um único tom de destaque. O vermelho aparece só em erros". Uma seta leva as duas faixas ao agente, que as lê e gera um botão verde com texto branco e cantos de 8px.](./img/design-md-tokens-e-prosa.png)
 
@@ -72,7 +72,7 @@ Na prosa, um trecho de código no formato `` `@components/button.html` `` é uma
 
 #### Como o agente usa o arquivo
 
-O Claude Code não procura o `DESIGN.md` sozinho. Há três jeitos de ele chegar ao arquivo:
+<mark>O Claude Code não procura o `DESIGN.md` sozinho</mark>. Há três jeitos de ele chegar ao arquivo:
 
 1. **Pelo prompt:** "crie a tela de login seguindo `DESIGN.md`". Barato, mas você precisa lembrar.
 2. **Por um import no `CLAUDE.md`:** a linha `@DESIGN.md` carrega o arquivo inteiro em toda sessão. Bom se o arquivo é curto e quase toda tarefa mexe na interface. Ruim se ele é longo: o import organiza, mas não economiza contexto. [4]
@@ -228,7 +228,7 @@ REFERÊNCIA QUEBRADA: button-danger backgroundColor {colors.perigo}
 button-primary: contraste 7.49:1 -> passa no AA (mínimo 4,5:1)
 ```
 
-É exatamente esse tipo de erro silencioso que faz um agente "inventar" uma cor: com a referência quebrada, ele não sabe qual vermelho usar.
+É exatamente esse tipo de erro silencioso que faz um agente "inventar" uma cor: <mark>com a referência quebrada, ele não sabe qual vermelho usar</mark>.
 
 Agora a spec, em `docs/specs/lista-tarefas.md` (esqueleto):
 
@@ -257,8 +257,8 @@ E o pedido que junta tudo, numa sessão nova: `Implemente docs/specs/lista-taref
 - **Formato oficial ou o seu?** O formato do Google Labs está em alpha e pode mudar. Se mudar, o que fica é a ideia: valores exatos num lugar só, mais a razão deles em prosa. Use o formato se valorizar a CLI de validação; senão, um arquivo próprio e curto serve. [1]
 - **Import ou menção no prompt?** Import (`@DESIGN.md` no `CLAUDE.md`) garante que o agente sempre sabe, mas gasta contexto em toda sessão. Para arquivos grandes, prefira regra com `paths` ou um pedido explícito.
 - **Spec grande ou pequena?** Uma por funcionalidade. Spec de 20 páginas ninguém lê, nem o agente.
-- **Onde fica a verdade?** Se o código e o `DESIGN.md` divergirem, corrija um dos dois: um arquivo desatualizado é pior que nenhum, porque o agente confia nele. O `/doctor prompt-audit` aponta, entre outras coisas, referências a arquivos que não existem.
-- **Spec não é trava.** Ela vira contexto, como o `CLAUDE.md`. O que precisa ser garantido (testes passando, build verde) deve ser verificado por comando. [3]
+- **Onde fica a verdade?** Se o código e o `DESIGN.md` divergirem, corrija um dos dois: <mark>um arquivo desatualizado é pior que nenhum, porque o agente confia nele</mark>. O `/doctor prompt-audit` aponta, entre outras coisas, referências a arquivos que não existem.
+- **Spec não é trava.** Ela vira contexto, como o `CLAUDE.md`. <mark>O que precisa ser garantido (testes passando, build verde) deve ser verificado por comando</mark>. [3]
 
 ## Erros comuns
 

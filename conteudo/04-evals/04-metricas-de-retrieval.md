@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Métricas de retrieval ("recuperação") avaliam só a etapa de busca de um RAG, como se você corrigisse separadamente a pesquisa na biblioteca e a redação do trabalho: elas contam quantos trechos certos vieram e em que posição.
+Métricas de retrieval ("recuperação") avaliam só a etapa de busca de um RAG, como se você corrigisse separadamente a pesquisa na biblioteca e a redação do trabalho: <mark>elas contam quantos trechos certos vieram e em que posição</mark>.
 
 ## Por que isso importa
 
 Num RAG (a técnica de buscar trechos de documentos e entregá-los ao modelo junto com a pergunta), a IA primeiro busca e depois escreve a resposta usando o que achou. Quando a resposta sai errada, há duas suspeitas: a busca não trouxe o trecho certo, ou trouxe e o modelo respondeu mal.
 
-Se você avalia só a resposta final, as duas se misturam. E se o trecho certo nem chegou ao modelo, nenhum prompt vai consertar. Medir a busca à parte mostra onde investir: no chunking (o jeito de picar os documentos), no embedding, na busca híbrida ou no reranker.
+Se você avalia só a resposta final, as duas se misturam. <mark>E se o trecho certo nem chegou ao modelo, nenhum prompt vai consertar.</mark> <mark>Medir a busca à parte mostra onde investir</mark>: no chunking (o jeito de picar os documentos), no embedding, na busca híbrida ou no reranker.
 
 Pense num aluno que entrega um trabalho ruim. Ele foi à biblioteca e voltou com os livros errados, ou voltou com os livros certos e escreveu mal? Você só sabe se conferir a pilha de livros separadamente do texto. Métricas de retrieval são essa conferência da pilha.
 
@@ -43,7 +43,7 @@ Para cada pergunta do [golden set](01-golden-set.md), os IDs dos trechos (ou doc
 Recall@k = (relevantes nos top k) / (total de relevantes)
 ```
 
-Não liga para a ordem dentro do top k: um relevante em 1º ou em 4º conta igual. Tem também uma armadilha: dá para chegar a 100% de recall simplesmente devolvendo tudo, então um recall alto com k enorme não prova nada.
+Não liga para a ordem dentro do top k: um relevante em 1º ou em 4º conta igual. Tem também uma armadilha: <mark>dá para chegar a 100% de recall simplesmente devolvendo tudo, então um recall alto com k enorme não prova nada</mark>.
 
 ### Precision@k: "quanto lixo veio junto?"
 
@@ -122,7 +122,7 @@ Leitura do exemplo: recall médio de 0,5 significa que metade dos trechos certos
 
 ### Voltando ao exemplo do reembolso
 
-Com `politica-12` em 4º lugar entre 5 resultados, o código abaixo dá: recall@5 = 1,0, precision@5 = 0,2, MRR = 0,25 e nDCG@5 = 0,431. Quando um reranker sobe o trecho certo para 1º, o recall continua 1,0, mas MRR e nDCG passam a 1,0. Repare que o recall nem se mexeu: ele não enxerga posição. É por isso que olhar uma métrica só engana.
+Com `politica-12` em 4º lugar entre 5 resultados, o código abaixo dá: recall@5 = 1,0, precision@5 = 0,2, MRR = 0,25 e nDCG@5 = 0,431. Quando um reranker sobe o trecho certo para 1º, o recall continua 1,0, mas MRR e nDCG passam a 1,0. <mark>Repare que o recall nem se mexeu: ele não enxerga posição.</mark> É por isso que olhar uma métrica só engana.
 
 ### Mas e se a pergunta não tem resposta nos documentos?
 
@@ -190,7 +190,7 @@ MRR         0.5
 nDCG@3 Q1   0.387
 ```
 
-Bate com a conta à mão. O caso graduado (`{"X": 3, "Y": 2, "Z": 1}` com a busca devolvendo `["Z", "X", "Y"]`) dá 0.817, e o exemplo do reembolso dá os números da seção anterior. Veja também o efeito de aumentar k numa lista de 10 resultados com dois relevantes nas posições 8 e 10: o recall é 0,0 com k = 3 e 5, 0,5 com k = 8 e 1,0 com k = 10, enquanto a precision fica entre 0 e 0,2. Um k grande "melhora" o recall, mas manda mais lixo ao modelo.
+Bate com a conta à mão. O caso graduado (`{"X": 3, "Y": 2, "Z": 1}` com a busca devolvendo `["Z", "X", "Y"]`) dá 0.817, e o exemplo do reembolso dá os números da seção anterior. Veja também o efeito de aumentar k numa lista de 10 resultados com dois relevantes nas posições 8 e 10: o recall é 0,0 com k = 3 e 5, 0,5 com k = 8 e 1,0 com k = 10, enquanto a precision fica entre 0 e 0,2. <mark>Um k grande "melhora" o recall, mas manda mais lixo ao modelo.</mark>
 
 ### Bibliotecas prontas: Ragas
 
@@ -215,9 +215,9 @@ Com LLM, `ContextRecall` quebra a resposta de referência em afirmações e conf
 
 ## Decisões e trade-offs
 
-- **Qual k usar.** O k da avaliação deve ser o k que você realmente manda ao modelo. Se o contexto leva 5 trechos, olhe recall@5. É comum medir também um k maior (20 a 50) para avaliar a busca antes do reranker.
+- **Qual k usar.** <mark>O k da avaliação deve ser o k que você realmente manda ao modelo.</mark> Se o contexto leva 5 trechos, olhe recall@5. É comum medir também um k maior (20 a 50) para avaliar a busca antes do reranker.
 - **Qual métrica olhar primeiro.** Recall@k para saber se a informação chegou; MRR e nDCG para ver se está bem posicionada. Recall alto com MRR baixo sugere que um [reranker](../02-rag/03-reranking.md) (modelo que reordena os resultados) ajuda. Os benchmarks de busca costumam reportar nDCG como métrica principal da tarefa de retrieval [5], e o recall@k continua útil para saber se a informação chegou.
-- **Gabarito por ID ou por LLM.** IDs são baratos, determinísticos e cabem no CI. Métricas com LLM não exigem gabarito de trechos, mas são ruidosas e custam chamadas. Prefira IDs quando der.
+- **Gabarito por ID ou por LLM.** <mark>IDs são baratos, determinísticos e cabem no CI</mark>. Métricas com LLM não exigem gabarito de trechos, mas são ruidosas e custam chamadas. Prefira IDs quando der.
 - **Sim/não ou graus.** O nDCG só compensa se você tem graus de relevância; com sim/não, MRR e MAP bastam.
 - **Limites do recall@k.** Ele e o precision@k ignoram a ordem dentro do top k, e um k grande pode inflar o recall.
 - **Do trecho ao documento.** Se o chunking muda, IDs de trechos quebram. Rotular o documento de origem (não só o trecho) mantém o gabarito válido; a métrica fica mais "frouxa", mas sobrevive a mudanças.

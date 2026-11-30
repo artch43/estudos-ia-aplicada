@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Pense em abrir um restaurante. No começo, uma pessoa cozinha, atende e cobra. Funciona com 10 clientes. Quando chegam 500 por noite, você precisa decidir: contrata mais cozinheiros? Monta uma bancada de pratos prontos para os pedidos que se repetem? Põe um recepcionista na porta para distribuir as mesas? Guarda as comandas num caderno organizado por número, para achar qualquer uma rápido? System design é o ofício de tomar essas decisões para software: quais peças existem, como conversam e o que acontece quando o movimento cresce 10 vezes. Esta etapa ensina as peças básicas. Nas próximas, você aprende a fazê-las sobreviver a falhas e a volumes enormes.
+Pense em abrir um restaurante. No começo, uma pessoa cozinha, atende e cobra. Funciona com 10 clientes. Quando chegam 500 por noite, você precisa decidir: contrata mais cozinheiros? Monta uma bancada de pratos prontos para os pedidos que se repetem? Põe um recepcionista na porta para distribuir as mesas? Guarda as comandas num caderno organizado por número, para achar qualquer uma rápido? <mark>System design é o ofício de tomar essas decisões para software</mark>: quais peças existem, como conversam e o que acontece quando o movimento cresce 10 vezes. Esta etapa ensina as peças básicas. Nas próximas, você aprende a fazê-las sobreviver a falhas e a volumes enormes.
 
 ## O que esta etapa cobre
 
@@ -26,7 +26,7 @@ A etapa Júnior tem oito tópicos. Juntos, formam o vocabulário e o raciocínio
 | Load balancer | Como dividir o tráfego entre várias cópias do servidor? |
 | Números de latência | Quanto tempo cada operação leva, e por que isso guia o desenho? |
 
-Você não precisa decorar tecnologias. Precisa entender o que cada peça faz, o que ela custa e o que acontece quando ela falha.
+Você não precisa decorar tecnologias. <mark>Precisa entender o que cada peça faz, o que ela custa e o que acontece quando ela falha</mark>.
 
 ## O que se espera de alguém neste nível
 
@@ -47,7 +47,7 @@ O que ainda não se espera: decidir sozinho a arquitetura de um sistema grande, 
 
 **Sênior ([etapa 03](../03-senior/00-visao-geral.md)).** Sabe quando não usar uma técnica. Pensa em falhas parciais, em consenso, em multi-região, em custo e em operação. Aponta o risco que ninguém viu e propõe a alternativa mais simples que resolve. Documenta decisões para outras pessoas.
 
-Uma regra de bolso: o júnior sabe o que é, o pleno sabe como funciona e quando usar, o sênior sabe quando não usar e o que dá errado.
+Uma regra de bolso: <mark>o júnior sabe o que é, o pleno sabe como funciona e quando usar, o sênior sabe quando não usar e o que dá errado</mark>.
 
 ## Ordem sugerida de estudo
 

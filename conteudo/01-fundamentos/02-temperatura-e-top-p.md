@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-A cada passo, o modelo monta uma "roleta" em que cada palavra possível ocupa uma fatia maior ou menor, e sorteia uma. Temperatura e top-p mexem nessa roleta: deixam a resposta mais previsível (bom para tarefas objetivas) ou mais solta (bom para texto criativo). Em alguns modelos atuais, porém, esses botões nem podem mais ser usados.
+A cada passo, o modelo monta uma "roleta" em que cada palavra possível ocupa uma fatia maior ou menor, e sorteia uma. <mark>Temperatura e top-p mexem nessa roleta</mark>: deixam a resposta mais previsível (bom para tarefas objetivas) ou mais solta (bom para texto criativo). Em alguns modelos atuais, porém, esses botões nem podem mais ser usados.
 
 ## Por que isso importa
 
 Você faz a mesma pergunta duas vezes e recebe duas respostas diferentes. Num chat de conversa, isso é normal e até agradável. Num sistema que classifica e-mails de clientes, é um defeito: o mesmo e-mail cai numa categoria hoje e em outra amanhã.
 
-Entender a roleta explica de onde vem essa variação, o que você consegue controlar e o que não consegue. Também evita dois erros caros: gastar horas "afinando" um número que o modelo que você usa nem aceita, e confiar em "temperatura 0" como se fosse garantia de resposta idêntica.
+Entender a roleta explica de onde vem essa variação, o que você consegue controlar e o que não consegue. Também evita dois erros caros: gastar horas "afinando" um número que o modelo que você usa nem aceita, e <mark>confiar em "temperatura 0" como se fosse garantia de resposta idêntica</mark>.
 
 ## Como funciona
 
@@ -57,7 +57,7 @@ Repare como a mesma lista de notas vira roletas bem diferentes. Em T = 0,2, " Pa
 
 ### Temperatura: o botão de "ousadia"
 
-A temperatura muda o formato da roleta, sem tirar nenhuma fatia:
+<mark>A temperatura muda o formato da roleta, sem tirar nenhuma fatia</mark>:
 
 - **Baixa (perto de 0):** a fatia mais provável fica enorme e as outras quase somem. A resposta é previsível, quase sempre a mesma. No limite (T tendendo a 0), o modelo sempre escolhe o token mais provável.
 - **1:** a roleta original do modelo, sem alteração.
@@ -73,7 +73,7 @@ T=2.0 top_p=1.0: {' Paris': 721,  ' a': 121, ' Lyon': 76, ' Londres': 82}
 
 ### Top-p: cortar a cauda
 
-O top-p (também chamado de *nucleus sampling*, "amostragem do núcleo") faz outra coisa: em vez de mudar o formato da roleta, ele tira dela as fatias improváveis. Imagine ordenar as palavras da mais para a menos provável e ir somando as porcentagens até chegar a p. Só as palavras dentro dessa soma continuam na roleta; as demais são descartadas, e as porcentagens restantes são reajustadas para voltar a somar 100%.
+O top-p (também chamado de *nucleus sampling*, "amostragem do núcleo") faz outra coisa: em vez de mudar o formato da roleta, <mark>ele tira dela as fatias improváveis</mark>. Imagine ordenar as palavras da mais para a menos provável e ir somando as porcentagens até chegar a p. Só as palavras dentro dessa soma continuam na roleta; as demais são descartadas, e as porcentagens restantes são reajustadas para voltar a somar 100%.
 
 Uma dúvida comum: "o que significa `top_p = 0.1`?" Significa que sobram só as palavras que, somadas, cobrem os 10% mais prováveis (e a palavra mais provável sempre fica, porque é a primeira a entrar na soma).
 
@@ -102,11 +102,11 @@ O **top-k** é um primo mais simples: mantém sempre um número fixo (k) de cand
 
 Atenção a este ponto, porque ele depende do modelo. O guia de migração da Anthropic para o Claude Sonnet 5.5 lista `temperature`, `top_p` e `top_k` entre as configurações que retornam erro 400: a instrução é removê-los. Para o Claude Haiku 5.5, o guia manda omitir os três e orientar o comportamento por prompt [5][6].
 
-Na prática: nesses modelos você não mexe na roleta. Você controla o comportamento com instruções claras, exemplos e formato de saída definido (veja [Prompting](03-prompting.md) e [Structured output](07-structured-output.md)). Em outros provedores os parâmetros continuam existindo, mas o suporte pode variar por modelo. Regra de ouro: confira a documentação do modelo exato.
+Na prática: <mark>nesses modelos você não mexe na roleta</mark>. Você controla o comportamento com instruções claras, exemplos e formato de saída definido (veja [Prompting](03-prompting.md) e [Structured output](07-structured-output.md)). Em outros provedores os parâmetros continuam existindo, mas o suporte pode variar por modelo. Regra de ouro: confira a documentação do modelo exato.
 
 ### Mas e se eu usar temperatura 0? A resposta vira sempre a mesma?
 
-Quase, mas não é garantido. Mesmo com temperatura 0, nem todo provedor promete a mesma resposta letra por letra: a OpenAI, por exemplo, descreve a saída dos modelos de linguagem como não determinística e diz que o comportamento muda entre versões do modelo [7]. Se o seu código precisa ler a resposta, não conte com "temperatura baixa": use saída estruturada com schema.
+Quase, mas não é garantido. Mesmo com temperatura 0, nem todo provedor promete a mesma resposta letra por letra: a OpenAI, por exemplo, descreve a saída dos modelos de linguagem como não determinística e diz que o comportamento muda entre versões do modelo [7]. Se o seu código precisa ler a resposta, não conte com "temperatura baixa": <mark>use saída estruturada com schema</mark>.
 
 ## Na prática
 
@@ -198,7 +198,7 @@ Esses valores são pontos de partida comuns, não regras: teste na sua tarefa.
 
 - Achar que temperatura 0 elimina alucinação. Ela só deixa a escolha previsível, não verdadeira: se o token mais provável é um fato errado, o 0 vai escolhê-lo todas as vezes.
 - Copiar valores de um tutorial antigo e enviar `temperature` a um modelo que não aceita, recebendo erro 400.
-- Avaliar um prompt com uma única execução. Como há sorteio, rode várias vezes.
+- Avaliar um prompt com uma única execução. <mark>Como há sorteio, rode várias vezes</mark>.
 
 ## Resumo para fixar
 

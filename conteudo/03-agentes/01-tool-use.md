@@ -9,17 +9,17 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Tool use (também chamado de function calling, "chamada de função") é um combinado: você descreve funções para o modelo, ele responde "chame esta função com estes dados", seu código executa e devolve o resultado para a conversa continuar. Pense num cliente de restaurante e no garçom. O cliente (o modelo) não entra na cozinha: ele faz o pedido. Quem vai até a cozinha e traz o prato é o garçom (o seu código). O modelo só decide o que pedir.
+Tool use (também chamado de function calling, "chamada de função") é um combinado: <mark>você descreve funções para o modelo, ele responde "chame esta função com estes dados"</mark>, seu código executa e devolve o resultado para a conversa continuar. Pense num cliente de restaurante e no garçom. O cliente (o modelo) não entra na cozinha: ele faz o pedido. Quem vai até a cozinha e traz o prato é o garçom (o seu código). O modelo só decide o que pedir.
 
 ## Por que isso importa
 
-Um modelo de linguagem sozinho só produz texto. Ele não sabe em que pé está o pedido 10482 de uma loja, não consulta seu banco de dados e não envia e-mail. Sem tools (ferramentas), ele só consegue descrever o que faria, ou, pior, inventar uma resposta que parece boa.
+<mark>Um modelo de linguagem sozinho só produz texto</mark>. Ele não sabe em que pé está o pedido 10482 de uma loja, não consulta seu banco de dados e não envia e-mail. Sem tools (ferramentas), ele só consegue descrever o que faria, ou, pior, inventar uma resposta que parece boa.
 
 Veja um exemplo concreto. Um assistente de suporte recebe a pergunta "onde está meu pedido 10482?". O modelo percebe que precisa de um dado externo e emite o pedido `buscar_pedido(numero="10482")`. Seu código consulta o banco e devolve "em transporte, chega dia 3". Só então o modelo escreve a resposta ao cliente, agora com base num dado real.
 
 A documentação da Anthropic lista quando faz sentido usar tools [2]:
 
-- **Ações com efeito colateral:** enviar e-mail, gravar arquivo, atualizar um registro. O modelo descreve a ação, mas só uma tool a executa.
+- **Ações com efeito colateral:** enviar e-mail, gravar arquivo, atualizar um registro. <mark>O modelo descreve a ação, mas só uma tool a executa</mark>.
 - **Dados novos ou externos:** preço de hoje, conteúdo do seu banco de dados, qualquer coisa fora do treinamento.
 - **Saída com formato garantido:** quando você precisa de um JSON com campos certos, e não de um texto que "por acaso" contém a informação.
 - **Integração com sistemas existentes:** bancos, APIs internas, sistema de arquivos.
@@ -30,9 +30,9 @@ A mesma página dá uma dica prática: se você está escrevendo uma regex (um p
 
 ### A intuição: o modelo pede, você executa
 
-O ponto mais importante: **o modelo nunca executa nada**. A documentação chama isso de "contrato": você especifica quais operações existem e o formato das entradas e saídas, e o modelo decide quando e como chamá-las. Ele devolve uma mensagem estruturada dizendo "quero chamar tal tool com tais argumentos", e o seu programa (ou os servidores da Anthropic, no caso de server tools) faz o trabalho [2]. Isso é bom para você: quem controla o que realmente acontece é o seu código.
+O ponto mais importante: <mark>**o modelo nunca executa nada**</mark>. A documentação chama isso de "contrato": você especifica quais operações existem e o formato das entradas e saídas, e o modelo decide quando e como chamá-las. Ele devolve uma mensagem estruturada dizendo "quero chamar tal tool com tais argumentos", e o seu programa (ou os servidores da Anthropic, no caso de server tools) faz o trabalho [2]. Isso é bom para você: quem controla o que realmente acontece é o seu código.
 
-O modelo também nunca vê o código da sua função. Ele só enxerga a descrição que você escreveu e, depois, o resultado que você devolveu.
+<mark>O modelo também nunca vê o código da sua função</mark>. Ele só enxerga a descrição que você escreveu e, depois, o resultado que você devolveu.
 
 ### O contrato em detalhe
 
@@ -209,7 +209,7 @@ Se você não precisa desse controle, a SDK tem um "tool runner" que roda o cicl
 
 ### Como escrever uma boa descrição
 
-A documentação diz que a descrição é "de longe" o fator mais importante para o desempenho de uma tool, e sugere pelo menos 3 a 4 frases [4]. Compare:
+A documentação diz que <mark>a descrição é "de longe" o fator mais importante para o desempenho de uma tool</mark>, e sugere pelo menos 3 a 4 frases [4]. Compare:
 
 | Ruim | Bom |
 | --- | --- |
@@ -223,7 +223,7 @@ A versão boa diz o que a tool faz, quando usar, e o que ela não devolve. O gui
 - Colocar texto antes dos `tool_result` na mesma mensagem: os resultados vêm primeiro.
 - Devolver identificadores crus (UUIDs) em vez de nomes legíveis; segundo a Anthropic, resolver ids para texto reduz alucinação [6].
 - Devolver uma consulta gigante inteira. Pagine, filtre e corte com um aviso que oriente a próxima busca.
-- Loop sem limite de voltas, que pode gastar tokens sem parar. Em caso de `is_error`, o modelo pode tentar a mesma tool de novo, então limite as tentativas.
+- <mark>Loop sem limite de voltas, que pode gastar tokens sem parar</mark>. Em caso de `is_error`, o modelo pode tentar a mesma tool de novo, então limite as tentativas.
 - Confiar no conteúdo de um `tool_result`. Uma página ou e-mail pode trazer instruções maliciosas (prompt injection indireta); mantenha esse conteúdo dentro de `tool_result`, nunca no system prompt [3].
 
 ## Resumo para fixar

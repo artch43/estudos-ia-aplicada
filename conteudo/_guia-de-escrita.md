@@ -60,3 +60,7 @@ atualizado_em: 2026-11-28
 - Citações `[n]`: no máximo uma por parágrafo, no fim, só para números, citações literais, afirmações surpreendentes ou recomendações oficiais.
 - Nada de notas de bastidor ("rodei", "não executei", "verificado via oEmbed"). Código que precisa de chave de API leva antes a linha: `> ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.`
 - Decisões, Erros comuns e Resumo não repetem as mesmas ideias.
+
+## Grifos (revisão de 2026-11-29)
+- Destaque de 5 a 8 ideias-chave por tópico com `<mark>…</mark>`, como um marca-texto: trechos de 3 a 15 palavras com a conclusão ou a regra prática, nunca um termo isolado (para isso já existe o **negrito**).
+- No máximo 2 por seção, e 1 obrigatório em "Em um parágrafo". Não grife títulos, código, tabelas, links, nem as seções Resumo para fixar, Para ir além, Como estudar, Vídeos, Conecta com e Fontes. A citação [n] fica fora do grifo.

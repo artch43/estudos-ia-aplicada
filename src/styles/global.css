@@ -97,8 +97,8 @@ th { color: var(--ink); font-weight: 600; }
 .bloco {
   border: 1px solid var(--edge);
   border-radius: var(--radius);
-  padding: 24px;
-  margin: 0 0 12px;
+  padding: 32px;
+  margin: 0 0 48px;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -119,11 +119,11 @@ th { color: var(--ink); font-weight: 600; }
 .voltar { font-size: 14px; color: var(--muted); text-decoration: none; }
 .voltar:hover { color: var(--ink); }
 .cabecalho-linha { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
-.cabecalho-pagina { margin-bottom: 40px; }
+.cabecalho-pagina { margin-bottom: 56px; }
 .cabecalho-pagina h1 { margin-bottom: 12px; }
 .cabecalho-pagina p { margin: 0; color: var(--muted); }
 .cabecalho-pagina a.rotulo { text-decoration: none; }
-.grade-topicos { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+.grade-topicos { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 24px; }
 @media (min-width: 720px) { .grade-topicos { grid-template-columns: 1fr 1fr; } }
 .nav-topicos { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; }
 .nav-topicos a {
@@ -146,3 +146,13 @@ th { color: var(--ink); font-weight: 600; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .bloco > h2 { scroll-margin-top: 24px; }
+
+/* Grifo: marca-texto dourado nas frases-chave */
+mark {
+  color: var(--ink);
+  background: rgba(201, 169, 110, 0.3);
+  border-radius: 2px;
+  padding: 0.08em 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

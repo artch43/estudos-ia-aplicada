@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Até aqui, system design parecia montar peças de Lego: um cache aqui, uma fila ali, um balanceador na frente. A etapa sênior muda a pergunta. Em vez de "qual peça eu uso?", você passa a perguntar "o que acontece quando esta peça falha, quando duas peças discordam, quando o tráfego dobra no pior horário, e quanto vai custar mudar de ideia daqui a dois anos?". É a diferença entre quem sabe montar um prédio e quem projeta o prédio para resistir a um incêndio, a uma enchente e a uma reforma. O foco sai das ferramentas e vai para as garantias, os custos escondidos e a capacidade de explicar uma decisão a quem vai viver com ela.
+Até aqui, system design parecia montar peças de Lego: um cache aqui, uma fila ali, um balanceador na frente. A etapa sênior muda a pergunta. Em vez de "qual peça eu uso?", você passa a perguntar "o que acontece quando esta peça falha, quando duas peças discordam, quando o tráfego dobra no pior horário, e quanto vai custar mudar de ideia daqui a dois anos?". É a diferença entre quem sabe montar um prédio e quem projeta o prédio para resistir a um incêndio, a uma enchente e a uma reforma. <mark>O foco sai das ferramentas e vai para as garantias, os custos escondidos e a capacidade de explicar uma decisão</mark> a quem vai viver com ela.
 
 ## O que esta etapa cobre
 
@@ -43,13 +43,13 @@ Habilidades concretas de quem está no nível sênior:
 
 1. **Pensa em modos de falha.** Para cada componente do desenho, responde: "e se ele ficar lento? E se ficar fora do ar? E se devolver dado velho?".
 2. **Conhece as garantias e seus preços.** Sabe que consistência forte custa latência, que exactly-once é um efeito e não uma promessa da rede, que "alta disponibilidade" tem custo em complexidade.
-3. **Escolhe a solução mais simples que funciona.** Sabe quando não usar event sourcing, microsserviços ou multi-região, e consegue defender o "não" com números.
+3. <mark>**Escolhe a solução mais simples que funciona.**</mark> Sabe quando não usar event sourcing, microsserviços ou multi-região, e consegue defender o "não" com números.
 4. **Faz contas de guardanapo.** Estima capacidade, custo e latência antes de desenhar, e desconfia de qualquer desenho sem números.
 5. **Deixa decisões por escrito.** Escreve ADRs e documentos de design para que o time entenda o porquê, não só o quê.
 6. **Pensa em operar, não só em construir.** Métricas, alertas, runbooks, plano de reversão e o custo de manter a coisa em pé às 3 da manhã.
 7. **Comunica trade-offs.** Explica a um não técnico por que o sistema vai ficar "processando" por 3 segundos, e a um técnico por que esse é o preço certo.
 
-O fio condutor: o júnior sabe o que é, o pleno sabe como usar, o sênior sabe quando não usar.
+O fio condutor: <mark>o júnior sabe o que é, o pleno sabe como usar, o sênior sabe quando não usar</mark>.
 
 ## Ordem sugerida de estudo
 
@@ -74,7 +74,7 @@ Pense em um pedido numa loja online com 10 mil pedidos por dia, espalhada por du
 
 ![Mapa das peças: Cliente entra em API com autenticação e Checkout, que chama Pagamento, Estoque e Frete com timeout, retry e disjuntor. Abaixo, saga, outbox e idempotência; os eventos vão ao Event store, que alimenta projeções de leitura e batch e stream. No fundo, o cluster de consenso e as regiões A e B ligadas por failover, RPO e RTO.](./img/senior-mapa-das-pecas.png)
 
-Repare em como cada peça resolve um problema que a anterior cria. A saga existe porque o banco foi dividido. O outbox existe porque a saga publica eventos. A idempotência existe porque o outbox pode duplicar. E o consenso existe porque, em algum lugar, alguém precisa ser o dono único.
+<mark>Repare em como cada peça resolve um problema que a anterior cria.</mark> A saga existe porque o banco foi dividido. O outbox existe porque a saga publica eventos. A idempotência existe porque o outbox pode duplicar. E o consenso existe porque, em algum lugar, alguém precisa ser o dono único.
 
 ## Vídeos para estudar
 

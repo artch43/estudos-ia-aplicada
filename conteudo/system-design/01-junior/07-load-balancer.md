@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Load balancer (balanceador de carga) é o recepcionista de um restaurante com vários garçons. Ele fica na porta, olha quem está livre e manda cada cliente para uma mesa, em vez de deixar todo mundo correr para o mesmo garçom. Se um garçom passa mal, o recepcionista para de mandar gente para ele. Em software, o recepcionista é um programa ou serviço que recebe todos os pedidos de um endereço único e os distribui entre vários servidores iguais, evitando sobrecarga e escondendo falhas dos usuários.
+<mark>Load balancer (balanceador de carga) é o recepcionista de um restaurante com vários garçons</mark>. Ele fica na porta, olha quem está livre e manda cada cliente para uma mesa, em vez de deixar todo mundo correr para o mesmo garçom. Se um garçom passa mal, o recepcionista para de mandar gente para ele. Em software, o recepcionista é um programa ou serviço que recebe todos os pedidos de um endereço único e os distribui entre vários servidores iguais, evitando sobrecarga e escondendo falhas dos usuários.
 
 ## Por que isso importa
 
@@ -17,7 +17,7 @@ No tópico anterior, vimos que escalar na horizontal significa ter várias máqu
 
 Sem ele, você teria três problemas. Primeiro, a carga ficaria desigual: um servidor com fila enorme e outro parado. Segundo, a queda de uma máquina derrubaria parte dos usuários, que continuariam sendo mandados a ela. Terceiro, para adicionar uma máquina nova, você teria de mexer em cada cliente.
 
-Com ele, você ganha distribuição, tolerância a falhas e flexibilidade para adicionar ou tirar servidores sem o usuário perceber. É uma das peças mais comuns de qualquer arquitetura em produção.
+<mark>Com ele, você ganha distribuição, tolerância a falhas e flexibilidade para adicionar ou tirar servidores sem o usuário perceber</mark>. É uma das peças mais comuns de qualquer arquitetura em produção.
 
 ## Como funciona
 
@@ -56,7 +56,7 @@ Na AWS, essa divisão aparece nos produtos: o Application Load Balancer opera em
 
 Um **proxy** é um intermediário. O proxy "comum" (forward proxy) fica do lado do cliente e fala em nome dele, como o de uma empresa. O **reverse proxy** fica do lado do servidor: recebe pedidos em nome dos servidores e os repassa a eles. O usuário só conversa com o proxy.
 
-Um load balancer L7 é um reverse proxy que, entre outras coisas, escolhe entre vários servidores. Por isso programas como nginx e HAProxy fazem os dois papéis [3][6]. Mesmo com um só servidor, um reverse proxy ajuda: termina TLS, comprime, protege o servidor real e esconde a estrutura interna.
+<mark>Um load balancer L7 é um reverse proxy que, entre outras coisas, escolhe entre vários servidores</mark>. Por isso programas como nginx e HAProxy fazem os dois papéis [3][6]. Mesmo com um só servidor, um reverse proxy ajuda: termina TLS, comprime, protege o servidor real e esconde a estrutura interna.
 
 ### Algoritmos de distribuição
 
@@ -110,7 +110,7 @@ menos carga (ideal)    {'A': 226, 'B': 221, 'C': 219}  desequilíbrio (maior-men
 round robin com pesos 2:1:1 -> {'A': 200, 'B': 100, 'C': 100}
 ```
 
-O round robin entrega o mesmo número de pedidos a cada servidor, mas não o mesmo trabalho: o B ficou com 262 unidades e o A com 189, uma diferença de 73. Escolher sempre quem tem menos carga fecha essa diferença para 7. Na prática, "menos conexões" é uma aproximação disso. Com pedidos todos iguais, o round robin já basta e é mais simples.
+<mark>O round robin entrega o mesmo número de pedidos a cada servidor, mas não o mesmo trabalho</mark>: o B ficou com 262 unidades e o A com 189, uma diferença de 73. Escolher sempre quem tem menos carga fecha essa diferença para 7. Na prática, "menos conexões" é uma aproximação disso. Com pedidos todos iguais, o round robin já basta e é mais simples.
 
 ### Health checks: ativos e passivos
 
@@ -177,20 +177,20 @@ server {
 }
 ```
 
-Sem nenhuma diretiva de algoritmo, o nginx usa round robin [2]. Use apenas uma das linhas `ip_hash` ou `least_conn` por vez.
+<mark>Sem nenhuma diretiva de algoritmo, o nginx usa round robin</mark> [2]. Use apenas uma das linhas `ip_hash` ou `least_conn` por vez.
 
 ## Decisões e trade-offs
 
 - **L4 ou L7:** L7 dá controle (rotas, TLS, cabeçalhos) ao custo de mais processamento; L4 é mais simples e rápido. Muitos sistemas usam os dois, L4 na frente e L7 atrás.
 - **Gerenciado ou próprio:** o da nuvem poupa operação e já vem com alta disponibilidade; nginx ou HAProxy dão mais controle e funcionam em qualquer lugar.
-- **Algoritmo:** comece com round robin; mude para menos conexões quando os pedidos têm durações muito diferentes (downloads, relatórios, streaming).
-- **Sticky ou stateless:** prefira stateless. Sticky é aceitável como ponte para sistemas legados.
+- **Algoritmo:** <mark>comece com round robin; mude para menos conexões quando os pedidos têm durações muito diferentes</mark> (downloads, relatórios, streaming).
+- **Sticky ou stateless:** <mark>prefira stateless</mark>. Sticky é aceitável como ponte para sistemas legados.
 - **Onde terminar o TLS:** no balanceador simplifica os certificados e alivia os servidores, mas o tráfego interno passa sem criptografia, o que pode ser inaceitável em alguns contextos (volta no tópico de segurança).
 - **O que se espera de cada nível:** júnior explica o que o balanceador faz e cita dois algoritmos; pleno distingue L4 de L7 e configura health checks; sênior projeta a alta disponibilidade do próprio balanceador e entende o comportamento sob falhas.
 
 ## Erros comuns
 
-- Health check que responde "ok" sempre e não testa nada real, mantendo no ar um servidor quebrado.
+- Health check que responde "ok" sempre <mark>e não testa nada real, mantendo no ar um servidor quebrado</mark>.
 - Health check pesado demais ou com limiar baixo demais, que remove servidores saudáveis em momentos de pico.
 - Esquecer o tempo de "drenagem": ao tirar um servidor, não deixar que ele termine os pedidos em andamento.
 - Ver o IP do balanceador nos logs em vez do IP do usuário; é preciso ler o cabeçalho `X-Forwarded-For`.

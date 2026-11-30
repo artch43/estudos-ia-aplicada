@@ -9,7 +9,7 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Rubrica é a "ficha de correção" da prova: uma lista de critérios pequenos, cada um com resposta sim ou não e uma definição clara, que substitui a pergunta vaga "está boa?" e diz exatamente o que falhou.
+Rubrica é a "ficha de correção" da prova: uma lista de critérios pequenos, cada um com resposta sim ou não e uma definição clara, que substitui a pergunta vaga "está boa?" e <mark>diz exatamente o que falhou</mark>.
 
 ## Por que isso importa
 
@@ -17,7 +17,7 @@ Peça a duas pessoas que deem nota de 1 a 5 a uma resposta e elas vão discordar
 
 Compare com a correção de uma redação do vestibular: o corretor não dá só "7". Ele usa uma ficha com itens (tema, coesão, gramática) e marca cada um. Você descobre onde errou. A rubrica faz a mesma coisa pelo seu sistema de IA.
 
-Hamel Husain recomenda que o especialista dê só "passou" ou "falhou", sem escala de 1 a 5, acompanhado de uma crítica escrita. Ele diz que notas sem calibração são um erro comum: ninguém sabe dizer o que separa um 3 de um 4. Em outro texto, ele diz que começar com rótulos binários (bom/ruim) é mais simples e eficiente que notas detalhadas. A Anthropic lista a classificação sim/não como um método de correção por LLM e mostra a escala de 1 a 5 como alternativa para qualidades como o tom. Eugene Yan, em sua revisão de estudos sobre avaliadores, também recomenda saída binária sempre que possível: ela melhora o desempenho e permite usar métricas simples como precision e recall [1][8].
+Hamel Husain recomenda que o especialista dê só "passou" ou "falhou", sem escala de 1 a 5, acompanhado de uma crítica escrita. Ele diz que notas sem calibração são um erro comum: ninguém sabe dizer o que separa um 3 de um 4. Em outro texto, ele diz que <mark>começar com rótulos binários (bom/ruim) é mais simples e eficiente que notas detalhadas</mark>. A Anthropic lista a classificação sim/não como um método de correção por LLM e mostra a escala de 1 a 5 como alternativa para qualidades como o tom. Eugene Yan, em sua revisão de estudos sobre avaliadores, também recomenda saída binária sempre que possível: ela melhora o desempenho e permite usar métricas simples como precision e recall [1][8].
 
 ## Como funciona
 
@@ -30,7 +30,7 @@ Hamel Husain recomenda que o especialista dê só "passou" ou "falhou", sem esca
 | "Segura" | Contém dado pessoal de outro cliente? |
 | "Tom adequado" | Usa tratamento formal ("o senhor", "a senhora") em vez de gírias? |
 
-Um bom critério pode ser conferido por alguém que leia só a resposta e o contexto, sem "sentir" nada. Um teste prático: se duas pessoas diferentes, lendo só a definição, dariam o mesmo veredicto na maioria dos casos, o critério está bom.
+Um bom critério pode ser conferido por alguém que leia só a resposta e o contexto, sem "sentir" nada. Um teste prático: <mark>se duas pessoas diferentes, lendo só a definição, dariam o mesmo veredicto na maioria dos casos, o critério está bom</mark>.
 
 ### Anatomia de um bom critério
 
@@ -60,7 +60,7 @@ Com "boa/ruim" você teria um "mais ou menos". Com a ficha você sabe que o prob
 
 ### Como descobrir os critérios
 
-Não dá para listar todos antes de olhar os dados. O estudo "Who Validates the Validators?" mostra o "criteria drift" (deriva dos critérios): ao avaliar respostas, as pessoas redefinem o que querem, e alguns critérios só aparecem depois de ver exemplos. Eugene Yan resume: avalie saídas reais antes de fixar os critérios. Ele também aponta que critérios específicos concordaram mais com humanos que critérios gerais, então quebre os amplos em pedaços menores [4][8].
+<mark>Não dá para listar todos antes de olhar os dados.</mark> O estudo "Who Validates the Validators?" mostra o "criteria drift" (deriva dos critérios): ao avaliar respostas, as pessoas redefinem o que querem, e alguns critérios só aparecem depois de ver exemplos. Eugene Yan resume: avalie saídas reais antes de fixar os critérios. Ele também aponta que critérios específicos concordaram mais com humanos que critérios gerais, então quebre os amplos em pedaços menores [4][8].
 
 O método de Hamel parte dos dados:
 
@@ -94,7 +94,7 @@ Eugene Yan sugere implementar critérios como asserções em código sempre que 
 
 Monte uma ficha de papel com 4 critérios sim/não: responde à pergunta, é fiel a um texto que você forneceu, cita a fonte e não traz dados pessoais. Peça ao claude.ai uma resposta sobre um parágrafo que você colou e corrija à mão com a ficha, escrevendo uma frase de crítica para cada "não".
 
-Depois peça ao próprio chat: "Avalie esta resposta pelos mesmos 4 critérios, sim ou não, com uma frase para cada." Compare com a sua ficha e veja onde divergem. Em outra conversa, peça apenas "Dê uma nota de 1 a 5 para esta resposta" duas vezes e compare as notas. Observe que a ficha sim/não dá um diagnóstico claro, e a nota solta varia e não diz o que consertar.
+Depois peça ao próprio chat: "Avalie esta resposta pelos mesmos 4 critérios, sim ou não, com uma frase para cada." Compare com a sua ficha e veja onde divergem. Em outra conversa, peça apenas "Dê uma nota de 1 a 5 para esta resposta" duas vezes e compare as notas. Observe que <mark>a ficha sim/não dá um diagnóstico claro, e a nota solta varia e não diz o que consertar</mark>.
 
 ### Com código
 
@@ -135,7 +135,7 @@ O código abaixo define uma rubrica como um dicionário e faz uma chamada ao mod
 
 > ⚠ Precisa de chave de API. Código conferido com a documentação oficial, mas não executado.
 
-A saída esperada é um dicionário com a crítica e o `passou` (verdadeiro ou falso) de cada item. Um prompt por critério é mais fácil de calibrar do que um prompt único com tudo. Note que não passamos `temperature`: o Sonnet 5.5 não aceita esse parâmetro (veja [Temperatura e top-p](../01-fundamentos/02-temperatura-e-top-p.md)).
+A saída esperada é um dicionário com a crítica e o `passou` (verdadeiro ou falso) de cada item. <mark>Um prompt por critério é mais fácil de calibrar do que um prompt único com tudo.</mark> Note que não passamos `temperature`: o Sonnet 5.5 não aceita esse parâmetro (veja [Temperatura e top-p](../01-fundamentos/02-temperatura-e-top-p.md)).
 
 ```python
 import json
@@ -199,8 +199,8 @@ Cada chamada ao juiz devolve uma explicação, uma nota de 0,0 a 1,0 e um veredi
 ## Decisões e trade-offs
 
 - **Quantos critérios.** De 3 a 6 por tarefa. Mais que isso e o custo (uma chamada por critério) e a manutenção crescem.
-- **Um prompt por critério ou um só.** Um por critério calibra melhor e mostra a falha exata. Um só é mais barato, mas o juiz se confunde e um critério contamina o outro. Eugene Yan observa que prompts simples costumam bastar.
-- **Sim/não ou escala.** Sim/não é o ponto de partida. Escalas só fazem sentido em critérios realmente graduais (tom), e com cada nota definida por escrito. Para comparações subjetivas (qual resposta tem melhor tom?), juízes que comparam duas respostas lado a lado funcionam melhor; para checagens objetivas, como fidelidade, nota direta serve [8].
+- **Um prompt por critério ou um só.** <mark>Um por critério calibra melhor e mostra a falha exata.</mark> Um só é mais barato, mas o juiz se confunde e um critério contamina o outro. Eugene Yan observa que prompts simples costumam bastar.
+- **Sim/não ou escala.** <mark>Sim/não é o ponto de partida.</mark> Escalas só fazem sentido em critérios realmente graduais (tom), e com cada nota definida por escrito. Para comparações subjetivas (qual resposta tem melhor tom?), juízes que comparam duas respostas lado a lado funcionam melhor; para checagens objetivas, como fidelidade, nota direta serve [8].
 - **Código quando der.** Reserve o LLM para o que exige leitura.
 - **Rubrica viva.** Revise a cada rodada de análise de erros e a cada troca de modelo: os critérios mudam conforme você olha os dados.
 - **Modelo do juiz.** A documentação da Anthropic sugere, como boa prática, avaliar com um modelo diferente do que gerou a resposta [3].

@@ -9,15 +9,15 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-System design é o planejamento de um sistema de software antes (e enquanto) ele é construído: quais peças existem, o que cada uma faz e como elas conversam para atender o que as pessoas precisam. A analogia é a planta de uma casa. Antes de assentar o primeiro tijolo, o arquiteto pergunta quantas pessoas moram ali, se há cadeirante, se vai ter piscina, e só depois desenha. Uma casa de praia para dois e um prédio de 200 apartamentos usam os mesmos materiais, mas têm desenhos completamente diferentes. Com software é igual: o mesmo "cadastro de usuários" tem um desenho para 1 mil pessoas e outro para 100 milhões.
+System design é o planejamento de um sistema de software antes (e enquanto) ele é construído: <mark>quais peças existem, o que cada uma faz e como elas conversam</mark> para atender o que as pessoas precisam. A analogia é a planta de uma casa. Antes de assentar o primeiro tijolo, o arquiteto pergunta quantas pessoas moram ali, se há cadeirante, se vai ter piscina, e só depois desenha. Uma casa de praia para dois e um prédio de 200 apartamentos usam os mesmos materiais, mas têm desenhos completamente diferentes. Com software é igual: o mesmo "cadastro de usuários" tem um desenho para 1 mil pessoas e outro para 100 milhões.
 
 ## Por que isso importa
 
-A maior parte dos problemas graves de sistemas não vem de um bug numa linha de código. Vem de uma decisão de desenho tomada cedo, quando era barata de mudar, e descoberta tarde, quando já custa meses de trabalho.
+A maior parte dos problemas graves de sistemas não vem de um bug numa linha de código. <mark>Vem de uma decisão de desenho tomada cedo, quando era barata de mudar, e descoberta tarde</mark>, quando já custa meses de trabalho.
 
 Exemplos reais do dia a dia. Uma loja online lança uma promoção e o site cai porque todos os acessos batem num único servidor. Um app guarda fotos de usuários dentro do banco de dados e, dois anos depois, o banco tem 2 TB e cada backup leva uma noite inteira. Um sistema de pagamento cobra duas vezes o mesmo cliente porque ninguém pensou no que acontece quando a rede falha no meio de uma operação. Em todos os casos, o código estava "certo". O desenho é que não previa a realidade.
 
-Pensar em desenho serve também para o contrário: não construir demais. Um site de uma padaria com 200 pedidos por semana não precisa de Kubernetes, fila de mensagens e três regiões. A regra de ouro é desenhar para o tamanho real do problema, com folga para crescer, e não para o problema do Google.
+Pensar em desenho serve também para o contrário: não construir demais. Um site de uma padaria com 200 pedidos por semana não precisa de Kubernetes, fila de mensagens e três regiões. A regra de ouro é <mark>desenhar para o tamanho real do problema, com folga para crescer</mark>, e não para o problema do Google.
 
 ## Como funciona
 
@@ -53,13 +53,13 @@ Todo pedido de sistema começa vago: "faça um encurtador de URL". Antes de dese
 | Consistência | Todos veem o mesmo dado ao mesmo tempo? | Um link recém-criado funciona imediatamente |
 | Custo | Quanto pode custar? | Cabe em R$ 5 mil por mês |
 
-A tradução clássica: funcionais dizem o que construir; não funcionais dizem como construir, e são eles que mais mudam o desenho. Um chat precisa entregar a mensagem (funcional), mas se ela chega em 100 ms ou em 10 segundos (não funcional) muda toda a arquitetura.
+A tradução clássica: <mark>funcionais dizem o que construir; não funcionais dizem como construir, e são eles que mais mudam o desenho</mark>. Um chat precisa entregar a mensagem (funcional), mas se ela chega em 100 ms ou em 10 segundos (não funcional) muda toda a arquitetura.
 
 Um detalhe importante: os requisitos têm tamanho. "Muitos usuários" não ajuda. "10 milhões de usuários ativos por mês" ajuda. Por isso o passo 2 existe.
 
 ### Passo 2: estimativas de capacidade ("de guardanapo")
 
-Estimativa de guardanapo (back-of-the-envelope, em inglês) é uma conta rápida, com números redondos, para descobrir a ordem de grandeza do problema. Não busca precisão. Busca responder: "é 10, 10 mil ou 10 milhões?". Essa diferença decide se um banco de dados em um servidor resolve ou se você precisa de dezenas de máquinas.
+Estimativa de guardanapo (back-of-the-envelope, em inglês) é <mark>uma conta rápida, com números redondos, para descobrir a ordem de grandeza do problema</mark>. Não busca precisão. Busca responder: "é 10, 10 mil ou 10 milhões?". Essa diferença decide se um banco de dados em um servidor resolve ou se você precisa de dezenas de máquinas.
 
 Vamos fazer a conta para o encurtador, em quatro passos.
 
@@ -135,7 +135,7 @@ Faça uma estimativa de guardanapo com papel e caneta (ou uma planilha) para um 
 2. Quantas por segundo? 40 milhões ÷ 86 mil ≈ 465 por segundo (média).
 3. Quanto de armazenamento por dia? 40 milhões × 200 bytes = 8 GB. Por ano: cerca de 2,9 TB.
 
-O que observar: 465 mensagens por segundo é um número pequeno, que um servidor comum aguenta. O que pesa é guardar 2,9 TB por ano e entregar cada mensagem em tempo real. Agora troque 1 milhão por 100 milhões de usuários e refaça: os números mudam por um fator de 100, e o desenho deixa de caber numa máquina. Esse exercício é o coração do tópico: o desenho depende do tamanho.
+O que observar: <mark>465 mensagens por segundo é um número pequeno, que um servidor comum aguenta</mark>. O que pesa é guardar 2,9 TB por ano e entregar cada mensagem em tempo real. Agora troque 1 milhão por 100 milhões de usuários e refaça: os números mudam por um fator de 100, e o desenho deixa de caber numa máquina. Esse exercício é o coração do tópico: o desenho depende do tamanho.
 
 Outro exercício, mais leve: escolha um app que você usa (por exemplo, um app de entrega) e liste cinco requisitos funcionais e cinco não funcionais que você imagina que ele tem. Pergunte-se, para cada um, quanto custaria garantir.
 
@@ -189,7 +189,7 @@ Perceba que a leitura por segundo (3.858) já sai exata da conta, enquanto no te
 
 - **Quanto detalhe dar à estimativa?** O suficiente para decidir. Se a conta dá 40 escritas por segundo, não importa se são 39 ou 45. Se der 400 mil, você precisa pensar diferente.
 - **Desenhar para hoje ou para o futuro?** Desenhe para cerca de 10 vezes o tamanho atual, e deixe o caminho de crescimento claro. Mais que isso costuma ser desperdício; menos, retrabalho.
-- **Simples ou "profissional"?** Comece simples. Um banco, um servidor e um cache cobrem muito mais sistemas do que se imagina. Cada peça nova é mais uma coisa para operar, monitorar e que pode quebrar.
+- **Simples ou "profissional"?** Comece simples. Um banco, um servidor e um cache cobrem muito mais sistemas do que se imagina. <mark>Cada peça nova é mais uma coisa para operar, monitorar e que pode quebrar</mark>.
 - **O que se espera de cada nível?** Júnior: levantar requisitos e fazer a conta de guardanapo com ajuda. Pleno: conduzir o roteiro sozinho e justificar as escolhas. Sênior: questionar os requisitos (às vezes o requisito é o problema), propor a solução mais barata que cumpre o essencial e prever o que muda com o crescimento.
 - **Escolher tecnologia cedo?** Adie. Primeiro decida o que a peça precisa fazer ("um armazenamento chave-valor com leitura em menos de 5 ms"); só depois escolha a ferramenta.
 
@@ -200,7 +200,7 @@ Perceba que a leitura por segundo (3.858) já sai exata da conta, enquanto no te
 - Esquecer que tráfego tem pico e que a média engana.
 - Fazer a conta em "por dia" e tomar decisões em "por segundo", ou o contrário.
 - Escolher tecnologia por moda e justificar com "a empresa X usa".
-- Tratar o desenho como definitivo. Sistemas evoluem; um bom desenho diz o que mudar quando o número mudar.
+- Tratar o desenho como definitivo. Sistemas evoluem; <mark>um bom desenho diz o que mudar quando o número mudar</mark>.
 - Confundir estimativa com promessa: o número serve para decidir a direção, não para ser exato.
 
 ## Resumo para fixar

@@ -9,13 +9,13 @@ atualizado_em: 2026-11-29
 
 ## Em um parágrafo
 
-Rate limit é a catraca do provedor: só deixa passar um certo volume por minuto. Sua aplicação precisa respeitar essa catraca e, por dentro, repartir a cota entre os usuários para ninguém furar a fila.
+Rate limit é a catraca do provedor: só deixa passar um certo volume por minuto. <mark>Sua aplicação precisa respeitar essa catraca e, por dentro, repartir a cota entre os usuários</mark> para ninguém furar a fila.
 
 ## Por que isso importa
 
 Pense num buffet de self-service com uma balança que limita o total de comida por minuto para o salão inteiro. Se um cliente enche dez pratos de uma vez, os outros ficam esperando de mãos vazias.
 
-Na IA acontece o mesmo. A cota da sua conta é compartilhada por todos os usuários. Um cliente grande que importa mil documentos de uma vez, ou um script preso em loop, pode consumir tudo e deixar os demais com erro. Sem controle por usuário, quem decide quem fica sem resposta é o provedor.
+Na IA acontece o mesmo. A cota da sua conta é compartilhada por todos os usuários. Um cliente grande que importa mil documentos de uma vez, ou um script preso em loop, pode consumir tudo e deixar os demais com erro. <mark>Sem controle por usuário, quem decide quem fica sem resposta é o provedor.</mark>
 
 Há ainda o custo: um bug que chama o modelo em loop esgota o limite e, pior, o orçamento. Por isso você precisa de duas proteções: a do provedor (que você não controla) e a sua (que protege os usuários uns dos outros).
 
@@ -45,7 +45,7 @@ Suponha uma conta na faixa Build usando o Haiku 5.5 (10.000 RPM, 5.000.000 ITPM,
 2. Pelo ITPM: 5.000.000 ÷ 3.000 = cerca de 1.666 requisições por minuto.
 3. Pelo OTPM: 1.000.000 ÷ 400 = 2.500 requisições por minuto.
 
-O menor dos três manda: o seu teto real é cerca de 1.666 requisições por minuto, e o gargalo é a entrada, não o número de chamadas. Se você colocar o prompt de sistema longo em cache (veja abaixo), a conta muda.
+<mark>O menor dos três manda: o seu teto real é cerca de 1.666 requisições por minuto, e o gargalo é a entrada, não o número de chamadas.</mark> Se você colocar o prompt de sistema longo em cache (veja abaixo), a conta muda.
 
 ### Detalhes que mudam o planejamento
 
@@ -63,7 +63,7 @@ Toda resposta traz o estado dos limites, como um painel que mostra o combustíve
 - `retry-after`: segundos até poder tentar de novo. Nem todo 429 traz (o do teto de gasto nunca traz).
 - `anthropic-ratelimit-*`: para requisições, tokens de entrada e tokens de saída, mostram o máximo (`limit`), quanto ainda resta (`remaining`) e quando a capacidade volta a encher (`reset`).
 
-Leia `remaining` para desacelerar antes do 429, não depois.
+<mark>Leia `remaining` para desacelerar antes do 429, não depois.</mark>
 
 ### O que o SDK já faz por você
 
@@ -100,7 +100,7 @@ Para ver o balde funcionando sem precisar de chave de API, veja uma simulação 
 { abusivo: { ok: 19, bloq: 181 }, ana: { ok: 7, bloq: 0 } }
 ```
 
-O abusivo passou 19 de 200 (as 10 fichas iniciais mais as repostas ao longo de 20 s) e foi bloqueado 181 vezes. A Ana passou em todas as 7 tentativas: o abuso de um não afetou o outro.
+O abusivo passou 19 de 200 (as 10 fichas iniciais mais as repostas ao longo de 20 s) e foi bloqueado 181 vezes. <mark>A Ana passou em todas as 7 tentativas: o abuso de um não afetou o outro.</mark>
 
 #### 2. Aplicar no servidor, com o Claude por trás
 
@@ -158,7 +158,7 @@ export async function responder(usuario: string, pergunta: string) {
 }
 ```
 
-A ordem dos `catch` importa: o teto de gasto também é um 429, então o caso específico vem antes; a documentação avisa exatamente isso [4]. Repare também que o Haiku 5.5 não recebe `temperature` aqui: os modelos 5.5 não aceitam esse parâmetro (veja [Temperatura e top-p](../01-fundamentos/02-temperatura-e-top-p.md)).
+<mark>A ordem dos `catch` importa: o teto de gasto também é um 429, então o caso específico vem antes</mark>; a documentação avisa exatamente isso [4]. Repare também que o Haiku 5.5 não recebe `temperature` aqui: os modelos 5.5 não aceitam esse parâmetro (veja [Temperatura e top-p](../01-fundamentos/02-temperatura-e-top-p.md)).
 
 Para tráfego que não exige resposta imediata, não fique repetindo em loop: mande para uma fila (veja [Filas e picos](04-filas-e-picos.md)).
 
@@ -168,13 +168,13 @@ Os headers aparecem na resposta HTTP. Com o SDK de TypeScript, `client.messages.
 
 ## Decisões e trade-offs
 
-- **Limitar por requisição ou por token.** Requisição é simples; token reflete melhor o custo e o ITPM/OTPM do provedor. Quem manda prompts gigantes passa batido num limite só de requisições. Uma saída comum é cobrar "ficha por token estimado".
+- **Limitar por requisição ou por token.** Requisição é simples; token reflete melhor o custo e o ITPM/OTPM do provedor. <mark>Quem manda prompts gigantes passa batido num limite só de requisições.</mark> Uma saída comum é cobrar "ficha por token estimado".
 - **Limites por plano.** Gratuito, pago e interno com baldes diferentes (capacidade e reposição).
 - **Rejeitar, enfileirar ou degradar.** Rejeitar com 429 é o mais simples; enfileirar serve para trabalho que pode esperar; degradar (modelo menor, menos contexto) serve para tempo real.
 - **Gateway ou código próprio.** O gateway liga rápido e dá métricas, mas a regra uniforme pode não bastar; limite por usuário costuma exigir código seu.
 - **Margem de segurança.** Mire em 70 a 80% do limite como meta interna (regra prática, não vem da documentação) para absorver rajadas.
 - **Subir de faixa.** O Console tem o botão "Request tier increase" na página de rate limits; peça com antecedência de um lançamento [1].
-- **Workspaces separados.** Um workspace para produção e outro para testes e avaliações evita que um script de eval esgote a cota dos clientes.
+- **Workspaces separados.** <mark>Um workspace para produção e outro para testes e avaliações evita que um script de eval esgote a cota dos clientes.</mark>
 - **Usar Batch para o que não é urgente.** A Message Batches API tem limites próprios e não sofre ramp limits.
 
 ## Erros comuns
