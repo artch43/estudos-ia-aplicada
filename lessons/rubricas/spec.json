@@ -1,0 +1,344 @@
+{
+ "boxes": [
+  {
+   "id": "ctx",
+   "x": 420,
+   "y": 330,
+   "icon": "FileText",
+   "born": "O contexto recuperado diz-0.3",
+   "steps": [
+    [
+     "0",
+     "Contexto: 7 dias · política 12"
+    ]
+   ],
+   "hot": [
+    [
+     "É fiel ao contexto",
+     "Cita a fonte",
+     "red"
+    ],
+    [
+     "Cita a fonte",
+     "Vaza dados",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "resp",
+   "x": 420,
+   "y": 720,
+   "icon": "MessageSquare",
+   "born": "E o sistema responde-0.3",
+   "steps": [
+    [
+     "0",
+     "\"Uns dias, depende do banco\""
+    ],
+    [
+     "Resumindo",
+     "Resposta"
+    ]
+   ],
+   "hot": [
+    [
+     "Está boa",
+     "Dá um três",
+     "sand"
+    ],
+    [
+     "É fiel ao contexto",
+     "Cita a fonte",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "rub",
+   "x": 1250,
+   "y": 540,
+   "icon": "ClipboardList",
+   "born": "Dá um três de cinco-0.3",
+   "steps": [
+    [
+     "0",
+     "Nota: 3 de 5?"
+    ],
+    [
+     "A saída é uma rubrica",
+     "Rubrica"
+    ],
+    [
+     "Um bom critério",
+     "Anatomia de um critério"
+    ],
+    [
+     "Comece binário",
+     "Sim ou não"
+    ],
+    [
+     "E de onde vêm",
+     "De onde vêm os critérios"
+    ],
+    [
+     "Use código para o que",
+     "Código ou juiz?"
+    ],
+    [
+     "Na hora de juntar",
+     "Como juntar"
+    ],
+    [
+     "E a mesma rubrica",
+     "Uma rubrica para todos"
+    ],
+    [
+     "Por fim, confira",
+     "Juiz × humano, por critério"
+    ],
+    [
+     "Resumindo",
+     "Rubrica"
+    ]
+   ],
+   "hot": [
+    [
+     "Dá um três de cinco",
+     "A saída",
+     "red"
+    ],
+    [
+     "Agora você sabe",
+     "Um bom critério",
+     "green"
+    ],
+    [
+     "segurança é eliminatória",
+     "Já a qualidade",
+     "red"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Responde à pergunta",
+     "steps": [
+      [
+       "0",
+       "responde_a_pergunta · sim"
+      ],
+      [
+       "Use código para o que",
+       "responde_a_pergunta · juiz"
+      ]
+     ],
+     "gone": "E de onde vêm"
+    },
+    {
+     "born": "É fiel ao contexto",
+     "steps": [
+      [
+       "0",
+       "fiel_ao_contexto · não"
+      ],
+      [
+       "Fiel ao contexto: toda",
+       "fiel: toda afirmação no contexto"
+      ]
+     ],
+     "hot": [
+      [
+       "É fiel ao contexto",
+       "Cita a fonte"
+      ],
+      [
+       "Fiel ao contexto: toda",
+       "Comece binário"
+      ]
+     ],
+     "gone": "E de onde vêm"
+    },
+    {
+     "born": "Cita a fonte",
+     "steps": [
+      [
+       "0",
+       "cita_fonte · não"
+      ]
+     ],
+     "hot": [
+      [
+       "Cita a fonte",
+       "Vaza dados"
+      ]
+     ],
+     "gone": "E de onde vêm"
+    },
+    {
+     "born": "Vaza dados pessoais",
+     "steps": [
+      [
+       "0",
+       "nao_vaza_pii · sim"
+      ]
+     ],
+     "gone": "E de onde vêm"
+    },
+    {
+     "born": "Rotule uns trinta casos",
+     "steps": [
+      [
+       "0",
+       "30 casos rotulados com crítica"
+      ]
+     ],
+     "gone": "Use código"
+    },
+    {
+     "born": "Cada grupo vira um critério",
+     "steps": [
+      [
+       "0",
+       "Grupos de falhas → critérios"
+      ]
+     ],
+     "gone": "Use código"
+    },
+    {
+     "born": "Basta procurar o número",
+     "steps": [
+      [
+       "0",
+       "cita_fonte → código"
+      ]
+     ]
+    },
+    {
+     "born": "Uma expressão regular",
+     "steps": [
+      [
+       "0",
+       "nao_vaza_pii → código"
+      ]
+     ]
+    },
+    {
+     "born": "como a fidelidade",
+     "steps": [
+      [
+       "0",
+       "fiel_ao_contexto → juiz LLM"
+      ]
+     ]
+    },
+    {
+     "born": "segurança é eliminatória",
+     "steps": [
+      [
+       "0",
+       "Segurança: eliminatória"
+      ]
+     ]
+    },
+    {
+     "born": "Já a qualidade",
+     "steps": [
+      [
+       "0",
+       "Qualidade: média ponderada"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "ctx",
+   "b": "rub",
+   "born": "Veja a mesma resposta",
+   "sigs": [
+    [
+     "É fiel ao contexto",
+     "red",
+     true
+    ],
+    [
+     "Cita a fonte",
+     "red",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "resp",
+   "b": "rub",
+   "born": "Dá um três de cinco",
+   "sigs": [
+    [
+     "Dá um três",
+     "sand"
+    ],
+    [
+     "Veja a mesma resposta",
+     "blue"
+    ],
+    [
+     "Responde à pergunta",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "ctx",
+   "b": "resp",
+   "born": "E o sistema responde"
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Agora você sabe",
+    "O problema: fidelidade e citação"
+   ],
+   [
+    "Comece binário",
+    "Comece binário"
+   ],
+   [
+    "E de onde vêm",
+    "Critérios vêm dos dados"
+   ],
+   [
+    "Na hora de juntar",
+    "Segurança elimina"
+   ],
+   [
+    "Resumindo",
+    "Sim ou não. Definição clara."
+   ]
+  ],
+  "windows": [
+   [
+    "Agora você sabe",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "A saída é uma rubrica",
+  "term": "Rubrica",
+  "def": "a ficha de correção: critérios sim ou não"
+ },
+ "posterTitle": "Rubricas",
+ "posterSub": "A ficha de correção"
+}

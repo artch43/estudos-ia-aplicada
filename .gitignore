@@ -3,3 +3,12 @@ dist/
 .astro/
 .DS_Store
 .superpowers/
+
+# Vídeos: fonte versionada (script, cena, áudio); renders e rascunhos fora
+lessons/*/review/
+lessons/*/*.wav
+lessons/*/video.mp4
+lessons/*/poster.jpg
+lessons/*/audio.mp3
+lessons/*/*.mp3
+docs/architecture/__pycache__/

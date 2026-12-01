@@ -1,0 +1,114 @@
+{
+ "title": "Replicação",
+ "sub": "Cópias em várias máquinas",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Numa redação de jornal, o editor chefe escreve a manchete, e manda cópias para três bancas. Se uma banca pega fogo, as outras continuam vendendo. Se muita gente quer ler, as bancas dividem a fila."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Mas há um detalhe: entre o editor escrever e a banca receber a cópia, passa algum tempo. Nesse intervalo, uma banca mostra a notícia nova, e outra ainda mostra a velha.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Replicação é guardar a mesma informação em mais de uma máquina.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Ela traz três ganhos. Disponibilidade: se uma máquina cai, outra responde. Vazão de leitura: as leituras se dividem entre as cópias. E proximidade: uma cópia perto do usuário responde mais rápido."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Mas atenção: replicar não ajuda a dividir o volume de dados. Cada cópia tem tudo. Para dividir, existe o particionamento, o próximo tópico.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "São três arquiteturas. A mais comum é líder e seguidores. Todas as escritas vão para o líder. Ele grava, e manda as mudanças para os seguidores, que atendem as leituras."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "É simples, e não tem conflitos, porque só um lugar escreve."
+  },
+  {
+   "id": "c2x018",
+   "who": "narr",
+   "text": "Por isso é o padrão de bancos como o PostgreSQL e o MySQL: uma máquina escreve, várias leem."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "A segunda é multi líder: vários líderes, por exemplo um em cada região, aceitando escritas. Bom para escrever perto do usuário. Mas duas regiões podem mudar o mesmo dado ao mesmo tempo, e aí há conflitos para resolver."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "A terceira é sem líder: o cliente escreve em várias réplicas ao mesmo tempo, e lê de várias, usando quórum. Não há troca de líder, mas uma leitura pode trazer um dado velho.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora, o atraso. O tempo entre o líder gravar e o seguidor receber se chama lag de replicação. Em geral, milissegundos. Sob carga, pode chegar a segundos."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "A consequência é a consistência eventual: se as escritas pararem, as cópias acabam iguais. Mas, no meio do caminho, elas divergem.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "E isso cria anomalias. A Ana muda a foto do perfil, recarrega a página, e a leitura vai para um seguidor atrasado. A foto antiga volta. Parece que a mudança se perdeu."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "A garantia que resolve se chama ler as próprias escritas: depois que alguém escreve, as leituras dessa pessoa vão para o líder, por um tempo."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "Outra anomalia: você recarrega duas vezes, e a segunda leitura cai num seguidor mais atrasado que o primeiro. O comentário que apareceu, some. A garantia de leituras monotônicas fixa cada usuário numa mesma réplica."
+  },
+  {
+   "id": "d6",
+   "who": "narr",
+   "text": "E a de prefixo consistente garante que você veja as coisas na ordem certa: nunca a resposta antes da pergunta.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Por fim, o ponto frágil do modelo com líder: o failover, quando o líder cai e um seguidor assume."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Se o seguidor estava atrasado, as últimas escritas do líder antigo se perdem. E se o líder antigo volta achando que ainda manda, há dois líderes aceitando escritas ao mesmo tempo. Isso se chama split brain, o cérebro dividido.",
+   "concept": true
+  },
+  {
+   "id": "e2x019",
+   "who": "narr",
+   "text": "Por isso o failover precisa de cuidado: confirmar que o líder antigo está mesmo fora, e decidir o que fazer com as escritas que não chegaram."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Resumindo: replicar é manter cópias para ganhar disponibilidade, leitura e proximidade. Líder e seguidores é o padrão. O lag gera consistência eventual, e garantias simples escondem esse atraso do usuário."
+  }
+ ]
+}

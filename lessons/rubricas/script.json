@@ -1,0 +1,149 @@
+{
+ "title": "Rubricas",
+ "sub": "A ficha de correção",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Um cliente pergunta: qual o prazo de reembolso? O contexto recuperado diz: até sete dias corridos, conforme a política doze."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "E o sistema responde: normalmente leva uns dias, mas depende do banco."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Está boa? O corretor hesita. É simpática, tem a ver com o tema. Dá um três de cinco. E ninguém sabe o que consertar.",
+   "concept": true
+  },
+  {
+   "id": "a3b",
+   "who": "narr",
+   "text": "E se outra pessoa corrigir, pode dar quatro. Ou dois. A nota muda com o humor de quem corrige."
+  },
+  {
+   "id": "a3c",
+   "who": "narr",
+   "text": "Pior: o três não diz se o problema é o conteúdo, a fonte ou o tom."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "A saída é uma rubrica: a ficha de correção da prova. Uma lista de critérios pequenos, cada um com resposta sim ou não, e uma definição clara.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Ela troca a pergunta vaga, está boa, por perguntas que dizem exatamente o que falhou, e onde consertar."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Veja a mesma resposta, corrigida com a ficha."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Responde à pergunta? Sim: fala de prazo de reembolso."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "É fiel ao contexto? Não: diz depende do banco, e o contexto diz sete dias."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Cita a fonte? Não: não indica a política doze."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "Vaza dados pessoais? Não: sem dados de terceiros.",
+   "concept": true
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "Agora você sabe: o problema é fidelidade e citação. O ajuste está no prompt ou na busca, não no tom."
+  },
+  {
+   "id": "c6b",
+   "who": "narr",
+   "text": "Com boa ou ruim, você teria um mais ou menos. Com a ficha, você tem um diagnóstico."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Um bom critério tem um nome curto, uma pergunta de sim ou não, e uma definição de uma frase. Fiel ao contexto: toda afirmação da resposta aparece no contexto recuperado."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Comece binário. Notas de um a cinco, sem definição para cada nota, não são calibradas: um corretor dá três, outro dá quatro, e a nota esconde o que consertar.",
+   "concept": true
+  },
+  {
+   "id": "d2b",
+   "who": "narr",
+   "text": "E cada critério mede uma coisa só. Correta e bem escrita são dois critérios, não um. Se você junta os dois, não sabe qual falhou."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E de onde vêm os critérios? De dados reais, não da sua cabeça, nem de uma lista pronta."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Rotule uns trinta casos, escrevendo uma crítica curta para cada falha. Depois agrupe as críticas parecidas. Cada grupo vira um critério.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Use código para o que dá para checar com código. Cita a fonte? Basta procurar o número da política. Contém um e-mail? Uma expressão regular resolve. Use um juiz LLM só para o resto, como a fidelidade."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Na hora de juntar, segurança é eliminatória: se vazou dado pessoal, a resposta reprova, não importa o resto. Já a qualidade pode ser uma média ponderada dos critérios.",
+   "concept": true
+  },
+  {
+   "id": "f2b",
+   "who": "narr",
+   "text": "Ferramentas de eval, como o Promptfoo, deixam dar um peso para cada verificação, e definir uma nota mínima para o caso passar."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "E a mesma rubrica serve a todos: à pessoa que rotula, ao juiz LLM e ao relatório do CI. Todos falam a mesma língua."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Por fim, confira o juiz contra os rótulos humanos, critério por critério. Um juiz pode acertar fidelidade e errar citação."
+  },
+  {
+   "id": "g1b",
+   "who": "narr",
+   "text": "Onde o juiz e a pessoa divergem, a definição do critério está ambígua. Reescreva a definição, e meça de novo. Esse ajuste é o que torna o juiz confiável."
+  },
+  {
+   "id": "g1c",
+   "who": "narr",
+   "text": "E reveja a rubrica de tempos em tempos. Novas falhas aparecem quando o produto muda, e viram novos critérios.",
+   "concept": true
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: uma rubrica é uma lista de critérios sim ou não, com definições claras, descobertos nos seus dados. Código quando der, juiz para o resto, e segurança como eliminatória."
+  }
+ ]
+}

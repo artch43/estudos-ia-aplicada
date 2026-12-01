@@ -1,0 +1,135 @@
+{
+ "title": "Métricas de retrieval",
+ "sub": "A busca, medida separada",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "O seu RAG respondeu errado: disse que o reembolso leva trinta dias, quando a política diz sete."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "De quem é a culpa? A busca trouxe o trecho errado? Ou trouxe o certo, e o modelo leu mal?",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Se você mede só a resposta final, não sabe onde consertar. É como corrigir uma redação sem saber se o aluno pesquisou nas fontes certas."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "As métricas de retrieval avaliam só a etapa de busca. Elas contam quantos trechos certos vieram, e em que posição.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Você precisa de um gabarito: para cada pergunta, os identificadores dos trechos relevantes. Isso é barato, determinístico, e ótimo para o CI."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Vamos calcular à mão. Três perguntas, e a busca devolve três trechos para cada. Esse três é o k."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Na primeira pergunta, os relevantes são A e B. A busca devolveu C, A e D. Achou um dos dois, na segunda posição."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Na segunda, o relevante é E. A busca devolveu E em primeiro. Perfeito."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Na terceira, os relevantes são H e I. A busca não trouxe nenhum.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Primeira métrica: recall em k. Achei o que precisava? Na primeira, um de dois: zero vírgula cinco. Na segunda, um. Na terceira, zero. A média é zero vírgula cinco."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Segunda: precisão em k. Quanto lixo veio junto? Na primeira, um certo em três. Na segunda, também. Na terceira, nenhum. A média é zero vírgula dois dois."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Repare: nenhuma das duas enxerga a ordem. Achar o certo em primeiro ou em terceiro dá o mesmo número.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Para isso existe o MRR. Ele olha a posição do primeiro resultado bom. Em primeiro, vale um. Em segundo, meio. Em terceiro, um terço."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Na primeira pergunta, o primeiro bom veio em segundo: meio. Na segunda, em primeiro: um. Na terceira, não veio: zero. A média dá zero vírgula cinco.",
+   "concept": true
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "E o nDCG vai além: mede a ordem de vários relevantes ao mesmo tempo, e aceita notas, como muito relevante e pouco relevante. Os mais relevantes precisam estar mais acima."
+  },
+  {
+   "id": "e3b",
+   "who": "narr",
+   "text": "A conta do nDCG divide cada acerto por um desconto que cresce com a posição. Acertar lá embaixo vale menos. E o resultado é comparado com a ordem ideal: um quer dizer ordem perfeita."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Três regras práticas."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Primeira: o k da avaliação deve ser o k que vai para o modelo. Se o prompt recebe cinco trechos, meça o recall em cinco."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "Segunda: não existe nota boa universal. Compare sempre com uma linha de base sua, e veja se a mudança melhorou ou piorou.",
+   "concept": true
+  },
+  {
+   "id": "f4",
+   "who": "narr",
+   "text": "Terceira: inclua perguntas que não têm resposta na base. Nelas, a busca deveria trazer pouco, e o modelo deveria dizer que não sabe."
+  },
+  {
+   "id": "f4b",
+   "who": "narr",
+   "text": "E guarde os resultados por pergunta, não só a média. Uma média boa pode esconder um grupo inteiro de perguntas em que a busca nunca acerta, como as que usam códigos ou siglas.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Com isso, o reembolso de trinta dias fica fácil de diagnosticar. Se o recall da busca foi um, o trecho certo veio, e o problema está na geração. Se foi zero, conserte a busca primeiro.",
+   "concept": true
+  },
+  {
+   "id": "g1b",
+   "who": "narr",
+   "text": "Repare que, nessa hora, você nem precisa de um juiz LLM. O gabarito por identificadores responde sozinho, em milissegundos, a cada mudança."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: meça a busca separada da geração. Recall diz se o certo veio, precisão diz quanto lixo veio junto, e MRR e nDCG dizem se a ordem está boa."
+  }
+ ]
+}

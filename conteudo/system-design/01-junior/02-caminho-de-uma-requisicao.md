@@ -5,6 +5,7 @@ ordem: 2
 resumo: "Entre apertar Enter e ver a página, o navegador resolve um nome em IP (DNS), abre uma conexão (TCP), a protege (TLS), troca mensagens HTTP e passa por proxies até chegar a um servidor."
 tempo_leitura: "14 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/01-junior/caminho-de-uma-requisicao.mp4
 ---
 
 ## Em um parágrafo

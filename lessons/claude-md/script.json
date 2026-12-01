@@ -1,0 +1,134 @@
+{
+ "title": "CLAUDE.md e AGENTS.md",
+ "sub": "O bilhete na porta",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Toda vez que você abre uma sessão nova com um agente de código, ele começa do zero. Não lembra que os testes rodam com um comando específico, nem que aquela pasta antiga não deve ser copiada."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "E você repete as mesmas explicações, sessão após sessão.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "O CLAUDE ponto md é o bilhete que você deixa na porta, para o agente ler no começo de toda sessão. Com o que ele não consegue descobrir sozinho, olhando o código.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "E o AGENTS ponto md é a mesma ideia, num formato aberto, que várias ferramentas entendem."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "A regra de ouro: coloque só o que o agente não descobre lendo o código. Cada linha custa um pouco da atenção do modelo, em toda tarefa."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Coloque como confirmar que o trabalho está certo: os comandos exatos de teste, de checagem de tipos e de lint. E como rodar um único teste."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Coloque os lugares onde o código engana: um padrão antigo que aparece em todo canto e não deve ser copiado."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "As decisões que não estão no repositório, como o jeito do deploy. E tudo o que você já precisou corrigir duas vezes.",
+   "concept": true
+  },
+  {
+   "id": "c4z",
+   "who": "narr",
+   "text": "Se você corrigiu o agente duas vezes pelo mesmo motivo, essa correção merece uma linha no arquivo."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "E não coloque a descrição da arquitetura e da árvore de pastas. O agente lê o repositório sozinho."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Não coloque procedimentos longos, nem regras que só valem para uma parte do código. Esses vão para uma skill, ou para uma regra por caminho."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "E nunca coloque segredos, como senhas e chaves. O arquivo vai para o git.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Escreva instruções que dá para verificar. Teste bem, não diz nada. Rode o comando tal antes de terminar, sim."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "E lembre: o arquivo é contexto, não uma regra rígida. O modelo pode esquecer. Para o que nunca pode falhar, use um hook, ou uma regra de permissão.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Os arquivos se somam em camadas: o da organização, o seu, o do projeto, e um local, só seu. E os que ficam em subpastas só carregam quando o agente trabalha nelas."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "A meta é menos de duzentas linhas por arquivo."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "Dá para importar outro arquivo com arroba e o nome. Mas cuidado: importar não economiza contexto, o conteúdo entra inteiro. E comentários HTML em bloco não chegam ao Claude.",
+   "concept": true
+  },
+  {
+   "id": "f3b",
+   "who": "narr",
+   "text": "E não confunda com a memória automática. O CLAUDE ponto md, você escreve, com regras. A memória automática, o próprio Claude escreve, com o que aprendeu no trabalho. As duas são texto simples, que você pode ler e apagar."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "E o AGENTS ponto md? O Claude Code o lê sozinho só quando não há um CLAUDE ponto md. Para os dois conviverem, importe o AGENTS dentro do CLAUDE."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "Para começar, o comando barra init gera um primeiro rascunho a partir do repositório. Depois você corta o que é óbvio."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "E confira o que foi carregado de verdade, com barra context. O que você acha que o agente leu nem sempre é o que ele leu."
+  },
+  {
+   "id": "h1b",
+   "who": "narr",
+   "text": "E faça uma poda de tempos em tempos. Uma linha que não mudou nenhum comportamento em semanas provavelmente pode sair. O comando barra doctor ajuda nessa auditoria."
+  },
+  {
+   "id": "h1c",
+   "who": "narr",
+   "text": "Um arquivo curto e afiado vale mais que um longo e genérico.",
+   "concept": true
+  },
+  {
+   "id": "i1",
+   "who": "narr",
+   "text": "Resumindo: um bilhete curto, lido em toda sessão, só com o que o código não conta. Comandos, armadilhas e decisões. E o que não pode falhar vira hook."
+  }
+ ]
+}

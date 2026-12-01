@@ -5,6 +5,7 @@ ordem: 10
 resumo: "Observabilidade é conseguir entender o que o sistema está fazendo por dentro a partir de métricas, logs e traces; SLIs e SLOs transformam isso em metas de confiabilidade com um orçamento de erro para decidir quando correr riscos."
 tempo_leitura: "13 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/02-pleno/observabilidade-e-slos.mp4
 ---
 
 ## Em um parágrafo

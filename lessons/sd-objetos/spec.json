@@ -1,0 +1,316 @@
+{
+ "boxes": [
+  {
+   "id": "app",
+   "x": 330,
+   "y": 540,
+   "icon": "Smartphone",
+   "born": "O seu app deixa o usuário-0.3",
+   "steps": [
+    [
+     "0",
+     "App · foto de perfil"
+    ],
+    [
+     "O app pede ao seu servidor",
+     "Pede permissão"
+    ],
+    [
+     "E o app envia a foto direto",
+     "Envia direto ao storage"
+    ],
+    [
+     "Para arquivos grandes",
+     "Vídeo em partes"
+    ],
+    [
+     "Um usuário no Japão",
+     "Usuário no Japão"
+    ],
+    [
+     "Resumindo",
+     "App"
+    ]
+   ],
+   "hot": [
+    [
+     "E o app envia a foto direto",
+     "O prazo",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "api",
+   "x": 960,
+   "y": 250,
+   "icon": "Server",
+   "born": "o servidor repassar-0.3",
+   "steps": [
+    [
+     "0",
+     "Seu servidor"
+    ],
+    [
+     "Os bytes passam duas vezes",
+     "Bytes passam 2×"
+    ],
+    [
+     "O servidor gera",
+     "URL pré-assinada · 5 min"
+    ],
+    [
+     "E o app envia a foto direto",
+     "Servidor livre"
+    ],
+    [
+     "O padrão é simples",
+     "Banco: só a chave"
+    ],
+    [
+     "Resumindo",
+     "Servidor + banco (chave)"
+    ]
+   ],
+   "hot": [
+    [
+     "Os bytes passam duas vezes",
+     "O jeito certo",
+     "red"
+    ],
+    [
+     "O servidor gera",
+     "E o app",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "x": 1580,
+   "y": 540,
+   "icon": "Archive",
+   "born": "O lugar certo é um armazenamento-0.3",
+   "steps": [
+    [
+     "0",
+     "Armazenamento de objetos"
+    ],
+    [
+     "O padrão é simples",
+     "fotos/42.jpg"
+    ],
+    [
+     "upload em partes",
+     "Partes em paralelo"
+    ],
+    [
+     "A CDN resolve isso",
+     "Origem (Brasil)"
+    ],
+    [
+     "Resumindo",
+     "Storage"
+    ]
+   ],
+   "hot": [
+    [
+     "altíssima durabilidade",
+     "O padrão",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "cdn",
+   "x": 960,
+   "y": 830,
+   "icon": "Globe",
+   "born": "A CDN resolve isso-0.3",
+   "steps": [
+    [
+     "0",
+     "CDN · borda no Japão"
+    ],
+    [
+     "O primeiro pedido no Japão",
+     "1º pedido: miss → origem"
+    ],
+    [
+     "Os próximos saem da borda",
+     "Próximos: hit na borda"
+    ],
+    [
+     "E quem decide o que",
+     "Cache-Control: max-age 1 ano"
+    ],
+    [
+     "Mas e quando o arquivo muda",
+     "Invalidar? lento e caro"
+    ],
+    [
+     "O truque é não invalidar",
+     "logo.a1b2c3.png"
+    ],
+    [
+     "Resumindo",
+     "CDN"
+    ]
+   ],
+   "hot": [
+    [
+     "Os próximos saem da borda",
+     "Isso reduz",
+     "green"
+    ],
+    [
+     "Invalidar a CDN",
+     "O truque",
+     "red"
+    ],
+    [
+     "Arquivo novo, nome novo",
+     "Resumindo",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "app",
+   "b": "api",
+   "born": "o servidor repassar",
+   "sigs": [
+    [
+     "O jeito ingênuo",
+     "blue"
+    ],
+    [
+     "O app pede ao seu servidor",
+     "blue"
+    ],
+    [
+     "O servidor gera",
+     "sand",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "api",
+   "b": "s3",
+   "born": "o servidor repassar+0.3",
+   "sigs": [
+    [
+     "o servidor repassar ao storage",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "app",
+   "b": "s3",
+   "born": "E o app envia a foto direto",
+   "sigs": [
+    [
+     "E o app envia a foto direto",
+     "blue"
+    ],
+    [
+     "enviados em paralelo",
+     "blue"
+    ],
+    [
+     "enviados em paralelo+0.4",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "cdn",
+   "b": "s3",
+   "born": "A CDN resolve isso",
+   "sigs": [
+    [
+     "O primeiro pedido no Japão",
+     "blue"
+    ],
+    [
+     "e guarda",
+     "sand",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "app",
+   "b": "cdn",
+   "born": "Um usuário no Japão",
+   "sigs": [
+    [
+     "Um usuário no Japão",
+     "blue"
+    ],
+    [
+     "Os próximos saem da borda",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Isso reduz a latência",
+     "E quem decide",
+     0.8,
+     "sand"
+    ],
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "O padrão é simples",
+    "O banco guarda o ponteiro"
+   ],
+   [
+    "O jeito certo é a URL",
+    "Upload direto, pré-assinado"
+   ],
+   [
+    "Agora, a entrega",
+    "A CDN"
+   ],
+   [
+    "O truque é não invalidar",
+    "Nome novo, sem invalidar"
+   ],
+   [
+    "Resumindo",
+    "Arquivos no storage. Entrega na borda."
+   ]
+  ],
+  "windows": [
+   [
+    "O padrão é simples",
+    "end"
+   ]
+  ],
+  "size": 46
+ },
+ "reveal": {
+  "at": "O lugar certo é um armazenamento",
+  "term": "Armazenamento de objetos",
+  "def": "um depósito de arquivos, pedidos pelo nome"
+ },
+ "posterTitle": "Objetos e CDN",
+ "posterSub": "O depósito e a borda"
+}

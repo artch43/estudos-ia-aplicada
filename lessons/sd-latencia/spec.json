@@ -1,0 +1,267 @@
+{
+ "boxes": [
+  {
+   "id": "t",
+   "x": 960,
+   "y": 480,
+   "icon": "Timer",
+   "born": "Use um truque-0.3",
+   "steps": [
+    [
+     "0",
+     "1 ns = 1 segundo"
+    ],
+    [
+     "O que esses números ensinam",
+     "O que ensinam"
+    ],
+    [
+     "Agora, como medir",
+     "Medir"
+    ],
+    [
+     "Por fim, a lei de Little",
+     "Lei de Little"
+    ],
+    [
+     "Resumindo",
+     "Escala humana"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Ler do cache da CPU",
+     "steps": [
+      [
+       "0",
+       "Cache L1 · 0,5 ns → 0,5 s"
+      ]
+     ],
+     "gone": "O que esses números"
+    },
+    {
+     "born": "Ler da memória RAM",
+     "steps": [
+      [
+       "0",
+       "RAM · 100 ns → 1,7 min"
+      ]
+     ],
+     "gone": "O que esses números",
+     "hot": [
+      [
+       "Ler da memória RAM",
+       "Ler quatro"
+      ]
+     ]
+    },
+    {
+     "born": "Ler quatro kilobytes",
+     "steps": [
+      [
+       "0",
+       "SSD 4 KB · 150 µs → 1,7 dia"
+      ]
+     ],
+     "gone": "O que esses números"
+    },
+    {
+     "born": "Uma ida e volta dentro",
+     "steps": [
+      [
+       "0",
+       "Datacenter · 500 µs → 5,8 dias"
+      ]
+     ],
+     "gone": "O que esses números"
+    },
+    {
+     "born": "Uma busca num disco rígido",
+     "steps": [
+      [
+       "0",
+       "Disco (seek) · 10 ms → 4 meses"
+      ]
+     ],
+     "gone": "O que esses números"
+    },
+    {
+     "born": "E um pacote da Califórnia",
+     "steps": [
+      [
+       "0",
+       "Califórnia ↔ Holanda · 150 ms → 4,8 anos"
+      ]
+     ],
+     "gone": "O que esses números",
+     "hot": [
+      [
+       "E um pacote",
+       "O que esses"
+      ]
+     ]
+    },
+    {
+     "born": "Primeiro: memória",
+     "steps": [
+      [
+       "0",
+       "Memória ≫ disco ≫ rede"
+      ]
+     ],
+     "gone": "Agora, como medir"
+    },
+    {
+     "born": "Segundo: ler em sequência",
+     "steps": [
+      [
+       "0",
+       "Sequencial ≫ aleatório"
+      ]
+     ],
+     "gone": "Agora, como medir"
+    },
+    {
+     "born": "Terceiro: a rede",
+     "steps": [
+      [
+       "0",
+       "100 chamadas × 0,5 ms = 50 ms"
+      ]
+     ],
+     "gone": "Agora, como medir",
+     "hot": [
+      [
+       "Uma página que faz cem",
+       "Agora, como medir"
+      ]
+     ]
+    },
+    {
+     "born": "a média foi setenta",
+     "steps": [
+      [
+       "0",
+       "média 79 ms · p50 51 ms"
+      ]
+     ],
+     "gone": "Por fim, a lei"
+    },
+    {
+     "born": "Mas o p noventa e nove",
+     "steps": [
+      [
+       "0",
+       "p99 · 1,6 s"
+      ]
+     ],
+     "gone": "Por fim, a lei",
+     "hot": [
+      [
+       "Mas o p noventa e nove",
+       "Por isso se usam"
+      ]
+     ]
+    },
+    {
+     "born": "tem sessenta e três",
+     "steps": [
+      [
+       "0",
+       "100 chamadas: 63% pegam a cauda"
+      ]
+     ],
+     "gone": "Por fim, a lei",
+     "hot": [
+      [
+       "tem sessenta e três",
+       "Por fim"
+      ]
+     ]
+    },
+    {
+     "born": "Se chegam mil pedidos",
+     "steps": [
+      [
+       "0",
+       "1.000/s × 0,2 s = 200 em andamento"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "x": 960,
+   "y": 170,
+   "icon": "Car",
+   "born": "Uma estrada-0.3",
+   "steps": [
+    [
+     "0",
+     "Latência × vazão"
+    ],
+    [
+     "Uma estrada de dez faixas",
+     "10 faixas: mais carros, não mais rápidos"
+    ],
+    [
+     "Resumindo",
+     "Latência × vazão"
+    ]
+   ],
+   "hot": [
+    [
+     "Latência e vazão são",
+     "Para projetar",
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "e",
+   "b": "t",
+   "born": "Use um truque"
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Use um truque",
+    "1 nanossegundo = 1 segundo"
+   ],
+   [
+    "O que esses números ensinam",
+    "Evite ir longe"
+   ],
+   [
+    "Agora, como medir",
+    "A média esconde a cauda"
+   ],
+   [
+    "Por fim, a lei de Little",
+    "Em andamento = chegada × latência"
+   ],
+   [
+    "Resumindo",
+    "Memória perto. Meça percentis."
+   ]
+  ],
+  "windows": [
+   [
+    "Use um truque",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Latência e vazão são coisas diferentes",
+  "term": "Números de latência",
+  "def": "quanto custa cada operação, em escala humana"
+ },
+ "posterTitle": "Números de latência",
+ "posterSub": "A escala humana do tempo"
+}

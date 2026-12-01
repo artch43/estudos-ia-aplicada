@@ -1,0 +1,1617 @@
+[
+ {
+  "arquivo": "conteudo/01-fundamentos/02-temperatura-e-top-p.md",
+  "aria": "Mapa da geração de um token: o modelo dá uma nota a cada token possível; a temperatura achata ou afia essas chances; o top-p corta a cauda de tokens improváveis; o sorteio escolhe um token entre os que sobraram, e o ciclo se repete.",
+  "passos": [
+   [
+    "Modelo",
+    "nota cada token"
+   ],
+   [
+    "Chances",
+    "de cada token"
+   ],
+   [
+    "Temperatura",
+    "achata ou afia",
+    1
+   ],
+   [
+    "Top-p",
+    "corta a cauda",
+    1
+   ],
+   [
+    "Sorteio",
+    "escolhe 1 token"
+   ]
+  ],
+  "notas": {
+   "2": [
+    "baixa: previsível",
+    "alta: variada"
+   ],
+   "3": [
+    "fica só com o topo",
+    "que soma p"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/01-fundamentos/03-prompting.md",
+  "aria": "Mapa de um bom prompt: papel e contexto, a tarefa clara, exemplos e formato de saída entram juntos; o modelo responde; você testa com casos reais e ajusta uma coisa por vez.",
+  "passos": [
+   [
+    "Contexto",
+    "quem, para quê"
+   ],
+   [
+    "Tarefa",
+    "clara e direta",
+    1
+   ],
+   [
+    "Exemplos",
+    "poucos e bons",
+    1
+   ],
+   [
+    "Formato",
+    "como responder"
+   ],
+   [
+    "Testar",
+    "casos reais"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "diga o que fazer,",
+    "não só o que evitar"
+   ],
+   "2": [
+    "mostram melhor",
+    "que explicar"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/01-fundamentos/04-fine-tuning.md",
+  "aria": "Mapa da escada de decisão: primeiro prompt, depois RAG para conhecimento, e fine-tuning só para comportamento e formato que o prompt não consegue; em todos os degraus, meça com eval.",
+  "passos": [
+   [
+    "Prompt",
+    "primeiro degrau"
+   ],
+   [
+    "RAG",
+    "conhecimento novo",
+    1
+   ],
+   [
+    "Fine-tuning",
+    "comportamento",
+    1
+   ],
+   [
+    "Eval",
+    "mede cada degrau"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "fatos que mudam",
+    "entram pela busca"
+   ],
+   "2": [
+    "estilo e formato,",
+    "não fatos novos"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/01-fundamentos/05-janela-de-contexto.md",
+  "aria": "Mapa da janela de contexto: instruções, histórico, documentos e a pergunta entram juntos; tudo isso mais a resposta precisa caber na janela; a cada turno o histórico cresce e o custo também.",
+  "passos": [
+   [
+    "Instruções",
+    "system prompt"
+   ],
+   [
+    "Histórico",
+    "cresce por turno",
+    1
+   ],
+   [
+    "Documentos",
+    "trechos do RAG"
+   ],
+   [
+    "Pergunta",
+    "o turno atual"
+   ],
+   [
+    "Resposta",
+    "também conta",
+    1
+   ]
+  ],
+  "notas": {
+   "1": [
+    "cada turno reenvia",
+    "tudo de novo"
+   ],
+   "4": [
+    "entrada + saída",
+    "precisam caber"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/01-fundamentos/06-alucinacao.md",
+  "aria": "Mapa da alucinação: o modelo gera o texto mais provável, não o verdadeiro; sem base, ele preenche a lacuna com algo plausível; as defesas são dar fontes (RAG), permitir dizer não sei e conferir com citações e evals.",
+  "passos": [
+   [
+    "Pergunta",
+    "sem base no texto"
+   ],
+   [
+    "Modelo",
+    "gera o provável",
+    1
+   ],
+   [
+    "Lacuna",
+    "preenche plausível",
+    1
+   ],
+   [
+    "Fontes",
+    "RAG e citações"
+   ],
+   [
+    "Conferir",
+    "\"não sei\" e evals"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "provável não é",
+    "verdadeiro"
+   ],
+   "2": [
+    "soa certo,",
+    "pode estar errado"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/01-fundamentos/07-structured-output.md",
+  "aria": "Mapa do structured output: você define um schema JSON; a API força a resposta a seguir o schema; o seu código valida e usa os campos; o schema garante o formato, não que o conteúdo esteja certo.",
+  "passos": [
+   [
+    "Schema",
+    "campos e tipos",
+    1
+   ],
+   [
+    "Pedido",
+    "prompt + schema"
+   ],
+   [
+    "Modelo",
+    "gera no formato",
+    1
+   ],
+   [
+    "Validar",
+    "o seu código"
+   ],
+   [
+    "Usar",
+    "campos prontos"
+   ]
+  ],
+  "notas": {
+   "0": [
+    "define o formato"
+   ],
+   "2": [
+    "formato garantido,",
+    "conteúdo não"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/01-fundamentos/08-embeddings.md",
+  "aria": "Mapa dos embeddings: cada texto vira um vetor, uma lista de números; textos de sentido parecido ficam perto no mapa; a pergunta também vira vetor, e a busca devolve os vizinhos mais próximos.",
+  "passos": [
+   [
+    "Texto",
+    "um trecho"
+   ],
+   [
+    "Modelo",
+    "de embedding"
+   ],
+   [
+    "Vetor",
+    "[0,12, -0,4, …]",
+    1
+   ],
+   [
+    "Mapa",
+    "perto = parecido",
+    1
+   ],
+   [
+    "Vizinhos",
+    "os mais próximos"
+   ]
+  ],
+  "notas": {
+   "2": [
+    "mesmo modelo para",
+    "texto e pergunta"
+   ],
+   "3": [
+    "perto = parecido"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/02-rag/01-chunking.md",
+  "aria": "Mapa do chunking: o documento é cortado em pedaços pela estrutura, de 256 a 512 tokens para começar; cada pedaço guarda metadados e vira um embedding; você mede com perguntas reais e reindexa ao mudar.",
+  "passos": [
+   [
+    "Documento",
+    "PDF, página, vídeo"
+   ],
+   [
+    "Cortar",
+    "pela estrutura",
+    1
+   ],
+   [
+    "Pedaço",
+    "256 a 512 tokens",
+    1
+   ],
+   [
+    "Metadados",
+    "fonte e página"
+   ],
+   [
+    "Embedding",
+    "um por pedaço"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "seções e títulos,",
+    "não a cada N"
+   ],
+   "2": [
+    "curto: sem contexto",
+    "longo: diluído"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/02-rag/02-vector-database.md",
+  "aria": "Mapa do banco vetorial: cada registro tem um ID, o vetor e metadados; o índice aproximado acha os vizinhos da pergunta; o filtro por cliente precisa estar em toda consulta.",
+  "passos": [
+   [
+    "Registro",
+    "ID + vetor + dados"
+   ],
+   [
+    "Índice",
+    "aproximado (HNSW)",
+    1
+   ],
+   [
+    "Pergunta",
+    "vira vetor"
+   ],
+   [
+    "Filtro",
+    "por cliente",
+    1
+   ],
+   [
+    "Resultado",
+    "os k mais perto"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "rápido, mas pode",
+    "perder vizinhos"
+   ],
+   "3": [
+    "segurança,",
+    "não detalhe"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/02-rag/03-reranking.md",
+  "aria": "Mapa do reranking: a busca rápida traz de 30 a 100 candidatos; o cross-encoder lê pergunta e trecho juntos e dá uma nova nota; só os 3 a 10 melhores vão ao modelo.",
+  "passos": [
+   [
+    "Pergunta",
+    "do usuário"
+   ],
+   [
+    "Busca rápida",
+    "bi-encoder"
+   ],
+   [
+    "Candidatos",
+    "30 a 100",
+    1
+   ],
+   [
+    "Cross-encoder",
+    "lê os dois juntos",
+    1
+   ],
+   [
+    "Melhores",
+    "3 a 10 ao modelo"
+   ]
+  ],
+  "notas": {
+   "2": [
+    "busque muitos"
+   ],
+   "3": [
+    "preciso, mas caro",
+    "para o corpus todo"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/02-rag/04-rag-multimodal.md",
+  "aria": "Mapa do RAG multimodal: áudio, vídeo e imagem são convertidos para texto (Whisper para fala, modelo com visão para imagens) ou para embeddings multimodais; tudo entra no mesmo índice, guardando a origem para citar.",
+  "passos": [
+   [
+    "Áudio e vídeo",
+    "Whisper"
+   ],
+   [
+    "Imagens",
+    "modelo com visão"
+   ],
+   [
+    "Texto",
+    "com a origem",
+    1
+   ],
+   [
+    "Índice",
+    "o mesmo do texto",
+    1
+   ],
+   [
+    "Resposta",
+    "cita minuto/página"
+   ]
+  ],
+  "notas": {
+   "2": [
+    "arquivo, minuto,",
+    "página"
+   ],
+   "3": [
+    "mesmo pipeline",
+    "de busca"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/02-rag/05-busca-vetorial.md",
+  "aria": "Mapa da busca vetorial: a pergunta vira vetor com o mesmo modelo dos documentos; o índice HNSW devolve os k vizinhos mais próximos por significado; o ef_search troca recall por velocidade; termos exatos pedem BM25.",
+  "passos": [
+   [
+    "Pergunta",
+    "texto"
+   ],
+   [
+    "Embedding",
+    "mesmo modelo",
+    1
+   ],
+   [
+    "Índice HNSW",
+    "aproximado"
+   ],
+   [
+    "k vizinhos",
+    "por significado",
+    1
+   ],
+   [
+    "Trechos",
+    "ao modelo"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "o dos documentos"
+   ],
+   "3": [
+    "falha em siglas",
+    "e códigos"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/02-rag/06-busca-hibrida-bm25.md",
+  "aria": "Mapa da busca híbrida: a pergunta vai à busca vetorial, que acha significado, e ao BM25, que acha palavras exatas; as duas listas são fundidas por posição com RRF, porque as notas não são comparáveis.",
+  "passos": [
+   [
+    "Pergunta",
+    "FX-2210 trava"
+   ],
+   [
+    "Vetorial",
+    "significado"
+   ],
+   [
+    "BM25",
+    "palavra exata",
+    1
+   ],
+   [
+    "RRF",
+    "funde por posição",
+    1
+   ],
+   [
+    "Lista final",
+    "o melhor dos dois"
+   ]
+  ],
+  "notas": {
+   "2": [
+    "siglas, códigos,",
+    "nomes"
+   ],
+   "3": [
+    "1/(k + posição)"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/02-rag/07-citacoes.md",
+  "aria": "Mapa das citações: cada pedaço guarda a origem desde o chunking; os trechos vão ao modelo com citações ligadas; a resposta aponta documento e página de cada afirmação; você confere por amostragem.",
+  "passos": [
+   [
+    "Pedaço",
+    "com a origem"
+   ],
+   [
+    "Trechos",
+    "search_result"
+   ],
+   [
+    "Modelo",
+    "citações ligadas",
+    1
+   ],
+   [
+    "Resposta",
+    "frase + fonte",
+    1
+   ],
+   [
+    "Conferir",
+    "por amostragem"
+   ]
+  ],
+  "notas": {
+   "2": [
+    "ponteiros válidos"
+   ],
+   "3": [
+    "torna o erro",
+    "detectável"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/03-agentes/01-tool-use.md",
+  "aria": "Mapa do tool use: você descreve as ferramentas; o modelo devolve um pedido tool_use; o seu código executa; o resultado volta como tool_result com o mesmo id; o ciclo repete até o modelo responder sem pedir ferramenta.",
+  "passos": [
+   [
+    "Tools",
+    "nome, descrição"
+   ],
+   [
+    "Modelo",
+    "decide"
+   ],
+   [
+    "tool_use",
+    "um pedido",
+    1
+   ],
+   [
+    "Seu código",
+    "executa",
+    1
+   ],
+   [
+    "tool_result",
+    "mesmo id"
+   ]
+  ],
+  "notas": {
+   "2": [
+    "o modelo nunca",
+    "executa nada"
+   ],
+   "3": [
+    "valida, permite,",
+    "limita voltas"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/03-agentes/02-agentes.md",
+  "aria": "Mapa do agente: o modelo decide o próximo passo, chama uma ferramenta, observa o resultado e decide de novo, em loop, até responder; limites de voltas, orçamento e permissões seguram o loop.",
+  "passos": [
+   [
+    "Objetivo",
+    "a tarefa"
+   ],
+   [
+    "Decidir",
+    "o modelo escolhe",
+    1
+   ],
+   [
+    "Agir",
+    "chama uma tool"
+   ],
+   [
+    "Observar",
+    "o resultado",
+    1
+   ],
+   [
+    "Responder",
+    "sem pedir tool"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "no workflow, quem",
+    "decide é o código"
+   ],
+   "3": [
+    "repete até acabar,",
+    "com max_turns"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/03-agentes/03-multi-agente.md",
+  "aria": "Mapa do multi-agente: o líder divide a tarefa e delega partes a subagentes, cada um com contexto próprio e em paralelo; os subagentes devolvem só resumos; o líder junta e responde. Custa cerca de 15 vezes mais tokens.",
+  "passos": [
+   [
+    "Tarefa",
+    "ampla"
+   ],
+   [
+    "Líder",
+    "divide e delega",
+    1
+   ],
+   [
+    "Subagentes",
+    "contexto próprio",
+    1
+   ],
+   [
+    "Resumos",
+    "só o essencial"
+   ],
+   [
+    "Resposta",
+    "o líder junta"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "objetivo, formato,",
+    "limites"
+   ],
+   "2": [
+    "em paralelo;",
+    "~15× os tokens"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/03-agentes/04-mcp.md",
+  "aria": "Mapa do MCP: o host, como o Claude Desktop, tem um client por servidor; client e servidor conversam em JSON-RPC por stdio ou HTTP; o servidor oferece tools, resources e prompts.",
+  "passos": [
+   [
+    "Host",
+    "o app"
+   ],
+   [
+    "Client",
+    "um por servidor"
+   ],
+   [
+    "JSON-RPC",
+    "stdio ou HTTP",
+    1
+   ],
+   [
+    "Servidor",
+    "o seu código",
+    1
+   ],
+   [
+    "Oferece",
+    "tools, resources"
+   ]
+  ],
+  "notas": {
+   "2": [
+    "stdio: nunca",
+    "escreva no stdout"
+   ],
+   "3": [
+    "escreva uma vez,",
+    "use em todo host"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/03-agentes/05-workflows.md",
+  "aria": "Mapa do workflow: o código define o caminho fixo, e o modelo entra em pontos escolhidos; cada passo grava o estado; se um passo falha, só ele roda de novo, e por isso precisa ser idempotente.",
+  "passos": [
+   [
+    "Entrada",
+    "o pedido"
+   ],
+   [
+    "Passo 1",
+    "código ou modelo"
+   ],
+   [
+    "Passo 2",
+    "modelo",
+    1
+   ],
+   [
+    "Estado",
+    "gravado por passo",
+    1
+   ],
+   [
+    "Saída",
+    "previsível"
+   ]
+  ],
+  "notas": {
+   "2": [
+    "o código decide",
+    "o caminho"
+   ],
+   "3": [
+    "falhou? repete",
+    "só o passo"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/03-agentes/06-human-in-the-loop.md",
+  "aria": "Mapa do human-in-the-loop: o agente propõe uma ação de risco; o sistema pausa e grava o estado; a pessoa vê os detalhes e aprova, edita ou recusa; o agente retoma com a decisão e só então executa.",
+  "passos": [
+   [
+    "Agente",
+    "propõe a ação"
+   ],
+   [
+    "Pausa",
+    "estado gravado",
+    1
+   ],
+   [
+    "Pessoa",
+    "vê os detalhes"
+   ],
+   [
+    "Decisão",
+    "aprova ou edita",
+    1
+   ],
+   [
+    "Executa",
+    "depois do sim"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "a resposta pode",
+    "levar dias"
+   ],
+   "3": [
+    "só para o",
+    "que é de risco"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/04-evals/01-golden-set.md",
+  "aria": "Mapa do golden set: 30 a 50 casos reais com gabarito; a cada mudança o sistema roda nos mesmos casos; uma correção por código ou por juiz compara com o gabarito; você olha quais casos mudaram, não só a média.",
+  "passos": [
+   [
+    "Casos reais",
+    "30 a 50"
+   ],
+   [
+    "Gabarito",
+    "o que é bom",
+    1
+   ],
+   [
+    "Rodar",
+    "a cada mudança"
+   ],
+   [
+    "Corrigir",
+    "código ou juiz"
+   ],
+   [
+    "Comparar",
+    "caso por caso",
+    1
+   ]
+  ],
+  "notas": {
+   "1": [
+    "definido antes",
+    "de montar"
+   ],
+   "4": [
+    "quais casos mudaram,",
+    "não só a média"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/04-evals/02-llm-as-judge.md",
+  "aria": "Mapa do LLM-as-judge: o especialista rotula exemplos; o juiz recebe critérios escritos e dá um veredicto binário com crítica; você mede a concordância por TPR e TNR num conjunto de teste; só depois o juiz corrige em escala.",
+  "passos": [
+   [
+    "Especialista",
+    "rotula casos"
+   ],
+   [
+    "Critérios",
+    "escritos"
+   ],
+   [
+    "Juiz",
+    "sim/não + crítica",
+    1
+   ],
+   [
+    "Calibrar",
+    "TPR e TNR",
+    1
+   ],
+   [
+    "Escala",
+    "milhares de casos"
+   ]
+  ],
+  "notas": {
+   "2": [
+    "binário vale mais",
+    "que nota de 1 a 5"
+   ],
+   "3": [
+    "aprovar tudo também",
+    "\"acerta 90%\""
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/04-evals/03-evals-no-ci.md",
+  "aria": "Mapa dos evals no CI: o pull request dispara o job; o golden set roda; a taxa de aprovação é comparada com o limite; abaixo dele o comando sai com erro e o job obrigatório bloqueia o merge.",
+  "passos": [
+   [
+    "Pull request",
+    "mudou o prompt"
+   ],
+   [
+    "Job de eval",
+    "golden set"
+   ],
+   [
+    "Taxa",
+    "de aprovação"
+   ],
+   [
+    "Limite",
+    "90%? 95%?",
+    1
+   ],
+   [
+    "Bloqueia",
+    "job obrigatório",
+    1
+   ]
+  ],
+  "notas": {
+   "3": [
+    "decisão de produto"
+   ],
+   "4": [
+    "sem proteção de branch,",
+    "é só visual"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/04-evals/04-metricas-de-retrieval.md",
+  "aria": "Mapa das métricas de retrieval: a busca é medida separada da geração; o recall@k diz se o trecho certo veio; a precision@k diz quanto lixo veio junto; o MRR e o nDCG olham a ordem.",
+  "passos": [
+   [
+    "Pergunta",
+    "com gabarito"
+   ],
+   [
+    "Busca",
+    "top k"
+   ],
+   [
+    "Recall@k",
+    "o certo veio?",
+    1
+   ],
+   [
+    "Precision@k",
+    "quanto lixo"
+   ],
+   [
+    "MRR · nDCG",
+    "a ordem",
+    1
+   ]
+  ],
+  "notas": {
+   "2": [
+    "k = o que vai",
+    "ao modelo"
+   ],
+   "4": [
+    "1º, 1/2, 1/3…"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/04-evals/05-rubricas.md",
+  "aria": "Mapa da rubrica: você rotula uns 30 casos reais com crítica; agrupa as falhas em critérios pequenos de sim ou não; checa por código o que dá e por LLM o resto; segurança elimina, qualidade é média ponderada.",
+  "passos": [
+   [
+    "30 casos",
+    "com crítica"
+   ],
+   [
+    "Agrupar",
+    "as falhas"
+   ],
+   [
+    "Critérios",
+    "sim ou não",
+    1
+   ],
+   [
+    "Checar",
+    "código ou LLM"
+   ],
+   [
+    "Nota",
+    "segurança elimina",
+    1
+   ]
+  ],
+  "notas": {
+   "2": [
+    "definição de",
+    "uma frase"
+   ],
+   "4": [
+    "qualidade:",
+    "média ponderada"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/05-custo-e-latencia/01-escolha-de-modelo.md",
+  "aria": "Mapa da escolha de modelo: cada etapa do sistema tem seu eval; você testa do menor modelo para o maior e ajusta o esforço antes de trocar; fica o menor que passa; a resposta final costuma concentrar a conta.",
+  "passos": [
+   [
+    "Etapa",
+    "cada passo"
+   ],
+   [
+    "Eval",
+    "da etapa",
+    1
+   ],
+   [
+    "Menor modelo",
+    "testa primeiro"
+   ],
+   [
+    "Esforço",
+    "ajusta antes"
+   ],
+   [
+    "Escolha",
+    "o menor que passa",
+    1
+   ]
+  ],
+  "notas": {
+   "1": [
+    "sem eval,",
+    "é palpite"
+   ],
+   "4": [
+    "a saída custa",
+    "5× a entrada"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/05-custo-e-latencia/02-streaming.md",
+  "aria": "Mapa do streaming: a requisição pede stream; o primeiro pedaço chega cedo, e esse é o TTFT; os pedaços de texto chegam em eventos; o tempo total e o custo não mudam, só a espera percebida.",
+  "passos": [
+   [
+    "Pedido",
+    "stream: true"
+   ],
+   [
+    "1º pedaço",
+    "TTFT",
+    1
+   ],
+   [
+    "Pedaços",
+    "eventos delta"
+   ],
+   [
+    "Fim",
+    "message_stop"
+   ],
+   [
+    "Total",
+    "igual, mesmo custo",
+    1
+   ]
+  ],
+  "notas": {
+   "1": [
+    "o que o usuário",
+    "sente"
+   ],
+   "4": [
+    "mede em",
+    "percentis"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/05-custo-e-latencia/03-context-engineering.md",
+  "aria": "Mapa do context engineering: instruções enxutas, ferramentas claras e poucos exemplos formam o contexto fixo; a informação entra sob demanda; em tarefas longas, compactação, anotações e subagentes mantêm a janela limpa.",
+  "passos": [
+   [
+    "Instruções",
+    "enxutas"
+   ],
+   [
+    "Tools",
+    "claras"
+   ],
+   [
+    "Sob demanda",
+    "just-in-time",
+    1
+   ],
+   [
+    "Janela",
+    "só o que importa"
+   ],
+   [
+    "Tarefa longa",
+    "compactar",
+    1
+   ]
+  ],
+  "notas": {
+   "2": [
+    "busque, não",
+    "carregue tudo"
+   ],
+   "4": [
+    "anotações e",
+    "subagentes"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/05-custo-e-latencia/04-prompt-caching.md",
+  "aria": "Mapa do prompt caching: a ordem é tools, system e messages; o cache guarda o prefixo até o ponto de corte; o que é fixo vai no começo e o que muda vai no fim; as próximas chamadas leem o prefixo por uma fração do preço.",
+  "passos": [
+   [
+    "Tools",
+    "fixo"
+   ],
+   [
+    "System",
+    "fixo"
+   ],
+   [
+    "Corte",
+    "cache_control",
+    1
+   ],
+   [
+    "Mensagens",
+    "o que muda"
+   ],
+   [
+    "Leitura",
+    "fração do preço",
+    1
+   ]
+  ],
+  "notas": {
+   "2": [
+    "prefixo idêntico",
+    "até aqui"
+   ],
+   "4": [
+    "confira",
+    "cache_read no usage"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/05-custo-e-latencia/05-batch.md",
+  "aria": "Mapa do batch: você envia muitos pedidos de uma vez, cada um com um custom_id; a API processa em até 24 horas com 50% de desconto; os resultados voltam sem ordem e são ligados pelo custom_id.",
+  "passos": [
+   [
+    "Pedidos",
+    "cada um com id"
+   ],
+   [
+    "Lote",
+    "envio único"
+   ],
+   [
+    "Espera",
+    "até 24 h",
+    1
+   ],
+   [
+    "Resultados",
+    "sem ordem"
+   ],
+   [
+    "Ligar",
+    "pelo custom_id",
+    1
+   ]
+  ],
+  "notas": {
+   "2": [
+    "50% de desconto"
+   ],
+   "4": [
+    "succeeded, errored,",
+    "expired…"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/06-seguranca/01-prompt-injection.md",
+  "aria": "Mapa da prompt injection: um texto de terceiros, como um e-mail, traz uma instrução escondida; ela chega ao modelo misturada ao dado; o modelo pode obedecer e usar uma ferramenta; a defesa é limitar a capacidade e aprovar o irreversível.",
+  "passos": [
+   [
+    "Terceiro",
+    "e-mail, página"
+   ],
+   [
+    "Instrução",
+    "escondida",
+    1
+   ],
+   [
+    "Modelo",
+    "mesmo texto"
+   ],
+   [
+    "Tool",
+    "age",
+    1
+   ],
+   [
+    "Defesa",
+    "capacidade mínima"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "dado vira",
+    "ordem"
+   ],
+   "3": [
+    "dados + conteúdo +",
+    "saída: trifeta"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/06-seguranca/02-permissoes-de-tools.md",
+  "aria": "Mapa das permissões de tools: o modelo pede uma ação; a tool age com a credencial do usuário e escopos mínimos; a autorização é conferida no sistema de destino; o irreversível pede aprovação; tudo é registrado.",
+  "passos": [
+   [
+    "Modelo",
+    "pede a ação"
+   ],
+   [
+    "Tool",
+    "escopo mínimo",
+    1
+   ],
+   [
+    "Destino",
+    "confere permissão",
+    1
+   ],
+   [
+    "Aprovação",
+    "se irreversível"
+   ],
+   [
+    "Registro",
+    "e limite de taxa"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "credencial",
+    "do usuário"
+   ],
+   "2": [
+    "no código,",
+    "não no prompt"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/06-seguranca/03-guardrails.md",
+  "aria": "Mapa dos guardrails: verificações do seu código na entrada, nas tools e na saída; regras determinísticas primeiro, classificadores onde elas não alcançam; ao reprovar, bloqueia, tenta de novo ou manda para revisão.",
+  "passos": [
+   [
+    "Entrada",
+    "filtro"
+   ],
+   [
+    "Modelo",
+    "gera"
+   ],
+   [
+    "Tools",
+    "verifica"
+   ],
+   [
+    "Saída",
+    "valida",
+    1
+   ],
+   [
+    "Reprovou?",
+    "bloqueia, revisa",
+    1
+   ]
+  ],
+  "notas": {
+   "3": [
+    "formato, links,",
+    "fontes"
+   ],
+   "4": [
+    "defina antes",
+    "o que acontece"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/06-seguranca/04-pii.md",
+  "aria": "Mapa de PII: dados pessoais aparecem na entrada, nos documentos, na saída e nos logs; um detector, com regras próprias para CPF, encontra; o dado é mascarado ou pseudonimizado antes de seguir.",
+  "passos": [
+   [
+    "Entrada",
+    "mensagem"
+   ],
+   [
+    "Documentos",
+    "antes de indexar"
+   ],
+   [
+    "Detector",
+    "CPF com checksum",
+    1
+   ],
+   [
+    "Mascarar",
+    "ou pseudônimo",
+    1
+   ],
+   [
+    "Logs e saída",
+    "limpos"
+   ]
+  ],
+  "notas": {
+   "2": [
+    "o Presidio não",
+    "traz CPF"
+   ],
+   "3": [
+    "pessoa_17 ainda",
+    "é dado pessoal"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/07-producao/01-observabilidade.md",
+  "aria": "Mapa da observabilidade: cada requisição vira um trace; cada etapa vira um span com entrada, saída, tokens e tempo; a chamada ao modelo é uma generation; os traces com falha viram casos do golden set.",
+  "passos": [
+   [
+    "Requisição",
+    "um trace"
+   ],
+   [
+    "Spans",
+    "cada etapa",
+    1
+   ],
+   [
+    "Generation",
+    "chamada ao modelo"
+   ],
+   [
+    "Leitura",
+    "semanal"
+   ],
+   [
+    "Golden set",
+    "falhas reais",
+    1
+   ]
+  ],
+  "notas": {
+   "1": [
+    "entrada, saída,",
+    "tokens, tempo"
+   ],
+   "4": [
+    "200 OK não prova",
+    "que funcionou"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/07-producao/02-retries-e-fallbacks.md",
+  "aria": "Mapa de retries e fallbacks: a chamada falha; você classifica o erro; o passageiro é repetido com backoff e jitter; o que é culpa sua não se repete; se o provedor caiu, entra o modelo reserva.",
+  "passos": [
+   [
+    "Chamada",
+    "falhou"
+   ],
+   [
+    "Classificar",
+    "o erro",
+    1
+   ],
+   [
+    "Retry",
+    "backoff + jitter"
+   ],
+   [
+    "Fallback",
+    "outro modelo",
+    1
+   ],
+   [
+    "Trace",
+    "quem respondeu"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "4xx seu:",
+    "não repita"
+   ],
+   "3": [
+    "provedor fora",
+    "do ar"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/07-producao/03-rate-limits.md",
+  "aria": "Mapa dos rate limits: cada modelo tem três medidores, RPM, ITPM e OTPM; o menor teto efetivo manda; o balde de fichas se repõe aos poucos; os headers remaining avisam antes; o 429 comum traz retry-after.",
+  "passos": [
+   [
+    "RPM",
+    "requisições"
+   ],
+   [
+    "ITPM",
+    "tokens de entrada"
+   ],
+   [
+    "OTPM",
+    "tokens de saída"
+   ],
+   [
+    "Menor teto",
+    "é o que manda",
+    1
+   ],
+   [
+    "429",
+    "use retry-after",
+    1
+   ]
+  ],
+  "notas": {
+   "3": [
+    "leia os headers",
+    "remaining"
+   ],
+   "4": [
+    "teto de gasto:",
+    "não repita"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/07-producao/04-filas-e-picos.md",
+  "aria": "Mapa de filas e picos: o pedido entra na fila e o produtor responde na hora; os consumidores processam no ritmo do provedor; a entrega é pelo menos uma vez, então o consumidor é idempotente; o que falha sempre vai para a dead letter queue.",
+  "passos": [
+   [
+    "Pedido",
+    "recebido"
+   ],
+   [
+    "Fila",
+    "absorve o pico",
+    1
+   ],
+   [
+    "Consumidor",
+    "no ritmo certo"
+   ],
+   [
+    "Idempotente",
+    "pelo id",
+    1
+   ],
+   [
+    "DLQ",
+    "falha sempre"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "pico vira",
+    "espera"
+   ],
+   "3": [
+    "entrega pelo",
+    "menos uma vez"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/08-claude-code/01-claude-md-e-agents-md.md",
+  "aria": "Mapa do CLAUDE.md: os arquivos de organização, usuário, projeto e local se somam em camadas; o de subpasta carrega sob demanda; tudo entra no contexto no início da sessão; o que nunca pode falhar vai em hook ou permissão.",
+  "passos": [
+   [
+    "Organização",
+    "política"
+   ],
+   [
+    "Usuário",
+    "~/.claude"
+   ],
+   [
+    "Projeto",
+    "CLAUDE.md",
+    1
+   ],
+   [
+    "Subpasta",
+    "sob demanda"
+   ],
+   [
+    "Contexto",
+    "início da sessão",
+    1
+   ]
+  ],
+  "notas": {
+   "2": [
+    "menos de",
+    "200 linhas"
+   ],
+   "4": [
+    "é contexto,",
+    "não regra rígida"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/08-claude-code/02-design-md.md",
+  "aria": "Mapa do DESIGN.md e das specs: os tokens em YAML e a prosa formam o DESIGN.md; ele só é usado se for apontado; a spec traz objetivo, requisitos e pronto quando; uma sessão nova constrói e um revisor compara com a spec.",
+  "passos": [
+   [
+    "DESIGN.md",
+    "tokens + prosa"
+   ],
+   [
+    "Apontar",
+    "import ou paths",
+    1
+   ],
+   [
+    "Spec",
+    "requisitos",
+    1
+   ],
+   [
+    "Construir",
+    "sessão nova"
+   ],
+   [
+    "Revisar",
+    "contra a spec"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "sem apontar,",
+    "é ignorado"
+   ],
+   "2": [
+    "objetivo e",
+    "pronto quando"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/08-claude-code/03-estrutura-do-projeto.md",
+  "aria": "Mapa da estrutura do projeto: CLAUDE.md carrega no início; regras com paths e skills carregam quando necessárias; specs só quando citadas; settings.json impõe permissões e hooks; /context all mostra o que entrou.",
+  "passos": [
+   [
+    "CLAUDE.md",
+    "no início"
+   ],
+   [
+    "Regras",
+    "com paths:"
+   ],
+   [
+    "Skills",
+    "quando úteis"
+   ],
+   [
+    "settings.json",
+    "impõe",
+    1
+   ],
+   [
+    "/context all",
+    "o que entrou",
+    1
+   ]
+  ],
+  "notas": {
+   "3": [
+    "permissões",
+    "e hooks"
+   ],
+   "4": [
+    "confira, não",
+    "adivinhe"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/08-claude-code/04-fluxo-de-trabalho.md",
+  "aria": "Mapa do fluxo de trabalho: explorar, planejar, implementar, verificar e commitar; a verificação precisa de algo que rode e diga passou ou falhou; tarefas pequenas pulam o plano.",
+  "passos": [
+   [
+    "Explorar",
+    "ler o código"
+   ],
+   [
+    "Planejar",
+    "pule se pequeno"
+   ],
+   [
+    "Implementar",
+    "em passos"
+   ],
+   [
+    "Verificar",
+    "teste ou build",
+    1
+   ],
+   [
+    "Commitar",
+    "com evidência"
+   ]
+  ],
+  "notas": {
+   "3": [
+    "algo que rode e",
+    "diga passou/falhou"
+   ]
+  }
+ },
+ {
+  "arquivo": "conteudo/08-claude-code/05-skills-subagentes-e-hooks.md",
+  "aria": "Mapa das extensões do Claude Code: o CLAUDE.md e as skills são instruções que o modelo pode ignorar; o subagente trabalha em contexto isolado; hooks e regras deny são impostos pelo programa; o MCP conecta serviços externos.",
+  "passos": [
+   [
+    "CLAUDE.md",
+    "sempre lido"
+   ],
+   [
+    "Skill",
+    "receita"
+   ],
+   [
+    "Subagente",
+    "contexto isolado"
+   ],
+   [
+    "Hook",
+    "imposto",
+    1
+   ],
+   [
+    "MCP",
+    "serviço externo"
+   ]
+  ],
+  "notas": {
+   "1": [
+    "instruções: o modelo",
+    "pode ignorar"
+   ],
+   "3": [
+    "roda sempre,",
+    "zero contexto"
+   ]
+  }
+ }
+]

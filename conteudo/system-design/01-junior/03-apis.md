@@ -5,6 +5,7 @@ ordem: 3
 resumo: "Uma API é o contrato de como um programa pede algo a outro; REST, gRPC, GraphQL e WebSocket são estilos diferentes de contrato, e a escolha depende de quem chama e do que precisa."
 tempo_leitura: "15 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/01-junior/apis.mp4
 ---
 
 ## Em um parágrafo

@@ -1,0 +1,385 @@
+{
+ "boxes": [
+  {
+   "id": "you",
+   "x": 330,
+   "y": 540,
+   "icon": "UserRound",
+   "born": "Você pede ao Claude Code-0.3",
+   "steps": [
+    [
+     "0",
+     "Login com Google"
+    ],
+    [
+     "você descobre depois",
+     "Testes nem rodam"
+    ],
+    [
+     "Planejar: ele propõe",
+     "Você corrige o plano"
+    ],
+    [
+     "Prompts melhores",
+     "Porquê · restrições · exemplo"
+    ],
+    [
+     "Resumindo",
+     "Você"
+    ]
+   ],
+   "hot": [
+    [
+     "você descobre depois",
+     "O agente não mentiu",
+     "red"
+    ],
+    [
+     "você corrige o plano",
+     "Implementar",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "cc",
+   "x": 960,
+   "y": 540,
+   "icon": "Terminal",
+   "born": "Você pede ao Claude Code+0.4",
+   "steps": [
+    [
+     "0",
+     "Claude Code"
+    ],
+    [
+     "diz que terminou",
+     "\"Terminei\""
+    ],
+    [
+     "O ciclo tem cinco tempos",
+     "O ciclo"
+    ],
+    [
+     "Agora, a verificação",
+     "Verificação"
+    ],
+    [
+     "Depois, o contexto",
+     "Contexto"
+    ],
+    [
+     "Entre uma tarefa",
+     "/clear entre tarefas"
+    ],
+    [
+     "use barra compact",
+     "/compact com foco"
+    ],
+    [
+     "depois de duas correções",
+     "Recomece limpo"
+    ],
+    [
+     "E o esforço",
+     "Esforço: medium"
+    ],
+    [
+     "Por fim, as permissões",
+     "Permissões"
+    ],
+    [
+     "Resumindo",
+     "Claude Code"
+    ]
+   ],
+   "hot": [
+    [
+     "diz que terminou",
+     "O agente não mentiu",
+     "red"
+    ],
+    [
+     "depois de duas correções",
+     "Prompts melhores",
+     "sand"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Explorar: o agente lê",
+     "steps": [
+      [
+       "0",
+       "1. Explorar"
+      ]
+     ],
+     "gone": "Agora, a verificação",
+     "hot": [
+      [
+       "Explorar",
+       "Planejar"
+      ]
+     ]
+    },
+    {
+     "born": "Planejar: ele propõe",
+     "steps": [
+      [
+       "0",
+       "2. Planejar (plan mode)"
+      ]
+     ],
+     "gone": "Agora, a verificação",
+     "hot": [
+      [
+       "Planejar",
+       "Implementar"
+      ]
+     ]
+    },
+    {
+     "born": "Implementar: ele escreve",
+     "steps": [
+      [
+       "0",
+       "3. Implementar"
+      ]
+     ],
+     "gone": "Agora, a verificação",
+     "hot": [
+      [
+       "Implementar",
+       "Verificar"
+      ]
+     ]
+    },
+    {
+     "born": "Verificar: ele roda",
+     "steps": [
+      [
+       "0",
+       "4. Verificar"
+      ]
+     ],
+     "gone": "Agora, a verificação",
+     "hot": [
+      [
+       "Verificar",
+       "E commitar"
+      ]
+     ]
+    },
+    {
+     "born": "E commitar",
+     "steps": [
+      [
+       "0",
+       "5. Commitar"
+      ]
+     ],
+     "gone": "Agora, a verificação",
+     "hot": [
+      [
+       "E commitar",
+       "Em tarefas pequenas"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ver",
+   "x": 1580,
+   "y": 540,
+   "icon": "CheckCircle2",
+   "born": "Agora, a verificação-0.3",
+   "steps": [
+    [
+     "0",
+     "Passou ou falhou"
+    ],
+    [
+     "quatro níveis de rigor",
+     "4 níveis"
+    ],
+    [
+     "Depois, o contexto",
+     "Verificação"
+    ],
+    [
+     "Por fim, as permissões",
+     "Hook / deny: imposto"
+    ],
+    [
+     "Resumindo",
+     "Algo que o agente rode"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "O primeiro é pedir no prompt",
+     "steps": [
+      [
+       "0",
+       "1. No prompt"
+      ]
+     ]
+    },
+    {
+     "born": "O segundo é o comando barra goal",
+     "steps": [
+      [
+       "0",
+       "2. /goal · confere a cada turno"
+      ]
+     ]
+    },
+    {
+     "born": "O terceiro é um hook de parada",
+     "steps": [
+      [
+       "0",
+       "3. Hook Stop · imposto"
+      ]
+     ],
+     "hot": [
+      [
+       "Se o script falha",
+       "E o quarto"
+      ]
+     ]
+    },
+    {
+     "born": "E o quarto é a revisão",
+     "steps": [
+      [
+       "0",
+       "4. Revisão por outro agente"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "É imposto pelo programa",
+     "E o quarto",
+     "green"
+    ],
+    [
+     "vão num hook",
+     "de negação",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "you",
+   "b": "cc",
+   "born": "Você pede ao Claude Code+0.6",
+   "sigs": [
+    [
+     "Você pede",
+     "blue"
+    ],
+    [
+     "diz que terminou",
+     "sand",
+     true
+    ],
+    [
+     "Planejar: ele propõe",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "cc",
+   "b": "ver",
+   "born": "Agora, a verificação",
+   "sigs": [
+    [
+     "rode os testes de autenticação",
+     "blue"
+    ],
+    [
+     "um modelo separado confere",
+     "sand",
+     true
+    ],
+    [
+     "Se o script falha",
+     "red",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Verificar: ele roda",
+     "E commitar",
+     0.8,
+     "blue"
+    ],
+    [
+     "Resumindo+1",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "O ciclo tem cinco tempos",
+    "O ciclo"
+   ],
+   [
+    "Agora, a verificação",
+    "Dê um prumo ao agente"
+   ],
+   [
+    "Depois, o contexto",
+    "Contexto é caro"
+   ],
+   [
+    "Prompts melhores",
+    "Prompt e esforço"
+   ],
+   [
+    "Por fim, as permissões",
+    "Regra sem exceção: hook ou deny"
+   ],
+   [
+    "Resumindo",
+    "Ciclos curtos. Algo que rode."
+   ]
+  ],
+  "windows": [
+   [
+    "O ciclo tem cinco tempos",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "A regra que mais importa",
+  "term": "Verificação",
+  "def": "algo que o agente rode e responda passou ou falhou"
+ },
+ "posterTitle": "Fluxo de trabalho",
+ "posterSub": "Ciclos curtos, com verificação"
+}

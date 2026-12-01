@@ -1,0 +1,367 @@
+{
+ "boxes": [
+  {
+   "id": "co",
+   "x": 960,
+   "y": 240,
+   "icon": "Workflow",
+   "born": "Um coordenador pergunta-0.3",
+   "steps": [
+    [
+     "0",
+     "Coordenador 2PC"
+    ],
+    [
+     "Se todos disseram sim",
+     "Confirmar em todos"
+    ],
+    [
+     "se o coordenador cai",
+     "Coordenador caiu"
+    ],
+    [
+     "A segunda família é a saga",
+     "Orquestrador da saga"
+    ],
+    [
+     "Há dois estilos",
+     "Coreografia ou orquestração"
+    ],
+    [
+     "Outro problema",
+     "Serviço de pedidos"
+    ],
+    [
+     "A solução é o outbox",
+     "Banco + outbox"
+    ],
+    [
+     "Resumindo",
+     "Coordenação"
+    ]
+   ],
+   "hot": [
+    [
+     "se o coordenador cai",
+     "Por isso, entre",
+     "red"
+    ],
+    [
+     "Ou os dois acontecem",
+     "E o processo",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "p",
+   "x": 420,
+   "y": 680,
+   "icon": "Plane",
+   "born": "Reservar uma viagem-0.3",
+   "steps": [
+    [
+     "0",
+     "Passagem"
+    ],
+    [
+     "Cada um prepara",
+     "Passagem · preparada"
+    ],
+    [
+     "Reserva a passagem",
+     "Passagem · reservada"
+    ],
+    [
+     "cancela a passagem",
+     "Passagem · cancelada"
+    ],
+    [
+     "Resumindo",
+     "Passagem"
+    ]
+   ],
+   "hot": [
+    [
+     "os participantes ficam travados",
+     "Por isso, entre",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "h",
+   "x": 960,
+   "y": 680,
+   "icon": "Hotel",
+   "born": "Reservar uma viagem+0.3",
+   "steps": [
+    [
+     "0",
+     "Hotel"
+    ],
+    [
+     "Cada um prepara",
+     "Hotel · preparado"
+    ],
+    [
+     "reserva o hotel",
+     "Hotel · reservado"
+    ],
+    [
+     "Cancela o hotel",
+     "Hotel · cancelado"
+    ],
+    [
+     "E atenção",
+     "Hotel · pendente"
+    ],
+    [
+     "Resumindo",
+     "Hotel"
+    ]
+   ],
+   "hot": [
+    [
+     "os participantes ficam travados",
+     "Por isso, entre",
+     "red"
+    ],
+    [
+     "O hotel está reservado",
+     "Por isso modele",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "c",
+   "x": 1500,
+   "y": 680,
+   "icon": "Car",
+   "born": "Reservar uma viagem+0.6",
+   "steps": [
+    [
+     "0",
+     "Carro"
+    ],
+    [
+     "Cada um prepara",
+     "Carro · preparado"
+    ],
+    [
+     "tenta o carro",
+     "Carro · sem carro!"
+    ],
+    [
+     "E atenção",
+     "Carro"
+    ],
+    [
+     "Resumindo",
+     "Carro"
+    ]
+   ],
+   "hot": [
+    [
+     "tenta o carro",
+     "Cada passo",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "q",
+   "x": 1500,
+   "y": 240,
+   "icon": "ListOrdered",
+   "born": "Um processo separado lê-0.3",
+   "steps": [
+    [
+     "0",
+     "Fila de eventos"
+    ],
+    [
+     "E o processo pode publicar",
+     "Evento 2×"
+    ],
+    [
+     "guardando os identificadores",
+     "Consumidor idempotente"
+    ],
+    [
+     "Resumindo",
+     "Eventos"
+    ]
+   ],
+   "hot": [
+    [
+     "publicar o mesmo evento",
+     "Por isso o consumidor",
+     "red"
+    ],
+    [
+     "guardando os identificadores",
+     "E o famoso",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "co",
+   "b": "p",
+   "born": "Um coordenador pergunta",
+   "sigs": [
+    [
+     "podem confirmar",
+     "blue"
+    ],
+    [
+     "responde sim ou não",
+     "green",
+     true
+    ],
+    [
+     "Se todos disseram sim",
+     "blue"
+    ],
+    [
+     "Reserva a passagem",
+     "blue"
+    ],
+    [
+     "cancela a passagem",
+     "red"
+    ]
+   ]
+  },
+  {
+   "a": "co",
+   "b": "h",
+   "born": "Um coordenador pergunta+0.2",
+   "sigs": [
+    [
+     "podem confirmar+0.2",
+     "blue"
+    ],
+    [
+     "responde sim ou não+0.2",
+     "green",
+     true
+    ],
+    [
+     "Se todos disseram sim+0.2",
+     "blue"
+    ],
+    [
+     "reserva o hotel",
+     "blue"
+    ],
+    [
+     "Cancela o hotel",
+     "red"
+    ]
+   ]
+  },
+  {
+   "a": "co",
+   "b": "c",
+   "born": "Um coordenador pergunta+0.4",
+   "sigs": [
+    [
+     "podem confirmar+0.4",
+     "blue"
+    ],
+    [
+     "responde sim ou não+0.4",
+     "green",
+     true
+    ],
+    [
+     "Se todos disseram sim+0.4",
+     "blue"
+    ],
+    [
+     "tenta o carro",
+     "blue"
+    ],
+    [
+     "Sem carro",
+     "red",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "co",
+   "b": "q",
+   "born": "Um processo separado lê",
+   "sigs": [
+    [
+     "Um processo separado lê",
+     "blue"
+    ],
+    [
+     "E o processo pode publicar",
+     "blue"
+    ],
+    [
+     "E o processo pode publicar+0.6",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "A primeira família",
+    "2PC: commit em duas fases"
+   ],
+   [
+    "A segunda família é a saga",
+    "Saga: passos + compensações"
+   ],
+   [
+    "E atenção: a saga",
+    "Sem isolamento"
+   ],
+   [
+    "Outro problema",
+    "Escrita dupla → outbox"
+   ],
+   [
+    "E o famoso",
+    "Exactly-once = efeito"
+   ],
+   [
+    "Resumindo",
+    "Compense, não trave."
+   ]
+  ],
+  "windows": [
+   [
+    "A primeira família",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Uma transação distribuída é",
+  "term": "Transação distribuída",
+  "def": "muda dados em vários lugares: todos ou nenhum"
+ },
+ "posterTitle": "Transações distribuídas",
+ "posterSub": "A viagem em três partes"
+}

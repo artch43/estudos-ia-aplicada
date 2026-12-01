@@ -1,0 +1,297 @@
+{
+ "boxes": [
+  {
+   "id": "c",
+   "x": 330,
+   "y": 540,
+   "icon": "UserRound",
+   "born": "O limitador conta quantas-0.3",
+   "steps": [
+    [
+     "0",
+     "Cliente"
+    ],
+    [
+     "Abuso, como um robô",
+     "Robô testando senhas"
+    ],
+    [
+     "cinco aos nove segundos",
+     "5 aos 9 s · 5 aos 10 s"
+    ],
+    [
+     "quem ficou parado acumula",
+     "Rajada com fichas"
+    ],
+    [
+     "o cliente deve respeitar",
+     "Espera o Retry-After"
+    ],
+    [
+     "Resumindo",
+     "Cliente"
+    ]
+   ],
+   "hot": [
+    [
+     "Dez requisições em um segundo",
+     "O segundo é",
+     "red"
+    ],
+    [
+     "o cliente deve respeitar",
+     "Tentar de novo",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "rl",
+   "x": 960,
+   "y": 540,
+   "icon": "Gauge",
+   "born": "Rate limiting é a catraca-0.3",
+   "steps": [
+    [
+     "0",
+     "Limitador"
+    ],
+    [
+     "E onde colocar",
+     "Borda ou serviço"
+    ],
+    [
+     "Agora, os algoritmos",
+     "5 a cada 10 s"
+    ],
+    [
+     "O primeiro é a janela fixa",
+     "Janela fixa"
+    ],
+    [
+     "O segundo é a janela deslizante",
+     "Janela deslizante"
+    ],
+    [
+     "O terceiro é o balde de fichas",
+     "Token bucket"
+    ],
+    [
+     "E há o balde furado",
+     "Leaky bucket"
+    ],
+    [
+     "Com vários servidores",
+     "Estado compartilhado"
+    ],
+    [
+     "Por fim, o que responder",
+     "429 + Retry-After"
+    ],
+    [
+     "Resumindo",
+     "Limitador"
+    ]
+   ],
+   "hot": [
+    [
+     "Mas tem o efeito de borda",
+     "O segundo é",
+     "red"
+    ],
+    [
+     "É o padrão da indústria",
+     "E há o balde",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "r",
+   "x": 1580,
+   "y": 540,
+   "icon": "Database",
+   "born": "O lugar comum é o Redis-0.3",
+   "steps": [
+    [
+     "0",
+     "Redis compartilhado"
+    ],
+    [
+     "e uma some",
+     "Condição de corrida"
+    ],
+    [
+     "Por isso se usam comandos",
+     "INCR / script Lua: atômico"
+    ],
+    [
+     "E decida o que fazer",
+     "Redis caiu: passa ou bloqueia?"
+    ],
+    [
+     "Resumindo",
+     "Redis"
+    ]
+   ],
+   "hot": [
+    [
+     "e uma some",
+     "Por isso",
+     "red"
+    ],
+    [
+     "Por isso se usam comandos",
+     "E decida",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "api",
+   "x": 960,
+   "y": 200,
+   "icon": "Server",
+   "born": "Sobrecarga, como um cliente-0.3",
+   "steps": [
+    [
+     "0",
+     "Sua API"
+    ],
+    [
+     "E custo, quando",
+     "Chamada cara (IA)"
+    ],
+    [
+     "E onde colocar",
+     "Gateway na borda"
+    ],
+    [
+     "Resumindo",
+     "API protegida"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "c",
+   "b": "rl",
+   "born": "Rate limiting é a catraca",
+   "sigs": [
+    [
+     "cinco aos nove",
+     "blue"
+    ],
+    [
+     "e mais cinco aos dez",
+     "blue"
+    ],
+    [
+     "Cada requisição gasta",
+     "blue"
+    ],
+    [
+     "responde: muitas",
+     "red",
+     true
+    ],
+    [
+     "O código quatrocentos",
+     "red",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Abuso, como um robô",
+     "Sobrecarga",
+     0.3,
+     "blue"
+    ],
+    [
+     "Resumindo",
+     "end-1",
+     1.2,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "rl",
+   "b": "r",
+   "born": "O lugar comum é o Redis",
+   "sigs": [
+    [
+     "O lugar comum",
+     "blue"
+    ],
+    [
+     "duas requisições simultâneas",
+     "red"
+    ]
+   ]
+  },
+  {
+   "a": "rl",
+   "b": "api",
+   "born": "Sobrecarga, como um cliente",
+   "sigs": [
+    [
+     "E custo, quando",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo+1",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Agora, os algoritmos",
+    "Os algoritmos"
+   ],
+   [
+    "Mas tem o efeito de borda",
+    "Janela fixa: o efeito de borda"
+   ],
+   [
+    "O terceiro é o balde",
+    "Token bucket: rajadas controladas"
+   ],
+   [
+    "Com vários servidores",
+    "Distribuído: Redis atômico"
+   ],
+   [
+    "Por fim, o que responder",
+    "429 + Retry-After"
+   ],
+   [
+    "Resumindo",
+    "A catraca do seu serviço."
+   ]
+  ],
+  "windows": [
+   [
+    "Agora, os algoritmos",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Rate limiting é a catraca",
+  "term": "Rate limiting",
+  "def": "quantas requisições cada cliente faz por período"
+ },
+ "posterTitle": "Rate limiting",
+ "posterSub": "A catraca do serviço"
+}

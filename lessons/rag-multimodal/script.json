@@ -1,0 +1,139 @@
+{
+ "title": "RAG multimodal",
+ "sub": "Áudio, vídeo e imagem no índice",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você tem um canal com duzentos episódios de podcast. E alguém pergunta: qual foi o prazo combinado na reunião de março?"
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "A resposta está ali, falada, no episódio oitenta e sete. Mas o seu RAG só lê texto. Para ele, o áudio é invisível.",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "O mesmo vale para vídeos, slides, diagramas e PDFs escaneados. Muito conhecimento não está em texto."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Fazer a busca funcionar com esse conteúdo tem nome: RAG multimodal. Multimodal quer dizer mais de um modo: texto, som e imagem.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "São três abordagens. Comece pela mais simples: quase sempre ela resolve."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "A primeira: converter tudo para texto antes de indexar."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Um modelo de reconhecimento de fala, como o Whisper, ouve o episódio e devolve o texto, em trechos curtos, cada um com o seu tempo."
+  },
+  {
+   "id": "c2b",
+   "who": "narr",
+   "text": "O Whisper é aberto, e vem em tamanhos: dos pequenos e rápidos aos grandes e precisos. Há também uma versão turbo, mais rápida, com perda mínima de precisão. Teste no seu hardware."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Trechos de poucos segundos são pequenos demais para a busca. Então você junta os vizinhos em blocos de cerca de um minuto."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "E cada bloco guarda de onde veio: episódio oitenta e sete, do zero ao minuto um e vinte e três.",
+   "concept": true
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "Daí em diante, o pipeline é o de sempre: embedding, índice, busca. A resposta pode dizer episódio oitenta e sete, minuto zero, com um link para o ponto exato."
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "Para imagens e slides, o truque é o mesmo: um modelo com visão descreve o que vê, transcreve o texto e explica os gráficos. E você indexa a descrição."
+  },
+  {
+   "id": "c6b",
+   "who": "narr",
+   "text": "Para vídeo, você extrai um quadro a cada tantos segundos, e cada quadro descrito guarda o seu tempo. Para PDFs escaneados, o caminho é a leitura de texto em imagem, ou o mesmo modelo com visão."
+  },
+  {
+   "id": "c7",
+   "who": "narr",
+   "text": "Fácil de montar e de depurar, porque dá para ler o texto gerado. Mas a conversão perde informação: o tom de voz, o layout de uma tabela.",
+   "concept": true
+  },
+  {
+   "id": "c8",
+   "who": "narr",
+   "text": "E a transcrição erra, principalmente com nomes, siglas e números. Erro de transcrição vira erro de busca."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "A segunda abordagem: embeddings multimodais. Um modelo coloca texto e imagem no mesmo mapa de significados."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Assim, a pergunta gráfico de vendas por trimestre fica perto do próprio gráfico, sem passar por uma descrição."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "O clássico é o CLIP, de dois mil e vinte e um. Mas ele é fraco em texto denso e em contar objetos. Hoje há modelos de produção, como os da Voyage, que entendem slides, tabelas e capturas de PDF.",
+   "concept": true
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "O custo é a legibilidade: se a busca trouxe a imagem errada, é mais difícil entender por quê."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "A terceira: na hora de responder, mostre a imagem original ao modelo. A busca só achou o item; a resposta final pode olhar o detalhe."
+  },
+  {
+   "id": "e1b",
+   "who": "narr",
+   "text": "Na API do Claude, a imagem vai num bloco próprio, por base sessenta e quatro, por link, ou por um arquivo enviado uma vez e referenciado várias vezes."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Mas imagem custa tokens. Uma imagem de mil por mil pixels custa cerca de mil e trezentos tokens.",
+   "concept": true
+  },
+  {
+   "id": "e2b",
+   "who": "narr",
+   "text": "E imagens pequenas, giradas ou de baixa qualidade podem ser mal interpretadas. Contar objetos numa foto também é aproximado."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E em todas as abordagens, uma regra: guarde a origem em cada pedaço. O arquivo e o minuto, para áudio e vídeo. A página, para imagens e PDFs. Sem isso, a resposta não consegue citar.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: converta para texto primeiro, use embeddings multimodais quando a imagem importa, e guarde sempre de onde veio cada pedaço."
+  }
+ ]
+}

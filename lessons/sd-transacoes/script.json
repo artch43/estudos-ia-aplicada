@@ -1,0 +1,122 @@
+{
+ "title": "Transações e isolamento",
+ "sub": "Tudo ou nada",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Uma transferência bancária: tirar cem reais da conta A e pôr cem reais na conta B. São dois passos. Mas, para você, é um movimento só."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Se o sistema cair no meio, o dinheiro não pode sumir, nem aparecer do nada.",
+   "concept": true
+  },
+  {
+   "id": "a2x019",
+   "who": "narr",
+   "text": "E se duas transferências acontecem ao mesmo tempo, na mesma conta, nenhuma pode apagar o efeito da outra."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Uma transação é um pacote de operações que o banco trata como um bloco só. Ou tudo acontece, ou nada acontece.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Em volta dela, há quatro promessas, o ACID. Atomicidade: tudo ou nada. Consistência: as regras do banco continuam valendo. Isolamento: transações ao mesmo tempo não atrapalham umas às outras. E durabilidade: o que foi confirmado sobrevive a uma queda."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "O difícil é o isolamento. Com muitas transações ao mesmo tempo, aparecem anomalias."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Leitura suja: ler um dado que outra transação escreveu, mas ainda não confirmou, e que pode ser desfeito."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Leitura não repetível: ler o mesmo saldo duas vezes na mesma transação, e ver valores diferentes, porque alguém mudou no meio."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Fantasma: contar os pedidos de hoje duas vezes, e aparecer um a mais na segunda."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "E o mais sutil, o write skew. Um hospital exige pelo menos um médico de plantão. Ana e Bia estão de plantão. Ao mesmo tempo, cada uma confere: tem outra de plantão, posso sair. As duas saem. E o hospital fica sem ninguém.",
+   "concept": true
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "Nenhuma linha foi sobrescrita. Cada uma mudou o próprio registro. O conflito está na regra que liga as duas."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Por isso o isolamento tem níveis. Do mais frouxo ao mais estrito: Read Uncommitted, Read Committed, Repeatable Read e Serializable. Cada um proíbe mais anomalias, e cobra mais desempenho."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "O padrão varia por banco. O PostgreSQL usa Read Committed. O MySQL, Repeatable Read. E nos dois, o write skew ainda é possível. Só o Serializable impede.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Como o banco faz isso? Com MVCC: ele guarda várias versões de cada linha. Quem lê, vê uma foto do banco, e não bloqueia quem escreve."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "A diferença entre os níveis é quando a foto é tirada. No Read Committed, uma foto nova a cada comando. No Repeatable Read, uma foto só, no começo da transação."
+  },
+  {
+   "id": "e2x020",
+   "who": "narr",
+   "text": "Por isso, no Read Committed, duas leituras do mesmo saldo podem dar valores diferentes. No Repeatable Read, não."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E como se defender, em ordem de preferência? Primeiro, uma instrução atômica: diminua o saldo numa única instrução, com a condição dentro dela, em vez de ler, calcular e gravar."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Segundo, travar o que vai decidir. No caso das médicas, um select for update bloqueia as linhas lidas, e Ana e Bia passam uma de cada vez."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "Terceiro, o nível Serializable, com uma repetição automática quando o banco detectar o conflito.",
+   "concept": true
+  },
+  {
+   "id": "f3x021",
+   "who": "narr",
+   "text": "Com o serializável, o banco pode recusar uma das transações. O seu código precisa estar pronto para tentar de novo."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "E fora de um banco só, entre vários serviços, as garantias mudam. Entram as sagas e a consistência eventual. Isso é assunto do nível sênior."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: transação é tudo ou nada, com as promessas do ACID. Isolamento tem níveis, e cada um permite certas anomalias. O write skew é o mais sutil. E prefira a defesa mais simples: instrução atômica, depois trava, depois serializável."
+  }
+ ]
+}

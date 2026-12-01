@@ -1,0 +1,134 @@
+{
+ "title": "Context engineering",
+ "sub": "Arrumar a mesa do modelo",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Pense na mesa de trabalho de alguém. Com só os papéis certos por cima, a pessoa rende. Com duzentos papéis espalhados, ela se perde."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "O modelo também tem uma mesa: a janela de contexto. Tudo o que ele vê numa chamada. E você paga por ela inteira, a cada volta.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Arrumar essa mesa tem nome: context engineering. A meta é deixar nela o menor conjunto possível de informação realmente útil.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Por quê? Por dois motivos. Custo: cada token entra na conta, a cada chamada. E qualidade: quando a janela enche, o modelo tende a se perder. É o apodrecimento do contexto."
+  },
+  {
+   "id": "b2b",
+   "who": "narr",
+   "text": "Cada token na mesa deveria ajudar a decidir o próximo passo. O que não ajuda, atrapalha."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Veja o tamanho do efeito num agente. Ele dá quarenta passos. Cada resultado de ferramenta tem dois mil tokens. E a cada chamada, o histórico inteiro é reenviado."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Sem arrumar, no passo quarenta o histórico tem oitenta mil tokens. E a soma de tudo o que foi enviado nas quarenta chamadas passa de um milhão e meio."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Agora mantenha só os três últimos resultados. No passo quarenta, o histórico tem seis mil e seiscentos. E a soma cai para duzentos e quarenta mil.",
+   "concept": true
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Cerca de oitenta e cinco por cento menos. A dois dólares por milhão, preço de entrada do Sonnet, são três dólares contra quarenta e oito centavos. Por tarefa.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "As peças da mesa, do mais fixo ao mais dinâmico."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Instruções enxutas, na altura certa: nem uma lista de cem regras, nem uma frase vaga."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Ferramentas claras, sem sobreposição: se uma pessoa não sabe qual usar, o modelo também não sabe."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Poucos exemplos, bons e variados, em vez de todos os casos extremos."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "E informação sob demanda: em vez de carregar tudo no começo, guarde referências, como nomes de arquivo, e traga o conteúdo quando precisar.",
+   "concept": true
+  },
+  {
+   "id": "d5b",
+   "who": "narr",
+   "text": "O Claude Code trabalha assim. Ele carrega o arquivo de instruções do projeto logo no início, e usa busca por nome e por conteúdo para achar só os arquivos que importam, na hora em que importam. Como alguém que consulta o índice do livro, em vez de decorar o livro."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Para tarefas longas, três técnicas. Compactação: perto do limite, resuma o histórico e continue numa janela nova."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Anotações em arquivo: o agente escreve o progresso num arquivo de notas, e relê depois."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "E subagentes com janela limpa: cada um faz uma parte, e devolve só um resumo.",
+   "concept": true
+  },
+  {
+   "id": "e3b",
+   "who": "narr",
+   "text": "Escolha pela tarefa. Conversas longas pedem compactação, sempre."
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "A API do Claude oferece parte disso pronta: edição de contexto, que limpa resultados antigos de ferramentas, compactação, e uma ferramenta de memória."
+  },
+  {
+   "id": "e4b",
+   "who": "narr",
+   "text": "A compactação da API, por exemplo, dispara perto de cento e cinquenta mil tokens por padrão. A resposta traz um bloco com o resumo, que você devolve na chamada seguinte."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Mas atenção: cada poda quebra o cache. O cache guarda o começo do prompt, e se você apaga algo no meio, tudo dali em diante precisa ser lido de novo."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Por isso, limpe em saltos grandes, não um pouco a cada volta. E meça custo e nota antes e depois.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: deixe na mesa só o que importa. Instruções enxutas, ferramentas claras, informação sob demanda, e poda periódica nas tarefas longas."
+  }
+ ]
+}

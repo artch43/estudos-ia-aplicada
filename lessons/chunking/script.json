@@ -1,0 +1,135 @@
+{
+ "title": "Chunking",
+ "sub": "Cortar no tamanho certo",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você quer que um assistente responda dúvidas usando o manual do seu produto. Oitenta páginas."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Para buscar no manual, cada trecho vira um embedding: o endereço dele num mapa de significados."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "E se você guardar o manual inteiro como um endereço só?"
+  },
+  {
+   "id": "a4",
+   "who": "narr",
+   "text": "Esse endereço seria uma mistura de tudo: preços, cancelamento, nota fiscal. Quando alguém pergunta qual o prazo de reembolso, nenhum endereço fica perto da pergunta.",
+   "concept": true
+  },
+  {
+   "id": "a5",
+   "who": "narr",
+   "text": "O oposto também falha. Corte em pedaços minúsculos, e a frase o prazo é de sete dias fica longe de para reembolso de plano anual. Sozinha, ela não diz de que prazo se trata.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Cortar o documento em pedaços do tamanho certo tem nome: chunking. Cada pedaço é um chunk.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "A regra de ouro: um bom chunk faz sentido para uma pessoa, mesmo sem o texto ao redor."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Pedaços menores, de cento e vinte e oito ou duzentos e cinquenta e seis tokens, guardam detalhes. Maiores, de quinhentos e doze ou mil e vinte e quatro, guardam contexto."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "O caminho é sempre o mesmo. Limpe o texto, tirando cabeçalhos e rodapés repetidos. Escolha um tamanho. Corte. Anexe de onde veio cada pedaço. E gere os embeddings."
+  },
+  {
+   "id": "c1b",
+   "who": "narr",
+   "text": "Esse anexo importa. Sem saber de que documento, seção e página veio cada pedaço, você não consegue citar a fonte depois.",
+   "concept": true
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "A decisão de verdade está no corte. Veja três jeitos, no mesmo manual."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Primeiro: tamanho fixo. A cada sessenta tokens, um corte, sem olhar o texto."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "A frase o plano mensal nunca tem reembolso foi partida ao meio. E o pedaço seguinte mistura o fim do reembolso com o começo da seção de segurança.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Simples e rápido, mas cego."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Segundo: recursivo. Ele tenta cortar no parágrafo. Se ficar grande, desce para a linha, depois para a frase, depois para a palavra."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Nenhuma frase foi partida. Mas apareceu outro problema: o título reembolso ficou sozinho, num pedaço de cinco tokens, longe do texto que explica.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Terceiro: por estrutura. Siga os títulos do documento. Cada seção vira um pedaço, e o título vira uma etiqueta."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Se uma seção for grande demais, aplique o recursivo dentro dela. Estrutura primeiro, recursivo depois: esse é um padrão muito usado.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "E a sobreposição? É repetir o final de um pedaço no começo do seguinte, como fotos de um panorama. Ajuda às vezes, mas custa, e os estudos divergem. Meça."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "Um último truque, da Anthropic: o contexto. O pedaço a receita cresceu três por cento não diz de qual empresa, nem de qual trimestre."
+  },
+  {
+   "id": "g3",
+   "who": "narr",
+   "text": "Então um modelo pequeno escreve uma frase de contexto e cola na frente do pedaço, antes de indexar."
+  },
+  {
+   "id": "g4",
+   "who": "narr",
+   "text": "Nos testes deles, as falhas de busca caíram trinta e cinco por cento só com isso. E sessenta e sete por cento somando busca por palavra e reordenação.",
+   "concept": true
+  },
+  {
+   "id": "g5",
+   "who": "narr",
+   "text": "E uma ideia complementar: ache pelo pedaço pequeno, que tem um assunto só, mas entregue ao modelo o pedaço mais os vizinhos. Para isso, guarde a posição de cada pedaço no documento."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: corte em pedaços que façam sentido sozinhos, siga a estrutura do documento, guarde de onde veio cada um, e meça com as suas perguntas."
+  }
+ ]
+}

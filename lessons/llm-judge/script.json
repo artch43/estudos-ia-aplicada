@@ -1,0 +1,129 @@
+{
+ "title": "LLM-as-judge",
+ "sub": "Um modelo que corrige outro",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Seu golden set tem quinhentas respostas em texto livre. Ler todas, a cada mudança, leva um dia. Comparar com código não funciona: dá para dizer a mesma coisa de mil jeitos."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "A saída é pedir a um modelo que corrija as respostas de outro, seguindo critérios escritos.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Isso é o LLM como juiz. Pense num professor assistente que corrige provas em escala, rápido e sem cansar."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Mas só dá para confiar nele depois de conferir se ele concorda com o professor de verdade.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "A receita tem quatro passos. Primeiro, um especialista avalia um conjunto de respostas: boa ou ruim, com o motivo."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Segundo, você escreve os critérios do juiz. Prefira um veredicto binário, passa ou falha, com uma crítica escrita, a notas de um a cinco. Ninguém concorda sobre o que é um três."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Terceiro, você roda o juiz nas mesmas respostas e compara com o especialista. E quarto, ajusta os critérios e repete.",
+   "concept": true
+  },
+  {
+   "id": "c3b",
+   "who": "narr",
+   "text": "Para critérios objetivos, como a resposta foi fiel ao documento, use o veredicto direto. Para critérios subjetivos, como tom e estilo, comparar duas respostas lado a lado tende a ser mais confiável."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "E o juiz pode receber um gabarito, do golden set, e comparar, como uma correção que entende sinônimos. Ou julgar sem gabarito, só com o critério, quando não há uma resposta certa única."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "E aqui está a armadilha mais importante do tópico."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Cem respostas avaliadas: noventa boas e dez ruins. Um juiz que aprova tudo, sem ler, concorda com o especialista em noventa casos."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Noventa por cento de concordância. Parece ótimo. Mas ele não pegou nenhum erro.",
+   "concept": true
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Por isso se medem duas taxas separadas. Entre as respostas boas, quantas o juiz aprovou: a taxa de verdadeiros positivos. E entre as ruins, quantas ele pegou: a taxa de verdadeiros negativos."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "O juiz que aprova tudo tem um vírgula zero na primeira, e zero na segunda. Inútil."
+  },
+  {
+   "id": "d6",
+   "who": "narr",
+   "text": "Um segundo juiz reprova seis boas por engano, e pega sete das dez ruins. A concordância quase não muda: noventa e um. Mas ele pega a maioria dos erros.",
+   "concept": true
+  },
+  {
+   "id": "d7",
+   "who": "narr",
+   "text": "E o kappa resume isso num número só, descontando a concordância que aconteceria por acaso. O primeiro juiz tem kappa zero. O segundo, zero vírgula cinco seis."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Divida os exemplos do especialista em três partes. Alguns vão dentro do prompt, como exemplos. Outros servem para ajustar. E um último grupo fica guardado, para o teste final, usado uma vez só, no fim.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E conheça os vícios dos juízes. Viés de posição: numa comparação, preferir a resposta que vem primeiro. Troque a ordem e veja se o veredicto muda."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Viés de verbosidade: preferir a resposta mais longa. Vigie o comprimento."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "E autopreferência: um modelo gosta mais das respostas do próprio modelo. Use um juiz de outra família, quando der.",
+   "concept": true
+  },
+  {
+   "id": "f3b",
+   "who": "narr",
+   "text": "E peça sempre a crítica antes do veredicto. Ler o porquê ajuda a achar critérios mal escritos."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Os critérios evoluem enquanto você olha os dados: você descobre erros que nem sabia que existiam. E quando o modelo ou o produto mudam, recalibre o juiz."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: um juiz LLM corrige em escala, mas só vale depois de calibrado contra uma pessoa. Meça as duas taxas, nunca só a concordância."
+  }
+ ]
+}

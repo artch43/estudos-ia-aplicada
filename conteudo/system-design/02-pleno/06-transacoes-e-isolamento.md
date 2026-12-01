@@ -5,6 +5,7 @@ ordem: 6
 resumo: "Uma transação agrupa operações para que o banco as trate como uma só; o nível de isolamento define quais interferências entre transações concorrentes você aceita em troca de desempenho."
 tempo_leitura: "14 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/02-pleno/transacoes-e-isolamento.mp4
 ---
 
 ## Em um parágrafo

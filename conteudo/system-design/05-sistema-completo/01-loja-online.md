@@ -5,6 +5,7 @@ ordem: 1
 resumo: "Um sistema inteiro em um desenho só: do DNS à fila de pedidos, passando por balanceador, serviços, cache, banco com réplicas, busca, CDN e observabilidade."
 tempo_leitura: "6 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/05-sistema-completo/loja-online.mp4
 ---
 
 ## Em um parágrafo

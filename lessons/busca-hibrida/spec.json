@@ -1,0 +1,409 @@
+{
+ "posterTitle": "Busca híbrida",
+ "posterSub": "Palavras e significado juntos",
+ "boxes": [
+  {
+   "id": "q",
+   "x": 960,
+   "y": 190,
+   "icon": "UserRound",
+   "born": "Primeira pergunta-0.3",
+   "steps": [
+    [
+     "0",
+     "Erro E-4021 nota fiscal"
+    ],
+    [
+     "Segunda pergunta",
+     "Quero desistir do serviço"
+    ],
+    [
+     "Mas como juntar",
+     "Erro E-4021 nota fiscal"
+    ]
+   ],
+   "hot": [
+    [
+     "Primeira pergunta",
+     "O BM25 coloca",
+     "blue"
+    ],
+    [
+     "Segunda pergunta",
+     "O BM25 não acha",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "id": "bm",
+   "x": 450,
+   "y": 560,
+   "icon": "Hash",
+   "born": "O primeiro é ótimo-0.3",
+   "steps": [
+    [
+     "0",
+     "Busca por palavras"
+    ],
+    [
+     "é o BM25",
+     "BM25"
+    ],
+    [
+     "Agora veja os dois",
+     "BM25 · palavras"
+    ]
+   ],
+   "hot": [
+    [
+     "O BM25 coloca em primeiro",
+     "A busca vetorial coloca",
+     "green"
+    ],
+    [
+     "O BM25 não acha nada",
+     "A busca vetorial acha",
+     "red"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Palavra rara vale mais",
+     "steps": [
+      [
+       "0",
+       "Palavra rara pesa mais"
+      ]
+     ],
+     "gone": "Agora veja os dois"
+    },
+    {
+     "born": "Repetir ajuda",
+     "steps": [
+      [
+       "0",
+       "Repetir satura"
+      ]
+     ],
+     "gone": "Agora veja os dois"
+    },
+    {
+     "born": "texto curto ganha",
+     "steps": [
+      [
+       "0",
+       "Texto curto ganha"
+      ]
+     ],
+     "gone": "Agora veja os dois"
+    },
+    {
+     "born": "O BM25 coloca em primeiro",
+     "steps": [
+      [
+       "0",
+       "1. E-4021 · nota fiscal"
+      ],
+      [
+       "Segunda pergunta",
+       "(nada)"
+      ],
+      [
+       "Mas como juntar",
+       "1. E-4021 · nota fiscal"
+      ]
+     ]
+    },
+    {
+     "born": "O BM25 coloca em primeiro+0.4",
+     "steps": [
+      [
+       "0",
+       "2. Guia de nota fiscal"
+      ],
+      [
+       "Segunda pergunta",
+       "—"
+      ],
+      [
+       "Mas como juntar",
+       "2. Guia de nota fiscal"
+      ]
+     ]
+    },
+    {
+     "born": "O BM25 coloca em primeiro+0.7",
+     "steps": [
+      [
+       "0",
+       "3. E-4022 · pagamento"
+      ],
+      [
+       "Segunda pergunta",
+       "—"
+      ],
+      [
+       "Mas como juntar",
+       "3. E-4022 · pagamento"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vt",
+   "x": 1470,
+   "y": 560,
+   "icon": "Map",
+   "born": "O segundo entende-0.3",
+   "steps": [
+    [
+     "0",
+     "Busca por significado"
+    ],
+    [
+     "Agora veja os dois",
+     "Vetorial · significado"
+    ]
+   ],
+   "hot": [
+    [
+     "A busca vetorial coloca",
+     "Segunda pergunta",
+     "red"
+    ],
+    [
+     "A busca vetorial acha",
+     "Cada busca cobre",
+     "green"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "A busca vetorial coloca",
+     "steps": [
+      [
+       "0",
+       "1. E-4022 · pagamento"
+      ],
+      [
+       "A busca vetorial acha",
+       "1. Encerrar o plano"
+      ],
+      [
+       "Mas como juntar",
+       "1. E-4022 · pagamento"
+      ]
+     ]
+    },
+    {
+     "born": "A busca vetorial coloca+0.4",
+     "steps": [
+      [
+       "0",
+       "2. E-4021 · nota fiscal"
+      ],
+      [
+       "A busca vetorial acha",
+       "2. E-4022"
+      ],
+      [
+       "Mas como juntar",
+       "2. E-4021 · nota fiscal"
+      ]
+     ]
+    },
+    {
+     "born": "A busca vetorial coloca+0.7",
+     "steps": [
+      [
+       "0",
+       "3. Guia de nota fiscal"
+      ],
+      [
+       "A busca vetorial acha",
+       "3. Reembolso"
+      ],
+      [
+       "Mas como juntar",
+       "3. Guia de nota fiscal"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fu",
+   "x": 960,
+   "y": 870,
+   "icon": "GitMerge",
+   "born": "Mas como juntar-0.2",
+   "steps": [
+    [
+     "0",
+     "Juntar as listas?"
+    ],
+    [
+     "usa só a posição",
+     "Fusão por posição (RRF)"
+    ],
+    [
+     "um dividido por sessenta",
+     "1 / (60 + posição)"
+    ],
+    [
+     "O pedaço certo foi primeiro",
+     "E-4021 · 0,0325"
+    ],
+    [
+     "O erro vizinho",
+     "E-4021 · E-4022 logo atrás"
+    ],
+    [
+     "Sessenta é o padrão",
+     "RRF · k = 60"
+    ],
+    [
+     "Resumindo",
+     "Lista final"
+    ]
+   ],
+   "hot": [
+    [
+     "Somar é como somar",
+     "A saída mais",
+     "red"
+    ],
+    [
+     "Dá zero vírgula",
+     "O erro vizinho",
+     "green"
+    ],
+    [
+     "O texto certo ganha",
+     "Sessenta é",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "q",
+   "b": "bm",
+   "born": "Primeira pergunta",
+   "sigs": [
+    [
+     "Primeira pergunta+0.6",
+     "blue"
+    ],
+    [
+     "Segunda pergunta+0.6",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "q",
+   "b": "vt",
+   "born": "Primeira pergunta",
+   "sigs": [
+    [
+     "Primeira pergunta+0.8",
+     "blue"
+    ],
+    [
+     "Segunda pergunta+0.8",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "bm",
+   "b": "fu",
+   "born": "Mas como juntar",
+   "sigs": [
+    [
+     "usa só a posição",
+     "sand"
+    ],
+    [
+     "O pedaço certo foi primeiro",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "vt",
+   "b": "fu",
+   "born": "Mas como juntar",
+   "sigs": [
+    [
+     "usa só a posição+0.2",
+     "sand"
+    ],
+    [
+     "e segundo no vetor",
+     "sand"
+    ],
+    [
+     "O erro vizinho",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo+1",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Cada busca cobre",
+    "Cada uma cobre o ponto cego da outra"
+   ],
+   [
+    "Um cuidado no Postgres",
+    "ts_rank não é BM25"
+   ],
+   [
+    "E meça",
+    "Meça: vetorial, palavras, híbrida"
+   ],
+   [
+    "Resumindo",
+    "Palavras + significado, fundidos pela posição."
+   ]
+  ],
+  "windows": [
+   [
+    "Cada busca cobre",
+    "Mas como juntar"
+   ],
+   [
+    "Um cuidado no Postgres",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Isso é a busca híbrida",
+  "term": "Busca híbrida",
+  "def": "palavras exatas e significado, numa lista só"
+ }
+}

@@ -5,6 +5,7 @@ ordem: 7
 resumo: "Microsserviços trocam a complexidade de um código grande pela complexidade de uma rede de serviços; comece por um monólito modular e divida só quando houver um motivo concreto."
 tempo_leitura: "14 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/02-pleno/monolito-e-microsservicos.mp4
 ---
 
 ## Em um parágrafo

@@ -1,0 +1,323 @@
+{
+ "boxes": [
+  {
+   "id": "tree",
+   "x": 620,
+   "y": 560,
+   "icon": "FolderTree",
+   "born": "Passo dois: a árvore-0.3",
+   "steps": [
+    [
+     "0",
+     "lista-tarefas/"
+    ],
+    [
+     "Passo três",
+     "Quem lê, e quando"
+    ],
+    [
+     "Passo cinco",
+     "git ou local?"
+    ],
+    [
+     "Resumindo",
+     "lista-tarefas/"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Na raiz, o CLAUDE ponto md",
+     "steps": [
+      [
+       "0",
+       "CLAUDE.md"
+      ],
+      [
+       "no início de toda sessão",
+       "CLAUDE.md · toda sessão"
+      ],
+      [
+       "O que o time compartilha",
+       "CLAUDE.md · git"
+      ]
+     ],
+     "hot": [
+      [
+       "no início de toda",
+       "As regras por caminho"
+      ]
+     ]
+    },
+    {
+     "born": "O CLAUDE ponto local",
+     "steps": [
+      [
+       "0",
+       "CLAUDE.local.md"
+      ],
+      [
+       "ficam fora, no gitignore",
+       "CLAUDE.local.md · local"
+      ]
+     ],
+     "hot": [
+      [
+       "ficam fora",
+       "São os seus"
+      ]
+     ]
+    },
+    {
+     "born": "E o DESIGN ponto md",
+     "steps": [
+      [
+       "0",
+       "DESIGN.md · README.md"
+      ]
+     ]
+    },
+    {
+     "born": "Na pasta ponto claude",
+     "steps": [
+      [
+       "0",
+       ".claude/settings.json"
+      ],
+      [
+       "O arquivo de configurações",
+       "settings.json · imposto"
+      ]
+     ],
+     "hot": [
+      [
+       "O arquivo de configurações",
+       "Passo cinco"
+      ]
+     ]
+    },
+    {
+     "born": "As regras por caminho",
+     "steps": [
+      [
+       "0",
+       ".claude/rules · skills · agents"
+      ],
+      [
+       "As regras por caminho e as skills",
+       "rules · skills · sob demanda"
+      ]
+     ],
+     "hot": [
+      [
+       "As regras por caminho e as skills",
+       "E as specs"
+      ]
+     ]
+    },
+    {
+     "born": "E na pasta docs",
+     "steps": [
+      [
+       "0",
+       "docs/specs · docs/plans"
+      ],
+      [
+       "E as specs, só quando",
+       "specs · quando citadas"
+      ]
+     ],
+     "hot": [
+      [
+       "E as specs, só quando",
+       "Isso protege"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "of",
+   "x": 1380,
+   "y": 380,
+   "icon": "BadgeCheck",
+   "born": "Nomes oficiais têm efeito-0.3",
+   "steps": [
+    [
+     "0",
+     "Oficial: efeito automático"
+    ],
+    [
+     "Passo quatro",
+     "CLAUDE.md aponta para o resto"
+    ],
+    [
+     "Passo seis",
+     "~/.claude: vale para tudo"
+    ],
+    [
+     "Resumindo",
+     "Oficial"
+    ]
+   ],
+   "hot": [
+    [
+     "Nomes oficiais",
+     "Convenções são",
+     "green"
+    ],
+    [
+     "aponta para o resto",
+     "E separe",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "cv",
+   "x": 1380,
+   "y": 760,
+   "icon": "Handshake",
+   "born": "Convenções são combinados-0.3",
+   "steps": [
+    [
+     "0",
+     "Convenção: alguém aponta"
+    ],
+    [
+     "E separe orientação",
+     "Orientação × imposição"
+    ],
+    [
+     "E confira com barra context",
+     "/context"
+    ],
+    [
+     "Resumindo",
+     "Convenção"
+    ]
+   ],
+   "hot": [
+    [
+     "Elas só funcionam",
+     "Passo dois",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "mess",
+   "x": 620,
+   "y": 180,
+   "icon": "AlertTriangle",
+   "born": "aparecem muitos arquivos-0.3",
+   "steps": [
+    [
+     "0",
+     "Arquivos espalhados"
+    ],
+    [
+     "Organizar o projeto",
+     "Um lugar para cada coisa"
+    ],
+    [
+     "Passo dois",
+     "Projeto"
+    ]
+   ],
+   "hot": [
+    [
+     "o agente não acha metade",
+     "Organizar",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "tree",
+   "b": "of",
+   "born": "Passo dois: a árvore",
+   "sigs": [
+    [
+     "no início de toda sessão",
+     "sand"
+    ],
+    [
+     "aponta para o resto",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "tree",
+   "b": "cv",
+   "born": "Passo dois: a árvore+0.3",
+   "sigs": [
+    [
+     "E as specs, só quando",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "mess",
+   "b": "tree",
+   "born": "Passo dois: a árvore"
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Passo um",
+    "1. Oficial ou convenção"
+   ],
+   [
+    "Passo dois",
+    "2. A árvore"
+   ],
+   [
+    "Passo três",
+    "3. Quem lê, e quando"
+   ],
+   [
+    "Passo quatro",
+    "4. O CLAUDE.md aponta"
+   ],
+   [
+    "Passo cinco",
+    "5. git ou local"
+   ],
+   [
+    "Passo seis",
+    "6. Na sua máquina"
+   ],
+   [
+    "Resumindo",
+    "Um lugar para cada coisa."
+   ]
+  ],
+  "windows": [
+   [
+    "Passo um",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Organizar o projeto é dar",
+  "term": "Estrutura do projeto",
+  "def": "um lugar fixo para cada coisa"
+ },
+ "posterTitle": "Estrutura do projeto",
+ "posterSub": "Um lugar para cada coisa"
+}

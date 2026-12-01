@@ -1,0 +1,350 @@
+{
+ "boxes": [
+  {
+   "id": "p",
+   "x": 330,
+   "y": 540,
+   "icon": "Send",
+   "born": "o caixa anota o pedido-0.3",
+   "steps": [
+    [
+     "0",
+     "Produtor · o caixa"
+    ],
+    [
+     "Na velocidade",
+     "Produz no seu ritmo"
+    ],
+    [
+     "pedido criado",
+     "pedido criado"
+    ],
+    [
+     "vigie o tamanho",
+     "Desacelerar?"
+    ],
+    [
+     "Resumindo",
+     "Produtor"
+    ]
+   ],
+   "hot": [
+    [
+     "onda de cinquenta",
+     "O caixa não espera",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "id": "q",
+   "x": 960,
+   "y": 540,
+   "icon": "ListOrdered",
+   "born": "prende no varal-0.3",
+   "steps": [
+    [
+     "0",
+     "Fila · o varal"
+    ],
+    [
+     "São três modelos",
+     "Três modelos"
+    ],
+    [
+     "Agora, as garantias",
+     "Pelo menos uma vez"
+    ],
+    [
+     "E as mensagens que nunca",
+     "Retries"
+    ],
+    [
+     "E a ordem",
+     "Ordem por chave"
+    ],
+    [
+     "E vigie o tamanho",
+     "Fila crescendo"
+    ],
+    [
+     "Resumindo",
+     "Fila"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "A fila distribui tarefas",
+     "steps": [
+      [
+       "0",
+       "Fila · uma por consumidor"
+      ]
+     ],
+     "gone": "Agora, as garantias",
+     "hot": [
+      [
+       "A fila distribui",
+       "O pub sub"
+      ]
+     ]
+    },
+    {
+     "born": "O pub sub avisa",
+     "steps": [
+      [
+       "0",
+       "Pub/sub · todos recebem"
+      ]
+     ],
+     "gone": "Agora, as garantias",
+     "hot": [
+      [
+       "O pub sub",
+       "E o log"
+      ]
+     ]
+    },
+    {
+     "born": "E o log guarda",
+     "steps": [
+      [
+       "0",
+       "Log · ordenado, relê"
+      ]
+     ],
+     "gone": "Agora, as garantias",
+     "hot": [
+      [
+       "E o log",
+       "O RabbitMQ"
+      ]
+     ]
+    },
+    {
+     "born": "vai para uma dead letter queue",
+     "steps": [
+      [
+       "0",
+       "Dead letter queue"
+      ]
+     ],
+     "gone": "E a ordem"
+    },
+    {
+     "born": "todos os eventos do pedido",
+     "steps": [
+      [
+       "0",
+       "pedido 42: em ordem"
+      ]
+     ],
+     "gone": "E vigie"
+    }
+   ],
+   "hot": [
+    [
+     "Se ela só cresce",
+     "É o sinal",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "c",
+   "x": 1580,
+   "y": 540,
+   "icon": "ChefHat",
+   "born": "A cozinha puxa-0.3",
+   "steps": [
+    [
+     "0",
+     "Consumidor · a cozinha"
+    ],
+    [
+     "se o consumidor cai",
+     "Consumidor caiu"
+    ],
+    [
+     "a mensagem volta",
+     "Recebe de novo"
+    ],
+    [
+     "O efeito de exatamente",
+     "Idempotente"
+    ],
+    [
+     "gravar o pedido usando",
+     "Grava por id: sem duplicar"
+    ],
+    [
+     "Um pedido com um dado corrompido",
+     "Falha sempre"
+    ],
+    [
+     "Resumindo",
+     "Consumidor"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "chega ao estoque",
+     "steps": [
+      [
+       "0",
+       "Estoque"
+      ]
+     ],
+     "gone": "E o log guarda"
+    },
+    {
+     "born": "ao financeiro",
+     "steps": [
+      [
+       "0",
+       "Financeiro"
+      ]
+     ],
+     "gone": "E o log guarda"
+    },
+    {
+     "born": "e ao e-mail",
+     "steps": [
+      [
+       "0",
+       "E-mail"
+      ]
+     ],
+     "gone": "E o log guarda"
+    }
+   ],
+   "hot": [
+    [
+     "a mensagem volta",
+     "Exatamente uma vez",
+     "red"
+    ],
+    [
+     "A segunda gravação não cria",
+     "E as mensagens",
+     "green"
+    ],
+    [
+     "falha sempre",
+     "Assim ela",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "p",
+   "b": "q",
+   "born": "prende no varal",
+   "sigs": [
+    [
+     "prende no varal",
+     "blue"
+    ],
+    [
+     "onda de cinquenta",
+     "blue"
+    ],
+    [
+     "pedido criado",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "onda de cinquenta",
+     "O caixa não espera",
+     0.2,
+     "blue"
+    ],
+    [
+     "Se ela só cresce",
+     "É o sinal",
+     0.3,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "q",
+   "b": "c",
+   "born": "A cozinha puxa",
+   "sigs": [
+    [
+     "puxa um papel",
+     "sand"
+    ],
+    [
+     "a mensagem volta",
+     "red"
+    ],
+    [
+     "a mensagem volta+0.8",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     1.4,
+     "sand"
+    ],
+    [
+     "O caixa não espera",
+     "São três",
+     1.2,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "São três modelos",
+    "Fila · pub/sub · log"
+   ],
+   [
+    "Agora, as garantias",
+    "Pelo menos uma vez → idempotência"
+   ],
+   [
+    "E as mensagens que nunca",
+    "Dead letter queue"
+   ],
+   [
+    "E a ordem",
+    "Ordem por chave"
+   ],
+   [
+    "E vigie o tamanho",
+    "Backpressure"
+   ],
+   [
+    "Resumindo",
+    "Desacoplar e absorver picos."
+   ]
+  ],
+  "windows": [
+   [
+    "São três modelos",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Uma fila de mensagens é esse varal",
+  "term": "Fila de mensagens",
+  "def": "desacopla quem produz de quem consome"
+ },
+ "posterTitle": "Filas e eventos",
+ "posterSub": "O varal da lanchonete"
+}

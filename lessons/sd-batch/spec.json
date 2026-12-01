@@ -1,0 +1,272 @@
+{
+ "boxes": [
+  {
+   "id": "b",
+   "x": 480,
+   "y": 420,
+   "icon": "Layers",
+   "born": "Isso é batch-0.3",
+   "steps": [
+    [
+     "0",
+     "Batch · às 18h"
+    ],
+    [
+     "O batch processa dados limitados",
+     "Dados parados · exato"
+    ],
+    [
+     "O clássico é o MapReduce",
+     "MapReduce"
+    ],
+    [
+     "O Spark manteve",
+     "Spark: em memória"
+    ],
+    [
+     "A arquitetura Lambda",
+     "Lambda: trilha batch"
+    ],
+    [
+     "A Kappa usa uma trilha",
+     "Kappa: sem batch"
+    ],
+    [
+     "Resumindo",
+     "Batch"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Map: cada máquina",
+     "steps": [
+      [
+       "0",
+       "Map"
+      ]
+     ],
+     "gone": "O Spark manteve"
+    },
+    {
+     "born": "Shuffle: os pares",
+     "steps": [
+      [
+       "0",
+       "Shuffle"
+      ]
+     ],
+     "gone": "O Spark manteve"
+    },
+    {
+     "born": "Reduce: cada grupo",
+     "steps": [
+      [
+       "0",
+       "Reduce"
+      ]
+     ],
+     "gone": "O Spark manteve"
+    }
+   ],
+   "hot": [
+    [
+     "a mesma lógica escrita duas vezes",
+     "A Kappa",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "s",
+   "x": 1440,
+   "y": 420,
+   "icon": "Waves",
+   "born": "Isso é stream-0.3",
+   "steps": [
+    [
+     "0",
+     "Stream · na hora"
+    ],
+    [
+     "O stream processa dados ilimitados",
+     "Dados sem fim · segundos"
+    ],
+    [
+     "Um celular sem sinal",
+     "Evento 9h50 · chega 10h"
+    ],
+    [
+     "você usa janelas",
+     "Janelas por minuto"
+    ],
+    [
+     "a marca d'água",
+     "Watermark"
+    ],
+    [
+     "A arquitetura Lambda",
+     "Lambda: trilha stream"
+    ],
+    [
+     "A Kappa usa uma trilha",
+     "Kappa: tudo é stream"
+    ],
+    [
+     "Resumindo",
+     "Stream"
+    ]
+   ],
+   "hot": [
+    [
+     "Um celular sem sinal",
+     "Para contar",
+     "red"
+    ],
+    [
+     "Esperar demais",
+     "E como juntar",
+     "sand"
+    ],
+    [
+     "A Kappa usa uma trilha",
+     "Por fim",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "d",
+   "x": 960,
+   "y": 800,
+   "icon": "Warehouse",
+   "born": "onde os dados descansam-0.3",
+   "steps": [
+    [
+     "0",
+     "Onde os dados descansam"
+    ],
+    [
+     "Resumindo",
+     "Armazenamento"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "O data warehouse guarda",
+     "steps": [
+      [
+       "0",
+       "Warehouse · estruturado, SQL"
+      ]
+     ]
+    },
+    {
+     "born": "O data lake guarda",
+     "steps": [
+      [
+       "0",
+       "Lake · bruto, barato"
+      ]
+     ]
+    },
+    {
+     "born": "E o lakehouse junta",
+     "steps": [
+      [
+       "0",
+       "Lakehouse · os dois"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "b",
+   "b": "d",
+   "born": "onde os dados descansam",
+   "sigs": [
+    [
+     "O data warehouse",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "s",
+   "b": "d",
+   "born": "onde os dados descansam+0.2",
+   "sigs": [
+    [
+     "O data lake",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "O stream processa",
+     "Mas aqui",
+     0.5,
+     "blue"
+    ],
+    [
+     "Resumindo+1",
+     "end-1",
+     1.2,
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "O batch processa dados limitados",
+    "Batch: dados parados"
+   ],
+   [
+    "O stream processa",
+    "Stream: dados sem fim"
+   ],
+   [
+    "Mas aqui aparece",
+    "Tempo do evento × processamento"
+   ],
+   [
+    "E como juntar",
+    "Lambda × Kappa"
+   ],
+   [
+    "Por fim, onde",
+    "Warehouse · lake · lakehouse"
+   ],
+   [
+    "Resumindo",
+    "Lote exato. Fluxo rápido."
+   ]
+  ],
+  "windows": [
+   [
+    "O batch processa dados limitados",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "O lote é simples",
+  "term": "Batch × stream",
+  "def": "processar em lote, ou a cada evento"
+ },
+ "posterTitle": "Batch e stream",
+ "posterSub": "O setor de cartas"
+}

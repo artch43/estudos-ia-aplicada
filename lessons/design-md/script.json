@@ -1,0 +1,133 @@
+{
+ "title": "DESIGN.md e specs",
+ "sub": "Sem adivinhar",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você pede a um agente: crie a tela de lista de tarefas. Ele cria. Funciona."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Mas as cores não são as da marca, o espaçamento é outro, e o título aceita qualquer tamanho. E título vazio? Ele decidiu sozinho.",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "O agente não errou. Ele adivinhou, porque você não disse como deve parecer, nem exatamente o que construir. E adivinhou diferente do que você imaginava."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Dois documentos tiram do agente a tarefa de adivinhar. O DESIGN ponto md descreve como o produto deve parecer. E a spec descreve o que construir.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Comece pelo DESIGN ponto md. Ele tem duas camadas."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "A primeira são os tokens, em YAML, no topo do arquivo: os valores que valem. A cor primária, a fonte, o espaçamento, o raio das bordas."
+  },
+  {
+   "id": "c2b",
+   "who": "narr",
+   "text": "Os tokens se organizam em grupos: cores, tipografia, espaçamentos, raios de canto, movimento, e componentes, que combinam os anteriores. O botão primário, por exemplo, junta uma cor, uma fonte e um raio."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "A segunda é a prosa, em Markdown: o porquê de cada escolha. Quando usar a cor de destaque, o que evitar."
+  },
+  {
+   "id": "c3z",
+   "who": "narr",
+   "text": "Sem o porquê, o agente aplica a regra errado nos casos que você não previu."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Cada token é referenciado por um nome, entre chaves: cor ponto primária. E uma referência quebrada é um erro, que dá para checar automaticamente.",
+   "concept": true
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "Esse formato vem do Google Labs, ainda em versão alpha. Não é um recurso do Claude Code. As seções têm uma ordem fixa, e não podem se repetir."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Um detalhe importante: o agente só usa o arquivo se você apontar para ele."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Dá para citar no pedido. Dá para importar no CLAUDE ponto md, e aí ele carrega em toda sessão. Ou criar uma regra que só carrega quando o agente mexe em arquivos de interface.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Agora a spec. Ela é curta: o objetivo em uma frase, quem usa, os requisitos numerados e verificáveis, os casos de borda, o que fica fora do escopo, e quando está pronto."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Requisito verificável é o título aceita até cem caracteres. Não é título razoável.",
+   "concept": true
+  },
+  {
+   "id": "e2b",
+   "who": "narr",
+   "text": "E escreva o que fica fora do escopo. Sem isso, o agente pode decidir sozinho que a lista precisa de categorias, ou de lembretes."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "A documentação do Claude Code sugere um processo em três tempos."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Primeiro, a entrevista. Quando você não sabe exatamente o que quer, peça ao Claude: me entreviste até conseguir escrever a spec. Ele pergunta: título máximo de quantos caracteres? E o que fazer com título vazio?"
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "Segundo, uma sessão nova. Com a spec escrita, comece uma sessão limpa para construir. O trabalho começa com contexto limpo, e uma definição escrita de pronto."
+  },
+  {
+   "id": "f4",
+   "who": "narr",
+   "text": "Terceiro, a revisão contra a spec. Um segundo Claude, com contexto próprio, compara a mudança com o arquivo, requisito por requisito.",
+   "concept": true
+  },
+  {
+   "id": "f4z",
+   "who": "narr",
+   "text": "E o arquivo da spec vira a régua da revisão."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "E valide o que dá para validar, em vez de confiar na leitura. Referências quebradas, contraste de cores, testes para cada requisito."
+  },
+  {
+   "id": "g1b",
+   "who": "narr",
+   "text": "Spec e DESIGN ponto md são texto: se ninguém confere, eles envelhecem. Revise quando o produto muda."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: o DESIGN ponto md diz como deve parecer, com tokens e o porquê. A spec diz o que construir, com requisitos verificáveis. E os dois tiram do agente a tarefa de adivinhar."
+  }
+ ]
+}

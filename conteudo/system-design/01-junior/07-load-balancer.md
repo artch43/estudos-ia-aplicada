@@ -5,6 +5,7 @@ ordem: 7
 resumo: "O load balancer recebe os pedidos e os reparte entre vários servidores, tira do ar os que falham e é a peça que faz a escala horizontal funcionar."
 tempo_leitura: "12 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/01-junior/load-balancer.mp4
 ---
 
 ## Em um parágrafo
@@ -33,7 +34,7 @@ Suponha uma loja com 3 servidores de aplicação (A, B e C) atrás de um load ba
 
 Em paralelo, o load balancer faz **health checks** (verificações de saúde): de tempos em tempos, pergunta a cada servidor "você está bem?". Se um deixa de responder, é retirado da rotação até voltar.
 
-![Três usuários enviam pedidos a um load balancer (loja.com, em dourado) que os reparte entre os servidores A, B e C: pedido 1 para A, 2 para B, 3 para C e 4 para A. O servidor B aparece riscado e com a conexão cortada, pois caiu no health check a cada 5 s; ele é removido da rotação e os pedidos vão para A e C.](./img/load-balancer-fluxo.png)
+![Usuários mandam os pedidos 1 a 4 ao load balancer (loja.com), que faz health check a cada 5 s. O Servidor B, em vermelho, falhou no health check e saiu da rotação; os pedidos 1 e 3 vão para o Servidor A e os pedidos 2 e 4 para o Servidor C.](./img/load-balancer-fluxo.png)
 
 ### Camada 4 e camada 7
 

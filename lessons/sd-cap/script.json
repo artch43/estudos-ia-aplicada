@@ -1,0 +1,123 @@
+{
+ "title": "CAP e consistência",
+ "sub": "Recusar ou responder",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Duas agências do mesmo banco, em cidades diferentes, guardam o saldo da sua conta. De repente, a linha entre elas cai."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Você chega à agência um e pede para sacar. Ela não consegue confirmar com a agência dois se você já sacou lá."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Ela tem duas opções. Recusar o saque até a linha voltar: seguro, mas você ficou sem serviço. Ou liberar o dinheiro, confiando que está tudo certo: você foi atendido, mas pode ter sacado duas vezes.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Esse dilema tem nome: o teorema CAP. Durante uma partição de rede, quando partes do sistema não conseguem conversar, você escolhe entre consistência e disponibilidade.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Consistência, aqui, quer dizer linearizabilidade: todo mundo vê o mesmo valor, como se houvesse uma única cópia. Disponibilidade quer dizer que todo pedido recebe resposta."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "E partições não são opcionais. Redes falham. Então a pergunta real é: quando a rede falhar, o seu sistema recusa, ou responde com o que tem?",
+   "concept": true
+  },
+  {
+   "id": "b3x018",
+   "who": "narr",
+   "text": "Um sistema que diz que é consistente e disponível ao mesmo tempo está dizendo, na prática, que a rede nunca falha. E ela falha."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Um sistema de pagamentos tende a recusar: melhor indisponível do que saldo errado. Um carrinho de compras ou um feed tendem a responder: melhor um dado um pouco velho do que uma tela de erro."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "E a escolha pode ser por operação, não pelo sistema inteiro. No mesmo app, o saque é consistente, e a lista de produtos é disponível."
+  },
+  {
+   "id": "c2x019",
+   "who": "narr",
+   "text": "Quem decide é o negócio: quanto custa um erro, e quanto custa ficar fora do ar."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "O CAP só fala do momento da falha. O PACELC completa: se há partição, escolha entre disponibilidade e consistência. Senão, no dia a dia, escolha entre latência e consistência.",
+   "concept": true
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Mesmo sem falha nenhuma, garantir que todos vejam o mesmo valor exige coordenação entre as réplicas. E coordenação custa tempo."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E consistência não é sim ou não. É um espectro."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "A forte: todos veem a última escrita, sempre. A causal: se uma coisa causou outra, todos veem na ordem certa, a pergunta antes da resposta. A de sessão: você vê as suas próprias escritas. E a eventual: as cópias acabam iguais, um dia.",
+   "concept": true
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Quanto mais forte, mais coordenação, e mais latência. Escolha o mais fraco que o negócio tolera."
+  },
+  {
+   "id": "e3x021",
+   "who": "narr",
+   "text": "Um contador de curtidas pode ser eventual."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Uma ferramenta para dosar isso é o quórum. Com N réplicas, cada escrita espera a confirmação de W delas, e cada leitura consulta R delas."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Se R mais W for maior que N, toda leitura cruza com pelo menos uma réplica que tem a última escrita.",
+   "concept": true
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "A configuração clássica é três réplicas, escrita em duas, leitura em duas. Dois mais dois é quatro, maior que três. E ainda tolera uma réplica fora do ar."
+  },
+  {
+   "id": "f4",
+   "who": "narr",
+   "text": "Quer leituras mais rápidas? Leia de uma só e escreva em todas. Quer escritas mais rápidas? O contrário. A soma decide a garantia."
+  },
+  {
+   "id": "f4x020",
+   "who": "narr",
+   "text": "E se a soma for menor ou igual a N, a leitura pode não encontrar a última escrita. É mais rápido, mas eventual."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: durante uma partição, você escolhe entre consistência e disponibilidade. Sem partição, entre latência e consistência. Consistência é um espectro, e o quórum dosa. Decida por operação, a partir do que o negócio tolera."
+  }
+ ]
+}

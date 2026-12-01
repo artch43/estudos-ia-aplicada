@@ -5,6 +5,7 @@ ordem: 2
 resumo: "Particionar é dividir os dados entre várias máquinas para passar do limite de uma só; o desafio é decidir quem guarda o quê sem sobrecarregar ninguém e sem embaralhar tudo quando uma máquina entra ou sai."
 tempo_leitura: "13 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/02-pleno/particionamento.mp4
 ---
 
 ## Em um parágrafo

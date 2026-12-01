@@ -1,0 +1,135 @@
+{
+ "title": "Tool use",
+ "sub": "O modelo pede, o código executa",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Um cliente pergunta ao assistente da loja: onde está o pedido um zero quatro oito dois?"
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "O modelo não sabe. A informação está no seu banco de dados, e ele não tem acesso a nada fora do texto."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Então você combina com ele: aqui estão funções que você pode pedir. Por exemplo, buscar pedido, que recebe o número.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Isso se chama tool use, ou chamada de função.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Pense num restaurante. O cliente, que é o modelo, não entra na cozinha. Ele faz o pedido. Quem vai até a cozinha e traz o prato é o garçom: o seu código."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "O modelo só decide o que pedir. Ele nunca executa nada.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Veja a conversa, passo a passo."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Primeiro, o seu app envia a pergunta e a lista de tools. Cada tool tem um nome, uma descrição e um schema dos dados que ela recebe."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Segundo, o modelo responde que precisa de uma tool. A resposta para com o motivo tool use, e traz um pedido: buscar pedido, com o número um zero quatro oito dois, e um identificador."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Terceiro, o seu código executa a função e recebe: em transporte, previsão três de dezembro."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "Quarto, você devolve o resultado numa nova mensagem, repetindo o identificador do pedido, para o modelo saber a que pergunta ele responde."
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "Quinto, o modelo responde em texto: seu pedido está em transporte e chega em três de dezembro. Agora o motivo de parada é fim de turno.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "No código, isso vira um laço: enquanto o motivo da parada for tool use, execute, devolva o resultado e chame de novo."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "E sempre limite o número de voltas. Sem limite, um erro pode virar um laço sem fim, gastando a cada chamada.",
+   "concept": true
+  },
+  {
+   "id": "d2b",
+   "who": "narr",
+   "text": "Repare que o histórico terminou com três mensagens: a pergunta, o pedido do modelo e o resultado. Não existe um papel especial para tools: os blocos de pedido e de resultado ficam dentro de mensagens comuns, do assistente e do usuário."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "O modelo só enxerga o nome, a descrição e o schema. A descrição é o que mais pesa na escolha. Escreva como se explicasse a um colega novo: o que a tool faz, quando usar, e o que ela devolve."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Poucas tools bem descritas valem mais que muitas parecidas. E devolva respostas enxutas: cada resultado entra na janela de contexto.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E se a tool falhar? Devolva o resultado mesmo assim, marcado como erro, com uma mensagem útil. Pedido não encontrado, confira o número. O modelo pode corrigir e tentar de novo."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Responda um resultado para cada pedido. Se o modelo pediu duas tools, devolva os dois resultados."
+  },
+  {
+   "id": "f2b",
+   "who": "narr",
+   "text": "E o resultado vem logo depois da mensagem que pediu a tool, sem nada no meio. Se houver texto, ele vem depois dos resultados."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "E trate o que volta das tools como não confiável. Um texto vindo de fora pode conter instruções escondidas. Isso é assunto da etapa de segurança.",
+   "concept": true
+  },
+  {
+   "id": "f3b",
+   "who": "narr",
+   "text": "Nem toda tool roda no seu código. Busca na web e execução de código podem rodar nos servidores da Anthropic: você só liga a ferramenta e lê o resultado."
+  },
+  {
+   "id": "f3c",
+   "who": "narr",
+   "text": "E há ferramentas com formato pronto, como o terminal e o editor de texto. O modelo já viu milhares de usos delas no treino, então tende a usá-las melhor do que uma versão que você inventa.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: o modelo pede, o seu código executa, e o resultado volta para a conversa, num laço com limite de voltas."
+  }
+ ]
+}

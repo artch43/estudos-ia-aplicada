@@ -5,6 +5,7 @@ ordem: 1
 resumo: "Replicar é manter cópias dos mesmos dados em várias máquinas para sobreviver a falhas e aguentar mais leituras; o preço é o atraso entre as cópias, que o sistema precisa saber esconder ou aceitar."
 tempo_leitura: "13 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/02-pleno/replicacao.mp4
 ---
 
 ## Em um parágrafo
@@ -36,7 +37,7 @@ Se os dados nunca mudassem, replicar seria só copiar uma vez. A dificuldade est
 
 <mark>Como só um nó decide a ordem das escritas, não há conflito</mark>: todos os seguidores acabam com o mesmo resultado. É a simplicidade que torna esse modelo o padrão. O PostgreSQL, por exemplo, documenta essa organização como servidores primário e standby, que recebem o log de transações e o reaplicam [3].
 
-![Cliente escreve "perfil:ana = Ana Lima" no líder, que envia o log de replicação aos Seguidores 1 e 2. O Seguidor 1 ainda mostra o valor velho "Ana Souza" (lag = 1 escrita pendente), então a leitura nele devolve dado desatualizado.](./img/replicacao-lider-seguidor.png)
+![1: o cliente (app da Ana) escreve "perfil:ana = Ana Lima" no líder. 2: o líder replica para os seguidores 1 e 2. O Seguidor 1, em vermelho, ainda mostra "Ana Souza" (lag = 1 escrita pendente), e o Seguidor 2 já tem "Ana Lima". 3: uma leitura no Seguidor 1 devolve o valor velho, Ana Souza.](./img/replicacao-lider-seguidor.png)
 
 #### Síncrona, assíncrona e semissíncrona
 

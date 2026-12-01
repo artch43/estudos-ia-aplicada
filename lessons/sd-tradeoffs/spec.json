@@ -1,0 +1,252 @@
+{
+ "boxes": [
+  {
+   "id": "car",
+   "x": 420,
+   "y": 540,
+   "icon": "Car",
+   "born": "como escolher um carro-0.3",
+   "steps": [
+    [
+     "0",
+     "O melhor carro?"
+    ],
+    [
+     "Um esportivo é rápido",
+     "Esportivo × van"
+    ],
+    [
+     "Isso é um trade off",
+     "Ganha × paga"
+    ],
+    [
+     "E um bom trade off",
+     "Trade-off explícito"
+    ],
+    [
+     "Uma dica",
+     "Sem custo? Procure."
+    ],
+    [
+     "E as decisões precisam",
+     "ADR"
+    ],
+    [
+     "Ele é imutável",
+     "ADR novo substitui"
+    ],
+    [
+     "Para mudanças maiores",
+     "Design doc · RFC"
+    ],
+    [
+     "Agora, a entrevista",
+     "Entrevista"
+    ],
+    [
+     "O que diferencia",
+     "Julgamento"
+    ],
+    [
+     "Resumindo",
+     "Trade-offs"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Um requisito com número",
+     "steps": [
+      [
+       "0",
+       "Requisito com número"
+      ]
+     ],
+     "gone": "E as decisões"
+    },
+    {
+     "born": "O custo que você aceita",
+     "steps": [
+      [
+       "0",
+       "Custo aceito"
+      ]
+     ],
+     "gone": "E as decisões"
+    },
+    {
+     "born": "E como vai reduzir",
+     "steps": [
+      [
+       "0",
+       "Mitigação"
+      ]
+     ],
+     "gone": "E as decisões"
+    },
+    {
+     "born": "a decisão, o contexto",
+     "steps": [
+      [
+       "0",
+       "Decisão · contexto · alternativas"
+      ]
+     ],
+     "gone": "Agora, a entrevista"
+    }
+   ],
+   "hot": [
+    [
+     "se uma opção parece",
+     "E as decisões",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "iv",
+   "x": 1300,
+   "y": 540,
+   "icon": "MessagesSquare",
+   "born": "Agora, a entrevista-0.3",
+   "steps": [
+    [
+     "0",
+     "45–60 minutos"
+    ],
+    [
+     "E pense em voz alta",
+     "Pense em voz alta"
+    ],
+    [
+     "O que diferencia",
+     "Sênior: julgamento"
+    ],
+    [
+     "Resumindo",
+     "Entrevista"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Passo um",
+     "steps": [
+      [
+       "0",
+       "1. Requisitos"
+      ]
+     ]
+    },
+    {
+     "born": "Passo dois",
+     "steps": [
+      [
+       "0",
+       "2. Estimativa"
+      ]
+     ]
+    },
+    {
+     "born": "Passo três",
+     "steps": [
+      [
+       "0",
+       "3. API e dados"
+      ]
+     ]
+    },
+    {
+     "born": "Passo quatro",
+     "steps": [
+      [
+       "0",
+       "4. Alto nível"
+      ]
+     ]
+    },
+    {
+     "born": "Passo cinco",
+     "steps": [
+      [
+       "0",
+       "5. Aprofundar"
+      ]
+     ],
+     "hot": [
+      [
+       "Passo cinco",
+       "E passo seis"
+      ]
+     ]
+    },
+    {
+     "born": "E passo seis",
+     "steps": [
+      [
+       "0",
+       "6. Evolução e trade-offs"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "car",
+   "b": "iv",
+   "born": "Agora, a entrevista",
+   "sigs": [
+    [
+     "E passo seis",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "E um bom trade off",
+    "Troca explícita"
+   ],
+   [
+    "E as decisões precisam",
+    "Registre: ADR"
+   ],
+   [
+    "Agora, a entrevista",
+    "O roteiro da entrevista"
+   ],
+   [
+    "O que diferencia",
+    "O que faz o sênior"
+   ],
+   [
+    "Resumindo",
+    "Toda escolha tem um preço."
+   ]
+  ],
+  "windows": [
+   [
+    "E um bom trade off",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Isso é um trade off",
+  "term": "Trade-off",
+  "def": "ganhar uma coisa pagando com outra"
+ },
+ "posterTitle": "Trade-offs e entrevista",
+ "posterSub": "Não existe o melhor carro"
+}

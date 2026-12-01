@@ -1,0 +1,124 @@
+{
+ "title": "Escalabilidade",
+ "sub": "O forno maior ou mais balcões",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Uma padaria. A fila cresce todo dia. Você tem duas saídas."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Contratar um padeiro mais rápido e comprar um forno maior. Ou abrir mais balcões, com mais atendentes iguais."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "O forno maior é simples, mas tem limite: não existe forno infinito. E se ele quebra, a padaria para. Mais balcões dão mais trabalho para organizar, mas crescem quase sem limite, e um atendente doente não fecha a loja.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Escalabilidade é a capacidade de um sistema continuar bom quando a carga cresce.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "O forno maior é escalar na vertical: uma máquina mais potente, com mais CPU e mais memória. Simples: o código nem muda. Mas tem um teto, o preço cresce rápido no topo, e a máquina única é um ponto único de falha."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Mais balcões é escalar na horizontal: mais máquinas iguais, dividindo o trabalho, atrás de um balanceador. Escala muito mais, e tolera que uma caia. Mas exige um cuidado.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "O cuidado é o estado. Imagine que o servidor A guarda na memória o carrinho de compras da Ana."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "No próximo clique, o balanceador manda a Ana para o servidor B. E o carrinho dela sumiu.",
+   "concept": true
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "A solução: servidores sem estado, stateless. Eles não guardam nada da sessão na própria memória."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "O carrinho vai para um lugar compartilhado: um Redis, o banco de dados, ou um armazenamento de objetos, para arquivos. Assim, qualquer servidor atende qualquer pedido.",
+   "concept": true
+  },
+  {
+   "id": "c4x019",
+   "who": "narr",
+   "text": "Isso também facilita a vida no dia a dia: dá para trocar um servidor, atualizar uma versão, ou desligar uma máquina, sem que nenhum cliente perceba."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "E o banco de dados? Ele é a parte difícil. Não dá para simplesmente copiar o banco: os dados precisam ficar coerentes."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "O primeiro passo costuma ser réplicas de leitura: cópias que atendem as leituras, enquanto o banco principal cuida das escritas. Como a maioria dos sistemas lê muito mais do que escreve, isso alivia bastante."
+  },
+  {
+   "id": "d2x020",
+   "who": "narr",
+   "text": "Mas as réplicas ficam um pouco atrasadas em relação ao principal. Quem acabou de escrever pode não ver a própria escrita, se ler de uma réplica. Esse é assunto do nível pleno."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Um roteiro típico de crescimento. Primeiro, um servidor com tudo, site e banco. Funciona para começar."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Depois, separar a aplicação do banco, em máquinas diferentes. Então, escalar na vertical o que for gargalo: é o caminho mais barato em esforço."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Depois, vários servidores de aplicação sem estado, atrás de um balanceador. Um cache na frente do banco, e uma CDN para os arquivos estáticos. E réplicas de leitura para o banco.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E como saber o que escalar? Meça antes. Olhe onde está o gargalo: CPU no limite, memória cheia, disco lento, ou o banco esperando."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Escalar a parte errada gasta dinheiro e não resolve nada."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "E deixe folga. Se um servidor cair, os outros precisam aguentar a carga dele. E os picos precisam caber.",
+   "concept": true
+  },
+  {
+   "id": "f3x021",
+   "who": "narr",
+   "text": "Uma regra prática: se você tem dois servidores, cada um deveria aguentar a carga inteira sozinho. Com três, cada um, metade."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: vertical é uma máquina maior, simples e com teto. Horizontal são mais máquinas, que escalam e toleram falhas, mas exigem servidores sem estado. O banco é o desafio, e as réplicas de leitura são o primeiro passo."
+  }
+ ]
+}

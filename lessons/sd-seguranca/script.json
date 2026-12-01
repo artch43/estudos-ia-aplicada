@@ -1,0 +1,123 @@
+{
+ "title": "Segurança e autenticação",
+ "sub": "A portaria e o crachá",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Num prédio de escritórios, o porteiro confere o seu documento. Isso é autenticação: provar quem você é."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Depois, o crachá só abre as portas do seu andar. Isso é autorização: o que você pode fazer. E ainda há a câmera, o registro de entradas, e o cofre onde ficam as chaves.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Segurança em system design é desenhar esses mecanismos desde o começo, e não colar depois.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "E a autorização é conferida no servidor, a cada requisição. Esconder um botão na tela não protege nada: qualquer um pode chamar a API direto."
+  },
+  {
+   "id": "b2x016",
+   "who": "narr",
+   "text": "Um usuário comum que descobre o endereço da rota de administração não pode conseguir nada com ela."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Primeiro, as senhas. Nunca guarde a senha em texto. Nem um hash rápido, como o SHA duzentos e cinquenta e seis: um atacante testa bilhões por segundo."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Use um hash lento, feito para senhas, como o Argon2id, o scrypt ou o bcrypt, com um sal aleatório por usuário. Assim, cada tentativa custa caro, e duas senhas iguais viram hashes diferentes.",
+   "concept": true
+  },
+  {
+   "id": "c2x017",
+   "who": "narr",
+   "text": "E nunca invente o seu próprio esquema de senha ou criptografia. Use as bibliotecas prontas e testadas."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Depois do login, como lembrar quem é o usuário? Há dois caminhos."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "A sessão: o servidor guarda o estado, e o navegador leva só um identificador num cookie. Fácil de revogar: apaga a sessão, e pronto."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "O token, como o JWT: um documento assinado, que carrega quem é o usuário e até quando vale. O servidor não precisa consultar nada. Mas ele vale até expirar: revogar antes é difícil. Por isso, tokens de vida curta.",
+   "concept": true
+  },
+  {
+   "id": "d3x018",
+   "who": "narr",
+   "text": "Muitos sistemas combinam os dois: um token de acesso curto, de minutos, e um token de renovação guardado com cuidado, que pode ser revogado."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E o famoso entrar com o Google? É o OAuth dois. Ele delega acesso: você autoriza um app a usar parte da sua conta, sem entregar a senha."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "O OpenID Connect acrescenta a identidade: além do acesso, o app fica sabendo quem você é. E o PKCE protege os apps públicos, como os de celular, que não conseguem guardar um segredo.",
+   "concept": true
+  },
+  {
+   "id": "e2x021",
+   "who": "narr",
+   "text": "Não guarde tokens onde scripts possam lê-los."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Na autorização, o RBAC dá permissões por papel: administrador, editor, leitor. O ABAC decide por atributos: o dono do documento, o horário, o país."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Os segredos, como chaves de API e senhas de banco, ficam num cofre de segredos, nunca no código. E os dados são cifrados em trânsito, com TLS, e em repouso, no disco."
+  },
+  {
+   "id": "f2x019",
+   "who": "narr",
+   "text": "E troque os segredos de tempos em tempos. Um segredo que vazou no histórico do repositório continua vazado, mesmo depois de apagado."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Por fim, três princípios. Menor privilégio: cada parte só tem o acesso de que precisa. Negar por padrão: o que não foi permitido está proibido."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "E zero trust: ninguém é confiável só por estar dentro da rede. Cada chamada, mesmo entre serviços internos, se autentica.",
+   "concept": true
+  },
+  {
+   "id": "g2x020",
+   "who": "narr",
+   "text": "E proteja o básico da lista OWASP: valide toda entrada, use consultas parametrizadas contra injeção de SQL, e nunca confie no que vem do navegador."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: autenticação é quem é você, autorização é o que pode fazer, conferida no servidor. Senhas com hash lento e sal. Sessão é fácil de revogar, token vale até expirar. E menor privilégio, negar por padrão e zero trust."
+  }
+ ]
+}

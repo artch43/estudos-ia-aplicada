@@ -142,6 +142,82 @@ Para conferir a arrumação, veja a estrutura que resulta dos passos 2, 4, 5 e 6
 2. Faça o projeto prático acima, um passo por vez, e leia cada tópico da etapa quando chegar ao passo correspondente.
 3. Exercício final: abra uma sessão nova e peça algo pequeno. Se o agente acertou sem você explicar nada, a organização funcionou. Se errou, descubra qual informação faltava e escreva-a no arquivo certo.
 
+## Quiz: Claude Code
+
+Pense na resposta antes de abrir. Cada pergunta aplica um tópico da etapa a um caso novo; se errar, o link leva ao tópico.
+
+<details class="quiz">
+<summary><span class="quiz-n">1</span> O Claude esquece em toda sessão que os testes rodam com npm run test:unit, não com npm test. Onde registrar isso?</summary>
+
+No CLAUDE.md do projeto, lido no início de toda sessão. Ele guarda o que o agente não descobre sozinho: comandos, armadilhas, decisões. Mantenha-o enxuto, com menos de 200 linhas.
+
+Reveja: [CLAUDE.md e AGENTS.md](01-claude-md-e-agents-md.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">2</span> Você escreveu no CLAUDE.md "nunca rode rm -rf", e mesmo assim quer garantia absoluta. O que usar?</summary>
+
+Uma regra deny nas permissões ou um hook. O CLAUDE.md é contexto, não regra rígida: o modelo pode ignorar. Hooks e regras deny são impostos pelo próprio Claude Code.
+
+Reveja: [Skills, subagentes e hooks](05-skills-subagentes-e-hooks.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">3</span> Seu time usa várias ferramentas de agente, e todas leem um AGENTS.md. Você também usa o Claude Code, com um CLAUDE.md. Como fazer os dois conviverem?</summary>
+
+Importe o AGENTS.md dentro do CLAUDE.md com @AGENTS.md. O Claude Code só lê o AGENTS.md sozinho quando não existe um CLAUDE.md.
+
+Reveja: [CLAUDE.md e AGENTS.md](01-claude-md-e-agents-md.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">4</span> Você criou um DESIGN.md com as cores e fontes do produto, mas o Claude ignora o arquivo. Por quê?</summary>
+
+O DESIGN.md não é um recurso do Claude Code: o agente só usa o arquivo se você o apontar, no prompt, por um import no CLAUDE.md (carrega sempre) ou por uma regra com paths.
+
+Reveja: [DESIGN.md e specs](02-design-md.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">5</span> Você não sabe se o Claude carregou as regras da pasta src/api. Como conferir?</summary>
+
+Com /context all, que mostra o que de fato está no contexto. Regras com paths e skills só carregam quando necessárias, e specs só quando citadas.
+
+Reveja: [Estrutura do projeto](03-estrutura-do-projeto.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">6</span> O Claude diz "pronto, corrigi o bug", mas não rodou nada. O que mudar no pedido?</summary>
+
+Dê a ele algo que rode e responda passou ou falhou (um teste, um build, um script) e peça a evidência. Para garantir, use um hook Stop que roda os testes antes de encerrar, ou uma revisão por quem não escreveu o código.
+
+Reveja: [Fluxo de trabalho](04-fluxo-de-trabalho.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">7</span> Você já corrigiu o Claude duas vezes na mesma tarefa, e a terceira tentativa também saiu errada. Continuar corrigindo é o melhor caminho?</summary>
+
+Não. Depois de duas correções erradas, o contexto está cheio de tentativas ruins. Use /clear e recomece com um prompt melhor, que já inclua o que você aprendeu.
+
+Reveja: [Fluxo de trabalho](04-fluxo-de-trabalho.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">8</span> Toda semana você digita as mesmas instruções para preparar um release. Vale criar uma skill, um subagente ou um hook?</summary>
+
+Uma skill: é uma receita sob demanda, que só carrega nome e descrição até ser usada. Subagente vale por paralelismo e contexto isolado; hook é para o que precisa rodar sempre, imposto pelo programa.
+
+Reveja: [Skills, subagentes e hooks](05-skills-subagentes-e-hooks.md)
+
+</details>
+
 ## Vídeos para estudar
 
 - **"Claude Code - Tutorial Completo (para Iniciantes)"**, canal Hashtag Programação, cerca de 46 minutos, em português. Tutorial para iniciantes, para quem quer um panorama longo. https://www.youtube.com/watch?v=yDO21vewdes

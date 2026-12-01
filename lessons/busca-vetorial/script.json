@@ -1,0 +1,125 @@
+{
+ "title": "Busca vetorial",
+ "sub": "Os vizinhos mais próximos",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Um cliente digita: quero encerrar meu plano. O artigo que responde se chama: cancelamento de assinatura."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Nenhuma palavra em comum. Uma busca por palavras não acharia. A busca vetorial acha.",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Ela funciona em três passos. Primeiro, a pergunta vira um embedding, com o mesmo modelo usado nos documentos. Se o provedor pede o tipo do texto, avise que é uma pergunta."
+  },
+  {
+   "id": "a4",
+   "who": "narr",
+   "text": "Segundo, esse vetor é comparado com os vetores do índice, por uma medida de proximidade, como o cosseno."
+  },
+  {
+   "id": "a5",
+   "who": "narr",
+   "text": "Terceiro, a busca devolve os k vizinhos mais próximos. Os k trechos de sentido mais parecido.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Pense num mapa: a pergunta ganha um endereço, e a busca devolve os vizinhos de bairro. Encerrar meu plano e cancelamento de assinatura moram na mesma rua."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Um detalhe: se os vetores estão normalizados, com tamanho um, cosseno, produto interno e distância dão a mesma ordem. Sem normalizar, podem divergir."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Agora, o problema da escala. A busca exata compara a pergunta com todos os vetores. É precisa, mas o tempo cresce junto com a base."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Com milhões de vetores, fica lenta demais. Por isso se usa a busca aproximada: muito mais rápida, mas pode perder alguns vizinhos.",
+   "concept": true
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "A nota dessa troca se chama recall. Das k respostas que a busca exata daria, quantas a aproximada também achou? Recall de zero vírgula nove cinco quer dizer noventa e cinco por cento.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "O índice aproximado mais usado é o HNSW. É um grafo em camadas, como um mapa com vista de satélite, de cidade e de rua."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Num teste com cem mil vetores, a camada de baixo tinha todos. A de cima, seis mil, trezentos e setenta e quatro. Depois, trezentos e setenta e um. Depois, vinte. E no topo, só um: o ponto de entrada."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "A busca começa no topo, anda até o vizinho mais perto da pergunta, e desce uma camada. Repete até a camada de baixo, onde estão todos, e devolve os k melhores.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E tem botões. O m é quantas conexões cada ponto tem. O ef construction é quantos candidatos se olha ao montar o grafo."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "E o ef search é quantos candidatos se explora em cada consulta. Esse é o botão que você mais vai mexer."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "No experimento, com ef search dez, a busca é rapidíssima, mas o recall é zero vírgula seis seis: perde um terço dos vizinhos."
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "Com quarenta, sobe para zero vírgula nove cinco. Com cem, zero vírgula nove nove. Depois de duzentos, o ganho é mínimo, e a consulta só fica mais lenta.",
+   "concept": true
+  },
+  {
+   "id": "e5",
+   "who": "narr",
+   "text": "Meça o seu: compare a busca aproximada com a exata, nas suas perguntas, e escolha o ponto de equilíbrio."
+  },
+  {
+   "id": "e6",
+   "who": "narr",
+   "text": "No Postgres, com o pgvector, dá para subir o ef search só dentro de uma transação, para uma consulta que precisa de mais recall. E para medir, você desliga o índice dentro de uma transação e compara com a busca exata.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Um último aviso. A busca vetorial é fraca em nomes próprios, códigos, siglas e números exatos. O código de erro E quatro zero um dois pode não achar nada."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Para isso existe a busca híbrida, que junta palavras e significado. É o próximo tópico.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: a pergunta vira vetor, o índice devolve os vizinhos mais próximos, a busca aproximada troca um pouco de recall por velocidade, e você mede essa troca."
+  }
+ ]
+}

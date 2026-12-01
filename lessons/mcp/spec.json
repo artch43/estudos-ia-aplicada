@@ -1,0 +1,357 @@
+{
+ "boxes": [
+  {
+   "id": "h",
+   "x": 380,
+   "y": 540,
+   "icon": "Laptop",
+   "born": "Você quer que o Claude-0.3",
+   "steps": [
+    [
+     "0",
+     "Claude Desktop"
+    ],
+    [
+     "no ChatGPT",
+     "+ ChatGPT, + editor"
+    ],
+    [
+     "O MCP é esse conector",
+     "Aplicações de IA"
+    ],
+    [
+     "O host é a aplicação",
+     "Host · Claude Desktop"
+    ],
+    [
+     "Resumindo",
+     "Host"
+    ]
+   ],
+   "hot": [
+    [
+     "Três integrações",
+     "E com o calendário",
+     "red"
+    ],
+    [
+     "O host é a aplicação",
+     "O client é",
+     "sand"
+    ],
+    [
+     "o host pede o seu consentimento",
+     "O client manda",
+     "green"
+    ],
+    [
+     "O host precisa pedir",
+     "E as descrições",
+     "green"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "O client é o conector",
+     "steps": [
+      [
+       "0",
+       "Client · notas"
+      ]
+     ],
+     "hot": [
+      [
+       "O client é o conector",
+       "E o server é"
+      ]
+     ]
+    },
+    {
+     "born": "O client é o conector+1",
+     "steps": [
+      [
+       "0",
+       "Client · calendário"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "srv",
+   "x": 1540,
+   "y": 540,
+   "icon": "Server",
+   "born": "Você quer que o Claude+1",
+   "steps": [
+    [
+     "0",
+     "Suas anotações"
+    ],
+    [
+     "E com o calendário",
+     "Notas, calendário, banco"
+    ],
+    [
+     "E o server é o seu código",
+     "Server · notas"
+    ],
+    [
+     "Um servidor pode oferecer",
+     "Tools · resources · prompts"
+    ],
+    [
+     "Veja um pedido",
+     "Server · notas"
+    ],
+    [
+     "Resumindo",
+     "Server"
+    ]
+   ],
+   "hot": [
+    [
+     "E o server é o seu código",
+     "Um servidor pode",
+     "sand"
+    ],
+    [
+     "O servidor responde: buscar",
+     "O host entrega",
+     "sand"
+    ],
+    [
+     "o servidor roda a função",
+     "E o modelo escreve",
+     "green"
+    ],
+    [
+     "Um simples print",
+     "Use a saída",
+     "red"
+    ],
+    [
+     "E as descrições que um servidor",
+     "Instale só",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "mcp",
+   "x": 960,
+   "y": 540,
+   "icon": "Plug",
+   "born": "O MCP é esse conector-0.3",
+   "steps": [
+    [
+     "0",
+     "MCP"
+    ],
+    [
+     "aperto de mão",
+     "Aperto de mão · versão"
+    ],
+    [
+     "a descoberta",
+     "tools/list"
+    ],
+    [
+     "O modelo escolhe",
+     "buscar_notas(\"rag\")"
+    ],
+    [
+     "Permitir?",
+     "Permitir?"
+    ],
+    [
+     "O client manda o pedido",
+     "tools/call"
+    ],
+    [
+     "São dois jeitos",
+     "stdio · local"
+    ],
+    [
+     "E o HTTP",
+     "Streamable HTTP · OAuth"
+    ],
+    [
+     "Uma regra de ouro",
+     "stdout = canal das mensagens"
+    ],
+    [
+     "E a segurança",
+     "Segurança: no host"
+    ],
+    [
+     "Resumindo",
+     "MCP"
+    ]
+   ],
+   "hot": [
+    [
+     "Permitir?",
+     "O client manda",
+     "green"
+    ],
+    [
+     "Um simples print",
+     "Use a saída",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "q",
+   "x": 960,
+   "y": 200,
+   "icon": "UserRound",
+   "born": "Você digita-0.3",
+   "steps": [
+    [
+     "0",
+     "O que anotei sobre RAG?"
+    ],
+    [
+     "E o modelo escreve",
+     "RAG busca trechos relevantes…"
+    ]
+   ],
+   "hot": [
+    [
+     "Você digita",
+     "Ao abrir",
+     "blue"
+    ],
+    [
+     "Permitir?",
+     "O client manda",
+     "blue"
+    ],
+    [
+     "E o modelo escreve",
+     "São dois jeitos",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "h",
+   "b": "mcp",
+   "born": "O MCP é esse conector",
+   "sigs": [
+    [
+     "aperto de mão",
+     "blue"
+    ],
+    [
+     "a descoberta",
+     "blue"
+    ],
+    [
+     "O client manda o pedido",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "mcp",
+   "b": "srv",
+   "born": "O MCP é esse conector+0.3",
+   "sigs": [
+    [
+     "aperto de mão+0.4",
+     "sand",
+     true
+    ],
+    [
+     "O servidor responde",
+     "sand",
+     true
+    ],
+    [
+     "o servidor roda a função",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo+1",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "q",
+   "b": "h",
+   "born": "Você digita",
+   "sigs": [
+    [
+     "Você digita+0.4",
+     "blue"
+    ],
+    [
+     "E o modelo escreve",
+     "sand",
+     true
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "São três papéis",
+    "Host · client · server"
+   ],
+   [
+    "Um servidor pode oferecer",
+    "Tools · resources · prompts"
+   ],
+   [
+    "Veja um pedido",
+    "Um pedido de ponta a ponta"
+   ],
+   [
+    "São dois jeitos",
+    "Dois transportes"
+   ],
+   [
+    "E a segurança",
+    "Segurança está no desenho"
+   ],
+   [
+    "Resumindo",
+    "Escreva uma vez. Use em qualquer lugar."
+   ]
+  ],
+  "windows": [
+   [
+    "São três papéis",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "O MCP é esse conector",
+  "term": "MCP",
+  "def": "um conector padrão entre a IA e os seus sistemas"
+ },
+ "posterTitle": "MCP",
+ "posterSub": "O conector padrão da IA"
+}

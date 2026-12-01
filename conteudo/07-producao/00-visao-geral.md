@@ -46,31 +46,81 @@ Se você já está com um projeto no ar e sofrendo de um problema específico, p
 
 Pré-requisitos úteis: [Tokens](../01-fundamentos/01-tokens.md) (a unidade que os limites e o custo medem), [Prompt caching](../05-custo-e-latencia/04-prompt-caching.md) (reduz o consumo de entrada contra os limites) e [Golden set](../04-evals/01-golden-set.md) (onde as piores respostas dos traces vão parar).
 
-## Projeto prático: colocar o RAG em produção
+## Quiz: Produção
 
-### Objetivo
+Pense na resposta antes de abrir. Cada pergunta aplica um tópico da etapa a um caso novo; se errar, o link leva ao tópico.
 
-Publicar o RAG que você construiu nas etapas anteriores de modo que ele aguente usuários reais: com registro de cada etapa, limite de uso por usuário, modelo reserva para quando o principal falhar e uma fila para indexar conteúdo novo sem travar as requisições.
+<details class="quiz">
+<summary><span class="quiz-n">1</span> Um usuário reclama de uma resposta errada. Seus logs mostram só "POST /chat 200 OK, 3,2 s". O que faltou registrar?</summary>
 
-### Passos sugeridos
+O conteúdo de cada etapa: entrada, trechos recuperados, prompt, resposta, tokens, latência e erros, num trace com spans e generations. Com LLM, 200 OK não prova que funcionou. Mascare os dados pessoais.
 
-1. **Publique o projeto.** Escolha onde ele roda (por exemplo, Cloudflare Workers ou outro serviço que você já use) e coloque as chaves como variáveis de ambiente, nunca no código. *Armadilha:* commitar a chave sem querer. Confira o `.gitignore` antes do primeiro push.
-2. **Instrumente com tracing.** Crie um trace por pergunta, com um span para cada etapa: reescrita da consulta, busca, reranking e chamada ao modelo. Guarde entrada, saída, tempo, modelo, tokens, `user_id` e erros. Use Langfuse, LangSmith ou OpenTelemetry. Mascare dados pessoais antes de gravar. *Armadilha:* gravar o texto completo das perguntas, com CPF ou e-mail, num serviço externo (veja [PII](../06-seguranca/04-pii.md)).
-3. **Crie o limite por usuário.** Implemente um balde de fichas por usuário e responda 429 com `Retry-After` quando passar do limite. Leia os headers `anthropic-ratelimit-*` e registre-os. *Armadilha:* guardar o balde só na memória de uma instância; com duas instâncias, o limite efetivo dobra. Use um armazenamento compartilhado.
-4. **Trate falhas do provedor.** Defina timeout, retries com espera crescente (deixe o SDK cuidar disso) e um modelo reserva para erros 5xx, 529 e 429 persistente. Registre no trace qual modelo respondeu e quantas tentativas foram feitas. *Armadilha:* repetir o 429 do teto mensal de gasto, que não se resolve com tentativa.
-5. **Mova a indexação para uma fila.** Uma rota recebe o documento novo, enfileira e responde 202. Um consumidor divide, gera embeddings e grava no índice, de forma idempotente. Configure retries com atraso e uma dead letter queue. *Armadilha:* consumidor não idempotente; uma reentrega duplica os chunks no índice.
-6. **Teste sob pressão.** Simule 50 usuários simultâneos, um deles abusivo, e envie 100 documentos de uma vez. Force falhas do provedor. Observe os traces. *Armadilha:* testar só o caminho feliz. <mark>O objetivo aqui é quebrar de propósito.</mark>
-7. **Feche o ciclo.** Pegue as três piores respostas dos traces e acrescente ao seu golden set. *Armadilha:* olhar os traces só quando algo pega fogo; reserve um horário fixo para revisá-los.
+Reveja: [Observabilidade](01-observabilidade.md)
 
-### Critérios de pronto
+</details>
 
-- Dá para abrir o trace de qualquer pergunta e ver o que cada etapa recebeu e devolveu, com tokens e tempo.
-- Um usuário que dispara dezenas de requisições seguidas recebe 429 do seu sistema, sem afetar os demais.
-- Com o modelo principal forçado a falhar, o sistema responde pelo modelo reserva e o trace mostra isso.
-- Um erro 429 do provedor é tratado sem derrubar a requisição, respeitando `retry-after`; o teto de gasto não é repetido em loop.
-- Indexar 100 documentos de uma vez não aumenta o tempo de resposta das perguntas; documentos que falham vão para a DLQ.
-- Reprocessar a mesma mensagem da fila não duplica dados.
-- Pelo menos três casos reais vindos dos traces entraram no golden set.
+<details class="quiz">
+<summary><span class="quiz-n">2</span> Você acumulou centenas de traces de conversas que deram errado. Para que mais eles servem, além de depurar?</summary>
+
+São a matéria-prima do golden set: cada falha real investigada pode virar um caso de teste. O valor está no hábito: separe um horário semanal para ler traces e classificar as causas.
+
+Reveja: [Observabilidade](01-observabilidade.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">3</span> Seu código chama a API da Anthropic pelo SDK dentro de um loop que tenta 5 vezes em qualquer erro. Quais são os dois problemas?</summary>
+
+Primeiro, o SDK já repete 2 vezes com backoff e obedece ao retry-after: o seu loop multiplica as tentativas. Segundo, repetir qualquer erro inclui os 4xx que são culpa sua, como um 400 de requisição inválida, que vai falhar sempre. Classifique o erro antes.
+
+Reveja: [Retries e fallbacks](02-retries-e-fallbacks.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">4</span> O provedor do modelo está fora do ar há 20 minutos. Os retries com backoff resolvem?</summary>
+
+Não. Retry cura falha passageira. Com o provedor fora, só o fallback, outro modelo ou provedor, mantém o produto vivo. Valide o reserva com os seus evals e registre no trace qual tentativa respondeu.
+
+Reveja: [Retries e fallbacks](02-retries-e-fallbacks.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">5</span> Você está bem abaixo do limite de requisições por minuto, mas recebe 429 nas rajadas do início do expediente. Como é possível?</summary>
+
+O limite funciona como um balde de fichas reposto continuamente: uma rajada curta pode esvaziar o balde, mesmo abaixo do total por minuto. E há três medidores (RPM, ITPM e OTPM): o menor teto efetivo manda. Leia os headers remaining para desacelerar antes do erro.
+
+Reveja: [Rate limits](03-rate-limits.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">6</span> Um 429 chega com o tipo enforced_spend_limit_reached. Esperar o retry-after e tentar de novo resolve?</summary>
+
+Não. É o teto de gasto, e repetir não adianta: alguém precisa aumentar o limite ou esperar o período virar. O 429 comum, de taxa, traz o retry-after e deve ser respeitado.
+
+Reveja: [Rate limits](03-rate-limits.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">7</span> Uma campanha de marketing vai mandar, numa hora, dez vezes o volume normal de pedidos de resumo. Como evitar uma onda de erros?</summary>
+
+Ponha uma fila no meio. O pedido é recebido na hora, e os consumidores processam no ritmo que o provedor aguenta. O pico vira espera, não erro: você troca latência por confiabilidade.
+
+Reveja: [Filas e picos](04-filas-e-picos.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">8</span> O consumidor da fila processou a mensagem, gravou o resumo e caiu antes de confirmar. A mensagem volta. O que garante que não haja dois resumos?</summary>
+
+Idempotência: a entrega é pelo menos uma vez, então o consumidor precisa produzir o mesmo resultado se processar duas vezes, por exemplo gravando pelo identificador do pedido. E mensagens que falham sempre vão para uma dead letter queue.
+
+Reveja: [Filas e picos](04-filas-e-picos.md)
+
+</details>
 
 ## Vídeos para estudar
 

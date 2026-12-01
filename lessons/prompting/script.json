@@ -1,0 +1,195 @@
+{
+ "title": "Prompting",
+ "sub": "O prompt como briefing",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você coloca uma IA para classificar os tickets de suporte da sua empresa."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "O pedido é simples: classifique este ticket."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Chega um ticket: a fatura veio com valor errado."
+  },
+  {
+   "id": "a4",
+   "who": "narr",
+   "text": "E a resposta vem assim: este ticket parece ser sobre cobrança, pois o cliente menciona a fatura."
+  },
+  {
+   "id": "a5",
+   "who": "narr",
+   "text": "Para uma pessoa, ótimo. Mas o seu programa esperava uma palavra só. E quebra.",
+   "concept": true
+  },
+  {
+   "id": "a6",
+   "who": "narr",
+   "text": "No ticket seguinte, a resposta vem numa lista. No outro, num parágrafo."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "O modelo não errou. Ele fez o que dava com o que recebeu."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Porque o modelo só enxerga o texto que você manda. Ele não conhece a sua empresa, nem as suas categorias, nem o seu programa."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "O que não está escrito, ele adivinha. E um bom palpite ainda é um palpite.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Esse texto que você manda é o prompt. Pense nele como o briefing para um estagiário muito rápido, que acabou de chegar.",
+   "concept": true
+  },
+  {
+   "id": "c1b",
+   "who": "narr",
+   "text": "Compare dois bilhetes. O primeiro: resuma esse ticket. O segundo: resuma em até três frases, para um gerente que não conhece o produto, destacando o impacto no cliente."
+  },
+  {
+   "id": "c1c",
+   "who": "narr",
+   "text": "O segundo não é mais inteligente. É só mais completo. E ainda diz para quem é a resposta."
+  },
+  {
+   "id": "c1d",
+   "who": "narr",
+   "text": "Vale explicar o motivo também: o resumo vai para o topo de um relatório semanal. Com o motivo, o modelo entende o objetivo.",
+   "concept": true
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Um briefing de produção tem cinco partes."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "O papel: você classifica tickets de uma empresa de software."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Os documentos, se houver. As instruções: o que fazer e com que critério."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "Os exemplos do resultado esperado. E, por último, a entrada: o ticket de agora."
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "As quatro primeiras ficam fixas. Só a entrada muda a cada chamada.",
+   "concept": true
+  },
+  {
+   "id": "c6b",
+   "who": "narr",
+   "text": "Se houver documentos longos, como um contrato ou um manual, eles vão no começo, antes das instruções e da pergunta. A documentação diz que isso melhora o resultado."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Vamos consertar o classificador, um passo de cada vez."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Versão dois: classifique em uma destas categorias. Cobrança, bug, dúvida ou cancelamento. Responda só com a categoria."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Agora a resposta vem limpa: cobrança. O programa lê."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Mas aparece um caso de fronteira: a fatura veio errada e eu quero cancelar."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "Às vezes vem cobrança, às vezes cancelamento. Instável.",
+   "concept": true
+  },
+  {
+   "id": "d6",
+   "who": "narr",
+   "text": "Versão três: a versão dois, mais três exemplos."
+  },
+  {
+   "id": "d7",
+   "who": "narr",
+   "text": "Um deles é justamente um caso de fronteira, com a regra de desempate: se o cliente quer cancelar, é cancelamento, mesmo que fale de cobrança."
+  },
+  {
+   "id": "d8",
+   "who": "narr",
+   "text": "Exemplos são uma das formas mais confiáveis de fixar formato e tom. Use de três a cinco, variados.",
+   "concept": true
+  },
+  {
+   "id": "d9",
+   "who": "narr",
+   "text": "E separe cada parte com uma etiqueta: instruções, exemplos, entrada. Assim o modelo não confunde o ticket com uma ordem."
+  },
+  {
+   "id": "d9b",
+   "who": "narr",
+   "text": "E se o seu código precisa ler a resposta sempre no mesmo formato, não basta pedir. Use saída estruturada, que garante o formato. Esse é um tópico próprio, mais adiante."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Repare no padrão: cada versão corrigiu um erro que você viu. O prompt cresce a partir dos erros, não de um palpite."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "E como saber se melhorou? Medindo."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Separe oito tickets com a categoria certa. Rode a versão um: acerta quatro de oito. Cinquenta por cento."
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "Mais importante que o número é a lista de erros. O botão de exportar não faz nada era bug, e saiu dúvida."
+  },
+  {
+   "id": "e5",
+   "who": "narr",
+   "text": "Mude uma coisa só e rode de novo: oito de oito.",
+   "concept": true
+  },
+  {
+   "id": "e6",
+   "who": "narr",
+   "text": "Uma mudança por vez. Se você mexer em três coisas juntas, não sabe qual delas ajudou."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Resumindo: o modelo só vê o texto. Escreva o prompt como um briefing completo, com exemplos, e meça cada mudança."
+  }
+ ]
+}

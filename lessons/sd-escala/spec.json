@@ -1,0 +1,332 @@
+{
+ "boxes": [
+  {
+   "id": "v",
+   "x": 420,
+   "y": 540,
+   "icon": "Maximize2",
+   "born": "O forno maior é escalar-0.3",
+   "steps": [
+    [
+     "0",
+     "Vertical · máquina maior"
+    ],
+    [
+     "Simples: o código nem muda",
+     "Simples, com teto"
+    ],
+    [
+     "é um ponto único de falha",
+     "Ponto único de falha"
+    ],
+    [
+     "Então, escalar na vertical",
+     "Vertical: o mais barato em esforço"
+    ],
+    [
+     "Resumindo",
+     "Vertical"
+    ]
+   ],
+   "hot": [
+    [
+     "ponto único de falha",
+     "Mais balcões",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "lb",
+   "x": 1080,
+   "y": 300,
+   "icon": "Shuffle",
+   "born": "atrás de um balanceador-0.3",
+   "steps": [
+    [
+     "0",
+     "Balanceador"
+    ],
+    [
+     "o balanceador manda a Ana",
+     "Ana → servidor B"
+    ],
+    [
+     "Resumindo",
+     "Balanceador"
+    ]
+   ],
+   "hot": [
+    [
+     "o balanceador manda a Ana",
+     "E o carrinho",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "srv",
+   "x": 1080,
+   "y": 620,
+   "icon": "Server",
+   "born": "Mais balcões é escalar-0.3",
+   "steps": [
+    [
+     "0",
+     "Servidores A · B · C"
+    ],
+    [
+     "guarda na memória o carrinho",
+     "A guarda o carrinho da Ana"
+    ],
+    [
+     "E o carrinho dela sumiu",
+     "B: carrinho vazio"
+    ],
+    [
+     "servidores sem estado",
+     "Servidores stateless"
+    ],
+    [
+     "Assim, qualquer servidor",
+     "Qualquer um atende"
+    ],
+    [
+     "Resumindo",
+     "Servidores stateless"
+    ]
+   ],
+   "hot": [
+    [
+     "E o carrinho dela sumiu",
+     "A solução",
+     "red"
+    ],
+    [
+     "Assim, qualquer servidor",
+     "E o banco",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "st",
+   "x": 1620,
+   "y": 620,
+   "icon": "Database",
+   "born": "O carrinho vai para um lugar-0.3",
+   "steps": [
+    [
+     "0",
+     "Redis · banco · objetos"
+    ],
+    [
+     "E o banco de dados",
+     "Banco: a parte difícil"
+    ],
+    [
+     "réplicas de leitura",
+     "Principal + réplicas"
+    ],
+    [
+     "Resumindo",
+     "Estado compartilhado"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "réplicas de leitura: cópias",
+     "steps": [
+      [
+       "0",
+       "Principal: escritas"
+      ]
+     ]
+    },
+    {
+     "born": "enquanto o banco principal",
+     "steps": [
+      [
+       "0",
+       "Réplicas: leituras"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "isso alivia bastante",
+     "Um roteiro",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "r",
+   "x": 420,
+   "y": 200,
+   "icon": "ListOrdered",
+   "born": "Um roteiro típico-0.3",
+   "steps": [
+    [
+     "0",
+     "Roteiro de crescimento"
+    ],
+    [
+     "E como saber",
+     "Meça o gargalo"
+    ],
+    [
+     "E deixe folga",
+     "Folga para falhas e picos"
+    ],
+    [
+     "Resumindo",
+     "Roteiro"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Primeiro, um servidor com tudo",
+     "steps": [
+      [
+       "0",
+       "1. Um servidor"
+      ]
+     ],
+     "gone": "E como saber"
+    },
+    {
+     "born": "separar a aplicação do banco",
+     "steps": [
+      [
+       "0",
+       "2. Separar app e banco"
+      ]
+     ],
+     "gone": "E como saber"
+    },
+    {
+     "born": "vários servidores de aplicação",
+     "steps": [
+      [
+       "0",
+       "3. Stateless + balanceador"
+      ]
+     ],
+     "gone": "E como saber"
+    },
+    {
+     "born": "Um cache na frente",
+     "steps": [
+      [
+       "0",
+       "4. Cache + CDN"
+      ]
+     ],
+     "gone": "E como saber"
+    },
+    {
+     "born": "E réplicas de leitura para o banco",
+     "steps": [
+      [
+       "0",
+       "5. Réplicas de leitura"
+      ]
+     ],
+     "gone": "E como saber"
+    }
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "lb",
+   "b": "srv",
+   "born": "atrás de um balanceador",
+   "sigs": [
+    [
+     "o balanceador manda a Ana",
+     "blue"
+    ],
+    [
+     "Assim, qualquer servidor",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "srv",
+   "b": "st",
+   "born": "O carrinho vai para um lugar",
+   "sigs": [
+    [
+     "O carrinho vai",
+     "blue"
+    ],
+    [
+     "réplicas de leitura",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo+1",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "O forno maior é escalar",
+    "Vertical × horizontal"
+   ],
+   [
+    "O cuidado é o estado",
+    "O problema do estado"
+   ],
+   [
+    "E o banco de dados",
+    "O banco é a parte difícil"
+   ],
+   [
+    "Um roteiro típico",
+    "Um roteiro de crescimento"
+   ],
+   [
+    "E como saber",
+    "Meça antes de escalar"
+   ],
+   [
+    "Resumindo",
+    "Mais máquinas, sem estado."
+   ]
+  ],
+  "windows": [
+   [
+    "O forno maior é escalar",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Escalabilidade é a capacidade",
+  "term": "Escalabilidade",
+  "def": "continuar bom quando a carga cresce"
+ },
+ "posterTitle": "Escalabilidade",
+ "posterSub": "O forno maior ou mais balcões"
+}

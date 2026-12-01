@@ -1,0 +1,382 @@
+{
+ "boxes": [
+  {
+   "id": "q",
+   "x": 330,
+   "y": 540,
+   "icon": "ListChecks",
+   "born": "Vamos calcular à mão-0.3",
+   "steps": [
+    [
+     "0",
+     "3 perguntas · k = 3"
+    ],
+    [
+     "Três regras práticas",
+     "Gabarito por IDs"
+    ],
+    [
+     "Com isso, o reembolso",
+     "Reembolso: 30 dias?"
+    ],
+    [
+     "Resumindo",
+     "Gabarito"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Na primeira pergunta, os relevantes",
+     "steps": [
+      [
+       "0",
+       "Q1 · relevantes A, B"
+      ]
+     ],
+     "gone": "Três regras"
+    },
+    {
+     "born": "Na segunda, o relevante",
+     "steps": [
+      [
+       "0",
+       "Q2 · relevante E"
+      ]
+     ],
+     "gone": "Três regras"
+    },
+    {
+     "born": "Na terceira, os relevantes",
+     "steps": [
+      [
+       "0",
+       "Q3 · relevantes H, I"
+      ]
+     ],
+     "gone": "Três regras"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "x": 960,
+   "y": 540,
+   "icon": "Search",
+   "born": "De quem é a culpa-0.3",
+   "steps": [
+    [
+     "0",
+     "A busca?"
+    ],
+    [
+     "As métricas de retrieval",
+     "Busca"
+    ],
+    [
+     "Vamos calcular à mão",
+     "Busca · top 3"
+    ],
+    [
+     "Três regras práticas",
+     "Busca"
+    ],
+    [
+     "Se foi zero",
+     "Conserte a busca"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "A busca devolveu C, A e D",
+     "steps": [
+      [
+       "0",
+       "Q1 · C, A, D"
+      ]
+     ],
+     "gone": "Três regras",
+     "hot": [
+      [
+       "Achou um dos dois",
+       "Na segunda, o relevante"
+      ]
+     ]
+    },
+    {
+     "born": "A busca devolveu E em primeiro",
+     "steps": [
+      [
+       "0",
+       "Q2 · E, F, G"
+      ]
+     ],
+     "gone": "Três regras",
+     "hot": [
+      [
+       "E em primeiro",
+       "Na terceira"
+      ]
+     ]
+    },
+    {
+     "born": "A busca não trouxe nenhum",
+     "steps": [
+      [
+       "0",
+       "Q3 · J, K, L"
+      ]
+     ],
+     "gone": "Três regras",
+     "hot": [
+      [
+       "A busca não trouxe",
+       "Primeira métrica"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "Se foi zero",
+     "Resumindo",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "m",
+   "x": 1580,
+   "y": 540,
+   "icon": "BarChart3",
+   "born": "Primeira métrica-0.3",
+   "steps": [
+    [
+     "0",
+     "Métricas"
+    ],
+    [
+     "Primeira métrica",
+     "Recall@3"
+    ],
+    [
+     "Segunda: precisão",
+     "Precision@3"
+    ],
+    [
+     "Para isso existe o MRR",
+     "MRR"
+    ],
+    [
+     "E o nDCG",
+     "nDCG"
+    ],
+    [
+     "Três regras",
+     "Métricas"
+    ],
+    [
+     "Com isso, o reembolso",
+     "Recall = 1?"
+    ],
+    [
+     "Resumindo",
+     "Recall · precisão · MRR · nDCG"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "A média é zero vírgula cinco|Primeira métrica",
+     "steps": [
+      [
+       "0",
+       "Recall@3 · 0,50"
+      ]
+     ]
+    },
+    {
+     "born": "A média é zero vírgula dois",
+     "steps": [
+      [
+       "0",
+       "Precision@3 · 0,22"
+      ]
+     ]
+    },
+    {
+     "born": "A média dá zero vírgula cinco",
+     "steps": [
+      [
+       "0",
+       "MRR · 0,50"
+      ]
+     ]
+    },
+    {
+     "born": "E o nDCG",
+     "steps": [
+      [
+       "0",
+       "nDCG · ordem com notas"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "nenhuma das duas enxerga",
+     "Para isso existe",
+     "red"
+    ],
+    [
+     "Se o recall da busca foi um",
+     "Se foi zero",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "err",
+   "x": 960,
+   "y": 190,
+   "icon": "MessageSquare",
+   "born": "O seu RAG respondeu errado-0.3",
+   "steps": [
+    [
+     "0",
+     "Reembolso: 30 dias (errado)"
+    ],
+    [
+     "Se o recall da busca foi um",
+     "Trecho certo veio → geração"
+    ],
+    [
+     "Se foi zero",
+     "Trecho não veio → busca"
+    ],
+    [
+     "Resumindo",
+     "Resposta"
+    ]
+   ],
+   "hot": [
+    [
+     "O seu RAG respondeu errado",
+     "De quem",
+     "red"
+    ],
+    [
+     "Se o recall da busca foi um",
+     "Resumindo",
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "q",
+   "b": "b",
+   "born": "Vamos calcular à mão",
+   "sigs": [
+    [
+     "Na primeira pergunta",
+     "blue"
+    ],
+    [
+     "Na segunda, o relevante",
+     "blue"
+    ],
+    [
+     "Na terceira, os relevantes",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "b",
+   "b": "m",
+   "born": "Primeira métrica",
+   "sigs": [
+    [
+     "Primeira métrica",
+     "sand"
+    ],
+    [
+     "Segunda: precisão",
+     "sand"
+    ],
+    [
+     "Para isso existe o MRR",
+     "sand"
+    ],
+    [
+     "E o nDCG",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "err",
+   "b": "b",
+   "born": "De quem é a culpa",
+   "sigs": [
+    [
+     "A busca trouxe o trecho errado",
+     "red",
+     true
+    ],
+    [
+     "Se o recall da busca foi um",
+     "sand",
+     true
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Repare: nenhuma das duas",
+    "Recall e precisão não veem a ordem"
+   ],
+   [
+    "Para isso existe o MRR",
+    "MRR e nDCG: a ordem"
+   ],
+   [
+    "Três regras práticas",
+    "k igual ao do prompt · linha de base"
+   ],
+   [
+    "Com isso, o reembolso",
+    "Busca ou geração?"
+   ],
+   [
+    "Resumindo",
+    "Meça a busca separada."
+   ]
+  ],
+  "windows": [
+   [
+    "Repare: nenhuma das duas",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "As métricas de retrieval avaliam",
+  "term": "Métricas de retrieval",
+  "def": "quantos trechos certos vieram, e em que posição"
+ },
+ "posterTitle": "Métricas de retrieval",
+ "posterSub": "A busca, medida separada"
+}

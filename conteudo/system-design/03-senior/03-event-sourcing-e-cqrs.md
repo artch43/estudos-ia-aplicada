@@ -5,6 +5,7 @@ ordem: 3
 resumo: "Event sourcing guarda cada mudança como um fato imutável em vez do estado atual; CQRS separa o modelo que escreve do que lê. Juntos dão histórico e leituras rápidas, ao custo de complexidade."
 tempo_leitura: "13 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/03-senior/event-sourcing-e-cqrs.mp4
 ---
 
 ## Em um parágrafo
@@ -101,7 +102,7 @@ Sem event sourcing, CQRS pode ser simples: duas visões do mesmo banco, ou um ba
 
 Exemplo numérico: os eventos acima alimentam uma projeção `{depositos: 150, saques: 50}`, que responde ao painel em tempo constante, sem varrer o log.
 
-![Comando Sacar 30 entra no lado de escrita, que valida e grava no Event store, a fonte da verdade. Os eventos seguem, com atraso, para o Projetor, que atualiza três caixas de leitura: tabela de pedidos do cliente, índice de busca e painel de vendas. A consulta lê só dessas caixas.](./img/cqrs-fluxo.png)
+![O comando Sacar 30 entra no lado de escrita, que valida e grava no Event store, a fonte da verdade. Os eventos seguem, com atraso, para o Projetor, que atualiza três visões de leitura: pedidos do cliente (tabela), índice de busca e painel de vendas. A consulta lê só dessas visões.](./img/cqrs-fluxo.png)
 
 ### O preço: consistência eventual
 

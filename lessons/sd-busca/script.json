@@ -1,0 +1,102 @@
+{
+ "title": "Busca",
+ "sub": "O índice remissivo",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Uma loja com dois milhões de produtos. O cliente digita: tênis de corrida vermelho. E espera a resposta em menos de um segundo."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Um comando de banco que procura a palavra em cada descrição, linha por linha, varre os dois milhões. Lento. E ainda não sabe que corrida e correr são parentes, nem qual resultado é o melhor.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "No fim de um livro, existe o índice remissivo. Para achar onde se fala de ferrugem, você não lê o livro: abre o índice, vê ferrugem, páginas doze, oitenta e sete e cento e quarenta, e vai direto."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Um motor de busca faz o mesmo com milhões de documentos: o índice invertido. Para cada palavra, ele guarda a lista dos documentos em que ela aparece.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Passo um: analisar o texto. Separar as palavras, passar tudo para minúsculas, tirar as muito comuns, e reduzir cada palavra à raiz. Correndo, corrida e correr viram quase a mesma coisa."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "E atenção: a mesma análise precisa ser feita na hora de indexar e na hora de buscar. Se o produto foi indexado com a raiz corr, e a busca procura corrida inteira, não há encontro.",
+   "concept": true
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Passo dois: construir o índice. Tênis aponta para os produtos um, sete e nove. Corr aponta para sete e doze. Vermelho, para sete e trinta. A busca cruza as listas, e o produto sete aparece nas três."
+  },
+  {
+   "id": "c3x016",
+   "who": "narr",
+   "text": "Por isso a busca é rápida: ela só lê três listas curtas, não os dois milhões de produtos."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Passo três: ordenar por relevância. Achar não basta. Qual dos mil tênis aparece primeiro?"
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "O padrão é o BM25. Termos raros pesam mais: vermelho diz mais que tênis, numa loja de tênis. Repetir a palavra ajuda, mas satura. E documentos longos são normalizados, para não ganharem só por terem mais texto.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Passo quatro: o motor. O Elasticsearch e o OpenSearch, construídos sobre o Lucene, dividem o índice em shards, pedaços espalhados em várias máquinas, cada um com as suas réplicas."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "A busca vai a todos os shards ao mesmo tempo, e junta os melhores. E é quase em tempo real: um produto novo aparece na busca em cerca de um segundo, não na hora."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Passo cinco, o mais esquecido: manter o índice em dia. O índice é uma cópia derivada do banco. O banco é a fonte da verdade."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Se você atualiza o banco e depois o índice, e o processo cai no meio, os dois divergem. O preço mudou no banco, e a busca mostra o antigo."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "As saídas: publicar um evento a cada mudança, gravar a mudança numa tabela de saída na mesma transação do banco, o padrão outbox, ou ler o próprio registro de mudanças do banco, o CDC. E reconciliar de vez em quando, comparando os dois.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "E nem toda busca precisa de um motor. Para um catálogo de alguns milhares de itens, a busca de texto do próprio banco, como a do PostgreSQL, resolve muito bem, sem mais um sistema para operar."
+  },
+  {
+   "id": "g1x017",
+   "who": "narr",
+   "text": "Um motor dedicado vale a pena quando o volume cresce, ou quando você precisa de relevância fina, filtros por faceta e sugestões enquanto o usuário digita."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: o índice invertido mapeia cada palavra aos documentos que a contêm, por isso a busca não lê tudo. Mesma análise na indexação e na consulta, BM25 para ordenar, e o índice sincronizado com o banco."
+  }
+ ]
+}

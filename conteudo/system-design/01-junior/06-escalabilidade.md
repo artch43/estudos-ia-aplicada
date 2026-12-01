@@ -5,6 +5,7 @@ ordem: 6
 resumo: "Escalar é aguentar mais carga: ou com uma máquina maior (vertical) ou com mais máquinas (horizontal), que exige servidores sem estado para funcionar."
 tempo_leitura: "12 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/01-junior/escalabilidade.mp4
 ---
 
 ## Em um parágrafo

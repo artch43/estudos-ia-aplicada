@@ -1,0 +1,140 @@
+{
+ "title": "Vector database",
+ "sub": "Onde moram os vetores",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Depois do chunking, você tem milhares de pedaços, cada um com o seu embedding."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Para responder uma pergunta, você compara o vetor dela com todos, um por um."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Com mil pedaços, funciona. Com dez milhões, fica lento demais.",
+   "concept": true
+  },
+  {
+   "id": "a4",
+   "who": "narr",
+   "text": "E tem mais: um vetor sozinho não diz de onde veio. Que arquivo? Que página? De qual cliente?"
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Quem resolve as duas coisas é o banco de dados vetorial.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Cada registro tem três partes. Um ID, para identificar e atualizar."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "O vetor, que é o que a busca compara."
+  },
+  {
+   "id": "b4",
+   "who": "narr",
+   "text": "E os metadados: o cliente, o documento, a página e o texto original. Servem para filtrar e para mostrar a fonte.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "A busca acontece em três etapas. Primeiro, a indexação: os vetores são organizados numa estrutura feita para busca rápida."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Depois, a consulta: o vetor da pergunta é comparado com os do índice."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Por fim, o pós-processamento, que pode reordenar os resultados antes de devolver."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "E aqui está o segredo: a busca é aproximada. Em vez de olhar cada livro da biblioteca, o banco olha só as estantes mais promissoras, e aceita errar de vez em quando.",
+   "concept": true
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "Precisão contra velocidade: esse é o acordo central."
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "Uma das técnicas mais usadas, o HNSW, monta um grafo em camadas, como um mapa com vista de satélite, de cidade e de rua. A busca começa no alto e desce até a vizinhança certa."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora, a parte mais traiçoeira: os filtros."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Imagine um sistema que atende várias empresas. A busca da empresa A nunca pode devolver um trecho da empresa B. Errar aqui vaza dados entre clientes.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Dá para filtrar antes de buscar, ou depois."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "No pgvector, com índice aproximado, o filtro vem depois. Se o filtro aceita só dez por cento das linhas, e você pede quarenta resultados, recebe em média quatro."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "A busca trouxe quarenta candidatos, e o filtro jogou fora quase todos.",
+   "concept": true
+  },
+  {
+   "id": "d6",
+   "who": "narr",
+   "text": "As saídas: continuar varrendo o índice até achar o suficiente, criar índices nos campos que você filtra, ou separar os clientes em partes do índice."
+  },
+  {
+   "id": "d7",
+   "who": "narr",
+   "text": "E coloque o filtro de cliente numa única função de busca, para ninguém esquecer.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Qual banco usar? O pgvector guarda os vetores no mesmo Postgres dos seus dados. O Qdrant é um banco dedicado, de código aberto. O Pinecone é um serviço gerenciado. E o Vectorize, da Cloudflare, se integra aos Workers."
+  },
+  {
+   "id": "e1b",
+   "who": "narr",
+   "text": "Além da busca, um banco de verdade traz o resto: criar, atualizar e apagar registros, backup, controle de acesso, e dividir os dados entre várias máquinas quando crescem."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "E você nem sempre precisa de um. Com poucos milhares de pedaços, uma lista na memória resolve. O banco entra quando você precisa de filtros, atualização, escala e operação.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Resumindo: o banco vetorial guarda vetor e metadados, busca de forma aproximada, e o filtro de cliente é a linha mais importante de segurança do seu RAG."
+  }
+ ]
+}

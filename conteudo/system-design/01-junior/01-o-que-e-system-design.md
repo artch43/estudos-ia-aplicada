@@ -5,6 +5,7 @@ ordem: 1
 resumo: "System design é decidir quais peças um sistema tem e como elas se combinam para cumprir requisitos reais; começa por perguntas e contas simples, não por tecnologias."
 tempo_leitura: "14 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/01-junior/o-que-e-system-design.mp4
 ---
 
 ## Em um parágrafo

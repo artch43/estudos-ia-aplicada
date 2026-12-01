@@ -1,0 +1,311 @@
+{
+ "boxes": [
+  {
+   "id": "p",
+   "x": 480,
+   "y": 560,
+   "icon": "FileText",
+   "born": "O seu assistente de suporte-0.3",
+   "steps": [
+    [
+     "0",
+     "Prompt · 8.200 tokens"
+    ],
+    [
+     "Primeiro, você marca",
+     "Prefixo até o marcador"
+    ],
+    [
+     "Agora o detalhe",
+     "Prefixo byte a byte"
+    ],
+    [
+     "Por isso a regra de ouro",
+     "Fixo no começo, variável no fim"
+    ],
+    [
+     "Em conversas longas",
+     "Marcador no fim de cada turno"
+    ],
+    [
+     "Resumindo",
+     "Prompt"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "as ferramentas, seiscentos",
+     "steps": [
+      [
+       "0",
+       "tools · 600"
+      ]
+     ],
+     "hot": [
+      [
+       "Primeiro, você marca",
+       "Segundo"
+      ]
+     ]
+    },
+    {
+     "born": "O sistema, com instruções",
+     "steps": [
+      [
+       "0",
+       "system · 7.400"
+      ],
+      [
+       "coloca a data e a hora",
+       "system · com data e hora!"
+      ],
+      [
+       "Por isso a regra de ouro",
+       "system · fixo"
+      ]
+     ],
+     "hot": [
+      [
+       "Primeiro, você marca",
+       "Segundo"
+      ],
+      [
+       "coloca a data e a hora",
+       "Por isso"
+      ]
+     ]
+    },
+    {
+     "born": "E as mensagens",
+     "steps": [
+      [
+       "0",
+       "messages · 200 (pergunta)"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "Oito milhões de tokens",
+     "É como reler",
+     "red"
+    ],
+    [
+     "Uma vírgula diferente",
+     "Por isso a regra",
+     "red"
+    ],
+    [
+     "Por isso a regra de ouro",
+     "Quanto custa",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "api",
+   "x": 1400,
+   "y": 400,
+   "icon": "Hash",
+   "born": "Segundo, a API calcula-0.3",
+   "steps": [
+    [
+     "0",
+     "Impressão digital (hash)"
+    ],
+    [
+     "Na primeira chamada",
+     "Miss · grava o prefixo"
+    ],
+    [
+     "Na segunda chamada",
+     "Hit · lê do cache"
+    ],
+    [
+     "E cada leitura renova",
+     "Prazo renovado"
+    ],
+    [
+     "Uma vírgula diferente",
+     "Outra impressão · miss"
+    ],
+    [
+     "Quanto custa",
+     "Preço"
+    ],
+    [
+     "Abaixo de um tamanho",
+     "Pequeno demais: sem cache"
+    ],
+    [
+     "Então confira sempre",
+     "usage: criados × lidos"
+    ],
+    [
+     "Resumindo",
+     "Cache"
+    ]
+   ],
+   "hot": [
+    [
+     "Na primeira chamada",
+     "Na segunda",
+     "sand"
+    ],
+    [
+     "Na segunda chamada",
+     "E cada leitura",
+     "green"
+    ],
+    [
+     "Uma vírgula diferente",
+     "Por isso",
+     "red"
+    ],
+    [
+     "E a API não avisa",
+     "Então confira",
+     "red"
+    ],
+    [
+     "Se a leitura fica em zero",
+     "Em conversas",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "c",
+   "x": 1400,
+   "y": 780,
+   "icon": "Coins",
+   "born": "Quanto custa-0.3",
+   "steps": [
+    [
+     "0",
+     "Custo"
+    ],
+    [
+     "uma vez e um quarto",
+     "Gravar 5 min · 1,25×"
+    ],
+    [
+     "Duas vezes",
+     "Gravar 1 h · 2×"
+    ],
+    [
+     "Ler do cache, dez centavos",
+     "Sonnet · normal $2 · leitura $0,10"
+    ],
+    [
+     "uma única releitura",
+     "5 min: paga na 1ª releitura"
+    ],
+    [
+     "Dois cuidados",
+     "Custo"
+    ]
+   ],
+   "hot": [
+    [
+     "Ler do cache, dez centavos",
+     "Com o cache",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "p",
+   "b": "api",
+   "born": "Segundo, a API calcula",
+   "sigs": [
+    [
+     "Na primeira chamada",
+     "blue"
+    ],
+    [
+     "Na segunda chamada",
+     "blue"
+    ],
+    [
+     "E cada leitura renova",
+     "blue"
+    ],
+    [
+     "Uma vírgula diferente",
+     "red"
+    ]
+   ],
+   "bg": [
+    [
+     "Em conversas longas",
+     "Resumindo",
+     1.4,
+     "blue"
+    ],
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "api",
+   "b": "c",
+   "born": "Quanto custa",
+   "sigs": [
+    [
+     "uma vez e um quarto",
+     "sand"
+    ],
+    [
+     "Ler do cache",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Agora o detalhe",
+    "Idêntico, byte a byte"
+   ],
+   [
+    "Por isso a regra de ouro",
+    "Fixo no começo, variável no fim"
+   ],
+   [
+    "Quanto custa",
+    "Gravar custa mais. Ler, bem menos."
+   ],
+   [
+    "Dois cuidados",
+    "Confira o uso"
+   ],
+   [
+    "Resumindo",
+    "Fixo primeiro. Confira a leitura."
+   ]
+  ],
+  "windows": [
+   [
+    "Agora o detalhe",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "O prompt caching resolve",
+  "term": "Prompt caching",
+  "def": "guardar o começo repetido do prompt"
+ },
+ "posterTitle": "Prompt caching",
+ "posterSub": "Não reler o que já leu"
+}

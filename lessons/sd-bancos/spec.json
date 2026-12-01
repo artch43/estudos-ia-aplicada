@@ -1,0 +1,331 @@
+{
+ "boxes": [
+  {
+   "id": "q",
+   "x": 330,
+   "y": 540,
+   "icon": "Search",
+   "born": "Agora, o índice-0.3",
+   "steps": [
+    [
+     "0",
+     "Pedidos do cliente 4242"
+    ],
+    [
+     "E confira se o índice",
+     "EXPLAIN"
+    ],
+    [
+     "Um erro comum",
+     "cliente_id + 0 = 4242"
+    ],
+    [
+     "Resumindo",
+     "Consulta"
+    ]
+   ],
+   "hot": [
+    [
+     "Um erro comum",
+     "Resumindo",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "db",
+   "x": 960,
+   "y": 540,
+   "icon": "Database",
+   "born": "Um banco de dados é um sistema-0.3",
+   "steps": [
+    [
+     "0",
+     "Banco de dados"
+    ],
+    [
+     "Existem famílias",
+     "Famílias"
+    ],
+    [
+     "Na modelagem",
+     "Modelagem"
+    ],
+    [
+     "Agora, o índice",
+     "Tabela: 1 milhão de pedidos"
+    ],
+    [
+     "E confira se o índice",
+     "Plano de execução"
+    ],
+    [
+     "Resumindo",
+     "Banco"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "O relacional guarda tabelas",
+     "steps": [
+      [
+       "0",
+       "Relacional · SQL (comece aqui)"
+      ]
+     ],
+     "gone": "Na modelagem",
+     "hot": [
+      [
+       "O relacional",
+       "Os outros"
+      ]
+     ]
+    },
+    {
+     "born": "Chave e valor",
+     "steps": [
+      [
+       "0",
+       "Chave-valor"
+      ]
+     ],
+     "gone": "Na modelagem"
+    },
+    {
+     "born": "Documento, para",
+     "steps": [
+      [
+       "0",
+       "Documento"
+      ]
+     ],
+     "gone": "Na modelagem"
+    },
+    {
+     "born": "Colunar, para",
+     "steps": [
+      [
+       "0",
+       "Colunar"
+      ]
+     ],
+     "gone": "Na modelagem"
+    },
+    {
+     "born": "Wide column",
+     "steps": [
+      [
+       "0",
+       "Wide-column"
+      ]
+     ],
+     "gone": "Na modelagem"
+    },
+    {
+     "born": "E grafo, para",
+     "steps": [
+      [
+       "0",
+       "Grafo"
+      ]
+     ],
+     "gone": "Na modelagem"
+    },
+    {
+     "born": "Normalizar é guardar",
+     "steps": [
+      [
+       "0",
+       "Normalizar: um lugar só"
+      ]
+     ],
+     "gone": "Agora, o índice"
+    },
+    {
+     "born": "Desnormalizar é copiar",
+     "steps": [
+      [
+       "0",
+       "Desnormalizar: cópias rápidas"
+      ]
+     ],
+     "gone": "Agora, o índice"
+    }
+   ]
+  },
+  {
+   "id": "ix",
+   "x": 1580,
+   "y": 540,
+   "icon": "Network",
+   "born": "Com um índice do tipo B tree-0.3",
+   "steps": [
+    [
+     "0",
+     "Índice B-tree"
+    ],
+    [
+     "três níveis cobrem",
+     "300 × 300 × 300 = 27 M"
+    ],
+    [
+     "Num teste com um milhão",
+     "Sem índice: 17 ms"
+    ],
+    [
+     "e menos de um centésimo",
+     "Com índice: < 0,01 ms"
+    ],
+    [
+     "Mas índice não é de graça",
+     "Custa espaço e escrita"
+    ],
+    [
+     "E confira se o índice",
+     "SEARCH USING INDEX"
+    ],
+    [
+     "fez o banco ignorar",
+     "SCAN: índice ignorado"
+    ],
+    [
+     "Resumindo",
+     "Índice"
+    ]
+   ],
+   "hot": [
+    [
+     "e menos de um centésimo",
+     "Mas índice",
+     "green"
+    ],
+    [
+     "fez o banco ignorar",
+     "Resumindo",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "lib",
+   "x": 960,
+   "y": 180,
+   "icon": "Library",
+   "born": "Numa biblioteca-0.3",
+   "steps": [
+    [
+     "0",
+     "Biblioteca"
+    ],
+    [
+     "E o catálogo",
+     "Catálogo = índice"
+    ],
+    [
+     "Um banco de dados",
+     "Biblioteca"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "q",
+   "b": "db",
+   "born": "Agora, o índice",
+   "sigs": [
+    [
+     "o banco varre a tabela",
+     "red"
+    ],
+    [
+     "Com um índice",
+     "blue"
+    ],
+    [
+     "Num teste com um milhão",
+     "blue"
+    ],
+    [
+     "Um erro comum",
+     "red"
+    ]
+   ],
+   "bg": [
+    [
+     "o banco varre a tabela",
+     "Com um índice",
+     0.4,
+     "red"
+    ]
+   ]
+  },
+  {
+   "a": "db",
+   "b": "ix",
+   "born": "Com um índice do tipo B tree",
+   "sigs": [
+    [
+     "Com um índice+0.5",
+     "blue"
+    ],
+    [
+     "e menos de um centésimo",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "lib",
+   "b": "db",
+   "born": "Um banco de dados é um sistema"
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Existem famílias",
+    "Famílias de bancos"
+   ],
+   [
+    "Na modelagem",
+    "Normalizar ou desnormalizar"
+   ],
+   [
+    "Agora, o índice",
+    "O índice: o catálogo"
+   ],
+   [
+    "E confira se o índice",
+    "Confira com EXPLAIN"
+   ],
+   [
+    "Resumindo",
+    "Relacional primeiro. Índice nas perguntas."
+   ]
+  ],
+  "windows": [
+   [
+    "Existem famílias",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Um banco de dados é um sistema",
+  "term": "Banco de dados",
+  "def": "guarda dados de forma duradoura e acha rápido"
+ },
+ "posterTitle": "Bancos de dados",
+ "posterSub": "A biblioteca e o catálogo"
+}

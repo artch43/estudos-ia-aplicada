@@ -1,0 +1,435 @@
+{
+ "boxes": [
+  {
+   "id": "cl",
+   "x": 240,
+   "y": 540,
+   "icon": "UserRound",
+   "born": "O cliente abre a loja-0.3",
+   "steps": [
+    [
+     "0",
+     "Cliente · loja.com"
+    ],
+    [
+     "Ele busca tênis azul",
+     "Busca: tênis azul"
+    ],
+    [
+     "clica em pagar",
+     "Paga"
+    ],
+    [
+     "pedido confirmado na tela",
+     "Pedido confirmado!"
+    ],
+    [
+     "Resumindo",
+     "Cliente"
+    ]
+   ],
+   "hot": [
+    [
+     "pedido confirmado na tela",
+     "Segundos depois",
+     "green"
+    ]
+   ],
+   "size": 24
+  },
+  {
+   "id": "dns",
+   "x": 240,
+   "y": 220,
+   "icon": "Globe",
+   "born": "O DNS traduz-0.3",
+   "steps": [
+    [
+     "0",
+     "DNS"
+    ]
+   ],
+   "size": 24
+  },
+  {
+   "id": "cdn",
+   "x": 240,
+   "y": 860,
+   "icon": "Image",
+   "born": "chegam pela CDN-0.3",
+   "steps": [
+    [
+     "0",
+     "CDN"
+    ]
+   ],
+   "size": 24
+  },
+  {
+   "id": "st",
+   "x": 660,
+   "y": 860,
+   "icon": "Archive",
+   "born": "um armazenamento de objetos-0.3",
+   "steps": [
+    [
+     "0",
+     "Storage (S3)"
+    ]
+   ],
+   "size": 24
+  },
+  {
+   "id": "lb",
+   "x": 660,
+   "y": 540,
+   "icon": "Shuffle",
+   "born": "chega ao balanceador-0.3",
+   "steps": [
+    [
+     "0",
+     "Balanceador"
+    ]
+   ],
+   "size": 24
+  },
+  {
+   "id": "gw",
+   "x": 660,
+   "y": 220,
+   "icon": "DoorOpen",
+   "born": "passa pelo API gateway-0.3",
+   "steps": [
+    [
+     "0",
+     "API gateway"
+    ]
+   ],
+   "size": 24
+  },
+  {
+   "id": "sv",
+   "x": 1090,
+   "y": 540,
+   "icon": "Boxes",
+   "born": "E chega aos serviços-0.3",
+   "steps": [
+    [
+     "0",
+     "Serviços sem estado"
+    ],
+    [
+     "O catálogo consulta",
+     "Catálogo"
+    ],
+    [
+     "O serviço de pagamentos",
+     "Pagamentos"
+    ],
+    [
+     "o serviço de pedidos grava",
+     "Pedidos"
+    ],
+    [
+     "Resumindo",
+     "Serviços"
+    ]
+   ],
+   "size": 24
+  },
+  {
+   "id": "bu",
+   "x": 1560,
+   "y": 220,
+   "icon": "Search",
+   "born": "o índice de busca-0.3",
+   "steps": [
+    [
+     "0",
+     "Busca"
+    ]
+   ],
+   "size": 24
+  },
+  {
+   "id": "ca",
+   "x": 1560,
+   "y": 400,
+   "icon": "Zap",
+   "born": "vêm do cache-0.3",
+   "steps": [
+    [
+     "0",
+     "Cache (Redis)"
+    ]
+   ],
+   "size": 24
+  },
+  {
+   "id": "db",
+   "x": 1560,
+   "y": 580,
+   "icon": "Database",
+   "born": "grava o pedido no banco-0.3",
+   "steps": [
+    [
+     "0",
+     "SQL · primário + réplicas"
+    ]
+   ],
+   "size": 24
+  },
+  {
+   "id": "q",
+   "x": 1560,
+   "y": 760,
+   "icon": "ListOrdered",
+   "born": "publica pedido criado-0.3",
+   "steps": [
+    [
+     "0",
+     "Fila"
+    ],
+    [
+     "os workers leem",
+     "Workers: e-mail · estoque · nota"
+    ]
+   ],
+   "size": 24
+  },
+  {
+   "id": "ob",
+   "x": 1090,
+   "y": 900,
+   "icon": "Activity",
+   "born": "a observabilidade registra-0.3",
+   "steps": [
+    [
+     "0",
+     "Observabilidade"
+    ]
+   ],
+   "size": 24
+  },
+  {
+   "id": "pg",
+   "x": 1090,
+   "y": 200,
+   "icon": "CreditCard",
+   "born": "chama o provedor externo-0.3",
+   "steps": [
+    [
+     "0",
+     "Provedor de pagamento"
+    ]
+   ],
+   "size": 24
+  }
+ ],
+ "wires": [
+  {
+   "a": "cl",
+   "b": "dns",
+   "born": "O DNS traduz",
+   "sigs": [
+    [
+     "O DNS traduz",
+     "blue"
+    ],
+    [
+     "um endereço IP",
+     "sand",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "cl",
+   "b": "cdn",
+   "born": "chegam pela CDN",
+   "sigs": [
+    [
+     "chegam pela CDN",
+     "sand",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "cdn",
+   "b": "st",
+   "born": "um armazenamento de objetos",
+   "sigs": [
+    [
+     "A origem dessas fotos",
+     "sand",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "cl",
+   "b": "lb",
+   "born": "chega ao balanceador",
+   "sigs": [
+    [
+     "Ele busca tênis azul",
+     "blue"
+    ],
+    [
+     "clica em pagar",
+     "blue"
+    ],
+    [
+     "pedido confirmado na tela",
+     "sand",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "lb",
+   "b": "gw",
+   "born": "passa pelo API gateway",
+   "sigs": [
+    [
+     "Antes, passa",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "gw",
+   "b": "sv",
+   "born": "E chega aos serviços",
+   "sigs": [
+    [
+     "E chega aos serviços",
+     "blue"
+    ],
+    [
+     "clica em pagar+0.5",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "sv",
+   "b": "bu",
+   "born": "o índice de busca",
+   "sigs": [
+    [
+     "O catálogo consulta",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "sv",
+   "b": "ca",
+   "born": "vêm do cache",
+   "sigs": [
+    [
+     "vêm do cache",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "sv",
+   "b": "pg",
+   "born": "chama o provedor externo",
+   "sigs": [
+    [
+     "chama o provedor",
+     "blue"
+    ],
+    [
+     "Aprovado",
+     "green",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "sv",
+   "b": "db",
+   "born": "grava o pedido no banco",
+   "sigs": [
+    [
+     "grava o pedido",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "sv",
+   "b": "q",
+   "born": "publica pedido criado",
+   "sigs": [
+    [
+     "publica pedido criado",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "sv",
+   "b": "ob",
+   "born": "a observabilidade registra",
+   "sigs": [
+    [
+     "registra logs",
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 40,
+  "size": 40,
+  "steps": [
+   [
+    "Ele busca tênis azul",
+    "A busca"
+   ],
+   [
+    "Ele põe um par",
+    "O pagamento"
+   ],
+   [
+    "Segundos depois",
+    "Depois da resposta"
+   ],
+   [
+    "Por que essas peças",
+    "Por que essas peças"
+   ],
+   [
+    "Resumindo",
+    "Doze peças, uma compra."
+   ]
+  ],
+  "windows": [
+   [
+    "Ele busca tênis azul",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "cada uma resolve um problema",
+  "term": "Sistema completo",
+  "def": "doze peças, cada uma resolve um problema"
+ },
+ "posterTitle": "Loja online completa",
+ "posterSub": "Do clique ao e-mail"
+}

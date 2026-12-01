@@ -1,0 +1,410 @@
+{
+ "boxes": [
+  {
+   "id": "u",
+   "x": 330,
+   "y": 540,
+   "icon": "Laptop",
+   "born": "Você manda uma pergunta-0.3",
+   "steps": [
+    [
+     "0",
+     "Tela do usuário"
+    ],
+    [
+     "e a tela fica parada",
+     "Tela vazia…"
+    ],
+    [
+     "até que a resposta aparece",
+     "Resposta inteira"
+    ],
+    [
+     "palavra por palavra",
+     "Palavra por palavra"
+    ],
+    [
+     "Onde o streaming ajuda",
+     "Chat · agentes · longas"
+    ],
+    [
+     "Cancele a requisição",
+     "Usuário saiu: cancele"
+    ],
+    [
+     "Resumindo",
+     "Tela do usuário"
+    ]
+   ],
+   "hot": [
+    [
+     "e a tela fica parada",
+     "Agora imagine",
+     "red"
+    ],
+    [
+     "palavra por palavra",
+     "Isso é streaming",
+     "green"
+    ],
+    [
+     "Cancele a requisição",
+     "E desligue",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "s",
+   "x": 960,
+   "y": 540,
+   "icon": "Radio",
+   "born": "Por baixo, a conexão-0.3",
+   "steps": [
+    [
+     "0",
+     "Conexão aberta · SSE"
+    ],
+    [
+     "E de onde vem a espera",
+     "Antes do 1º token"
+    ],
+    [
+     "Então meça certo",
+     "Medir"
+    ],
+    [
+     "Três cuidados",
+     "Cuidados"
+    ],
+    [
+     "Resumindo",
+     "SSE"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Primeiro, o início da mensagem",
+     "steps": [
+      [
+       "0",
+       "message_start"
+      ]
+     ],
+     "gone": "E de onde vem a espera"
+    },
+    {
+     "born": "vários pedacinhos de texto",
+     "steps": [
+      [
+       "0",
+       "content_block_delta …"
+      ]
+     ],
+     "gone": "E de onde vem a espera",
+     "hot": [
+      [
+       "vários pedacinhos",
+       "Depois, uma atualização"
+      ]
+     ]
+    },
+    {
+     "born": "Depois, uma atualização geral",
+     "steps": [
+      [
+       "0",
+       "message_delta · usage acumulado"
+      ]
+     ],
+     "gone": "E de onde vem a espera",
+     "hot": [
+      [
+       "essa contagem é acumulada",
+       "E por fim"
+      ]
+     ]
+    },
+    {
+     "born": "E por fim, o fim da mensagem",
+     "steps": [
+      [
+       "0",
+       "message_stop"
+      ]
+     ],
+     "gone": "E de onde vem a espera"
+    },
+    {
+     "born": "receber a requisição",
+     "steps": [
+      [
+       "0",
+       "Rede"
+      ]
+     ],
+     "gone": "Então meça certo"
+    },
+    {
+     "born": "esperar a vez",
+     "steps": [
+      [
+       "0",
+       "Fila"
+      ]
+     ],
+     "gone": "Então meça certo"
+    },
+    {
+     "born": "ler o prompt inteiro",
+     "steps": [
+      [
+       "0",
+       "Ler o prompt"
+      ]
+     ],
+     "gone": "Então meça certo"
+    },
+    {
+     "born": "se houver, raciocinar",
+     "steps": [
+      [
+       "0",
+       "Raciocinar"
+      ]
+     ],
+     "gone": "Então meça certo"
+    },
+    {
+     "born": "o tempo até o primeiro texto",
+     "steps": [
+      [
+       "0",
+       "TTFT até o 1º texto"
+      ]
+     ],
+     "gone": "Três cuidados"
+    },
+    {
+     "born": "em percentis",
+     "steps": [
+      [
+       "0",
+       "p50 · p95 · p99"
+      ]
+     ],
+     "gone": "Três cuidados"
+    },
+    {
+     "born": "Trate o evento de erro",
+     "steps": [
+      [
+       "0",
+       "Evento error no meio"
+      ]
+     ]
+    },
+    {
+     "born": "Cancele a requisição",
+     "steps": [
+      [
+       "0",
+       "Cancelar ao sair"
+      ]
+     ]
+    },
+    {
+     "born": "desligue o buffer",
+     "steps": [
+      [
+       "0",
+       "Proxy sem buffer"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "Os argumentos chegam",
+     "Só interprete",
+     "red"
+    ],
+    [
+     "há uma pegadinha",
+     "Então meça certo",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "m",
+   "x": 1580,
+   "y": 540,
+   "icon": "logo:claude",
+   "born": "Por baixo, a conexão+0.3",
+   "steps": [
+    [
+     "0",
+     "Modelo"
+    ],
+    [
+     "o primeiro evento chega cedo",
+     "Raciocínio primeiro"
+    ],
+    [
+     "Então meça certo",
+     "Modelo"
+    ]
+   ],
+   "hot": [
+    [
+     "há uma pegadinha",
+     "Então meça",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "t",
+   "x": 960,
+   "y": 190,
+   "icon": "Timer",
+   "born": "Essa espera tem nome-0.3",
+   "steps": [
+    [
+     "0",
+     "TTFT"
+    ],
+    [
+     "a primeira palavra aparece",
+     "TTFT 0,86 s · total 2,9 s"
+    ],
+    [
+     "Resumindo",
+     "TTFT: a primeira palavra"
+    ]
+   ],
+   "hot": [
+    [
+     "a primeira palavra aparece",
+     "Por baixo",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "u",
+   "b": "s",
+   "born": "Por baixo, a conexão",
+   "sigs": [
+    [
+     "Primeiro, o início",
+     "sand",
+     true
+    ],
+    [
+     "vários pedacinhos",
+     "sand",
+     true
+    ],
+    [
+     "vários pedacinhos+0.5",
+     "sand",
+     true
+    ],
+    [
+     "vários pedacinhos+1",
+     "sand",
+     true
+    ],
+    [
+     "Trate o evento de erro",
+     "red",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     1.0,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "s",
+   "b": "m",
+   "born": "Por baixo, a conexão+0.3",
+   "sigs": [
+    [
+     "Primeiro, o início",
+     "sand",
+     true
+    ],
+    [
+     "receber a requisição",
+     "blue"
+    ],
+    [
+     "o primeiro evento chega cedo",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Por baixo, a conexão+1",
+     "E de onde vem",
+     0.7,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Repare no que muda",
+    "O total não muda. A primeira palavra, sim."
+   ],
+   [
+    "Os pedaços têm tipos",
+    "JSON de ferramenta: só no fim do bloco"
+   ],
+   [
+    "E de onde vem a espera",
+    "De onde vem a espera"
+   ],
+   [
+    "Onde o streaming ajuda",
+    "Onde ajuda mais"
+   ],
+   [
+    "Três cuidados",
+    "Erro, cancelamento, proxy"
+   ],
+   [
+    "Resumindo",
+    "A primeira palavra, cedo."
+   ]
+  ],
+  "windows": [
+   [
+    "Repare no que muda",
+    "end"
+   ]
+  ],
+  "size": 44
+ },
+ "reveal": {
+  "at": "Isso é streaming",
+  "term": "Streaming",
+  "def": "a resposta chega em pedaços, conforme é escrita"
+ },
+ "posterTitle": "Streaming",
+ "posterSub": "A primeira palavra, cedo"
+}

@@ -1,0 +1,399 @@
+{
+ "posterTitle": "Busca vetorial",
+ "posterSub": "Os vizinhos mais próximos",
+ "boxes": [
+  {
+   "id": "q",
+   "x": 330,
+   "y": 540,
+   "icon": "UserRound",
+   "born": "Um cliente digita-0.3",
+   "steps": [
+    [
+     "0",
+     "Quero encerrar meu plano"
+    ],
+    [
+     "a pergunta vira um embedding",
+     "Pergunta · vetor"
+    ],
+    [
+     "O código de erro",
+     "Erro E-4012"
+    ],
+    [
+     "Resumindo",
+     "Pergunta · vetor"
+    ]
+   ],
+   "hot": [
+    [
+     "Um cliente digita",
+     "O artigo que",
+     "blue"
+    ],
+    [
+     "a pergunta vira um embedding",
+     "Segundo, esse vetor",
+     "blue"
+    ],
+    [
+     "O código de erro",
+     "Para isso existe",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "ix",
+   "x": 960,
+   "y": 540,
+   "icon": "Network",
+   "born": "Segundo, esse vetor-0.3",
+   "steps": [
+    [
+     "0",
+     "Índice"
+    ],
+    [
+     "A busca exata compara",
+     "Busca exata"
+    ],
+    [
+     "Por isso se usa a busca aproximada",
+     "Busca aproximada"
+    ],
+    [
+     "O índice aproximado mais usado",
+     "HNSW · camadas"
+    ],
+    [
+     "E tem botões",
+     "Botões do HNSW"
+    ],
+    [
+     "Um último aviso",
+     "Índice vetorial"
+    ]
+   ],
+   "hot": [
+    [
+     "É precisa, mas o tempo",
+     "Por isso se usa",
+     "red"
+    ],
+    [
+     "A busca começa no topo",
+     "E tem botões",
+     "sand"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "só um: o ponto de entrada",
+     "steps": [
+      [
+       "0",
+       "Camada 4 · 1 ponto (entrada)"
+      ]
+     ],
+     "gone": "E tem botões",
+     "hot": [
+      [
+       "A busca começa no topo",
+       "anda até o vizinho+1"
+      ]
+     ]
+    },
+    {
+     "born": "Depois, vinte",
+     "steps": [
+      [
+       "0",
+       "Camada 3 · 20"
+      ]
+     ],
+     "gone": "E tem botões",
+     "hot": [
+      [
+       "e desce uma camada",
+       "Repete até"
+      ]
+     ]
+    },
+    {
+     "born": "Depois, trezentos e setenta e um",
+     "steps": [
+      [
+       "0",
+       "Camada 2 · 371"
+      ]
+     ],
+     "gone": "E tem botões",
+     "hot": [
+      [
+       "Repete até",
+       "onde estão todos"
+      ]
+     ]
+    },
+    {
+     "born": "A de cima, seis mil",
+     "steps": [
+      [
+       "0",
+       "Camada 1 · 6.374"
+      ]
+     ],
+     "gone": "E tem botões",
+     "hot": [
+      [
+       "Repete até+0.8",
+       "onde estão todos+0.5"
+      ]
+     ]
+    },
+    {
+     "born": "a camada de baixo tinha todos",
+     "steps": [
+      [
+       "0",
+       "Camada 0 · 100.000"
+      ]
+     ],
+     "gone": "E tem botões",
+     "hot": [
+      [
+       "onde estão todos",
+       "e devolve os k"
+      ]
+     ]
+    },
+    {
+     "born": "O m é",
+     "steps": [
+      [
+       "0",
+       "m · conexões por ponto (16)"
+      ]
+     ]
+    },
+    {
+     "born": "O ef construction",
+     "steps": [
+      [
+       "0",
+       "ef_construction · ao montar (64)"
+      ]
+     ]
+    },
+    {
+     "born": "E o ef search",
+     "steps": [
+      [
+       "0",
+       "ef_search · por consulta (40)"
+      ]
+     ],
+     "hot": [
+      [
+       "E o ef search",
+       "Meça o seu"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r",
+   "x": 1580,
+   "y": 540,
+   "icon": "ListOrdered",
+   "born": "Terceiro, a busca devolve-0.3",
+   "steps": [
+    [
+     "0",
+     "k vizinhos mais próximos"
+    ],
+    [
+     "cancelamento de assinatura moram",
+     "Cancelamento de assinatura"
+    ],
+    [
+     "A nota dessa troca",
+     "Recall · 0,95"
+    ],
+    [
+     "com ef search dez",
+     "Recall · 0,66"
+    ],
+    [
+     "Com quarenta, sobe",
+     "Recall · 0,955"
+    ],
+    [
+     "Com cem",
+     "Recall · 0,99"
+    ],
+    [
+     "Depois de duzentos",
+     "Ganho mínimo, mais lento"
+    ],
+    [
+     "Meça o seu",
+     "Aproximada × exata"
+    ],
+    [
+     "O código de erro",
+     "Nada encontrado"
+    ],
+    [
+     "Para isso existe",
+     "Busca híbrida"
+    ],
+    [
+     "Resumindo",
+     "k vizinhos mais próximos"
+    ]
+   ],
+   "hot": [
+    [
+     "moram na mesma",
+     "Um detalhe",
+     "green"
+    ],
+    [
+     "com ef search dez",
+     "Com quarenta",
+     "red"
+    ],
+    [
+     "Com cem",
+     "Depois de duzentos",
+     "green"
+    ],
+    [
+     "pode não achar nada",
+     "Para isso existe",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "q",
+   "b": "ix",
+   "born": "Segundo, esse vetor",
+   "sigs": [
+    [
+     "Segundo, esse vetor+0.3",
+     "blue"
+    ],
+    [
+     "A busca exata compara+0.5",
+     "blue"
+    ],
+    [
+     "A busca começa no topo",
+     "blue"
+    ],
+    [
+     "com ef search dez",
+     "blue"
+    ],
+    [
+     "Com quarenta",
+     "blue"
+    ],
+    [
+     "Com cem",
+     "blue"
+    ],
+    [
+     "O código de erro+0.5",
+     "red"
+    ]
+   ],
+   "bg": [
+    [
+     "É precisa, mas o tempo",
+     "Com milhões",
+     0.6,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "ix",
+   "b": "r",
+   "born": "Terceiro, a busca devolve",
+   "sigs": [
+    [
+     "Terceiro, a busca devolve+0.4",
+     "sand"
+    ],
+    [
+     "moram na mesma",
+     "sand"
+    ],
+    [
+     "e devolve os k",
+     "sand"
+    ],
+    [
+     "recall é zero",
+     "red"
+    ],
+    [
+     "Com cem",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "A nota dessa troca",
+    "Recall: quantos vizinhos a aproximada achou"
+   ],
+   [
+    "O índice aproximado",
+    "HNSW: satélite, cidade, rua"
+   ],
+   [
+    "E tem botões",
+    "ef_search: recall × velocidade"
+   ],
+   [
+    "Um último aviso",
+    "Ponto cego: códigos e siglas"
+   ],
+   [
+    "Resumindo",
+    "Vizinhos por significado. Meça o recall."
+   ]
+  ],
+  "windows": [
+   [
+    "A nota dessa troca",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "A busca vetorial acha",
+  "term": "Busca vetorial",
+  "def": "a pergunta vira vetor; voltam os vizinhos mais próximos"
+ }
+}

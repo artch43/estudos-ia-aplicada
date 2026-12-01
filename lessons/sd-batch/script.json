@@ -1,0 +1,123 @@
+{
+ "title": "Batch e stream",
+ "sub": "O setor de cartas",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "O setor de cartas de uma empresa. Num modelo, as cartas se acumulam o dia todo, e às seis da tarde o setor processa a pilha inteira. Isso é batch, o lote."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "No outro, cada carta é lida e encaminhada assim que cai na caixa. Isso é stream, o fluxo.",
+   "concept": true
+  },
+  {
+   "id": "a2x016",
+   "who": "narr",
+   "text": "As duas formas resolvem o mesmo problema, com prazos diferentes."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "O lote é simples e eficiente para volume grande, mas você só sabe o resultado no fim. O fluxo responde em segundos, mas é mais difícil de acertar.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "O batch processa dados limitados e parados: as vendas de ontem, o arquivo do mês. O resultado é exato, e se der errado, é só rodar de novo."
+  },
+  {
+   "id": "c1x017",
+   "who": "narr",
+   "text": "Os relatórios de fechamento do mês, a folha de pagamento e o treino de um modelo costumam ser lotes."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "O clássico é o MapReduce, em três fases. Map: cada máquina lê um pedaço e produz pares de chave e valor. Shuffle: os pares com a mesma chave são agrupados na mesma máquina. Reduce: cada grupo é combinado num resultado."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Contar palavras em um bilhão de páginas: o map emite cada palavra com o número um, o shuffle junta as iguais, e o reduce soma.",
+   "concept": true
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "O Spark manteve a ideia, mas guardando os dados intermediários em memória, em vez de no disco. Muito mais rápido."
+  },
+  {
+   "id": "c4x018",
+   "who": "narr",
+   "text": "E hoje boa parte desse trabalho roda em SQL, sobre motores que fazem o map e o reduce por baixo, sem você escrever nenhum dos dois."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "O stream processa dados ilimitados: cliques, pagamentos, leituras de sensores, que nunca acabam. A resposta sai em segundos."
+  },
+  {
+   "id": "d1x019",
+   "who": "narr",
+   "text": "Detectar uma fraude no cartão, atualizar um painel ao vivo, ou recomendar um produto enquanto o cliente navega são casos de stream."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Mas aqui aparece um detalhe: o tempo do evento e o tempo de processamento são diferentes. Um celular sem sinal manda, às dez horas, um clique que aconteceu às nove e cinquenta.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Para contar cliques por minuto, você usa janelas de tempo. E para saber quando fechar uma janela, usa a marca d'água, o watermark: um palpite de que tudo até aquele horário já chegou."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Esperar demais atrasa o resultado. Esperar pouco perde os atrasados. É um equilíbrio."
+  },
+  {
+   "id": "d4x020",
+   "who": "narr",
+   "text": "E o stream guarda estado: a contagem parcial de cada janela. Se a máquina cai, esse estado precisa voltar, com checkpoints salvos de tempos em tempos."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E como juntar os dois? A arquitetura Lambda mantém duas trilhas: um batch exato e lento, e um stream rápido e aproximado. Funciona, mas é a mesma lógica escrita duas vezes."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "A Kappa usa uma trilha só: tudo é stream, sobre um log durável, como o Kafka. Para reprocessar, você relê o log desde o começo.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Por fim, onde os dados descansam. O data warehouse guarda dados estruturados, limpos, prontos para consultas em SQL."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "O data lake guarda dados brutos, de qualquer formato, num armazenamento barato. E o lakehouse junta os dois: arquivos baratos, com tabelas e consultas por cima.",
+   "concept": true
+  },
+  {
+   "id": "f2x021",
+   "who": "narr",
+   "text": "A escolha depende de quem consulta: analistas com SQL preferem o warehouse, e cientistas de dados que treinam modelos costumam usar o lake."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: batch processa dados parados, com resultado exato e fácil de refazer. Stream processa dados sem fim, com baixa latência, usando janelas e marcas d'água. E Kappa usa uma trilha só, sobre um log."
+  }
+ ]
+}

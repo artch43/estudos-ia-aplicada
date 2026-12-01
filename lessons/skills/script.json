@@ -1,0 +1,124 @@
+{
+ "title": "Skills, subagentes e hooks",
+ "sub": "Ensinar e impor",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você explica ao agente como escrever o resumo das mudanças da semana. Na outra semana, explica de novo. E de novo."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "E aquela regra, nunca editar o arquivo de migração já aplicado, o agente esqueceu ontem, mesmo estando no CLAUDE ponto md.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "O Claude Code tem cinco ferramentas para ensinar coisas novas ao agente, ou impor regras a ele.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Skills, que são receitas. Subagentes, ajudantes com contexto próprio. Comandos, atalhos. Hooks, gatilhos automáticos. E MCP, conexões com serviços externos."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Primeiro, as skills. Uma skill é uma receita: um arquivo com o passo a passo de uma tarefa, como resumir mudanças."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Até ser usada, ela carrega só o nome e a descrição. O resto entra no contexto só quando a tarefa pede. Por isso você pode ter dezenas, sem pesar."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "E os comandos, os atalhos de barra, usam o mesmo mecanismo das skills: você chama pelo nome, quando quiser.",
+   "concept": true
+  },
+  {
+   "id": "c3b",
+   "who": "narr",
+   "text": "Uma skill pode trazer junto scripts e arquivos de apoio, como um modelo de documento. O agente usa quando a receita manda."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Segundo, os subagentes: ajudantes com uma janela de contexto isolada. Eles leem, pesquisam, e devolvem só um resumo."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Mas cuidado: um subagente não responde melhor por ser subagente. Ele vale por três motivos: paralelismo, isolamento do contexto, e revisão independente, de quem não viu a conversa. E custa tokens.",
+   "concept": true
+  },
+  {
+   "id": "d2b",
+   "who": "narr",
+   "text": "Use um subagente revisor, por exemplo, para olhar o código com olhos frescos, sem as justificativas que você deu na conversa."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Terceiro, os hooks. São comandos que o Claude Code executa sempre, em momentos fixos. Antes de uma ferramenta rodar, depois que ela termina, quando o Claude termina de responder."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "É aqui que mora a diferença mais importante. O CLAUDE ponto md e as skills são instruções que o modelo pode ignorar. Os hooks e as regras de negação são impostos pelo programa.",
+   "concept": true
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Para proteger o arquivo de migração, um hook antes de cada edição confere o caminho. O script recebe os dados em JSON, e se sair com o código dois, a edição é bloqueada, e a mensagem de erro volta para o agente."
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "E um hook custa zero de contexto: ele roda fora do modelo."
+  },
+  {
+   "id": "e4z",
+   "who": "narr",
+   "text": "Ele não ocupa a atenção do modelo."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Quarto, o MCP: a conexão com serviços externos, como o seu banco, o rastreador de tarefas, ou a documentação de uma biblioteca."
+  },
+  {
+   "id": "f1b",
+   "who": "narr",
+   "text": "Um servidor MCP entra na configuração do projeto, e as ferramentas dele aparecem para o agente como qualquer outra. Cuidado com servidores de quem você não conhece: eles leem e agem em seu nome.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Como escolher? A dor diz qual ferramenta. Corrigiu o mesmo erro duas vezes? Uma linha no CLAUDE ponto md. Repetiu o mesmo procedimento três vezes? Uma skill."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "Uma regra que nunca pode falhar? Um hook, ou uma regra de negação. Uma pesquisa que encheria o contexto? Um subagente. Precisa de um sistema externo? MCP.",
+   "concept": true
+  },
+  {
+   "id": "g3",
+   "who": "narr",
+   "text": "E crie cada uma só quando a dor se repetir. Ferramenta demais também confunde o agente. Comece pequeno."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: skills são receitas sob demanda, subagentes são ajudantes isolados, comandos são atalhos, hooks são gatilhos que sempre rodam, e MCP é a ponte para fora. Instrução o modelo pode esquecer. Hook, não."
+  }
+ ]
+}

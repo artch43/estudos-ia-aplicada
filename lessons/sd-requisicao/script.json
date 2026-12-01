@@ -1,0 +1,113 @@
+{
+ "title": "O caminho de uma requisição",
+ "sub": "DNS, TCP, TLS e HTTP",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você digita o endereço da loja, e aperta Enter. Em poucas dezenas de milissegundos, a página aparece."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Mas nesse instante acontece uma sequência inteira de conversas. É como pedir uma pizza por telefone.",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Primeiro, você procura o número na lista. Depois, liga e espera atender. Os dois confirmam que estão falando com a pessoa certa, e combinam um código para ninguém ouvir. Aí você faz o pedido, e a pizza chega."
+  },
+  {
+   "id": "a3b",
+   "who": "narr",
+   "text": "Antes, um detalhe: o endereço tem partes. O esquema, https. O nome da máquina, loja ponto exemplo ponto com. A porta, que no HTTPS é quatrocentos e quarenta e três. E o caminho, barra produtos."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Passo um, a lista telefônica: o DNS. Computadores se encontram por endereço IP, não por nome. O DNS traduz o nome da loja num IP."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "O navegador olha primeiro no próprio cache. Se não sabe, pergunta a um resolvedor, que pergunta à raiz, depois aos servidores do ponto com, e por fim ao servidor que conhece o nome."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "A resposta vem com um TTL: por quanto tempo pode ficar guardada. Com trezentos segundos, ninguém pergunta de novo por cinco minutos.",
+   "concept": true
+  },
+  {
+   "id": "b4",
+   "who": "narr",
+   "text": "Isso torna o DNS rápido. Mas também significa que trocar um IP leva tempo para valer em todo lugar."
+  },
+  {
+   "id": "b4b",
+   "who": "narr",
+   "text": "Os registros mais comuns são o A, que leva o nome a um IP versão quatro, o AAAA, para a versão seis, e o CNAME, um apelido de outro nome. E um nome pode devolver vários IPs, um jeito simples de distribuir o tráfego."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Passo dois, a ligação: o TCP. Ele garante que os bytes cheguem completos e na ordem. Para abrir, cliente e servidor trocam três mensagens: quero conversar, eu também, combinado."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Isso custa uma ida e volta. Se o servidor está a vinte e cinco milissegundos, são vinte e cinco só para abrir a porta.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Passo três, o código secreto: o TLS, o S do HTTPS. Ele prova que você fala com o servidor verdadeiro, por um certificado, e cifra a conversa."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Na versão mais nova, custa mais uma ida e volta. Somando: DNS, mais uma de TCP, mais uma de TLS, antes de mandar um único byte do pedido. Por isso servidores perto do usuário importam.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Passo quatro, o pedido: o HTTP. Uma requisição tem um método, como GET, para ler. Um caminho, como barra produtos. E cabeçalhos."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "A resposta traz um código de status. Dois zero zero é sucesso. Três é redirecionamento. Quatro é erro de quem pediu, como página não encontrada. E cinco é erro do servidor.",
+   "concept": true
+  },
+  {
+   "id": "e2z",
+   "who": "narr",
+   "text": "O código diz a você, e às máquinas no caminho, o que aconteceu, sem precisar ler a página inteira."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "No caminho, quase sempre há um proxy reverso na frente dos servidores: ele recebe o pedido, distribui, e pode guardar respostas. Uma CDN é uma rede deles, espalhada pelo mundo."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Já o proxy de encaminhamento age pelo cliente, como o de uma empresa que filtra o acesso dos funcionários."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "E as versões do HTTP. O HTTP dois manda vários pedidos numa só conexão, ao mesmo tempo. O HTTP três usa o QUIC, sobre UDP, para que um pacote perdido não trave os outros. Na prática, a página carrega mais rápido.",
+   "concept": true
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: DNS, TCP, TLS e HTTP, nessa ordem, antes de a resposta voltar. Cada ida e volta custa tempo, e por isso o caminho e a distância importam."
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "boxes": [
+  {
+   "id": "app",
+   "x": 330,
+   "y": 540,
+   "icon": "Code2",
+   "born": "Veja com o produto-0.3",
+   "steps": [
+    [
+     "0",
+     "Aplicação · produto 42"
+    ],
+    [
+     "Se não tem, é um erro",
+     "Erro: vai ao banco"
+    ],
+    [
+     "E ao escrever um dado novo",
+     "Escreveu: apaga a chave"
+    ],
+    [
+     "Agora, a manada",
+     "1.000 requisições às 9h"
+    ],
+    [
+     "As saídas: uma trava",
+     "Trava: só a primeira busca"
+    ],
+    [
+     "Onde cachear",
+     "Aplicação"
+    ],
+    [
+     "Resumindo",
+     "Aplicação"
+    ]
+   ],
+   "hot": [
+    [
+     "Mil requisições chegam",
+     "Isso é o cache",
+     "red"
+    ],
+    [
+     "As saídas: uma trava",
+     "Onde cachear",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "c",
+   "x": 960,
+   "y": 360,
+   "icon": "Zap",
+   "born": "A aplicação pergunta primeiro-0.3",
+   "steps": [
+    [
+     "0",
+     "Cache · Redis"
+    ],
+    [
+     "é um acerto",
+     "Acerto · 1 ms"
+    ],
+    [
+     "e grava a resposta",
+     "Gravado · TTL 5 min"
+    ],
+    [
+     "E a taxa de acerto",
+     "Taxa de acerto"
+    ],
+    [
+     "com noventa por cento",
+     "90%: 10 em 100 vão ao banco"
+    ],
+    [
+     "Com noventa e nove",
+     "99%: só 1"
+    ],
+    [
+     "O prazo de validade",
+     "TTL: dado até 5 min velho"
+    ],
+    [
+     "esquece de apagar",
+     "Dado antigo!"
+    ],
+    [
+     "E quando o cache enche",
+     "LRU: sai o menos usado"
+    ],
+    [
+     "chave expirada",
+     "Chave expirou"
+    ],
+    [
+     "Onde cachear",
+     "Navegador · CDN · app · Redis"
+    ],
+    [
+     "Resumindo",
+     "Cache"
+    ]
+   ],
+   "hot": [
+    [
+     "é um acerto",
+     "Se não tem",
+     "green"
+    ],
+    [
+     "corta a carga do banco",
+     "O prazo",
+     "green"
+    ],
+    [
+     "esquece de apagar",
+     "E quando",
+     "red"
+    ],
+    [
+     "chave expirada",
+     "As saídas",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "db",
+   "x": 960,
+   "y": 760,
+   "icon": "Database",
+   "born": "A aplicação vai ao banco-0.3",
+   "steps": [
+    [
+     "0",
+     "Banco · 20 ms"
+    ],
+    [
+     "Mil requisições chegam",
+     "Banco: mil de uma vez"
+    ],
+    [
+     "As saídas",
+     "Banco protegido"
+    ],
+    [
+     "Resumindo",
+     "Banco"
+    ]
+   ],
+   "hot": [
+    [
+     "Mil requisições",
+     "As saídas",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "cz",
+   "x": 1580,
+   "y": 540,
+   "icon": "ChefHat",
+   "born": "Na cozinha de um restaurante-0.3",
+   "steps": [
+    [
+     "0",
+     "Bancada × depósito"
+    ],
+    [
+     "E lembre do trade-off",
+     "Frescor × velocidade"
+    ],
+    [
+     "Resumindo",
+     "Bancada"
+    ]
+   ],
+   "hot": [
+    [
+     "E lembre do trade-off",
+     "Resumindo",
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "app",
+   "b": "c",
+   "born": "A aplicação pergunta primeiro",
+   "sigs": [
+    [
+     "A aplicação pergunta primeiro",
+     "blue"
+    ],
+    [
+     "é um acerto",
+     "sand",
+     true
+    ],
+    [
+     "Se não tem",
+     "blue"
+    ],
+    [
+     "e grava a resposta",
+     "blue"
+    ],
+    [
+     "A próxima leitura",
+     "blue"
+    ],
+    [
+     "A próxima leitura+0.6",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "app",
+   "b": "db",
+   "born": "A aplicação vai ao banco",
+   "sigs": [
+    [
+     "A aplicação vai ao banco",
+     "blue"
+    ],
+    [
+     "que leva vinte",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Mil requisições",
+     "Isso é o cache",
+     0.15,
+     "red"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Esse padrão se chama",
+    "Cache-aside"
+   ],
+   [
+    "E a taxa de acerto",
+    "90% → 99%: banco ÷ 10"
+   ],
+   [
+    "O prazo de validade",
+    "TTL, invalidação e LRU"
+   ],
+   [
+    "Agora, a manada",
+    "Cache stampede"
+   ],
+   [
+    "E lembre do trade-off",
+    "Frescor × velocidade"
+   ],
+   [
+    "Resumindo",
+    "Uma cópia rápida de um dado caro."
+   ]
+  ],
+  "windows": [
+   [
+    "Esse padrão se chama",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "o cache é a bancada",
+  "term": "Cache",
+  "def": "uma cópia rápida, perto de quem usa"
+ },
+ "posterTitle": "Cache",
+ "posterSub": "A bancada da cozinha"
+}

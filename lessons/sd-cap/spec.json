@@ -1,0 +1,295 @@
+{
+ "boxes": [
+  {
+   "id": "a1",
+   "x": 420,
+   "y": 540,
+   "icon": "Building2",
+   "born": "Duas agências do mesmo banco-0.3",
+   "steps": [
+    [
+     "0",
+     "Agência 1"
+    ],
+    [
+     "Você chega à agência um",
+     "Pedido de saque"
+    ],
+    [
+     "Recusar o saque",
+     "Recusa (consistente)"
+    ],
+    [
+     "Ou liberar o dinheiro",
+     "Libera (disponível)"
+    ],
+    [
+     "Um sistema de pagamentos",
+     "Pagamentos: recusa"
+    ],
+    [
+     "Uma ferramenta para dosar",
+     "Réplica 1"
+    ],
+    [
+     "Resumindo",
+     "Agência 1"
+    ]
+   ],
+   "hot": [
+    [
+     "Recusar o saque",
+     "Ou liberar",
+     "sand"
+    ],
+    [
+     "Ou liberar o dinheiro",
+     "Esse dilema",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "a2",
+   "x": 1500,
+   "y": 540,
+   "icon": "Building2",
+   "born": "Duas agências do mesmo banco+0.3",
+   "steps": [
+    [
+     "0",
+     "Agência 2"
+    ],
+    [
+     "Um carrinho de compras",
+     "Feed: responde"
+    ],
+    [
+     "Uma ferramenta para dosar",
+     "Réplica 2 · 3"
+    ],
+    [
+     "Resumindo",
+     "Agência 2"
+    ]
+   ]
+  },
+  {
+   "id": "net",
+   "x": 960,
+   "y": 540,
+   "icon": "Unplug",
+   "born": "a linha entre elas cai-0.3",
+   "steps": [
+    [
+     "0",
+     "Linha caiu"
+    ],
+    [
+     "Esse dilema tem nome",
+     "Partição de rede"
+    ],
+    [
+     "O CAP só fala",
+     "PACELC"
+    ],
+    [
+     "E consistência não é",
+     "Espectro"
+    ],
+    [
+     "Uma ferramenta para dosar",
+     "Quórum"
+    ],
+    [
+     "Resumindo",
+     "CAP · PACELC"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "A forte: todos veem",
+     "steps": [
+      [
+       "0",
+       "Forte"
+      ]
+     ],
+     "gone": "Uma ferramenta"
+    },
+    {
+     "born": "A causal: se uma coisa",
+     "steps": [
+      [
+       "0",
+       "Causal"
+      ]
+     ],
+     "gone": "Uma ferramenta"
+    },
+    {
+     "born": "A de sessão",
+     "steps": [
+      [
+       "0",
+       "Sessão"
+      ]
+     ],
+     "gone": "Uma ferramenta"
+    },
+    {
+     "born": "E a eventual",
+     "steps": [
+      [
+       "0",
+       "Eventual"
+      ]
+     ],
+     "gone": "Uma ferramenta"
+    },
+    {
+     "born": "cada escrita espera",
+     "steps": [
+      [
+       "0",
+       "N = 3 · W = 2 · R = 2"
+      ]
+     ]
+    },
+    {
+     "born": "Se R mais W for maior",
+     "steps": [
+      [
+       "0",
+       "R + W > N"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "a linha entre elas cai",
+     "Você chega",
+     "red"
+    ],
+    [
+     "Se R mais W for maior",
+     "A configuração",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "c",
+   "x": 960,
+   "y": 200,
+   "icon": "Scale",
+   "born": "você escolhe entre consistência e disponibilidade-0.3",
+   "steps": [
+    [
+     "0",
+     "C ou A?"
+    ],
+    [
+     "Consistência, aqui",
+     "C = linearizável"
+    ],
+    [
+     "Disponibilidade quer dizer",
+     "A = sempre responde"
+    ],
+    [
+     "E a escolha pode ser por operação",
+     "Por operação"
+    ],
+    [
+     "O CAP só fala",
+     "Sem falha: latência ou C"
+    ],
+    [
+     "Resumindo",
+     "Decida por operação"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "a1",
+   "b": "net",
+   "born": "a linha entre elas cai",
+   "sigs": [
+    [
+     "Ela não consegue confirmar",
+     "red"
+    ]
+   ]
+  },
+  {
+   "a": "net",
+   "b": "a2",
+   "born": "a linha entre elas cai",
+   "sigs": [
+    [
+     "cada escrita espera",
+     "blue"
+    ],
+    [
+     "cada leitura consulta",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "c",
+   "b": "net",
+   "born": "você escolhe entre consistência e disponibilidade"
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Um sistema de pagamentos",
+    "Recusar ou responder?"
+   ],
+   [
+    "O CAP só fala",
+    "PACELC: e sem falha?"
+   ],
+   [
+    "E consistência não é",
+    "Um espectro"
+   ],
+   [
+    "Uma ferramenta para dosar",
+    "Quórum: R + W > N"
+   ],
+   [
+    "Resumindo",
+    "Decida por operação."
+   ]
+  ],
+  "windows": [
+   [
+    "Um sistema de pagamentos",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "o teorema CAP",
+  "term": "CAP",
+  "def": "na partição: consistência ou disponibilidade"
+ },
+ "posterTitle": "CAP e consistência",
+ "posterSub": "Recusar ou responder"
+}

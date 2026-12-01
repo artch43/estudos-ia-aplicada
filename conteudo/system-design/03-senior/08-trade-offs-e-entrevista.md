@@ -5,6 +5,7 @@ ordem: 8
 resumo: "Sênior não é quem conhece mais tecnologias, é quem enxerga o que cada escolha custa, registra por que decidiu e conduz a conversa de design do requisito ao gargalo."
 tempo_leitura: "12 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/03-senior/trade-offs-e-entrevista.mp4
 ---
 
 ## Em um parágrafo

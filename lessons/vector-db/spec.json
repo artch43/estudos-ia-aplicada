@@ -1,0 +1,421 @@
+{
+ "posterTitle": "Vector database",
+ "posterSub": "Onde moram os vetores",
+ "boxes": [
+  {
+   "id": "p",
+   "x": 330,
+   "y": 540,
+   "icon": "UserRound",
+   "born": "Para responder uma pergunta-0.3",
+   "steps": [
+    [
+     "0",
+     "Pergunta · vetor"
+    ],
+    [
+     "várias empresas",
+     "Empresa A pergunta"
+    ],
+    [
+     "Qual banco usar",
+     "Pergunta · vetor"
+    ]
+   ],
+   "hot": [
+    [
+     "Para responder",
+     "Para responder+1.5",
+     "blue"
+    ],
+    [
+     "várias empresas",
+     "Dá para filtrar",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "id": "db",
+   "x": 960,
+   "y": 540,
+   "icon": "Database",
+   "born": "Depois do chunking-0.3",
+   "steps": [
+    [
+     "0",
+     "Milhares de vetores"
+    ],
+    [
+     "banco de dados vetorial",
+     "Banco vetorial"
+    ],
+    [
+     "A busca acontece em três",
+     "Busca em 3 etapas"
+    ],
+    [
+     "a parte mais traiçoeira",
+     "Filtros"
+    ],
+    [
+     "Qual banco usar",
+     "Opções"
+    ],
+    [
+     "nem sempre precisa",
+     "Ou uma lista na memória"
+    ],
+    [
+     "Resumindo",
+     "Banco vetorial"
+    ]
+   ],
+   "hot": [
+    [
+     "banco de dados vetorial",
+     "Cada registro+1",
+     "sand"
+    ],
+    [
+     "a busca é aproximada",
+     "Agora, a parte",
+     "sand"
+    ],
+    [
+     "E coloque o filtro",
+     "Qual banco usar",
+     "green"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Um ID",
+     "gone": "A busca acontece em três",
+     "steps": [
+      [
+       "0",
+       "ID · 42"
+      ]
+     ]
+    },
+    {
+     "born": "O vetor, que é",
+     "gone": "A busca acontece em três",
+     "steps": [
+      [
+       "0",
+       "Vetor · 1024 números"
+      ]
+     ]
+    },
+    {
+     "born": "E os metadados",
+     "gone": "A busca acontece em três",
+     "steps": [
+      [
+       "0",
+       "cliente · documento · página · texto"
+      ]
+     ],
+     "hot": [
+      [
+       "E os metadados",
+       "A busca acontece em três"
+      ]
+     ]
+    },
+    {
+     "born": "Primeiro, a indexação",
+     "gone": "a parte mais traiçoeira",
+     "steps": [
+      [
+       "0",
+       "1. Indexar"
+      ]
+     ],
+     "hot": [
+      [
+       "Primeiro, a indexação",
+       "Depois, a consulta"
+      ]
+     ]
+    },
+    {
+     "born": "Depois, a consulta",
+     "gone": "a parte mais traiçoeira",
+     "steps": [
+      [
+       "0",
+       "2. Consultar"
+      ]
+     ],
+     "hot": [
+      [
+       "Depois, a consulta",
+       "Por fim, o"
+      ]
+     ]
+    },
+    {
+     "born": "Por fim, o pós-processamento",
+     "gone": "a parte mais traiçoeira",
+     "steps": [
+      [
+       "0",
+       "3. Reordenar"
+      ]
+     ],
+     "hot": [
+      [
+       "Por fim, o",
+       "E aqui está"
+      ]
+     ]
+    },
+    {
+     "born": "Dá para filtrar antes",
+     "gone": "Qual banco usar",
+     "steps": [
+      [
+       "0",
+       "Filtrar antes ou depois?"
+      ],
+      [
+       "No pgvector",
+       "pgvector: o filtro vem depois"
+      ],
+      [
+       "As saídas",
+       "Varrer mais · índice no campo"
+      ]
+     ]
+    },
+    {
+     "born": "pede quarenta resultados",
+     "gone": "Qual banco usar",
+     "steps": [
+      [
+       "0",
+       "Pede 40, recebe 4"
+      ]
+     ],
+     "hot": [
+      [
+       "recebe em média",
+       "As saídas"
+      ]
+     ]
+    },
+    {
+     "born": "O pgvector guarda",
+     "gone": "Resumindo",
+     "steps": [
+      [
+       "0",
+       "pgvector · no seu Postgres"
+      ]
+     ]
+    },
+    {
+     "born": "O Qdrant é",
+     "gone": "Resumindo",
+     "steps": [
+      [
+       "0",
+       "Qdrant · dedicado, aberto"
+      ]
+     ]
+    },
+    {
+     "born": "O Pinecone é",
+     "gone": "Resumindo",
+     "steps": [
+      [
+       "0",
+       "Pinecone · gerenciado"
+      ]
+     ]
+    },
+    {
+     "born": "E o Vectorize",
+     "gone": "Resumindo",
+     "steps": [
+      [
+       "0",
+       "Vectorize · Cloudflare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "res",
+   "x": 1580,
+   "y": 540,
+   "icon": "ListOrdered",
+   "born": "compara o vetor dela-0.3",
+   "steps": [
+    [
+     "0",
+     "Compara com todos"
+    ],
+    [
+     "Com dez milhões",
+     "Lento demais"
+    ],
+    [
+     "banco de dados vetorial",
+     "Os mais parecidos"
+    ],
+    [
+     "nunca pode devolver",
+     "Nunca: trecho da B"
+    ],
+    [
+     "recebe em média quatro",
+     "4 de 40"
+    ],
+    [
+     "As saídas",
+     "Resultados suficientes"
+    ],
+    [
+     "Qual banco usar",
+     "Os mais parecidos"
+    ]
+   ],
+   "hot": [
+    [
+     "Com dez milhões",
+     "E tem mais",
+     "red"
+    ],
+    [
+     "vaza dados",
+     "Dá para filtrar",
+     "red"
+    ],
+    [
+     "recebe em média quatro",
+     "As saídas",
+     "red"
+    ],
+    [
+     "As saídas",
+     "E coloque",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "p",
+   "b": "db",
+   "born": "compara o vetor dela",
+   "sigs": [
+    [
+     "compara o vetor dela+0.3",
+     "blue"
+    ],
+    [
+     "Depois, a consulta",
+     "blue"
+    ],
+    [
+     "várias empresas",
+     "blue"
+    ],
+    [
+     "pede quarenta",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Com dez milhões",
+     "E tem mais",
+     0.9,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "db",
+   "b": "res",
+   "born": "compara o vetor dela+0.3",
+   "sigs": [
+    [
+     "Quem resolve as duas+1",
+     "sand"
+    ],
+    [
+     "Por fim, o",
+     "sand"
+    ],
+    [
+     "vaza dados",
+     "red"
+    ],
+    [
+     "recebe em média",
+     "red"
+    ],
+    [
+     "As saídas+2",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "a busca é aproximada",
+     "Precisão contra",
+     2.0,
+     "sand"
+    ],
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "steps": [
+   [
+    "Precisão contra velocidade",
+    "Precisão contra velocidade"
+   ],
+   [
+    "a parte mais traiçoeira",
+    "Filtros"
+   ],
+   [
+    "E coloque o filtro",
+    "Filtro de cliente numa função só"
+   ],
+   [
+    "Qual banco usar",
+    "Qual banco usar?"
+   ],
+   [
+    "Resumindo",
+    "O filtro de cliente protege o seu RAG."
+   ]
+  ],
+  "windows": [
+   [
+    "Precisão contra velocidade",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "banco de dados vetorial",
+  "term": "Banco vetorial",
+  "def": "guarda vetores e metadados, e busca os mais parecidos"
+ }
+}

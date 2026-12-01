@@ -1,0 +1,135 @@
+{
+ "title": "Escolha de modelo",
+ "sub": "O menor que faz bem",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você não chama o especialista mais caro da empresa para separar a correspondência."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Com modelos de IA é igual. Cada etapa do seu sistema deve usar o modelo mais barato e mais rápido que ainda faz o trabalho bem.",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "E quem decide o que é bem é um teste seu, não a fama do modelo. Sem um eval, a escolha é palpite.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Veja a família, com os preços de novembro de dois mil e vinte e seis, por milhão de tokens de entrada."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "O Haiku cinco ponto cinco custa dez centavos de dólar. O Sonnet, dois dólares. O Opus, quatro. E o Fable cinco ponto dois, oito."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "E a saída custa cinco vezes mais que a entrada, em todos eles."
+  },
+  {
+   "id": "b4",
+   "who": "narr",
+   "text": "Uma chamada com três mil tokens de entrada e quatrocentos de saída custa meio milésimo de dólar no Haiku. No Sonnet, um centavo. No Opus, dois centavos.",
+   "concept": true
+  },
+  {
+   "id": "b4b",
+   "who": "narr",
+   "text": "Em cem mil chamadas por mês, isso vira cinquenta dólares no Haiku, mil no Sonnet, dois mil no Opus, e quatro mil no Fable. A diferença de modelo é a diferença entre uma conta pequena e uma conta séria.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Há dois jeitos de começar. Pelo mais barato: comece pequeno e suba de modelo só onde o teste falhar."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Ou pela capacidade: comece pelo Opus, ajuste o prompt para ele, confirme que a qualidade é boa, e então desça, enquanto a nota se mantiver."
+  },
+  {
+   "id": "c2b",
+   "who": "narr",
+   "text": "A documentação diz que a maioria das cargas pode começar pelo Opus. É o caminho mais seguro para tarefas de raciocínio: você garante a qualidade primeiro, e corta o custo depois, sem adivinhar."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "E antes de trocar de modelo, existe outro botão: o esforço. Ele diz quanto trabalho o modelo investe na resposta, de baixo até máximo."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Menos esforço, menos tokens, mais rapidez. Mexa nele primeiro.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Mas cuidado: o padrão de esforço varia de modelo para modelo. Copiar um código de um modelo para outro muda o comportamento sem você mexer em nada. Refaça o teste ao trocar."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Agora um exemplo: um assistente de suporte em quatro etapas. Entender a intenção, reescrever a busca, escrever a resposta e conferir."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Com tudo no Opus, cada pergunta custa três vírgula oito centavos de dólar."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Agora misture: Haiku nas etapas simples, e Sonnet só na resposta. A pergunta cai para um centavo. Três vírgula sete vezes mais barato.",
+   "concept": true
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "E repare onde a conta se concentra: quase todo o custo está na etapa de resposta. A intenção custa três centésimos de milésimo de dólar. Otimize primeiro onde está o dinheiro.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Combinar modelos tem limite. Compensa em trabalho que se divide em partes, ou com poucas decisões difíceis."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Em sequências de passos que dependem uns dos outros, um modelo só costuma ganhar: cada troca perde contexto."
+  },
+  {
+   "id": "f2b",
+   "who": "narr",
+   "text": "A Anthropic publicou testes em que um orquestrador Opus com subagentes mais baratos custou bem menos que um modelo único, às vezes com uma pequena perda de nota. Mas em trabalho sequencial, um modelo só, com menos esforço, venceu."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "E um gateway, uma camada entre o seu código e os provedores, ajuda a trocar de modelo sem reescrever o código, e a medir o gasto por etapa."
+  },
+  {
+   "id": "f4",
+   "who": "narr",
+   "text": "Por fim: preços e limites mudam. Guarde o link da página oficial, não a tabela.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: em cada etapa, o menor modelo que passa no seu eval. Mexa no esforço antes de trocar, e otimize onde a conta se concentra."
+  }
+ ]
+}

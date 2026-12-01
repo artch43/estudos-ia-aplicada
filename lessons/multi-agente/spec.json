@@ -1,0 +1,358 @@
+{
+ "boxes": [
+  {
+   "id": "lid",
+   "x": 960,
+   "y": 250,
+   "icon": "logo:claude",
+   "born": "Um editor de jornal-0.3",
+   "steps": [
+    [
+     "0",
+     "Editor"
+    ],
+    [
+     "Um agente líder, o orquestrador",
+     "Orquestrador"
+    ],
+    [
+     "um líder Opus quatro",
+     "Líder · Opus 4"
+    ],
+    [
+     "O centro de tudo",
+     "Orquestrador"
+    ],
+    [
+     "Resumindo",
+     "Orquestrador"
+    ]
+   ],
+   "hot": [
+    [
+     "E a mesa dele",
+     "Então ele manda",
+     "red"
+    ],
+    [
+     "Lê dez resumos",
+     "Isso é um sistema",
+     "green"
+    ],
+    [
+     "Na hora de juntar",
+     "As partes paralelas",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "s1",
+   "x": 500,
+   "y": 620,
+   "icon": "Search",
+   "born": "Então ele manda dez-0.3",
+   "steps": [
+    [
+     "0",
+     "Repórter · empresa 1"
+    ],
+    [
+     "subagente com contexto próprio",
+     "Subagente · contexto próprio"
+    ],
+    [
+     "Um subagente faz o fundo",
+     "Subagente · fundo"
+    ],
+    [
+     "Resumindo",
+     "Subagente"
+    ]
+   ],
+   "hot": [
+    [
+     "Cada repórter investiga",
+     "volta com um resumo",
+     "sand"
+    ],
+    [
+     "fundo no estilo Super Mario",
+     "O segundo faz",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "x": 960,
+   "y": 620,
+   "icon": "Search",
+   "born": "Então ele manda dez-0.1",
+   "steps": [
+    [
+     "0",
+     "Repórter · empresa 2"
+    ],
+    [
+     "subagente com contexto próprio",
+     "Subagente · contexto próprio"
+    ],
+    [
+     "outro faz o pássaro",
+     "Subagente · pássaro"
+    ],
+    [
+     "Resumindo",
+     "Subagente"
+    ]
+   ],
+   "hot": [
+    [
+     "Cada repórter investiga",
+     "volta com um resumo",
+     "sand"
+    ],
+    [
+     "um pássaro que nem parece",
+     "Na hora de juntar",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "x": 1420,
+   "y": 620,
+   "icon": "Search",
+   "born": "Então ele manda dez+0.1",
+   "steps": [
+    [
+     "0",
+     "Repórter · empresa 3…"
+    ],
+    [
+     "subagente com contexto próprio",
+     "Subagente · contexto próprio"
+    ],
+    [
+     "A tarefa: fazer um clone",
+     "(sem tarefa)"
+    ],
+    [
+     "Resumindo",
+     "Subagente"
+    ]
+   ],
+   "hot": [
+    [
+     "Cada repórter investiga",
+     "volta com um resumo",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "del",
+   "x": 960,
+   "y": 900,
+   "icon": "ClipboardList",
+   "born": "O centro de tudo-0.3",
+   "steps": [
+    [
+     "0",
+     "Instrução de delegação"
+    ],
+    [
+     "precisa dizer o objetivo",
+     "Objetivo · formato · tools · limites"
+    ],
+    [
+     "Uma instrução vaga",
+     "Vaga: trabalho repetido"
+    ],
+    [
+     "E tem preço",
+     "Tokens: chat 1× · agente 4×"
+    ],
+    [
+     "Um sistema multi-agente, cerca",
+     "Multi-agente · 15×"
+    ],
+    [
+     "oitenta por cento",
+     "Tokens explicaram 80%"
+    ],
+    [
+     "E nem sempre funciona",
+     "Crítica da Cognition"
+    ],
+    [
+     "As duas visões",
+     "Bom: partes independentes"
+    ],
+    [
+     "Então, comece",
+     "Comece com um agente"
+    ]
+   ],
+   "hot": [
+    [
+     "precisa dizer o objetivo",
+     "Uma instrução vaga",
+     "green"
+    ],
+    [
+     "Uma instrução vaga",
+     "E tem preço",
+     "red"
+    ],
+    [
+     "cerca de quinze vezes",
+     "Num teste de navegação",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "lid",
+   "b": "s1",
+   "born": "Então ele manda dez",
+   "sigs": [
+    [
+     "Cada repórter",
+     "blue"
+    ],
+    [
+     "volta com um resumo",
+     "sand",
+     true
+    ],
+    [
+     "Um subagente faz o fundo",
+     "blue"
+    ],
+    [
+     "Na hora de juntar",
+     "red",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "E paralelismo",
+     "os dez trabalham+2",
+     1.0,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "lid",
+   "b": "s2",
+   "born": "Então ele manda dez+0.2",
+   "sigs": [
+    [
+     "Cada repórter+0.2",
+     "blue"
+    ],
+    [
+     "volta com um resumo+0.3",
+     "sand",
+     true
+    ],
+    [
+     "outro faz o pássaro",
+     "blue"
+    ],
+    [
+     "Na hora de juntar+0.2",
+     "red",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "os dez trabalham",
+     "os dez trabalham+3",
+     1.0,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "lid",
+   "b": "s3",
+   "born": "Então ele manda dez+0.4",
+   "sigs": [
+    [
+     "Cada repórter+0.4",
+     "blue"
+    ],
+    [
+     "volta com um resumo+0.6",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "os dez trabalham",
+     "os dez trabalham+3",
+     1.0,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "s2",
+   "b": "del",
+   "born": "O centro de tudo",
+   "bg": []
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Os ganhos vêm",
+    "Isolamento e paralelismo"
+   ],
+   [
+    "O centro de tudo",
+    "Delegar bem"
+   ],
+   [
+    "E tem preço",
+    "O preço: tokens"
+   ],
+   [
+    "E nem sempre funciona",
+    "Quando divide e perde"
+   ],
+   [
+    "Então, comece",
+    "Comece com um agente só"
+   ],
+   [
+    "Resumindo",
+    "Partes independentes. Instruções completas."
+   ]
+  ],
+  "windows": [
+   [
+    "Os ganhos vêm",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Isso é um sistema multi-agente",
+  "term": "Multi-agente",
+  "def": "um líder delega partes a subagentes com contexto próprio"
+ },
+ "posterTitle": "Multi-agente",
+ "posterSub": "Um líder e seus subagentes"
+}

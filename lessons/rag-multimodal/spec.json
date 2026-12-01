@@ -1,0 +1,385 @@
+{
+ "posterTitle": "RAG multimodal",
+ "posterSub": "Áudio, vídeo e imagem no índice",
+ "boxes": [
+  {
+   "id": "q",
+   "x": 960,
+   "y": 190,
+   "icon": "UserRound",
+   "born": "E alguém pergunta-0.3",
+   "steps": [
+    [
+     "0",
+     "Prazo combinado em março?"
+    ],
+    [
+     "gráfico de vendas por trimestre",
+     "Gráfico de vendas por trimestre"
+    ],
+    [
+     "E em todas as abordagens",
+     "Prazo combinado em março?"
+    ]
+   ],
+   "hot": [
+    [
+     "E alguém pergunta",
+     "A resposta está",
+     "blue"
+    ],
+    [
+     "o seu RAG só lê texto",
+     "O mesmo vale",
+     "red"
+    ],
+    [
+     "gráfico de vendas",
+     "O clássico",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "id": "src",
+   "x": 430,
+   "y": 600,
+   "icon": "FolderOpen",
+   "born": "Você tem um canal-0.2",
+   "steps": [
+    [
+     "0",
+     "200 episódios"
+    ],
+    [
+     "O mesmo vale para vídeos",
+     "Fontes que não são texto"
+    ]
+   ],
+   "hot": [
+    [
+     "no episódio oitenta e sete",
+     "O mesmo vale",
+     "sand"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Você tem um canal+0.8",
+     "steps": [
+      [
+       "0",
+       "Áudio · episódio 87"
+      ]
+     ],
+     "hot": [
+      [
+       "no episódio oitenta e sete",
+       "O mesmo vale"
+      ],
+      [
+       "ouve o episódio",
+       "Trechos de poucos"
+      ]
+     ]
+    },
+    {
+     "born": "O mesmo vale para vídeos",
+     "steps": [
+      [
+       "0",
+       "Vídeo"
+      ]
+     ]
+    },
+    {
+     "born": "slides, diagramas",
+     "steps": [
+      [
+       "0",
+       "Slides e diagramas"
+      ]
+     ],
+     "hot": [
+      [
+       "Para imagens e slides",
+       "Fácil de montar"
+      ],
+      [
+       "gráfico de vendas",
+       "O clássico"
+      ]
+     ]
+    },
+    {
+     "born": "PDFs escaneados",
+     "steps": [
+      [
+       "0",
+       "PDF escaneado"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv",
+   "x": 960,
+   "y": 600,
+   "icon": "Cpu",
+   "born": "A primeira: converter-0.3",
+   "steps": [
+    [
+     "0",
+     "Converter para texto"
+    ],
+    [
+     "como o Whisper",
+     "Whisper · fala → texto"
+    ],
+    [
+     "Então você junta",
+     "Blocos de ~1 minuto"
+    ],
+    [
+     "Para imagens e slides",
+     "Modelo com visão · descrição"
+    ],
+    [
+     "Erro de transcrição",
+     "Erros: nomes, siglas"
+    ],
+    [
+     "A segunda abordagem",
+     "Embedding multimodal"
+    ],
+    [
+     "O clássico é o CLIP",
+     "CLIP · Voyage"
+    ],
+    [
+     "A terceira: na hora",
+     "Imagem original ao modelo"
+    ],
+    [
+     "Uma imagem de mil",
+     "1000×1000 px ≈ 1.300 tokens"
+    ],
+    [
+     "Resumindo",
+     "Texto primeiro"
+    ]
+   ],
+   "hot": [
+    [
+     "ouve o episódio",
+     "Trechos de poucos",
+     "sand"
+    ],
+    [
+     "Erro de transcrição",
+     "A segunda abordagem",
+     "red"
+    ],
+    [
+     "no mesmo mapa",
+     "Assim, a pergunta",
+     "sand"
+    ],
+    [
+     "Mas imagem custa",
+     "E em todas",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "idx",
+   "x": 1500,
+   "y": 600,
+   "icon": "Database",
+   "born": "Daí em diante-0.3",
+   "steps": [
+    [
+     "0",
+     "Índice"
+    ],
+    [
+     "E em todas as abordagens",
+     "Índice com origem"
+    ]
+   ],
+   "hot": [
+    [
+     "Daí em diante",
+     "A resposta pode dizer+2",
+     "sand"
+    ],
+    [
+     "guarde a origem",
+     "Resumindo",
+     "green"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Daí em diante+0.5",
+     "steps": [
+      [
+       "0",
+       "ep. 87 · 0:00-1:23"
+      ]
+     ],
+     "hot": [
+      [
+       "A resposta pode dizer",
+       "Para imagens"
+      ],
+      [
+       "O arquivo e o minuto",
+       "A página"
+      ]
+     ]
+    },
+    {
+     "born": "Daí em diante+0.9",
+     "steps": [
+      [
+       "0",
+       "ep. 87 · 1:23-2:20"
+      ]
+     ]
+    },
+    {
+     "born": "você indexa a descrição",
+     "steps": [
+      [
+       "0",
+       "slide 12 · descrição"
+      ]
+     ],
+     "hot": [
+      [
+       "A página",
+       "Sem isso"
+      ]
+     ]
+    },
+    {
+     "born": "no mesmo mapa",
+     "steps": [
+      [
+       "0",
+       "imagem · vetor multimodal"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "src",
+   "b": "cv",
+   "born": "A primeira: converter",
+   "sigs": [
+    [
+     "ouve o episódio",
+     "blue"
+    ],
+    [
+     "Para imagens e slides+0.4",
+     "blue"
+    ],
+    [
+     "A segunda abordagem+1",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "cv",
+   "b": "idx",
+   "born": "Daí em diante",
+   "sigs": [
+    [
+     "Daí em diante+0.3",
+     "sand"
+    ],
+    [
+     "você indexa a descrição",
+     "sand"
+    ],
+    [
+     "no mesmo mapa",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Fácil de montar",
+     "E a transcrição",
+     2.2,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "q",
+   "b": "idx",
+   "born": "A resposta pode dizer",
+   "sigs": [
+    [
+     "A resposta pode dizer+0.3",
+     "blue",
+     false
+    ],
+    [
+     "gráfico de vendas+0.8",
+     "blue"
+    ],
+    [
+     "mostre a imagem",
+     "sand",
+     true
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "A primeira: converter",
+    "1. Converter para texto"
+   ],
+   [
+    "A segunda abordagem",
+    "2. Embeddings multimodais"
+   ],
+   [
+    "A terceira: na hora",
+    "3. Mostrar a imagem ao modelo"
+   ],
+   [
+    "E em todas as abordagens",
+    "Guarde a origem"
+   ],
+   [
+    "Resumindo",
+    "Texto primeiro. Origem sempre."
+   ]
+  ],
+  "windows": [
+   [
+    "A primeira: converter",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "tem nome: RAG multimodal",
+  "term": "RAG multimodal",
+  "def": "busca que também lê som e imagem"
+ }
+}

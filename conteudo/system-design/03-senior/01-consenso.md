@@ -5,6 +5,7 @@ ordem: 1
 resumo: "Consenso é como vários computadores, sujeitos a falhas e a rede instável, combinam um único valor ou líder; o Raft resolve isso com termos, votos de maioria e um log replicado."
 tempo_leitura: "14 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/03-senior/consenso.mp4
 ---
 
 ## Em um parágrafo

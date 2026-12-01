@@ -1,0 +1,310 @@
+{
+ "boxes": [
+  {
+   "id": "u",
+   "x": 330,
+   "y": 540,
+   "icon": "UserRound",
+   "born": "o porteiro confere-0.3",
+   "steps": [
+    [
+     "0",
+     "Usuário"
+    ],
+    [
+     "qualquer um pode chamar",
+     "Chama a API direto"
+    ],
+    [
+     "Depois do login",
+     "Logado"
+    ],
+    [
+     "entrar com o Google",
+     "Entrar com o Google"
+    ],
+    [
+     "Resumindo",
+     "Usuário"
+    ]
+   ],
+   "hot": [
+    [
+     "qualquer um pode chamar",
+     "Primeiro, as senhas",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "auth",
+   "x": 960,
+   "y": 540,
+   "icon": "ShieldCheck",
+   "born": "Isso é autenticação-0.3",
+   "steps": [
+    [
+     "0",
+     "Autenticação · quem é você"
+    ],
+    [
+     "Isso é autorização",
+     "Autorização · o que pode"
+    ],
+    [
+     "E a autorização é conferida",
+     "Conferida no servidor"
+    ],
+    [
+     "Primeiro, as senhas",
+     "Senhas"
+    ],
+    [
+     "Depois do login",
+     "Sessão × token"
+    ],
+    [
+     "É o OAuth dois",
+     "OAuth 2.0 · delega acesso"
+    ],
+    [
+     "O OpenID Connect",
+     "OIDC · identidade · PKCE"
+    ],
+    [
+     "Na autorização, o RBAC",
+     "RBAC · ABAC"
+    ],
+    [
+     "Os segredos",
+     "Cofre · TLS · repouso"
+    ],
+    [
+     "Por fim, três princípios",
+     "Princípios"
+    ],
+    [
+     "Resumindo",
+     "Segurança"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Nem um hash rápido",
+     "steps": [
+      [
+       "0",
+       "SHA-256: bilhões/s"
+      ]
+     ],
+     "gone": "Depois do login",
+     "hot": [
+      [
+       "Nem um hash rápido",
+       "Use um hash lento"
+      ]
+     ]
+    },
+    {
+     "born": "Use um hash lento",
+     "steps": [
+      [
+       "0",
+       "Argon2id · scrypt · bcrypt + sal"
+      ]
+     ],
+     "gone": "Depois do login"
+    },
+    {
+     "born": "A sessão: o servidor",
+     "steps": [
+      [
+       "0",
+       "Sessão: fácil revogar"
+      ]
+     ],
+     "gone": "E o famoso"
+    },
+    {
+     "born": "O token, como o JWT",
+     "steps": [
+      [
+       "0",
+       "JWT: vale até expirar"
+      ]
+     ],
+     "gone": "E o famoso"
+    },
+    {
+     "born": "Menor privilégio",
+     "steps": [
+      [
+       "0",
+       "Menor privilégio"
+      ]
+     ]
+    },
+    {
+     "born": "Negar por padrão",
+     "steps": [
+      [
+       "0",
+       "Negar por padrão"
+      ]
+     ]
+    },
+    {
+     "born": "E zero trust",
+     "steps": [
+      [
+       "0",
+       "Zero trust"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "api",
+   "x": 1580,
+   "y": 540,
+   "icon": "Server",
+   "born": "E a autorização é conferida-0.3",
+   "steps": [
+    [
+     "0",
+     "API"
+    ],
+    [
+     "qualquer um pode chamar",
+     "API confere: recusa"
+    ],
+    [
+     "A sessão: o servidor",
+     "Servidor guarda a sessão"
+    ],
+    [
+     "O token, como o JWT",
+     "Confere a assinatura"
+    ],
+    [
+     "E zero trust",
+     "Serviço interno se autentica"
+    ],
+    [
+     "Resumindo",
+     "API"
+    ]
+   ],
+   "hot": [
+    [
+     "qualquer um pode chamar",
+     "Primeiro",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "u",
+   "b": "auth",
+   "born": "Isso é autenticação",
+   "sigs": [
+    [
+     "Isso é autenticação",
+     "blue"
+    ],
+    [
+     "Depois do login",
+     "blue"
+    ],
+    [
+     "entrar com o Google",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "auth",
+   "b": "api",
+   "born": "E a autorização é conferida",
+   "sigs": [
+    [
+     "qualquer um pode chamar",
+     "red"
+    ],
+    [
+     "um identificador num cookie",
+     "blue"
+    ],
+    [
+     "um documento assinado",
+     "blue"
+    ],
+    [
+     "Cada chamada, mesmo",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo+1",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Primeiro, as senhas",
+    "Senhas: hash lento + sal"
+   ],
+   [
+    "Depois do login",
+    "Sessão × JWT"
+   ],
+   [
+    "E o famoso",
+    "OAuth 2.0 e OpenID Connect"
+   ],
+   [
+    "Na autorização, o RBAC",
+    "Autorização e segredos"
+   ],
+   [
+    "Por fim, três princípios",
+    "Menor privilégio · zero trust"
+   ],
+   [
+    "Resumindo",
+    "Quem é você. O que pode."
+   ]
+  ],
+  "windows": [
+   [
+    "Primeiro, as senhas",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Segurança em system design",
+  "term": "Segurança",
+  "def": "autenticação, autorização e proteção desde o início"
+ },
+ "posterTitle": "Segurança e autenticação",
+ "posterSub": "A portaria e o crachá"
+}

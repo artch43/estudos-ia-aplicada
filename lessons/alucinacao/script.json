@@ -1,0 +1,162 @@
+{
+ "title": "Alucinação",
+ "sub": "Provável não é verdadeiro",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Um cliente pergunta ao bot de suporte: posso cancelar meu plano anual depois de trinta dias e receber o dinheiro de volta?"
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "E o bot responde, prestativo: sim, você receberá um reembolso proporcional."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Soa como política de empresa. Mas a política diz o contrário: planos anuais não têm reembolso depois de sete dias.",
+   "concept": true
+  },
+  {
+   "id": "a4",
+   "who": "narr",
+   "text": "O texto parece certo, e é isso que torna o erro caro: ninguém desconfia."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Isso tem nome: alucinação. O modelo afirma, com segurança, algo que é falso, ou que não está no material que você deu.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Por que isso acontece? Por dois motivos que se somam."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Primeiro, o treino. O modelo aprende a escrever texto provável. E provável não é verdadeiro."
+  },
+  {
+   "id": "b4",
+   "who": "narr",
+   "text": "Padrões, como ortografia, ele aprende. Mas um fato raro, como o aniversário de uma pessoa pouco conhecida, não segue padrão nenhum. Ele gera algo com cara de resposta.",
+   "concept": true
+  },
+  {
+   "id": "b5",
+   "who": "narr",
+   "text": "Segundo, a prova. A maioria dos testes só conta acertos. Errar e deixar em branco valem o mesmo."
+  },
+  {
+   "id": "b6",
+   "who": "narr",
+   "text": "Faça a conta. Numa pergunta que o modelo não sabe, chutar dá vinte e cinco por cento de chance. Dizer não sei dá zero."
+  },
+  {
+   "id": "b7",
+   "who": "narr",
+   "text": "Nesse jogo, chutar sempre compensa. E o modelo aprende a chutar.",
+   "concept": true
+  },
+  {
+   "id": "b7b",
+   "who": "narr",
+   "text": "Agora mude a regra: errar tira um ponto. Aí o chute só compensa se a chance de acertar passar de cinquenta por cento. Por isso pesquisadores pedem provas que punam o erro confiante mais do que a dúvida.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Veja num teste real. Um modelo mais antigo quase nunca diz não sei: acerta vinte e quatro por cento, e erra setenta e cinco."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Um modelo mais novo se abstém em metade das perguntas: acerta vinte e dois, e erra só vinte e seis."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Se você olhar só o acerto, escolhe o pior. Meça acerto, erro e abstenção juntos.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora, os dois tipos. Contra o mundo: o fato é falso, como uma lei que não existe."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Contra o contexto: o modelo contradiz o documento que você deu. Como o bot do reembolso."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Esse segundo tipo é o que você mais controla, porque tem o documento para comparar.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Então volte ao bot, e conserte em três passos."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Um: dê a fonte. Coloque os trechos da política no prompt, e mande usar só eles."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Dois: permita o não sei. Se os documentos não bastarem, diga que não encontrou. Vocês aceitam Pix? Não está na política, e agora o bot tem uma saída honesta."
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "Três: exija a citação. A resposta vem assim: não, planos anuais não têm reembolso proporcional após sete dias, trecho dois.",
+   "concept": true
+  },
+  {
+   "id": "e5",
+   "who": "narr",
+   "text": "A prova vem junto com a resposta. Você, ou o seu código, confere em segundos."
+  },
+  {
+   "id": "e5b",
+   "who": "narr",
+   "text": "Duas técnicas extras ajudam. Em documentos longos, peça que o modelo copie os trechos literais antes de responder: isso ancora a resposta no texto."
+  },
+  {
+   "id": "e5c",
+   "who": "narr",
+   "text": "E rode o mesmo pedido algumas vezes. Se as respostas divergem, desconfie.",
+   "concept": true
+  },
+  {
+   "id": "e5d",
+   "who": "narr",
+   "text": "Às vezes o erro está antes do modelo: a busca trouxe o trecho errado, ou enterrou o certo no meio de muito texto. Por isso, meça separado: a busca achou o trecho? E o modelo usou o trecho?"
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Essas técnicas reduzem muito, mas não eliminam. Para decisões de alto risco, valide com código ou com uma pessoa."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "E teste com perguntas que o material não responde, para ver se o modelo admite que não sabe.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: o modelo gera texto provável, não verdadeiro. Dê a fonte, permita o não sei e exija a citação."
+  }
+ ]
+}

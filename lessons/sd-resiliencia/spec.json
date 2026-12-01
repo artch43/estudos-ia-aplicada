@@ -1,0 +1,335 @@
+{
+ "boxes": [
+  {
+   "id": "a",
+   "x": 330,
+   "y": 540,
+   "icon": "Server",
+   "born": "uma dependência lenta pode-0.3",
+   "steps": [
+    [
+     "0",
+     "Seu serviço"
+    ],
+    [
+     "prende as threads",
+     "Threads presas"
+    ],
+    [
+     "até o serviço inteiro parar",
+     "Parado!"
+    ],
+    [
+     "Primeira defesa",
+     "Serviço"
+    ],
+    [
+     "Ele conta as falhas",
+     "Falha rápido"
+    ],
+    [
+     "Quarta: bulkheads",
+     "Grupos separados"
+    ],
+    [
+     "Quinta: backpressure",
+     "Fila com limite"
+    ],
+    [
+     "E sexta: load shedding",
+     "Recusa parte"
+    ],
+    [
+     "Resumindo",
+     "Serviço resiliente"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Primeira defesa: timeouts",
+     "steps": [
+      [
+       "0",
+       "Timeout"
+      ]
+     ]
+    },
+    {
+     "born": "Segunda: retries",
+     "steps": [
+      [
+       "0",
+       "Retry + backoff + jitter"
+      ]
+     ]
+    },
+    {
+     "born": "o disjuntor. Ele conta",
+     "steps": [
+      [
+       "0",
+       "Circuit breaker"
+      ]
+     ]
+    },
+    {
+     "born": "Quarta: bulkheads",
+     "steps": [
+      [
+       "0",
+       "Bulkheads"
+      ]
+     ]
+    },
+    {
+     "born": "Quinta: backpressure",
+     "steps": [
+      [
+       "0",
+       "Backpressure"
+      ]
+     ]
+    },
+    {
+     "born": "E sexta: load shedding",
+     "steps": [
+      [
+       "0",
+       "Load shedding"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "até o serviço inteiro parar",
+     "E os timeouts",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "cb",
+   "x": 960,
+   "y": 540,
+   "icon": "Zap",
+   "born": "Terceira: o circuit breaker-0.3",
+   "steps": [
+    [
+     "0",
+     "Disjuntor · fechado"
+    ],
+    [
+     "Passou do limite, ele abre",
+     "Disjuntor · aberto"
+    ],
+    [
+     "fica meio aberto",
+     "Meio aberto · teste"
+    ],
+    [
+     "Se ela funciona, fecha",
+     "Fechado"
+    ],
+    [
+     "Se falha, volta a abrir",
+     "Aberto de novo"
+    ],
+    [
+     "Assim, o serviço",
+     "Disjuntor"
+    ],
+    [
+     "Resumindo",
+     "Disjuntor"
+    ]
+   ],
+   "hot": [
+    [
+     "Passou do limite, ele abre",
+     "Depois de um tempo",
+     "red"
+    ],
+    [
+     "Se ela funciona, fecha",
+     "Se falha",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "d",
+   "x": 1580,
+   "y": 540,
+   "icon": "Server",
+   "born": "uma dependência lenta pode+0.1",
+   "steps": [
+    [
+     "0",
+     "Dependência lenta"
+    ],
+    [
+     "É a falha em cascata",
+     "Cascata"
+    ],
+    [
+     "Primeira defesa",
+     "Dependência"
+    ],
+    [
+     "Ele conta as falhas",
+     "Dependência doente"
+    ],
+    [
+     "ganha tempo para se recuperar",
+     "Recuperando"
+    ],
+    [
+     "Se a de recomendações",
+     "Recomendações travou"
+    ],
+    [
+     "E teste as defesas",
+     "Derrubada de propósito"
+    ],
+    [
+     "Resumindo",
+     "Dependência"
+    ]
+   ],
+   "hot": [
+    [
+     "uma dependência lenta pode",
+     "Resiliência é",
+     "red"
+    ],
+    [
+     "Se a de recomendações trava",
+     "Quinta",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "a",
+   "b": "cb",
+   "born": "circuit breaker, o disjuntor",
+   "sigs": [
+    [
+     "Ele conta as falhas",
+     "blue"
+    ],
+    [
+     "e falha na hora",
+     "red",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Assim, o serviço",
+     "Quarta",
+     0.6,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "cb",
+   "b": "d",
+   "born": "circuit breaker, o disjuntor",
+   "sigs": [
+    [
+     "Ele conta as falhas+0.3",
+     "red",
+     true
+    ],
+    [
+     "deixa passar uma chamada de teste",
+     "sand"
+    ],
+    [
+     "Se ela funciona, fecha",
+     "green",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "a",
+   "b": "d",
+   "born": "uma dependência lenta pode",
+   "gone": "Terceira: o circuit breaker-1",
+   "sigs": [
+    [
+     "prende as threads",
+     "blue"
+    ],
+    [
+     "uma por uma",
+     "blue"
+    ],
+    [
+     "até o serviço inteiro parar",
+     "blue"
+    ],
+    [
+     "vinte e sete chamadas",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Primeira defesa",
+    "1. Timeouts"
+   ],
+   [
+    "Segunda: retries",
+    "2. Retries"
+   ],
+   [
+    "Terceira: o circuit breaker",
+    "3. Disjuntor"
+   ],
+   [
+    "Quarta: bulkheads",
+    "4. Bulkheads"
+   ],
+   [
+    "Quinta: backpressure",
+    "5. Backpressure"
+   ],
+   [
+    "E sexta: load shedding",
+    "6. Load shedding"
+   ],
+   [
+    "E teste as defesas",
+    "Teste no dia bom"
+   ],
+   [
+    "Resumindo",
+    "A falha fica onde nasceu."
+   ]
+  ],
+  "windows": [
+   [
+    "Primeira defesa",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Resiliência é a capacidade",
+  "term": "Resiliência",
+  "def": "continuar funcionando quando partes falham"
+ },
+ "posterTitle": "Resiliência",
+ "posterSub": "O disjuntor do prédio"
+}

@@ -1,0 +1,139 @@
+{
+ "title": "Human-in-the-loop",
+ "sub": "Uma pessoa decide o que importa",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Um agente de suporte resolve sozinho a maioria dos casos. Até que decide devolver mil e quinhentos reais a um cliente."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Pode estar certo. Pode ser um engano, ou um texto malicioso que convenceu o agente. Mas o dinheiro saiu, e não volta.",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "É como um estagiário que prepara uma transferência bancária, mas deixa o botão confirmar para o gerente apertar."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Isso é human in the loop: humano no circuito. O agente para antes de uma ação importante, mostra o que pretende fazer, e só segue depois que uma pessoa disser sim.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "O padrão tem quatro tempos: pausar, mostrar, decidir e retomar."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Pausar antes da ação. Mostrar os detalhes: o cliente, o valor, o motivo. A pessoa decide: aprovar, editar ou rejeitar. E o agente retoma com essa decisão."
+  },
+  {
+   "id": "b3b",
+   "who": "narr",
+   "text": "Mostrar bem é metade do trabalho. De quem sai, para quem vai, quanto, e por quê. Um botão aprovar sem contexto vira um carimbo."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "O difícil é pausar de verdade."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "A resposta da pessoa pode demorar minutos, ou dias. O programa não pode ficar esperando na memória, preso num servidor."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Então o estado precisa ser gravado, num checkpoint. Quando a pessoa responde, o fluxo é carregado e continua de onde parou.",
+   "concept": true
+  },
+  {
+   "id": "c3b",
+   "who": "narr",
+   "text": "No mundo real, o pedido de aprovação chega por e-mail, num painel, ou numa mensagem. A pessoa responde quando puder, e nada se perde no caminho."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Quais ações pedem aprovação? Use quatro perguntas. A ação é irreversível? Custa dinheiro? Afeta terceiros? Lida com dados sensíveis?"
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Pagar, apagar, enviar, publicar e mudar permissões entram. Ler e buscar normalmente não, porque não mudam nada no mundo."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Aprovar tudo é tão ruim quanto não aprovar nada. Depois do vigésimo pedido sem importância, a pessoa clica em aprovar sem ler.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Três formas de implementar."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "No LangGraph, uma função de interrupção pausa o grafo, salva o estado e devolve o pedido. Você retoma passando a decisão."
+  },
+  {
+   "id": "e2b",
+   "who": "narr",
+   "text": "Com ela, você monta as três opções: aprovar segue como está, editar troca os argumentos antes de executar, e rejeitar devolve uma mensagem ao agente."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Cuidado: ao retomar, o nó roda de novo desde o começo. Se você cobrou o cliente antes da pausa, cobra duas vezes. Ponha os efeitos colaterais depois da pausa.",
+   "concept": true
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "No Claude Agent SDK, um callback de permissão recebe o nome da ferramenta e os argumentos, e devolve permitir ou negar."
+  },
+  {
+   "id": "e4b",
+   "who": "narr",
+   "text": "A execução fica parada até o callback responder. Você pode perguntar à pessoa ali dentro, e responder quando ela decidir."
+  },
+  {
+   "id": "e5",
+   "who": "narr",
+   "text": "Mas ele é o último degrau da escada de permissões. Ferramentas já aprovadas antes, nas regras, nem passam por ele."
+  },
+  {
+   "id": "e6",
+   "who": "narr",
+   "text": "E no seu próprio laço de tool use, basta perguntar antes de executar. Se a pessoa recusar, devolva o resultado como erro, e o modelo tenta outro caminho.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Por fim, mostre detalhes que ajudem a decidir, e permita editar. Um reembolso de mil e quinhentos pode virar um de cento e cinquenta, sem recomeçar tudo."
+  },
+  {
+   "id": "f1b",
+   "who": "narr",
+   "text": "E dê ao agente só as permissões que a tarefa exige. A aprovação é a última barreira, não a única.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: pause antes da ação de risco, grave o estado, mostre o que será feito, e retome com a decisão da pessoa. Aprove só o que importa."
+  }
+ ]
+}

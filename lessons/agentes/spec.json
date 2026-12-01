@@ -1,0 +1,364 @@
+{
+ "boxes": [
+  {
+   "id": "t",
+   "x": 960,
+   "y": 190,
+   "icon": "ClipboardList",
+   "born": "Uma tarefa-0.3",
+   "steps": [
+    [
+     "0",
+     "Corrigir o teste de desconto"
+    ],
+    [
+     "Resumindo",
+     "Tarefa"
+    ]
+   ],
+   "hot": [
+    [
+     "Uma tarefa",
+     "Você não sabe",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "id": "ag",
+   "x": 560,
+   "y": 580,
+   "icon": "logo:claude",
+   "born": "É aí que entra um agente-0.3",
+   "steps": [
+    [
+     "0",
+     "Agente"
+    ],
+    [
+     "Turno um",
+     "Turno 1 · observar"
+    ],
+    [
+     "Turno dois",
+     "Turno 2 · investigar"
+    ],
+    [
+     "Turno três",
+     "Turno 3 · agir"
+    ],
+    [
+     "Turno quatro",
+     "Turno 4 · verificar"
+    ],
+    [
+     "Turno cinco",
+     "Turno 5 · terminar"
+    ],
+    [
+     "Mas e se o agente",
+     "Agente"
+    ],
+    [
+     "Com um limite",
+     "Limite: 3 turnos"
+    ],
+    [
+     "Por isso, sempre",
+     "Agente com limites"
+    ]
+   ],
+   "hot": [
+    [
+     "Turno cinco",
+     "Repare",
+     "green"
+    ],
+    [
+     "O resultado é erro",
+     "Por isso, sempre",
+     "red"
+    ],
+    [
+     "Os erros também",
+     "O agente funciona",
+     "red"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Por isso, sempre ponha limites",
+     "steps": [
+      [
+       "0",
+       "max_turns"
+      ]
+     ]
+    },
+    {
+     "born": "um orçamento",
+     "steps": [
+      [
+       "0",
+       "Orçamento"
+      ]
+     ]
+    },
+    {
+     "born": "as permissões mínimas",
+     "steps": [
+      [
+       "0",
+       "Permissões mínimas"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "x": 1380,
+   "y": 580,
+   "icon": "Wrench",
+   "born": "Ele tem três ferramentas-0.3",
+   "steps": [
+    [
+     "0",
+     "Ferramentas"
+    ],
+    [
+     "E as ferramentas precisam",
+     "Bem descritas"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "rodar os testes",
+     "steps": [
+      [
+       "0",
+       "run_tests"
+      ],
+      [
+       "Falhou: desconto",
+       "run_tests · 10, esperado 90"
+      ],
+      [
+       "Passou",
+       "run_tests · OK"
+      ]
+     ],
+     "hot": [
+      [
+       "Turno um",
+       "Turno dois"
+      ],
+      [
+       "Turno quatro",
+       "Turno cinco"
+      ]
+     ]
+    },
+    {
+     "born": "ler um arquivo",
+     "steps": [
+      [
+       "0",
+       "read_file"
+      ],
+      [
+       "ele lê o arquivo",
+       "read_file · desconto.py"
+      ]
+     ],
+     "hot": [
+      [
+       "Turno dois",
+       "Turno três"
+      ]
+     ]
+    },
+    {
+     "born": "editar um arquivo",
+     "steps": [
+      [
+       "0",
+       "edit_file"
+      ],
+      [
+       "edita a linha",
+       "edit_file · p - p*0.1"
+      ]
+     ],
+     "hot": [
+      [
+       "Turno três",
+       "Turno quatro"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "Falhou: desconto",
+     "Turno dois",
+     "red"
+    ],
+    [
+     "Passou",
+     "Turno cinco",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "w",
+   "x": 960,
+   "y": 900,
+   "icon": "Workflow",
+   "born": "Então, quando usar-0.3",
+   "steps": [
+    [
+     "0",
+     "Uma chamada"
+    ],
+    [
+     "Use um workflow",
+     "Workflow · o código decide"
+    ],
+    [
+     "use um agente",
+     "Agente · o modelo decide"
+    ],
+    [
+     "Resumindo",
+     "Do mais simples ao agente"
+    ]
+   ],
+   "hot": [
+    [
+     "Uma chamada só resolve",
+     "Os passos são",
+     "green"
+    ],
+    [
+     "Use um workflow",
+     "Só quando",
+     "sand"
+    ],
+    [
+     "use um agente",
+     "Resumindo",
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "t",
+   "b": "ag",
+   "born": "É aí que entra",
+   "sigs": [
+    [
+     "É aí que entra+0.5",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "ag",
+   "b": "tools",
+   "born": "Ele tem três ferramentas",
+   "sigs": [
+    [
+     "Turno um",
+     "blue"
+    ],
+    [
+     "Falhou: desconto",
+     "red",
+     true
+    ],
+    [
+     "Turno dois",
+     "blue"
+    ],
+    [
+     "Turno dois+1.2",
+     "sand",
+     true
+    ],
+    [
+     "Turno três",
+     "blue"
+    ],
+    [
+     "Turno três+1.5",
+     "sand",
+     true
+    ],
+    [
+     "Turno quatro",
+     "blue"
+    ],
+    [
+     "Passou",
+     "green",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Com um limite",
+     "só três turnos+3",
+     1.2,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "ag",
+   "b": "w",
+   "born": "Então, quando usar"
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Repare: o caminho",
+    "O caminho decidido no meio"
+   ],
+   [
+    "Mas e se o agente",
+    "E se nunca terminar?"
+   ],
+   [
+    "O agente funciona melhor",
+    "Precisa de sinal de progresso"
+   ],
+   [
+    "Então, quando usar",
+    "Comece pelo mais simples"
+   ],
+   [
+    "Resumindo",
+    "Modelo em laço. Com limites."
+   ]
+  ],
+  "windows": [
+   [
+    "Repare: o caminho",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "É aí que entra um agente",
+  "term": "Agente",
+  "def": "o modelo dirige o próprio trabalho, em laço"
+ },
+ "posterTitle": "Agentes",
+ "posterSub": "O modelo dirige o trabalho"
+}

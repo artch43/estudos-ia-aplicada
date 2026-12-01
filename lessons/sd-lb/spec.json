@@ -1,0 +1,316 @@
+{
+ "boxes": [
+  {
+   "id": "c",
+   "x": 330,
+   "y": 540,
+   "icon": "Users",
+   "born": "o cliente manda o pedido-0.3",
+   "steps": [
+    [
+     "0",
+     "Clientes"
+    ],
+    [
+     "O cliente nem sabe",
+     "Um endereço só"
+    ],
+    [
+     "Resumindo",
+     "Clientes"
+    ]
+   ],
+   "hot": [
+    [
+     "O cliente nem sabe",
+     "Existem dois",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "lb",
+   "x": 900,
+   "y": 540,
+   "icon": "Shuffle",
+   "born": "esse recepcionista é o load balancer-0.3",
+   "steps": [
+    [
+     "0",
+     "Load balancer"
+    ],
+    [
+     "O de camada quatro",
+     "L4 · IP e porta"
+    ],
+    [
+     "O de camada sete",
+     "L7 · caminho, host, cabeçalho"
+    ],
+    [
+     "é um proxy reverso",
+     "L7 = proxy reverso · TLS · cache"
+    ],
+    [
+     "O padrão simples é o rodízio",
+     "Round robin: A, B, C"
+    ],
+    [
+     "Aí entra o menos conexões",
+     "Least connections"
+    ],
+    [
+     "Agora, a saúde",
+     "Health checks"
+    ],
+    [
+     "E quem balanceia",
+     "Ponto único de falha?"
+    ],
+    [
+     "Por isso o balanceador também",
+     "LB redundante"
+    ],
+    [
+     "Um último cuidado",
+     "Sticky sessions: evite"
+    ],
+    [
+     "Resumindo",
+     "Load balancer"
+    ]
+   ],
+   "hot": [
+    [
+     "virou o ponto único",
+     "Por isso o balanceador",
+     "red"
+    ],
+    [
+     "Por isso o balanceador também",
+     "Um último",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "a",
+   "x": 1520,
+   "y": 330,
+   "icon": "Server",
+   "born": "distribui entre vários servidores-0.3",
+   "steps": [
+    [
+     "0",
+     "Servidor A"
+    ],
+    [
+     "Um relatório pesado",
+     "A: relatórios acumulados"
+    ],
+    [
+     "Aí entra o menos conexões",
+     "A: equilibrado"
+    ],
+    [
+     "Resumindo",
+     "Servidor A"
+    ]
+   ],
+   "hot": [
+    [
+     "um servidor acumula",
+     "Aí entra",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "b",
+   "x": 1520,
+   "y": 540,
+   "icon": "Server",
+   "born": "distribui entre vários servidores-0.1",
+   "steps": [
+    [
+     "0",
+     "Servidor B"
+    ],
+    [
+     "Se um falha algumas",
+     "B: falhou · fora da roda"
+    ],
+    [
+     "Os passivos observam",
+     "Servidor B"
+    ],
+    [
+     "Resumindo",
+     "Servidor B"
+    ]
+   ],
+   "hot": [
+    [
+     "Se um falha algumas",
+     "São os health",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "cc",
+   "x": 1520,
+   "y": 750,
+   "icon": "Server",
+   "born": "distribui entre vários servidores+0.1",
+   "steps": [
+    [
+     "0",
+     "Servidor C"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "c",
+   "b": "lb",
+   "born": "o cliente manda o pedido",
+   "sigs": [
+    [
+     "o cliente manda o pedido",
+     "blue"
+    ],
+    [
+     "devolve ao cliente",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "O padrão simples",
+     "Mas os pedidos",
+     0.6,
+     "blue"
+    ],
+    [
+     "Resumindo",
+     "end-1",
+     1.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "lb",
+   "b": "a",
+   "born": "distribui entre vários servidores",
+   "sigs": [
+    [
+     "O balanceador escolhe",
+     "blue"
+    ],
+    [
+     "A, B, C, A",
+     "blue"
+    ],
+    [
+     "Um relatório pesado",
+     "red"
+    ]
+   ],
+   "bg": [
+    [
+     "Aí entra o menos",
+     "Há também",
+     1.2,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "lb",
+   "b": "b",
+   "born": "distribui entre vários servidores+0.2",
+   "sigs": [
+    [
+     "A, B, C, A+0.4",
+     "blue"
+    ],
+    [
+     "chama um endereço de saúde",
+     "blue"
+    ],
+    [
+     "Se um falha algumas",
+     "red",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "lb",
+   "b": "cc",
+   "born": "distribui entre vários servidores+0.4",
+   "sigs": [
+    [
+     "A, B, C, A+0.8",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Aí entra o menos",
+     "Há também",
+     1.2,
+     "blue"
+    ],
+    [
+     "Se um falha algumas+1",
+     "E quem balanceia",
+     1.0,
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Existem dois tipos",
+    "Camada 4 × camada 7"
+   ],
+   [
+    "E como ele escolhe",
+    "Algoritmos"
+   ],
+   [
+    "Agora, a saúde",
+    "Health checks"
+   ],
+   [
+    "E quem balanceia",
+    "Redundância no balanceador"
+   ],
+   [
+    "Resumindo",
+    "Um endereço, vários servidores."
+   ]
+  ],
+  "windows": [
+   [
+    "Existem dois tipos",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "esse recepcionista é o load balancer",
+  "term": "Load balancer",
+  "def": "recebe num endereço e distribui entre servidores"
+ },
+ "posterTitle": "Load balancer",
+ "posterSub": "O recepcionista do restaurante"
+}

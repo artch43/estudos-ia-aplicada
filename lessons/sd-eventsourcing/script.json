@@ -1,0 +1,117 @@
+{
+ "title": "Event sourcing e CQRS",
+ "sub": "O extrato bancário",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "O seu extrato bancário não guarda só o saldo de hoje. Guarda cada depósito e cada saque, em ordem. O saldo é a conta que você faz somando essas linhas."
+  },
+  {
+   "id": "a1x016",
+   "who": "narr",
+   "text": "E se alguém pergunta por que o saldo está assim, a resposta está ali, linha por linha. Nada foi apagado."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Event sourcing é isso, aplicado ao sistema inteiro. Em vez de guardar o estado atual e sobrescrever, você guarda a lista de eventos: fatos que aconteceram, como depositado cem, sacado trinta.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Os eventos são imutáveis: só se acrescenta, nunca se apaga. O estado atual é derivado, somando os eventos do começo ao fim."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "E o que se ganha? Histórico completo, auditoria de graça, e viagem no tempo: dá para saber qual era o saldo em qualquer dia do passado.",
+   "concept": true
+  },
+  {
+   "id": "b3x017",
+   "who": "narr",
+   "text": "E ainda dá para criar visões novas no futuro, a partir dos mesmos eventos antigos. Uma pergunta que ninguém fez no começo pode ser respondida depois, com toda a história."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Mas uma conta com dez anos de movimentos teria que reler tudo, a cada consulta. Para isso existem os snapshots: de tempos em tempos, você guarda o saldo calculado, e depois só relê os eventos a partir dele."
+  },
+  {
+   "id": "c1x020",
+   "who": "narr",
+   "text": "É como fechar o mês no caderno, e começar do total."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "E se duas operações escrevem na mesma conta, ao mesmo tempo? A concorrência otimista resolve: quem grava informa a versão que leu. Se a versão mudou no meio, a gravação é recusada, e ele tenta de novo."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora, a segunda ideia: o CQRS. Separar o modelo de escrita do modelo de leitura.",
+   "concept": true
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "O lado de escrita recebe comandos, valida as regras e grava eventos. O lado de leitura tem visões prontas, feitas sob medida para cada tela."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "O elo é o projetor. Ele lê os eventos e atualiza as visões: o saldo atual, o extrato do mês, o total de saques do dia. Cada tela lê a sua visão já pronta, sem calcular nada.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Mas o projetor roda depois da escrita. Então a leitura é eventualmente consistente: por um instante, você deposita, e a tela ainda mostra o saldo antigo."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "A interface precisa lidar com isso: mostrar depósito em processamento, ou ler da escrita logo após o comando."
+  },
+  {
+   "id": "e2x018",
+   "who": "narr",
+   "text": "Para a maioria das telas, um atraso de milissegundos não incomoda ninguém. Mas é preciso saber que ele existe."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E há outros custos. Os eventos vivem para sempre, então mudar o formato deles exige cuidado, com versões."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Reconstruir uma visão do zero, o replay, pode levar horas num sistema grande. E dados pessoais em eventos imutáveis são um problema para a privacidade: como apagar o que nunca se apaga?"
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "Uma saída comum é cifrar os dados pessoais com uma chave por pessoa. Para esquecer alguém, apaga-se a chave."
+  },
+  {
+   "id": "f3x019",
+   "who": "narr",
+   "text": "Tudo isso é trabalho a mais, e precisa de um time que entenda o modelo."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Por isso, o conselho: CQRS sem event sourcing costuma ser o melhor primeiro passo. Banco normal para escrever, e visões de leitura separadas, atualizadas por eventos. Event sourcing completo, só onde o histórico vale o custo, como finanças e auditoria.",
+   "concept": true
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: event sourcing guarda fatos imutáveis e deriva o estado deles. CQRS separa escrita e leitura, com visões sob medida. O projetor liga os dois, e a leitura fica eventualmente consistente."
+  }
+ ]
+}

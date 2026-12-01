@@ -1,0 +1,140 @@
+{
+ "title": "Reranking",
+ "sub": "A segunda passada",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Um cliente pergunta: posso cancelar depois de trinta dias?"
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "A busca vetorial traz os cinco trechos mais parecidos do manual."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Em primeiro: o cancelamento pode ser feito a qualquer momento. Em segundo: para cancelar, acesse as configurações."
+  },
+  {
+   "id": "a4",
+   "who": "narr",
+   "text": "E só em terceiro, o trecho que responde: reembolso integral só em até trinta dias."
+  },
+  {
+   "id": "a5",
+   "who": "narr",
+   "text": "Os dois primeiros têm as mesmas palavras e o mesmo assunto. Mas falam do como, e a pergunta é sobre o prazo.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Por que a busca erra? Porque ela é feita para ser rápida."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Cada texto vira um vetor sozinho, antes de a pergunta existir. Na hora da busca, só se comparam os vetores. Isso se chama bi-encoder."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "É como um filtro automático de currículos: separa cinquenta que parecem adequados, em milissegundos. Rápido, mas grosseiro.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "A solução é uma segunda passada: o reranking.",
+   "concept": true
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Um modelo mais preciso, o cross-encoder, lê a pergunta e cada trecho juntos, ao mesmo tempo. Como uma pessoa lendo cada currículo com atenção."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Veja o resultado nos mesmos cinco trechos."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Reembolso em até trinta dias sobe para primeiro, com nota bem acima dos outros."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "E o trecho de como cancelar, que era o segundo, cai para último. Ele é sobre o como, não sobre o prazo.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Por que não usar o cross-encoder direto, no manual inteiro? Porque ele é caro. Ele precisa ler cada par, pergunta e trecho, na hora da busca."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Por isso o funil: a busca rápida traz muitos, de trinta a cem. O reranker lê só esses e deixa passar poucos, de três a dez, para o prompt.",
+   "concept": true
+  },
+  {
+   "id": "d2b",
+   "who": "narr",
+   "text": "A busca rápida entrega em milissegundos. O reranker leva mais, mas só lê os candidatos. É aí que o custo fica razoável."
+  },
+  {
+   "id": "d2c",
+   "who": "narr",
+   "text": "Ele pode vir de qualquer busca: vetorial, por palavra, ou a combinação das duas. O reranker só precisa da lista de candidatos e da pergunta.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Quanto ajuda? No estudo da Anthropic, somar reranking à busca reduziu as falhas de dois vírgula nove para um vírgula nove por cento. Meça nos seus dados."
+  },
+  {
+   "id": "e1b",
+   "who": "narr",
+   "text": "Na prática, você tem três caminhos. Um reranker aberto, rodando na sua máquina. Ou uma API, como a da Cohere ou a da Voyage, que tem um modelo mais preciso e outro mais leve e barato."
+  },
+  {
+   "id": "e1c",
+   "who": "narr",
+   "text": "As APIs devolvem, para cada candidato, a posição dele na lista que você mandou e uma nota de relevância, já em ordem."
+  },
+  {
+   "id": "e1d",
+   "who": "narr",
+   "text": "E se os seus documentos têm campos, como produtos com nome, preço e categoria, a Cohere recomenda formatar cada um como texto organizado, para o reranker enxergar os campos.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Dois cuidados."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "A nota do reranker serve para ordenar, não é probabilidade. Neste exemplo, ela foi de zero vírgula nove até menos seis. Cada modelo tem a sua escala."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "E o reranking não faz milagre: se a busca rápida não trouxe o trecho certo entre os candidatos, não há o que reordenar. Ele melhora a ordem, não o que foi encontrado.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: busque muitos com a busca rápida, reordene com um modelo que lê pergunta e trecho juntos, e entregue poucos ao modelo."
+  }
+ ]
+}

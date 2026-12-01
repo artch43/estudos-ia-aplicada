@@ -1,0 +1,341 @@
+{
+ "boxes": [
+  {
+   "id": "ag",
+   "x": 330,
+   "y": 540,
+   "icon": "logo:claude",
+   "born": "O assistente de e-mail da Ana-0.3",
+   "steps": [
+    [
+     "0",
+     "Assistente da Ana"
+    ],
+    [
+     "Um e-mail malicioso",
+     "Convencido pela injeção"
+    ],
+    [
+     "Uma injeção só faz",
+     "Assistente"
+    ],
+    [
+     "Resumindo",
+     "Assistente limitado"
+    ]
+   ],
+   "hot": [
+    [
+     "Um e-mail malicioso",
+     "Mas repare",
+     "red"
+    ],
+    [
+     "Repare: nenhum desses",
+     "Pedir educadamente",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "tools",
+   "x": 960,
+   "y": 540,
+   "icon": "Wrench",
+   "born": "tem três ferramentas-0.3",
+   "steps": [
+    [
+     "0",
+     "Ferramentas"
+    ],
+    [
+     "A OWASP descreve",
+     "Três botões"
+    ],
+    [
+     "Aplique no assistente",
+     "Ferramentas da Ana"
+    ],
+    [
+     "E na identidade de quem",
+     "Credencial do usuário"
+    ],
+    [
+     "Resumindo",
+     "Ferramentas mínimas"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "ler e-mails",
+     "steps": [
+      [
+       "0",
+       "ler_emails"
+      ],
+      [
+       "Terceiro, troque a credencial",
+       "ler_emails · token da Ana, só leitura"
+      ]
+     ],
+     "hot": [
+      [
+       "Terceiro, troque",
+       "Quarto"
+      ]
+     ]
+    },
+    {
+     "born": "criar rascunhos",
+     "steps": [
+      [
+       "0",
+       "criar_rascunho"
+      ]
+     ]
+    },
+    {
+     "born": "e enviar e-mails",
+     "steps": [
+      [
+       "0",
+       "enviar_email"
+      ],
+      [
+       "Segundo, remova",
+       "enviar_email · removida"
+      ]
+     ],
+     "hot": [
+      [
+       "porque a ferramenta de enviar",
+       "Uma injeção só"
+      ],
+      [
+       "Segundo, remova",
+       "Terceiro, troque"
+      ]
+     ],
+     "gone": "Quarto, o envio"
+    },
+    {
+     "born": "Menos funcionalidade",
+     "steps": [
+      [
+       "0",
+       "Menos funcionalidade"
+      ]
+     ],
+     "gone": "Aplique no assistente"
+    },
+    {
+     "born": "Menos permissão",
+     "steps": [
+      [
+       "0",
+       "Menos permissão"
+      ]
+     ],
+     "gone": "Aplique no assistente"
+    },
+    {
+     "born": "E menos autonomia",
+     "steps": [
+      [
+       "0",
+       "Menos autonomia"
+      ]
+     ],
+     "gone": "Aplique no assistente"
+    }
+   ],
+   "hot": [
+    [
+     "porque a ferramenta de enviar",
+     "Uma injeção só",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "srv",
+   "x": 1580,
+   "y": 400,
+   "icon": "Server",
+   "born": "o servidor de e-mail responde-0.3",
+   "steps": [
+    [
+     "0",
+     "Servidor de e-mail"
+    ],
+    [
+     "este token não permite",
+     "Token não permite"
+    ],
+    [
+     "O OAuth entrega",
+     "Escopo: ler, não apagar"
+    ],
+    [
+     "No MCP, o token vale",
+     "Token só para este servidor"
+    ],
+    [
+     "Resumindo",
+     "Servidor de destino"
+    ]
+   ],
+   "hot": [
+    [
+     "este token não permite",
+     "Quarto",
+     "green"
+    ],
+    [
+     "Um servidor não aceita",
+     "Isso impede",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "h",
+   "x": 1580,
+   "y": 720,
+   "icon": "UserRound",
+   "born": "Quarto, o envio fica-0.3",
+   "steps": [
+    [
+     "0",
+     "Ana revisa o rascunho"
+    ],
+    [
+     "e clica em enviar",
+     "Ana envia"
+    ],
+    [
+     "E quinto, registre",
+     "Log: quem, o quê, quando"
+    ],
+    [
+     "há um teto",
+     "Teto por minuto"
+    ],
+    [
+     "Repare: nenhum",
+     "Pessoa e registro"
+    ]
+   ],
+   "hot": [
+    [
+     "e clica em enviar",
+     "E quinto",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "ag",
+   "b": "tools",
+   "born": "tem três ferramentas",
+   "sigs": [
+    [
+     "Um e-mail malicioso",
+     "red"
+    ],
+    [
+     "mesmo que um erro",
+     "red"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "tools",
+   "b": "srv",
+   "born": "o servidor de e-mail responde",
+   "sigs": [
+    [
+     "pedir apagar tudo",
+     "red"
+    ],
+    [
+     "este token não permite",
+     "sand",
+     true
+    ],
+    [
+     "O OAuth entrega",
+     "sand",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "tools",
+   "b": "h",
+   "born": "Quarto, o envio fica",
+   "sigs": [
+    [
+     "A Ana vê o rascunho",
+     "blue"
+    ],
+    [
+     "Cada chamada de ferramenta vira",
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Uma injeção só faz",
+    "Limite o que as ferramentas permitem"
+   ],
+   [
+    "A OWASP descreve",
+    "Três botões"
+   ],
+   [
+    "Aplique no assistente",
+    "Na prática, passo a passo"
+   ],
+   [
+    "Repare: nenhum",
+    "A regra mora no código"
+   ],
+   [
+    "E na identidade de quem",
+    "Na identidade do usuário"
+   ],
+   [
+    "Resumindo",
+    "Mínimo acesso. Regra no código."
+   ]
+  ],
+  "windows": [
+   [
+    "Uma injeção só faz",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Uma injeção só faz o estrago",
+  "term": "Permissões de tools",
+  "def": "cada tool só com o acesso de que precisa"
+ },
+ "posterTitle": "Permissões de tools",
+ "posterSub": "A chave certa para cada sala"
+}

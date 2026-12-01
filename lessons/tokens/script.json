@@ -1,0 +1,235 @@
+{
+ "title": "Tokens",
+ "sub": "O que o modelo realmente lê",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você manda para a IA um contrato de quarenta páginas, com uma pergunta no final."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "E três coisas podem dar errado."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "A API recusa, dizendo que o texto é grande demais."
+  },
+  {
+   "id": "a4",
+   "who": "narr",
+   "text": "A resposta para no meio de uma frase."
+  },
+  {
+   "id": "a5",
+   "who": "narr",
+   "text": "Ou a fatura do mês chega bem mais alta do que você esperava.",
+   "concept": true
+  },
+  {
+   "id": "a6",
+   "who": "narr",
+   "text": "Parecem três problemas diferentes. Mas a causa é uma só."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Você pensou em páginas e palavras. O modelo não lê palavras."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Veja o que acontece com uma pergunta curta: como cancelo minha assinatura?"
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Antes de chegar ao modelo, ela passa por um programa que corta o texto em pedaços."
+  },
+  {
+   "id": "b4",
+   "who": "narr",
+   "text": "Como. Canc. Elo. Minha. Assinatura. E o ponto de interrogação."
+  },
+  {
+   "id": "b5",
+   "who": "narr",
+   "text": "Seis pedaços. Repare: cancelo foi partido em dois."
+  },
+  {
+   "id": "b5b",
+   "who": "narr",
+   "text": "E o espaço antes de minha vai junto com a palavra. Faz parte do pedaço."
+  },
+  {
+   "id": "b6",
+   "who": "narr",
+   "text": "Depois, cada pedaço é trocado por um número fixo, o seu ID."
+  },
+  {
+   "id": "b7",
+   "who": "narr",
+   "text": "E o modelo só enxerga essa lista de números.",
+   "concept": true
+  },
+  {
+   "id": "b7b",
+   "who": "narr",
+   "text": "A mesma pergunta em inglês dá sete pedaços. Outra língua, outra conta."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Esses pedaços têm nome: tokens. E o programa que corta é o tokenizador.",
+   "concept": true
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Mas por que cancelo virou dois pedaços, e assinatura virou um só?"
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Porque o tokenizador tem um dicionário de pedaços, chamado vocabulário. E ele foi montado contando o que aparece mais."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Um exemplo de brinquedo. Começa só com letras."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "O par u, g aparece vinte vezes nos textos. Vira um pedaço novo: ug."
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "Depois, u, n aparece dezesseis vezes. Vira un."
+  },
+  {
+   "id": "c7",
+   "who": "narr",
+   "text": "Depois, h com ug, quinze vezes. Vira hug."
+  },
+  {
+   "id": "c8",
+   "who": "narr",
+   "text": "Repete isso milhares de vezes, e palavras comuns viram um token só. Palavras raras ficam em vários.",
+   "concept": true
+  },
+  {
+   "id": "c9",
+   "who": "narr",
+   "text": "E se aparecer algo que o dicionário nunca viu, como um emoji? O texto desce até os bytes, que sempre estão no vocabulário."
+  },
+  {
+   "id": "c9b",
+   "who": "narr",
+   "text": "Um emoji sozinho pode custar um token. Ou dois, dependendo do tokenizador."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora volte ao contrato. Tudo na API é medido em tokens."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "O limite. A janela de contexto é o quanto o modelo considera de uma vez, e ela é contada em tokens."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "O corte. Você define um teto para a resposta, o max tokens. Se a resposta bate nele, para ali, e a API avisa com o motivo max tokens."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "E o preço. Você paga por milhão de tokens, com um valor para a entrada e outro, maior, para a saída.",
+   "concept": true
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "Por exemplo: dois mil tokens de entrada e quinhentos de saída, num modelo pequeno, custam menos de meio milésimo de dólar."
+  },
+  {
+   "id": "d5b",
+   "who": "narr",
+   "text": "Parece nada. Mas multiplique por um milhão de perguntas por mês, e manda o contrato inteiro em cada uma."
+  },
+  {
+   "id": "d5c",
+   "who": "narr",
+   "text": "Agora a conta faz diferença. E ela é feita em tokens.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Então, como evitar os três problemas?"
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Primeiro: conte tokens, não palavras. E conte com o modelo que você vai usar, porque cada modelo tem o seu tokenizador."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "O mesmo texto pode dar trinta por cento mais tokens num modelo novo. Isso tira a surpresa da fatura e do limite."
+  },
+  {
+   "id": "e3b",
+   "who": "narr",
+   "text": "Na API do Claude, existe uma chamada só para isso: contar os tokens antes de enviar."
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "Segundo: a regra de quatro caracteres por token vale para prosa em inglês."
+  },
+  {
+   "id": "e5",
+   "who": "narr",
+   "text": "JSON, código e números gastam bem mais. Aspas, chaves e dígitos viram muitos pedaços pequenos.",
+   "concept": true
+  },
+  {
+   "id": "e5b",
+   "who": "narr",
+   "text": "Um trecho de JSON com oitenta caracteres deu trinta e dois tokens. A mesma quantidade de prosa daria uns dezesseis."
+  },
+  {
+   "id": "e6",
+   "who": "narr",
+   "text": "Terceiro: entrada, raciocínio e resposta dividem o mesmo orçamento."
+  },
+  {
+   "id": "e6b",
+   "who": "narr",
+   "text": "Se o modelo pensa antes de responder, esse raciocínio também conta no teto."
+  },
+  {
+   "id": "e6c",
+   "who": "narr",
+   "text": "Com um teto apertado, ele pode gastar tudo pensando, e entregar uma resposta vazia."
+  },
+  {
+   "id": "e7",
+   "who": "narr",
+   "text": "Reserve o max tokens com folga, e a resposta não para no meio da frase.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Resumindo: o modelo lê e escreve tokens, e é por token que ele cobra, limita e corta."
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "title": "Batch",
+ "sub": "Sem pressa, metade do preço",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você precisa resumir dez mil documentos. Ninguém está esperando na tela: os resumos podem ficar prontos amanhã de manhã."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Mesmo assim, você chama a API dez mil vezes, uma a uma, a preço cheio, com o código controlando o ritmo e as falhas.",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "É como mandar dez mil cartas pelo correio expresso, quando o envio comum chegaria a tempo, pela metade do preço."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Para isso existe o batch: o processamento em lote. A API recebe milhares de pedidos de uma vez, processa depois, e cobra cinquenta por cento a menos.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Você troca tempo por dinheiro. O lote pode levar até vinte e quatro horas, mas em geral termina em menos de uma."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Passo a passo. Primeiro, você monta a lista de pedidos. Cada um tem um identificador único, que você escolhe: por exemplo, o nome do documento."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Segundo, envia o lote inteiro de uma vez. Um lote aceita até cem mil pedidos, ou duzentos e cinquenta e seis megabytes, o que vier primeiro."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Terceiro, espere, e consulte de tempos em tempos o estado do lote. Não precisa ficar olhando."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "E quarto, baixe os resultados. Atenção: eles voltam sem ordem garantida. Ligue cada resultado ao pedido pelo identificador, nunca pela posição.",
+   "concept": true
+  },
+  {
+   "id": "c4b",
+   "who": "narr",
+   "text": "No lote, o seu código não precisa controlar ritmo nem repetir chamadas que falharam por excesso de pedidos: a API cuida da fila."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Cada resultado pode ser de quatro tipos. Sucesso, que traz a resposta. Erro, quando o pedido tinha um problema. Cancelado, se você cancelou o lote. E expirado, se passaram vinte e quatro horas antes de o pedido ser processado."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Só o sucesso é cobrado. Os outros você corrige e reenvia num lote novo.",
+   "concept": true
+  },
+  {
+   "id": "d2b",
+   "who": "narr",
+   "text": "E dá para cancelar um lote no meio. Os pedidos já processados continuam valendo, e os outros voltam como cancelados."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Agora a conta. Dez mil documentos, com dois mil tokens de entrada e trezentos de saída cada."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "No Sonnet, em chamadas normais: setenta dólares. No Sonnet, em lote: trinta e cinco."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "No Haiku, em chamadas normais: três dólares e cinquenta. E no Haiku em lote: um dólar e setenta e cinco.",
+   "concept": true
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "Do primeiro ao último, o custo cai quarenta vezes. Metade vem do lote. O resto, de escolher o modelo certo para a tarefa."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E o desconto se soma ao do prompt caching. Se todos os pedidos compartilham as mesmas instruções longas, o cache entra também."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Mas o cache de cinco minutos pode expirar num lote demorado. Use o cache de uma hora, e mantenha um fluxo constante de pedidos.",
+   "concept": true
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "Um truque: envie primeiro um lote com um único pedido, que grava o prefixo no cache. Depois, o lote grande, que já encontra o cache pronto."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Quando não usar? Quando há uma pessoa esperando, ou quando o fluxo tem vários passos interativos. O resultado pode levar um dia."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "Use para avaliações em massa, classificação de arquivos antigos, geração de resumos à noite, e evals do golden set completo.",
+   "concept": true
+  },
+  {
+   "id": "g3",
+   "who": "narr",
+   "text": "E os resultados ficam disponíveis por vinte e nove dias. Baixe e guarde no seu próprio armazenamento, junto com os identificadores."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: sem pressa, mande em lote e pague metade. Identificador único em cada pedido, resultados ligados por ele, e o desconto se soma ao cache e ao modelo menor."
+  }
+ ]
+}

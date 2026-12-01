@@ -1,0 +1,123 @@
+{
+ "title": "Filas e picos",
+ "sub": "A senha da padaria",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Às nove da manhã, cem documentos chegam no mesmo segundo para serem resumidos. E o seu limite é de dez chamadas ao modelo por minuto."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Sem fila, você tenta processar tudo de uma vez. Dez passam. Os outros noventa voltam com erro quatrocentos e vinte e nove.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Uma fila é a senha da padaria. Em vez de o cliente esperar no balcão enquanto o pão assa, ele pega um número, e a cozinha chama cada um na sua vez, no ritmo que consegue.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "São três peças. O produtor recebe o pedido, coloca uma mensagem na fila, e responde na hora: recebido. A fila guarda as mensagens. E o consumidor puxa uma de cada vez, e faz o trabalho no seu ritmo."
+  },
+  {
+   "id": "b2b",
+   "who": "narr",
+   "text": "O usuário não espera o trabalho terminar. Ele recebe a confirmação, e o resultado chega depois."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Volte ao pico das nove. Com fila, o consumidor puxa uma mensagem a cada seis segundos: sessenta segundos divididos por dez."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Ninguém falha. E a centésima mensagem sai depois de noventa e nove vezes seis: quinhentos e noventa e quatro segundos. Quase dez minutos.",
+   "concept": true
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Você troca latência por confiabilidade. O pico vira espera, não erro."
+  },
+  {
+   "id": "c3b",
+   "who": "narr",
+   "text": "Dez minutos para o último documento. Mas nenhum perdido, e ninguém teve que tentar de novo à mão."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora a garantia. Quase toda fila entrega cada mensagem pelo menos uma vez. Se o consumidor falhar no meio, a mensagem volta, e é entregue de novo."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "A consequência: o processamento precisa ser idempotente. Rodar duas vezes tem que dar o mesmo resultado que rodar uma."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Gravar o resumo do documento quarenta e dois é idempotente: gravar de novo deixa igual. Somar um ao contador não é: na simulação, a mesma mensagem entregue duas vezes deixou o contador em três.",
+   "concept": true
+  },
+  {
+   "id": "d3b",
+   "who": "narr",
+   "text": "E isso não é teoria. O SQS, da Amazon, avisa na documentação: pelo modelo de entrega pelo menos uma vez, não há garantia absoluta contra duplicatas."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E se uma mensagem falhar sempre? Um documento corrompido, por exemplo. A fila tenta de novo, com um atraso, algumas vezes."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Na Cloudflare Queues, são até três novas tentativas por padrão. Depois, a mensagem vai para uma fila de mensagens mortas, a dead letter queue, onde fica para você investigar.",
+   "concept": true
+  },
+  {
+   "id": "e2b",
+   "who": "narr",
+   "text": "No consumidor da Cloudflare, as mensagens chegam em lotes. Você confirma cada uma que deu certo, e devolve para nova tentativa as que falharam, com uma pausa, se quiser."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Sem essa fila configurada, a mensagem é apagada, e some sem rastro. Configure sempre."
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "E cada mensagem tem um tamanho máximo, de cento e vinte e oito kilobytes. Documento grande? Guarde o arquivo em outro lugar, e mande só o identificador."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E o ritmo? Limite quantos consumidores trabalham ao mesmo tempo, mas só quando o provedor for o gargalo. Respeite o tempo de espera do quatrocentos e vinte e nove, e nunca repita o erro do teto de gasto."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Para lotes sem pressa, lembre da API de batch: tem limites próprios, e custa metade.",
+   "concept": true
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "O mesmo desenho vale em qualquer fila: a da Cloudflare, o SQS da Amazon, ou uma fila no seu próprio banco."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: a fila separa receber o pedido de fazer o trabalho. O pico vira espera, o consumidor é idempotente, e as mensagens problemáticas vão para a fila de mortas."
+  }
+ ]
+}

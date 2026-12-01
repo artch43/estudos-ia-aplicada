@@ -1,0 +1,301 @@
+{
+ "boxes": [
+  {
+   "id": "a",
+   "x": 330,
+   "y": 540,
+   "icon": "PenLine",
+   "born": "assim que alguém publica-0.3",
+   "steps": [
+    [
+     "0",
+     "Autor publica"
+    ],
+    [
+     "Doze mil leituras",
+     "230 posts/s"
+    ],
+    [
+     "de uma conta comum",
+     "Conta comum · 200 seguidores"
+    ],
+    [
+     "E a celebridade",
+     "Celebridade · 10 M"
+    ],
+    [
+     "A saída é o híbrido",
+     "Comum: push · celebridade: pull"
+    ],
+    [
+     "Resumindo",
+     "Autores"
+    ]
+   ],
+   "hot": [
+    [
+     "dez milhões de gravações",
+     "O que decide",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "f",
+   "x": 960,
+   "y": 540,
+   "icon": "Rss",
+   "born": "Isso é o push-0.3",
+   "steps": [
+    [
+     "0",
+     "Fan-out"
+    ],
+    [
+     "Isso é o pull",
+     "Monta na leitura"
+    ],
+    [
+     "Agora, as contas",
+     "Push × pull"
+    ],
+    [
+     "A saída é o híbrido",
+     "Híbrido"
+    ],
+    [
+     "E as caixas de entrada",
+     "Caixas: só IDs (Redis)"
+    ],
+    [
+     "Usuários inativos",
+     "Inativos: pull"
+    ],
+    [
+     "E a ordem",
+     "Ranking"
+    ],
+    [
+     "E se a entrega atrasar",
+     "Eventual: tudo bem"
+    ],
+    [
+     "Resumindo",
+     "Feed"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "São quarenta e seis mil",
+     "steps": [
+      [
+       "0",
+       "Push · 46 mil gravações/s"
+      ]
+     ],
+     "gone": "A saída é o híbrido"
+    },
+    {
+     "born": "dois vírgula quatro milhões",
+     "steps": [
+      [
+       "0",
+       "Pull · 2,4 M consultas/s"
+      ]
+     ],
+     "gone": "A saída é o híbrido",
+     "hot": [
+      [
+       "dois vírgula quatro milhões",
+       "Então o push"
+      ]
+     ]
+    },
+    {
+     "born": "Primeiro, juntar candidatos",
+     "steps": [
+      [
+       "0",
+       "1. Candidatos baratos"
+      ]
+     ]
+    },
+    {
+     "born": "Depois, dar uma nota",
+     "steps": [
+      [
+       "0",
+       "2. Nota e ordem"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "Um post dela vira",
+     "O que decide",
+     "red"
+    ],
+    [
+     "e mistura",
+     "E as caixas",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "r",
+   "x": 1580,
+   "y": 540,
+   "icon": "Smartphone",
+   "born": "Abrir o feed é só pegar-0.3",
+   "steps": [
+    [
+     "0",
+     "Leitor abre o feed"
+    ],
+    [
+     "Isso é o pull",
+     "Busca 200 pessoas"
+    ],
+    [
+     "Doze mil leituras",
+     "12 mil leituras/s"
+    ],
+    [
+     "Na hora de abrir o feed",
+     "Caixa + celebridades"
+    ],
+    [
+     "três segundos depois",
+     "3 s depois: ok"
+    ],
+    [
+     "Resumindo",
+     "Leitor"
+    ]
+   ],
+   "hot": [
+    [
+     "Pesado, mas possível",
+     "No pull",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "a",
+   "b": "f",
+   "born": "Isso é o push",
+   "sigs": [
+    [
+     "Isso é o push-1",
+     "blue"
+    ],
+    [
+     "vira duzentas gravações",
+     "blue"
+    ],
+    [
+     "dez milhões de gravações",
+     "red"
+    ]
+   ],
+   "bg": [
+    [
+     "dez milhões de gravações",
+     "O que decide",
+     0.2,
+     "red"
+    ],
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "r",
+   "b": "f",
+   "born": "Isso é o push+0.2",
+   "sigs": [
+    [
+     "Abrir o feed é só pegar",
+     "blue"
+    ],
+    [
+     "o sistema busca os posts",
+     "blue"
+    ],
+    [
+     "cada feed aberto consulta",
+     "blue"
+    ],
+    [
+     "busca os posts recentes das poucas",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "dois vírgula quatro milhões",
+     "Então o push",
+     0.15,
+     "red"
+    ],
+    [
+     "Resumindo+1",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Agora, as contas",
+    "Push × pull, com conta"
+   ],
+   [
+    "O que decide",
+    "A distribuição de seguidores"
+   ],
+   [
+    "A saída é o híbrido",
+    "Híbrido"
+   ],
+   [
+    "E a ordem",
+    "Ranking em duas etapas"
+   ],
+   [
+    "E se a entrega atrasar",
+    "Consistência eventual"
+   ],
+   [
+    "Resumindo",
+    "Push para muitos. Pull para poucos."
+   ]
+  ],
+  "windows": [
+   [
+    "Agora, as contas",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Isso é o push",
+  "term": "Fan-out",
+  "def": "entregar na escrita, ou montar na leitura"
+ },
+ "posterTitle": "Feed de rede social",
+ "posterSub": "O jornal de cada um"
+}

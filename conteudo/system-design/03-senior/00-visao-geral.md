@@ -76,6 +76,82 @@ Pense em um pedido numa loja online com 10 mil pedidos por dia, espalhada por du
 
 <mark>Repare em como cada peça resolve um problema que a anterior cria.</mark> A saga existe porque o banco foi dividido. O outbox existe porque a saga publica eventos. A idempotência existe porque o outbox pode duplicar. E o consenso existe porque, em algum lugar, alguém precisa ser o dono único.
 
+## Quiz: System Design Sênior
+
+Pense na resposta antes de abrir. Cada pergunta aplica um tópico da etapa a um caso novo; se errar, o link leva ao tópico.
+
+<details class="quiz">
+<summary><span class="quiz-n">1</span> Por que grupos de consenso, como os do etcd, têm 3 ou 5 nós, e não 4?</summary>
+
+A decisão exige maioria. Com 3 nós, a maioria é 2 e o grupo tolera 1 falha. Com 4, a maioria é 3, e ainda tolera só 1. O quarto nó aumenta o custo sem aumentar a tolerância.
+
+Reveja: [Consenso](01-consenso.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">2</span> Um processo perdeu o lease durante uma pausa longa, voltou achando que ainda era o dono e tentou gravar num arquivo. O que impede o estrago?</summary>
+
+Um fencing token: cada novo dono recebe um número maior, e o recurso recusa pedidos com número menor que o maior já visto. O lease expira sozinho, mas sozinho não protege contra o dono antigo.
+
+Reveja: [Consenso](01-consenso.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">3</span> Reservar passagem, hotel e carro em três serviços diferentes: o carro falhou. Como desfazer sem uma transação que cubra os três?</summary>
+
+Com uma saga: cada passo é uma transação local com uma compensação. Sem carro, cancela o hotel e cancela a passagem. E as compensações precisam ser seguras para repetir.
+
+Reveja: [Transações distribuídas](02-transacoes-distribuidas.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">4</span> O serviço grava o pedido no banco e depois publica "pedido criado" na fila. Às vezes cai entre os dois, e ninguém fica sabendo do pedido. Como resolver?</summary>
+
+Com o outbox: grave o evento numa tabela de saída, na mesma transação do pedido. Um processo separado lê a tabela e publica. Como ele pode publicar duas vezes, o consumidor precisa ser idempotente.
+
+Reveja: [Transações distribuídas](02-transacoes-distribuidas.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">5</span> A auditoria pede o saldo de uma conta em 15 de março de dois anos atrás. Que arquitetura responde isso naturalmente?</summary>
+
+Event sourcing: você guarda os fatos (depositado, sacado), e o estado é derivado deles. Basta reprocessar os eventos até aquela data. Com snapshots, nem é preciso reler desde o começo.
+
+Reveja: [Event sourcing e CQRS](03-event-sourcing-e-cqrs.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">6</span> Uma dependência ficou lenta, e em minutos todos os serviços que a chamam pararam também. Que duas defesas faltaram primeiro?</summary>
+
+Timeouts, para nenhuma chamada prender as threads indefinidamente, e um circuit breaker, para parar de chamar o que está doente e falhar na hora. Bulkheads ajudam a isolar o estrago.
+
+Reveja: [Resiliência](04-resiliencia.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">7</span> Alguém apagou uma tabela por engano. A réplica na outra região salva os dados?</summary>
+
+Não: a replicação copia o erro também. Quem protege contra erro humano é o backup com recuperação a um ponto no tempo. A replicação protege contra a perda de uma região. Um não substitui o outro.
+
+Reveja: [Multi-região e DR](05-multi-regiao-e-dr.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">8</span> Numa entrevista, pedem "projete um encurtador de URL". Qual deve ser o seu primeiro passo?</summary>
+
+Esclarecer os requisitos: o que o sistema faz, o que fica de fora, quantos usuários, que latência. Depois, estime a escala, defina a API e os dados, desenhe o alto nível, aprofunde nos gargalos e discuta trade-offs.
+
+Reveja: [Trade-offs e entrevista](08-trade-offs-e-entrevista.md)
+
+</details>
+
 ## Vídeos para estudar
 
 - **"The hardest problem in databases: consensus"**, canal Ben Dicken, cerca de 10 minutos, em inglês. Boa porta de entrada para o tópico 1. https://www.youtube.com/watch?v=Ry2fIFIThP8

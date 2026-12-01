@@ -1,0 +1,264 @@
+{
+ "boxes": [
+  {
+   "id": "msg",
+   "x": 330,
+   "y": 540,
+   "icon": "MessageSquare",
+   "born": "Uma cliente escreve-0.3",
+   "steps": [
+    [
+     "0",
+     "Maria Souza · CPF · e-mail"
+    ],
+    [
+     "quarto, anonimizar",
+     "<PERSON_1> · <CPF_1> · <EMAIL_1>"
+    ],
+    [
+     "Duas formas de mascarar",
+     "Mensagem mascarada"
+    ],
+    [
+     "Resumindo",
+     "Mensagem"
+    ]
+   ],
+   "hot": [
+    [
+     "Uma cliente escreve",
+     "Essa mensagem vai",
+     "red"
+    ],
+    [
+     "quarto, anonimizar",
+     "No teste",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "p",
+   "x": 960,
+   "y": 540,
+   "icon": "ScanSearch",
+   "born": "Agora, a detecção-0.3",
+   "steps": [
+    [
+     "0",
+     "Presidio"
+    ],
+    [
+     "Primeiro, analisar",
+     "Analisar: tipo · posição · confiança"
+    ],
+    [
+     "Segundo, validar",
+     "Validar: dígito verificador"
+    ],
+    [
+     "o Presidio não traz o CPF",
+     "Detector próprio de CPF"
+    ],
+    [
+     "Terceiro, decidir",
+     "Decidir: tipos e limiar"
+    ],
+    [
+     "quarto, anonimizar",
+     "Anonimizar: rótulos"
+    ],
+    [
+     "Nenhum detector acha tudo",
+     "Calibrar com exemplos"
+    ],
+    [
+     "Duas formas de mascarar",
+     "Pseudonimizar ou redigir"
+    ],
+    [
+     "A redação irreversível",
+     "Redação: apaga de vez"
+    ],
+    [
+     "E a lei",
+     "LGPD"
+    ],
+    [
+     "Resumindo",
+     "Detectar e mascarar"
+    ]
+   ],
+   "hot": [
+    [
+     "um número de protocolo",
+     "O dígito verificador",
+     "red"
+    ],
+    [
+     "O dígito verificador resolve",
+     "Atenção",
+     "green"
+    ],
+    [
+     "o dado continua sendo pessoal",
+     "A redação",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "flow",
+   "x": 1580,
+   "y": 540,
+   "icon": "Route",
+   "born": "desenhe o caminho-0.3",
+   "steps": [
+    [
+     "0",
+     "Por onde escorre"
+    ],
+    [
+     "Agora, a detecção",
+     "4 pontos"
+    ],
+    [
+     "e guarda uma tabela",
+     "Tabela de volta (protegida)"
+    ],
+    [
+     "E a lei",
+     "Finalidade · necessidade · segurança"
+    ],
+    [
+     "Resumindo",
+     "4 pontos"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Na entrada do usuário",
+     "steps": [
+      [
+       "0",
+       "1. Entrada"
+      ]
+     ]
+    },
+    {
+     "born": "Nos documentos",
+     "steps": [
+      [
+       "0",
+       "2. Documentos (RAG)"
+      ]
+     ]
+    },
+    {
+     "born": "Na saída do modelo",
+     "steps": [
+      [
+       "0",
+       "3. Saída"
+      ]
+     ]
+    },
+    {
+     "born": "E nos logs e traces",
+     "steps": [
+      [
+       "0",
+       "4. Logs e traces"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "Essa mensagem vai",
+     "É como uma folha",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "msg",
+   "b": "p",
+   "born": "Agora, a detecção",
+   "sigs": [
+    [
+     "Primeiro, analisar",
+     "blue"
+    ],
+    [
+     "quarto, anonimizar",
+     "sand",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "p",
+   "b": "flow",
+   "born": "Agora, a detecção+0.3",
+   "sigs": [
+    [
+     "No teste",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Antes de escolher ferramenta",
+    "Desenhe o caminho"
+   ],
+   [
+    "Agora, a detecção",
+    "Detecção, passo a passo"
+   ],
+   [
+    "Nenhum detector",
+    "Nenhum detector acha tudo"
+   ],
+   [
+    "Duas formas de mascarar",
+    "Reversível ou irreversível"
+   ],
+   [
+    "E a lei",
+    "LGPD"
+   ],
+   [
+    "Resumindo",
+    "Mascare antes de espalhar."
+   ]
+  ],
+  "windows": [
+   [
+    "Antes de escolher ferramenta",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Esses dados têm nome",
+  "term": "PII",
+  "def": "informação que identifica uma pessoa"
+ },
+ "posterTitle": "PII",
+ "posterSub": "Dados que identificam pessoas"
+}

@@ -5,6 +5,7 @@ ordem: 8
 resumo: "Arquivos grandes vão para um armazenamento de objetos barato e durável, enviados direto pelo cliente com URLs pré-assinadas, e são entregues pela borda de uma CDN, perto de quem acessa."
 tempo_leitura: "13 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/02-pleno/armazenamento-de-objetos-e-cdn.mp4
 ---
 
 ## Em um parágrafo
@@ -49,7 +50,7 @@ A forma ingênua de receber um upload é: o cliente envia o arquivo ao seu servi
 
 A assinatura funciona como um ingresso com data e lugar marcados. O servidor "assina" os dados (método, caminho, prazo) com uma chave secreta que só ele e o storage conhecem. Se qualquer parte for alterada, a assinatura não confere. No S3, uma URL pré-assinada feita com credenciais de um usuário IAM pode valer por até 7 dias usando a assinatura versão 4 [4].
 
-![Cliente pede enviar gato.jpg ao servidor (1), recebe uma URL assinada válida por 15 min (2), envia os 3 MB direto ao storage com PUT sem passar pelo servidor (3), avisa "pronto" (4) e o servidor grava a chave fotos/u42/gato.jpg no banco (5).](./img/upload-presignado.png)
+![1: o cliente pede ao servidor para enviar gato.jpg. 2: o servidor devolve uma URL assinada válida por 15 min. 3: o cliente envia os 3 MB direto ao storage com PUT, sem passar pelo servidor. 4: o cliente avisa "pronto". 5: o servidor grava a chave fotos/u42/gato.jpg no banco.](./img/upload-presignado.png)
 
 ### Arquivos grandes: upload multipart
 

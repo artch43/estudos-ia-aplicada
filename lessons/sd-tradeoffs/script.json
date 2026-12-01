@@ -1,0 +1,122 @@
+{
+ "title": "Trade-offs e entrevista",
+ "sub": "Não existe o melhor carro",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Escolher a arquitetura de um sistema é como escolher um carro para uma família. Não existe o melhor carro. Existe o melhor para quem vai usar, em qual estrada, com que orçamento."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Um esportivo é rápido, e não leva a mala. Uma van leva todo mundo, e é ruim de estacionar.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Todo desenho de sistema é assim: você ganha uma coisa e paga com outra. Isso é um trade off, uma troca.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "E um bom trade off é explícito. Um requisito com número: noventa e nove vírgula nove por cento de disponibilidade, ou p noventa e nove abaixo de duzentos milissegundos. O custo que você aceita. E como vai reduzir esse custo."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Uma dica: se uma opção parece não ter custo nenhum, é porque você ainda não encontrou o custo.",
+   "concept": true
+  },
+  {
+   "id": "b3x017",
+   "who": "narr",
+   "text": "Bancos relacionais dão transações e consultas flexíveis, e cobram em escala de escrita. Cache dá velocidade, e cobra em dado velho. Filas dão desacoplamento, e cobram em complexidade."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "E as decisões precisam ficar registradas. Para isso existe o ADR, o registro de decisão de arquitetura: um documento curto com a decisão, o contexto, e as alternativas que foram descartadas."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Ele é imutável. Se a decisão mudar, você escreve um ADR novo, que substitui o antigo. Daqui a dois anos, alguém vai entender por que o sistema é assim."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Para mudanças maiores, existem o documento de design e a RFC, que circulam para comentários antes de qualquer código."
+  },
+  {
+   "id": "c3x018",
+   "who": "narr",
+   "text": "Escrever obriga a pensar. Muitos problemas aparecem no papel, quando ainda é barato mudar de ideia."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora, a entrevista de system design. Ela dura de quarenta e cinco a sessenta minutos, e começa com um pedido vago: projete um encurtador de URL."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Passo um: esclareça os requisitos. Pergunte antes de desenhar. O que o sistema faz? Quantos usuários? Que latência?"
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Passo dois: estime a escala, com a conta de guardanapo. Requisições por segundo, armazenamento em um ano. Mostre a conta."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Passo três: a API e o modelo de dados. Passo quatro: o desenho de alto nível, começando pelo mais simples que funciona."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "Passo cinco, o mais longo: aprofunde nas partes difíceis. O gargalo, a chave quente, a consistência, a falha."
+  },
+  {
+   "id": "d6",
+   "who": "narr",
+   "text": "E passo seis: evolução e trade offs. O que muda se o tráfego for dez vezes maior? O que você monitoraria?",
+   "concept": true
+  },
+  {
+   "id": "d6x019",
+   "who": "narr",
+   "text": "Um encurtador de URL, por exemplo, lê muito mais do que escreve. Isso já sugere cache e réplicas de leitura, antes de qualquer outra coisa."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E pense em voz alta. O avaliador só pontua o que ouve. Declare as suposições: vou assumir dez milhões de usuários por dia, confirma?"
+  },
+  {
+   "id": "e1x020",
+   "who": "narr",
+   "text": "E não pule direto para as ferramentas da moda. Comece simples, e cresça quando um número pedir."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "O que diferencia o sênior não é saber mais ferramentas. É o julgamento: antecipar as falhas, pensar em operação e custo, e saber quando não usar uma ferramenta.",
+   "concept": true
+  },
+  {
+   "id": "f1x021",
+   "who": "narr",
+   "text": "O júnior pergunta como fazer. O pleno pergunta qual ferramenta. O sênior pergunta se precisa mesmo, e o que acontece quando der errado."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: todo design é uma troca. Deixe a troca explícita, com números, custo e mitigação. Registre as decisões em ADRs. E na entrevista: requisitos, estimativa, API, alto nível, aprofundamento e evolução."
+  }
+ ]
+}

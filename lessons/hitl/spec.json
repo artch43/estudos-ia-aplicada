@@ -1,0 +1,364 @@
+{
+ "boxes": [
+  {
+   "id": "ag",
+   "x": 420,
+   "y": 540,
+   "icon": "logo:claude",
+   "born": "Um agente de suporte-0.3",
+   "steps": [
+    [
+     "0",
+     "Agente de suporte"
+    ],
+    [
+     "decide devolver",
+     "Reembolso · R$ 1.500"
+    ],
+    [
+     "Pausar antes da ação",
+     "Pausado"
+    ],
+    [
+     "E o agente retoma",
+     "Retoma com a decisão"
+    ],
+    [
+     "Três formas",
+     "Agente"
+    ],
+    [
+     "pode virar um de cento",
+     "Reembolso · R$ 150"
+    ],
+    [
+     "Resumindo",
+     "Agente"
+    ]
+   ],
+   "hot": [
+    [
+     "decide devolver",
+     "Pode estar certo",
+     "sand"
+    ],
+    [
+     "o dinheiro saiu",
+     "É como um estagiário",
+     "red"
+    ],
+    [
+     "Pausar antes da ação",
+     "Mostrar os detalhes",
+     "blue"
+    ],
+    [
+     "cobra duas vezes",
+     "Ponha os efeitos",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "cp",
+   "x": 960,
+   "y": 860,
+   "icon": "HardDrive",
+   "born": "O difícil é pausar-0.3",
+   "steps": [
+    [
+     "0",
+     "Checkpoint"
+    ],
+    [
+     "num checkpoint",
+     "Estado gravado"
+    ],
+    [
+     "e continua de onde parou",
+     "Retomado"
+    ],
+    [
+     "Ao retomar, o nó roda",
+     "Nó roda de novo"
+    ],
+    [
+     "Ponha os efeitos",
+     "Efeitos depois da pausa"
+    ],
+    [
+     "Resumindo",
+     "Checkpoint"
+    ]
+   ],
+   "hot": [
+    [
+     "Então o estado precisa",
+     "Quais ações",
+     "green"
+    ],
+    [
+     "cobra duas vezes",
+     "Ponha os efeitos",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "ap",
+   "x": 1500,
+   "y": 540,
+   "icon": "UserRound",
+   "born": "deixa o botão confirmar-0.3",
+   "steps": [
+    [
+     "0",
+     "Gerente"
+    ],
+    [
+     "só segue depois que uma pessoa",
+     "Pessoa aprova"
+    ],
+    [
+     "A pessoa decide",
+     "Aprovar · editar · rejeitar"
+    ],
+    [
+     "Quais ações pedem",
+     "Pedem aprovação"
+    ],
+    [
+     "Três formas",
+     "Aprovador"
+    ],
+    [
+     "Se a pessoa recusar",
+     "Recusado"
+    ],
+    [
+     "Por fim, mostre detalhes",
+     "Editar: R$ 150"
+    ],
+    [
+     "Resumindo",
+     "Pessoa decide"
+    ]
+   ],
+   "hot": [
+    [
+     "A pessoa decide",
+     "E o agente retoma",
+     "blue"
+    ],
+    [
+     "a pessoa clica em aprovar sem ler",
+     "Três formas",
+     "red"
+    ],
+    [
+     "Se a pessoa recusar",
+     "Por fim",
+     "red"
+    ],
+    [
+     "pode virar um de cento",
+     "Resumindo",
+     "green"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "A ação é irreversível",
+     "steps": [
+      [
+       "0",
+       "Irreversível?"
+      ]
+     ],
+     "gone": "Três formas"
+    },
+    {
+     "born": "Custa dinheiro",
+     "steps": [
+      [
+       "0",
+       "Custa dinheiro?"
+      ]
+     ],
+     "gone": "Três formas"
+    },
+    {
+     "born": "Afeta terceiros",
+     "steps": [
+      [
+       "0",
+       "Afeta terceiros?"
+      ]
+     ],
+     "gone": "Três formas"
+    },
+    {
+     "born": "Lida com dados sensíveis",
+     "steps": [
+      [
+       "0",
+       "Dados sensíveis?"
+      ]
+     ],
+     "gone": "Três formas"
+    }
+   ]
+  },
+  {
+   "id": "im",
+   "x": 960,
+   "y": 220,
+   "icon": "Plug",
+   "born": "Três formas de implementar-0.3",
+   "steps": [
+    [
+     "0",
+     "Três formas"
+    ],
+    [
+     "No LangGraph",
+     "LangGraph · interrupt()"
+    ],
+    [
+     "No Claude Agent SDK",
+     "Agent SDK · canUseTool"
+    ],
+    [
+     "E no seu próprio laço",
+     "Laço manual · erro se recusar"
+    ],
+    [
+     "Por fim",
+     "Três formas"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "ag",
+   "b": "ap",
+   "born": "O agente para antes",
+   "sigs": [
+    [
+     "Mostrar os detalhes",
+     "blue"
+    ],
+    [
+     "A pessoa decide",
+     "sand",
+     true
+    ],
+    [
+     "Se a pessoa recusar",
+     "red",
+     true
+    ],
+    [
+     "pode virar um de cento",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "ag",
+   "b": "cp",
+   "born": "O difícil é pausar",
+   "sigs": [
+    [
+     "Então o estado precisa",
+     "blue"
+    ],
+    [
+     "e continua de onde parou",
+     "sand",
+     true
+    ],
+    [
+     "Ao retomar, o nó roda",
+     "red",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "im",
+   "b": "ag",
+   "born": "Três formas de implementar+0.5",
+   "sigs": [
+    [
+     "No LangGraph",
+     "blue"
+    ],
+    [
+     "No Claude Agent SDK",
+     "blue"
+    ],
+    [
+     "E no seu próprio laço",
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "O padrão tem quatro tempos",
+    "Pausar · mostrar · decidir · retomar"
+   ],
+   [
+    "O difícil é pausar",
+    "Pausar de verdade: grave o estado"
+   ],
+   [
+    "Quais ações pedem",
+    "O que pede aprovação"
+   ],
+   [
+    "Três formas",
+    "Três formas"
+   ],
+   [
+    "Por fim",
+    "Mostre detalhes. Permita editar."
+   ],
+   [
+    "Resumindo",
+    "Pause antes do risco. Retome com a decisão."
+   ]
+  ],
+  "windows": [
+   [
+    "O padrão tem quatro tempos",
+    "Três formas"
+   ],
+   [
+    "Por fim",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Isso é human in the loop",
+  "term": "Human-in-the-loop",
+  "def": "o agente para antes da ação de risco e uma pessoa decide"
+ },
+ "posterTitle": "Human-in-the-loop",
+ "posterSub": "Uma pessoa decide o que importa"
+}

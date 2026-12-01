@@ -1,0 +1,360 @@
+{
+ "boxes": [
+  {
+   "id": "sys",
+   "x": 330,
+   "y": 540,
+   "icon": "Server",
+   "born": "O seu serviço está lento-0.3",
+   "steps": [
+    [
+     "0",
+     "Seu serviço"
+    ],
+    [
+     "As métricas dizem",
+     "Emite sinais"
+    ],
+    [
+     "Imagine dez mil",
+     "10 mil requisições"
+    ],
+    [
+     "Num serviço com dez",
+     "10 req/s"
+    ],
+    [
+     "Por fim, os alertas",
+     "Alerta: sintoma"
+    ],
+    [
+     "Resumindo",
+     "Serviço"
+    ]
+   ],
+   "hot": [
+    [
+     "um em cada cinquenta",
+     "Use percentis",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "o",
+   "x": 960,
+   "y": 540,
+   "icon": "Activity",
+   "born": "Observabilidade é a capacidade-0.3",
+   "steps": [
+    [
+     "0",
+     "Observabilidade"
+    ],
+    [
+     "O que medir primeiro",
+     "Sinais dourados"
+    ],
+    [
+     "Agora, a pergunta",
+     "Bom o bastante?"
+    ],
+    [
+     "Com o SLO, vem",
+     "Orçamento de erro"
+    ],
+    [
+     "Por fim, os alertas",
+     "Alertas"
+    ],
+    [
+     "Resumindo",
+     "Observabilidade"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "As métricas dizem",
+     "steps": [
+      [
+       "0",
+       "Métricas: há um problema"
+      ]
+     ],
+     "gone": "O que medir"
+    },
+    {
+     "born": "Os traces dizem onde",
+     "steps": [
+      [
+       "0",
+       "Traces: onde"
+      ]
+     ],
+     "gone": "O que medir"
+    },
+    {
+     "born": "E os logs dizem por quê",
+     "steps": [
+      [
+       "0",
+       "Logs: por quê"
+      ]
+     ],
+     "gone": "O que medir"
+    },
+    {
+     "born": "Latência: quanto",
+     "steps": [
+      [
+       "0",
+       "Latência"
+      ]
+     ],
+     "gone": "Agora, a pergunta"
+    },
+    {
+     "born": "Tráfego: quantos",
+     "steps": [
+      [
+       "0",
+       "Tráfego"
+      ]
+     ],
+     "gone": "Agora, a pergunta"
+    },
+    {
+     "born": "Erros: quantos falham",
+     "steps": [
+      [
+       "0",
+       "Erros"
+      ]
+     ],
+     "gone": "Agora, a pergunta"
+    },
+    {
+     "born": "E saturação",
+     "steps": [
+      [
+       "0",
+       "Saturação"
+      ]
+     ],
+     "gone": "Agora, a pergunta"
+    },
+    {
+     "born": "O SLI é a medida",
+     "steps": [
+      [
+       "0",
+       "SLI · a medida"
+      ]
+     ],
+     "gone": "Com o SLO"
+    },
+    {
+     "born": "O SLO é a meta",
+     "steps": [
+      [
+       "0",
+       "SLO · 99,9% em 30 dias"
+      ]
+     ],
+     "gone": "Com o SLO"
+    },
+    {
+     "born": "E o SLA é o contrato",
+     "steps": [
+      [
+       "0",
+       "SLA · o contrato"
+      ]
+     ],
+     "gone": "Com o SLO"
+    },
+    {
+     "born": "O orçamento permite",
+     "steps": [
+      [
+       "0",
+       "25.920 falhas · 43 min"
+      ]
+     ],
+     "gone": "Por fim"
+    },
+    {
+     "born": "Noventa e nove por cento permitem",
+     "steps": [
+      [
+       "0",
+       "99% · 7 h · 99,99% · 4 min"
+      ]
+     ],
+     "gone": "Por fim"
+    },
+    {
+     "born": "E use a taxa de queima",
+     "steps": [
+      [
+       "0",
+       "Burn rate: velocidade do gasto"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p",
+   "x": 1580,
+   "y": 540,
+   "icon": "Gauge",
+   "born": "olha o painel-0.3",
+   "steps": [
+    [
+     "0",
+     "Painel"
+    ],
+    [
+     "A média fica em cento",
+     "Média 123 ms"
+    ],
+    [
+     "Mas um em cada cinquenta",
+     "p99 > 1,5 s"
+    ],
+    [
+     "E o orçamento vira regra",
+     "Sobrou: lança · acabou: estabiliza"
+    ],
+    [
+     "Uma taxa muito alta",
+     "Janela curta: emergência"
+    ],
+    [
+     "Uma taxa um pouco alta",
+     "Janela longa: pela manhã"
+    ],
+    [
+     "Resumindo",
+     "Painel"
+    ]
+   ],
+   "hot": [
+    [
+     "Mas um em cada cinquenta",
+     "Use percentis",
+     "red"
+    ],
+    [
+     "Gastou tudo",
+     "Produto e operação",
+     "red"
+    ],
+    [
+     "Uma taxa muito alta",
+     "Uma taxa um pouco",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "sys",
+   "b": "o",
+   "born": "Observabilidade é a capacidade",
+   "sigs": [
+    [
+     "As métricas dizem",
+     "blue"
+    ],
+    [
+     "Os traces dizem",
+     "blue"
+    ],
+    [
+     "E os logs",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "o",
+   "b": "p",
+   "born": "olha o painel",
+   "sigs": [
+    [
+     "A média fica",
+     "sand"
+    ],
+    [
+     "E o orçamento vira regra",
+     "sand"
+    ],
+    [
+     "E use a taxa de queima",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo+1",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "O que medir primeiro",
+    "Os quatro sinais dourados"
+   ],
+   [
+    "E na latência",
+    "A média mente"
+   ],
+   [
+    "Agora, a pergunta",
+    "SLI · SLO · SLA"
+   ],
+   [
+    "Com o SLO, vem",
+    "Orçamento de erro"
+   ],
+   [
+    "Por fim, os alertas",
+    "Alertas por burn rate"
+   ],
+   [
+    "Resumindo",
+    "Meça o que o usuário sente."
+   ]
+  ],
+  "windows": [
+   [
+    "O que medir primeiro",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Observabilidade é a capacidade",
+  "term": "Observabilidade e SLOs",
+  "def": "entender o sistema pelo que ele emite, com metas claras"
+ },
+ "posterTitle": "Observabilidade e SLOs",
+ "posterSub": "O painel do carro"
+}

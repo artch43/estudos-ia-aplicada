@@ -5,6 +5,7 @@ ordem: 2
 resumo: "Como desenhar o feed de uma rede social: fan-out na escrita contra fan-out na leitura, o problema das celebridades, caixas de entrada em cache e ranking em duas etapas."
 tempo_leitura: "15 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/04-estudos-de-caso/feed-de-rede-social.mp4
 ---
 
 ## Em um parágrafo
@@ -120,7 +121,7 @@ Começamos pelo desenho híbrido que as contas apontam. Há dois caminhos.
 4. Aplica o ranking (seção 6) e devolve os 20 primeiros.
 5. Busca em lote o conteúdo dos posts por ID e as URLs de mídia (via CDN).
 
-![Dois caminhos. Escrita: cliente, servidor de posts e banco de posts (7 TB/ano); em paralelo, fila, fan-out workers e caixas de entrada no Redis (640 GB), com push só para autores com menos de 100 mil seguidores. Leitura: servidor de feed mescla a caixa de entrada com posts de celebridades, depois ranking, 20 itens e conteúdo por ID com mídia pela CDN.](./img/feed-alto-nivel.png)
+![Escrita: o autor publica no servidor de posts, que grava no banco de posts (7 TB por ano) e põe "post criado" numa fila; fan-out workers entregam às caixas de entrada no Redis (640 GB), com push só para autores com menos de 100 mil seguidores. Leitura: o leitor abre o feed, o servidor de feed lê a caixa e mescla com posts de celebridades, o ranking escolhe os 20 melhores e o conteúdo e a mídia vêm por ID, pela CDN.](./img/feed-alto-nivel.png)
 
 <mark>Essa combinação evita o pior dos dois mundos.</mark> A tabela resume:
 

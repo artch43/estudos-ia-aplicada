@@ -1,0 +1,145 @@
+{
+ "title": "Workflows",
+ "sub": "Um caminho desenhado no código",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você quer resumir tickets de suporte. Primeiro, extrair os pontos principais. Depois, resumir os pontos numa frase."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Você sabe exatamente os passos, e a ordem. Não precisa que o modelo decida o caminho."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Então você desenha o caminho no código, e chama o modelo só nos pontos escolhidos.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Isso é um workflow. Pense numa linha de montagem: cada estação faz uma tarefa fixa, na ordem, e uma delas usa um especialista, o modelo.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Um agente seria um artesão que decide a cada momento o que fazer. A linha de montagem é menos flexível, mas muito mais previsível."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "E ganha três coisas: você testa cada passo separado, sabe qual passo olhar quando algo sai ruim, e escolhe um modelo diferente para cada etapa.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "São cinco padrões clássicos."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Encadeamento: uma chamada usa a saída da anterior. Extrair, depois resumir."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Roteamento: uma função classifica a entrada e manda para o caminho certo. Que horas abrem vai para um modelo pequeno. Compare três estratégias de cache vai para um modelo grande."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Paralelização: várias chamadas ao mesmo tempo, juntando os resultados. Uma lê o sentimento, outra o tópico."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "Orquestrador e auxiliares: um modelo divide a tarefa e delega as partes."
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "E avaliador e otimizador: um modelo gera, outro avalia, e eles repetem até ficar bom.",
+   "concept": true
+  },
+  {
+   "id": "c6b",
+   "who": "narr",
+   "text": "Os padrões se combinam. Um roteamento pode mandar um caso para um encadeamento, e outro para uma paralelização. É código comum: você escolhe e testa cada pedaço."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Na prática, bibliotecas como o LangGraph descrevem o fluxo como um grafo. Os nós são funções. As arestas dão a ordem. E um estado compartilhado leva os dados de um nó para o seguinte."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "No exemplo: início, extrair, resumir, fim. A ordem das duas chamadas foi decidida por você, não pelo modelo."
+  },
+  {
+   "id": "d2b",
+   "who": "narr",
+   "text": "No roteamento, uma função devolve o nome do próximo nó. Na paralelização, dois nós saem do mesmo ponto, e uma lista no estado junta o que cada ramo devolveu."
+  },
+  {
+   "id": "d2c",
+   "who": "narr",
+   "text": "E se o resumo sair ruim, você sabe exatamente qual passo olhar. Teste o nó extrair com dez tickets, e confira só ele.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Agora, a parte que separa um script de um sistema de produção."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Imagine um fluxo de dez passos que cai no sexto. Um script comum recomeça do zero, e paga de novo pelos cinco primeiros."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Com estado durável, o progresso de cada passo é gravado, e o fluxo retoma de onde parou, mesmo depois de uma queda do servidor.",
+   "concept": true
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "E com retry por passo, só o passo que falhou é repetido, com uma espera que cresce entre as tentativas."
+  },
+  {
+   "id": "e5",
+   "who": "narr",
+   "text": "Mas atenção: o passo que falhou roda de novo. Se ele enviou um e-mail antes de cair, pode enviar duas vezes."
+  },
+  {
+   "id": "e6",
+   "who": "narr",
+   "text": "Por isso, passos com efeito colateral precisam ser idempotentes: rodar duas vezes tem que dar o mesmo resultado que rodar uma. Use uma chave única, e confira se a ação já foi feita.",
+   "concept": true
+  },
+  {
+   "id": "e7",
+   "who": "narr",
+   "text": "Ferramentas de workflow durável fazem esse trabalho por você, e há opções nas principais nuvens."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E quando usar? Comece simples. Uma chamada resolve? Ótimo. Os passos são conhecidos? Workflow. Só quando o caminho depende do que se descobre no meio, use um agente.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: um workflow é um caminho fixo no código, com o modelo em pontos escolhidos. Previsível, testável, e com estado durável, retoma de onde parou."
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "boxes": [
+  {
+   "id": "d",
+   "x": 330,
+   "y": 560,
+   "icon": "Archive",
+   "born": "Você precisa resumir dez mil-0.3",
+   "steps": [
+    [
+     "0",
+     "10.000 documentos"
+    ],
+    [
+     "Primeiro, você monta a lista",
+     "Lista de pedidos"
+    ],
+    [
+     "Agora a conta",
+     "10.000 × (2.000 + 300 tokens)"
+    ],
+    [
+     "Quando não usar",
+     "Tarefas sem pressa"
+    ],
+    [
+     "Resumindo",
+     "10.000 documentos"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Cada um tem um identificador único",
+     "steps": [
+      [
+       "0",
+       "custom_id: doc-0001"
+      ]
+     ]
+    },
+    {
+     "born": "Cada um tem um identificador único+0.6",
+     "steps": [
+      [
+       "0",
+       "custom_id: doc-0002"
+      ]
+     ]
+    },
+    {
+     "born": "Cada um tem um identificador único+1.2",
+     "steps": [
+      [
+       "0",
+       "… até doc-10000"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "uma a uma, a preço cheio",
+     "É como mandar",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "b",
+   "x": 960,
+   "y": 560,
+   "icon": "Package",
+   "born": "Para isso existe o batch-0.3",
+   "steps": [
+    [
+     "0",
+     "Message Batches"
+    ],
+    [
+     "Segundo, envia o lote",
+     "Lote · até 100 mil pedidos"
+    ],
+    [
+     "Terceiro, espere",
+     "Processando… (até 24 h)"
+    ],
+    [
+     "E quarto, baixe",
+     "Resultados (sem ordem)"
+    ],
+    [
+     "Cada resultado pode ser",
+     "4 tipos de resultado"
+    ],
+    [
+     "Agora a conta",
+     "Lote · -50%"
+    ],
+    [
+     "E o desconto se soma",
+     "Lote + cache"
+    ],
+    [
+     "Um truque",
+     "1º lote: grava o cache"
+    ],
+    [
+     "Quando não usar",
+     "Lote"
+    ],
+    [
+     "E os resultados ficam",
+     "Disponível por 29 dias"
+    ],
+    [
+     "Resumindo",
+     "Lote · metade do preço"
+    ]
+   ],
+   "hot": [
+    [
+     "cobra cinquenta por cento a menos",
+     "Você troca",
+     "green"
+    ],
+    [
+     "sem ordem garantida",
+     "Ligue cada",
+     "red"
+    ],
+    [
+     "pode expirar num lote",
+     "Use o cache de uma hora",
+     "red"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Sucesso, que traz",
+     "steps": [
+      [
+       "0",
+       "succeeded · cobrado"
+      ]
+     ],
+     "gone": "Agora a conta"
+    },
+    {
+     "born": "Erro, quando o pedido",
+     "steps": [
+      [
+       "0",
+       "errored"
+      ]
+     ],
+     "gone": "Agora a conta"
+    },
+    {
+     "born": "Cancelado, se você",
+     "steps": [
+      [
+       "0",
+       "canceled"
+      ]
+     ],
+     "gone": "Agora a conta"
+    },
+    {
+     "born": "E expirado",
+     "steps": [
+      [
+       "0",
+       "expired"
+      ]
+     ],
+     "gone": "Agora a conta"
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "x": 1580,
+   "y": 560,
+   "icon": "Coins",
+   "born": "Agora a conta-0.3",
+   "steps": [
+    [
+     "0",
+     "Custo total"
+    ],
+    [
+     "Do primeiro ao último",
+     "40× mais barato"
+    ],
+    [
+     "E o desconto se soma",
+     "Soma com cache"
+    ],
+    [
+     "Quando não usar",
+     "Custo"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "No Sonnet, em chamadas normais",
+     "steps": [
+      [
+       "0",
+       "Sonnet normal · US$ 70"
+      ]
+     ]
+    },
+    {
+     "born": "No Sonnet, em lote",
+     "steps": [
+      [
+       "0",
+       "Sonnet lote · US$ 35"
+      ]
+     ]
+    },
+    {
+     "born": "No Haiku, em chamadas normais",
+     "steps": [
+      [
+       "0",
+       "Haiku normal · US$ 3,50"
+      ]
+     ]
+    },
+    {
+     "born": "E no Haiku em lote",
+     "steps": [
+      [
+       "0",
+       "Haiku lote · US$ 1,75"
+      ]
+     ],
+     "hot": [
+      [
+       "E no Haiku em lote",
+       "E o desconto"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "o custo cai quarenta vezes",
+     "E o desconto",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "d",
+   "b": "b",
+   "born": "Segundo, envia o lote",
+   "sigs": [
+    [
+     "Segundo, envia o lote+0.3",
+     "blue"
+    ],
+    [
+     "Um truque",
+     "blue"
+    ],
+    [
+     "Depois, o lote grande",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Segundo, envia o lote+1",
+     "Terceiro, espere",
+     0.25,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "b",
+   "b": "c",
+   "born": "Agora a conta",
+   "sigs": [
+    [
+     "No Sonnet, em lote",
+     "sand"
+    ],
+    [
+     "E no Haiku em lote",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "b",
+   "b": "d",
+   "born": "E quarto, baixe",
+   "sigs": [
+    [
+     "E quarto, baixe+0.4",
+     "sand"
+    ],
+    [
+     "Ligue cada resultado",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Você troca tempo por dinheiro",
+    "Tempo por dinheiro"
+   ],
+   [
+    "Cada resultado pode ser",
+    "Quatro resultados. Só o sucesso é cobrado."
+   ],
+   [
+    "Agora a conta",
+    "A conta"
+   ],
+   [
+    "E o desconto se soma",
+    "Lote + cache"
+   ],
+   [
+    "Quando não usar",
+    "Quando não usar"
+   ],
+   [
+    "Resumindo",
+    "Sem pressa? Lote."
+   ]
+  ],
+  "windows": [
+   [
+    "Você troca tempo por dinheiro",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Para isso existe o batch",
+  "term": "Batch",
+  "def": "milhares de pedidos de uma vez, pela metade do preço"
+ },
+ "posterTitle": "Batch",
+ "posterSub": "Sem pressa, metade do preço"
+}

@@ -1,0 +1,128 @@
+{
+ "title": "Prompt caching",
+ "sub": "Não reler o que já leu",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "O seu assistente de suporte manda, a cada pergunta, o mesmo prompt de oito mil tokens: as ferramentas, as instruções e o manual do produto. E no fim, a pergunta do cliente, de duzentos tokens."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Mil perguntas por dia. Oito milhões de tokens repetidos, lidos de novo, e pagos de novo, a cada vez.",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "É como reler um manual de cinquenta páginas toda vez que alguém faz uma pergunta."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "O prompt caching resolve isso. Você lê o manual uma vez, e deixa um marcador. Nas próximas perguntas, não relê tudo: só vai até o marcador.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "O modelo faz o mesmo com a parte repetida do prompt. E a API cobra bem menos por essa parte."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Veja passo a passo. O prompt tem três partes, nesta ordem: as ferramentas, seiscentos tokens. O sistema, com instruções e manual, sete mil e quatrocentos. E as mensagens, com a pergunta, duzentos."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Primeiro, você marca o ponto de corte: guarde tudo até aqui. O prefixo guardado vai das ferramentas até o fim do sistema. Oito mil tokens."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Segundo, a API calcula uma impressão digital desse prefixo inteiro, do primeiro ao último token."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Na primeira chamada, não há nada guardado. O modelo processa tudo, e grava o prefixo. Você paga a gravação."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "Na segunda chamada, o prefixo é idêntico, a impressão bate, e o modelo retoma do cache. Só os duzentos tokens da pergunta nova são processados de verdade.",
+   "concept": true
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "E cada leitura renova o prazo. Enquanto houver chamadas dentro do prazo, o cache continua vivo."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora o detalhe que mais derruba: o prefixo precisa ser idêntico, byte a byte, até o ponto de corte."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Uma vírgula diferente produz outra impressão digital, e o cache não vale. Se você coloca a data e a hora no começo do sistema, o cache quebra a cada segundo.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Por isso a regra de ouro: o que é fixo vai no começo, e o que muda vai no fim. Ferramentas, instruções e documentos primeiro. A pergunta do usuário por último."
+  },
+  {
+   "id": "d3b",
+   "who": "narr",
+   "text": "Dá para ligar de dois jeitos. No automático, um único campo no topo da requisição, e o ponto de corte acompanha a conversa. É o ponto de partida recomendado. No manual, você marca blocos específicos, quando partes diferentes mudam em ritmos diferentes. E os pontos de corte são gratuitos."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Quanto custa? Gravar sai um pouco mais caro que o normal: uma vez e um quarto, para um cache de cinco minutos. Duas vezes, para um de uma hora."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Mas ler sai muito mais barato. No Sonnet cinco ponto cinco, a entrada normal custa dois dólares por milhão. Ler do cache, dez centavos.",
+   "concept": true
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Com o cache de cinco minutos, uma única releitura já paga a gravação. Com o de uma hora, a partir da segunda."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Dois cuidados."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Abaixo de um tamanho mínimo de prompt, não há cache. E a API não avisa: simplesmente cobra o preço normal."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "Então confira sempre. A resposta da API traz, na contagem de uso, quantos tokens foram gravados no cache, e quantos foram lidos dele. Se a leitura fica em zero, algo no seu prefixo está mudando.",
+   "concept": true
+  },
+  {
+   "id": "f4",
+   "who": "narr",
+   "text": "Em conversas longas, mova o marcador para o fim a cada turno. Assim, todo o histórico anterior vira prefixo, e só a mensagem nova é processada."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: o cache guarda o começo idêntico do prompt. Fixo no começo, variável no fim, e confira no uso se a leitura está acontecendo."
+  }
+ ]
+}

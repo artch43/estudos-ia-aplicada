@@ -23,6 +23,14 @@ const d = entrada.data;
         <h1>{d.titulo}</h1>
         <p>{d.resumo}{d.tempo_leitura ? ` · ${d.tempo_leitura}` : ''}</p>
       </header>
+      {d.video && (
+        <figure class="video-topico">
+          <video controls preload="none" playsinline poster={raiz + d.video.replace(/\.mp4$/, '.jpg')} src={raiz + d.video}>
+            <a href={raiz + d.video}>Baixar o vídeo</a>
+          </video>
+          <figcaption>Resumo em vídeo, cerca de 4 minutos.</figcaption>
+        </figure>
+      )}
       <Content />
       <nav class="nav-topicos" aria-label="Navegação entre tópicos">
         {viz.anterior ? <a href={urlDe(viz.anterior, base)}><small>← Anterior</small>{viz.anterior.data.titulo}</a> : <span class="vazio"></span>}

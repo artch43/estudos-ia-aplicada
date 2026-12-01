@@ -5,6 +5,7 @@ ordem: 8
 resumo: "Latência é quanto cada pedido demora, throughput é quantos cabem por segundo; saber a ordem de grandeza de memória, disco e rede e olhar percentis em vez de médias guia qualquer decisão de design."
 tempo_leitura: "13 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/01-junior/numeros-de-latencia.mp4
 ---
 
 ## Em um parágrafo

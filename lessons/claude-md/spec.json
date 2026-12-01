@@ -1,0 +1,324 @@
+{
+ "boxes": [
+  {
+   "id": "s",
+   "x": 330,
+   "y": 540,
+   "icon": "Terminal",
+   "born": "Toda vez que você abre-0.3",
+   "steps": [
+    [
+     "0",
+     "Sessão nova"
+    ],
+    [
+     "E você repete",
+     "Explicações repetidas"
+    ],
+    [
+     "O CLAUDE ponto md é o bilhete",
+     "Sessão lê o bilhete"
+    ],
+    [
+     "Os arquivos se somam",
+     "Camadas carregadas"
+    ],
+    [
+     "E confira o que foi carregado",
+     "/context"
+    ],
+    [
+     "Resumindo",
+     "Sessão"
+    ]
+   ],
+   "hot": [
+    [
+     "E você repete",
+     "O CLAUDE",
+     "red"
+    ],
+    [
+     "O CLAUDE ponto md é o bilhete",
+     "E o AGENTS",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "md",
+   "x": 960,
+   "y": 540,
+   "icon": "FileText",
+   "born": "O CLAUDE ponto md é o bilhete-0.3",
+   "steps": [
+    [
+     "0",
+     "CLAUDE.md"
+    ],
+    [
+     "E o AGENTS ponto md",
+     "CLAUDE.md · AGENTS.md"
+    ],
+    [
+     "A regra de ouro",
+     "Só o que o código não conta"
+    ],
+    [
+     "E não coloque",
+     "Não coloque"
+    ],
+    [
+     "Escreva instruções",
+     "Verificável"
+    ],
+    [
+     "Os arquivos se somam",
+     "Camadas"
+    ],
+    [
+     "A meta é menos",
+     "< 200 linhas"
+    ],
+    [
+     "Dá para importar",
+     "@arquivo"
+    ],
+    [
+     "E o AGENTS ponto md?",
+     "@AGENTS.md"
+    ],
+    [
+     "o comando barra init",
+     "/init: rascunho"
+    ],
+    [
+     "Resumindo",
+     "CLAUDE.md"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "os comandos exatos de teste",
+     "steps": [
+      [
+       "0",
+       "Comandos de teste e lint"
+      ]
+     ],
+     "gone": "E não coloque",
+     "hot": [
+      [
+       "os comandos exatos",
+       "Coloque os lugares"
+      ]
+     ]
+    },
+    {
+     "born": "Coloque os lugares onde",
+     "steps": [
+      [
+       "0",
+       "Onde o código engana"
+      ]
+     ],
+     "gone": "E não coloque"
+    },
+    {
+     "born": "As decisões que não estão",
+     "steps": [
+      [
+       "0",
+       "Decisões fora do repo"
+      ]
+     ],
+     "gone": "E não coloque"
+    },
+    {
+     "born": "precisou corrigir duas vezes",
+     "steps": [
+      [
+       "0",
+       "O que corrigiu duas vezes"
+      ]
+     ],
+     "gone": "E não coloque"
+    },
+    {
+     "born": "a descrição da arquitetura",
+     "steps": [
+      [
+       "0",
+       "✗ Arquitetura e pastas"
+      ]
+     ],
+     "gone": "Escreva instruções"
+    },
+    {
+     "born": "Não coloque procedimentos",
+     "steps": [
+      [
+       "0",
+       "✗ Procedimentos longos"
+      ]
+     ],
+     "gone": "Escreva instruções"
+    },
+    {
+     "born": "nunca coloque segredos",
+     "steps": [
+      [
+       "0",
+       "✗ Segredos"
+      ]
+     ],
+     "gone": "Escreva instruções"
+    },
+    {
+     "born": "o da organização",
+     "steps": [
+      [
+       "0",
+       "Organização"
+      ]
+     ],
+     "gone": "E o AGENTS ponto md?"
+    },
+    {
+     "born": "o seu, o do projeto",
+     "steps": [
+      [
+       "0",
+       "Usuário · projeto"
+      ]
+     ],
+     "gone": "E o AGENTS ponto md?"
+    },
+    {
+     "born": "e um local, só seu",
+     "steps": [
+      [
+       "0",
+       "Local (fora do git)"
+      ]
+     ],
+     "gone": "E o AGENTS ponto md?"
+    }
+   ],
+   "hot": [
+    [
+     "nunca coloque segredos",
+     "Escreva instruções",
+     "red"
+    ],
+    [
+     "importar não economiza",
+     "E comentários",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "h",
+   "x": 1580,
+   "y": 540,
+   "icon": "Shield",
+   "born": "use um hook-0.3",
+   "steps": [
+    [
+     "0",
+     "Hook / permissão"
+    ],
+    [
+     "Resumindo",
+     "Hook: o que não pode falhar"
+    ]
+   ],
+   "hot": [
+    [
+     "use um hook",
+     "Os arquivos",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "md",
+   "b": "s",
+   "born": "O CLAUDE ponto md é o bilhete+0.5",
+   "sigs": [
+    [
+     "para o agente ler no começo",
+     "sand"
+    ],
+    [
+     "só carregam quando",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "md",
+   "b": "h",
+   "born": "use um hook",
+   "sigs": [
+    [
+     "use um hook+0.3",
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "A regra de ouro",
+    "Só o que o código não conta"
+   ],
+   [
+    "E não coloque",
+    "O que não colocar"
+   ],
+   [
+    "Escreva instruções",
+    "Verificável. E contexto, não regra."
+   ],
+   [
+    "Os arquivos se somam",
+    "Camadas, < 200 linhas"
+   ],
+   [
+    "E o AGENTS ponto md?",
+    "CLAUDE.md e AGENTS.md"
+   ],
+   [
+    "Resumindo",
+    "Um bilhete curto, lido sempre."
+   ]
+  ],
+  "windows": [
+   [
+    "A regra de ouro",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "O CLAUDE ponto md é o bilhete",
+  "term": "CLAUDE.md",
+  "def": "o bilhete que o agente lê em toda sessão"
+ },
+ "posterTitle": "CLAUDE.md e AGENTS.md",
+ "posterSub": "O bilhete na porta"
+}

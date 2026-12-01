@@ -1,0 +1,124 @@
+{
+ "title": "Observabilidade",
+ "sub": "A caixa-preta da IA",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Chega uma reclamação: a resposta mandou eu ligar para o suporte, mas o manual explica como cancelar sozinho."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Você olha o painel. A requisição devolveu duzentos, ok. Nenhum erro. E mesmo assim a resposta foi ruim.",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Com modelos de linguagem, sucesso técnico não prova que funcionou. Você precisa ver o que aconteceu dentro da requisição, etapa por etapa."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Isso é observabilidade: a caixa preta do avião do seu sistema de IA. Um registro de tudo o que aconteceu em cada requisição, para investigar depois, com calma.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Três palavras importam. O trace é a requisição inteira. O span é uma etapa dentro dela. E a generation é a chamada ao modelo. Uma conversa inteira vira uma sessão."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Veja o trace da pergunta: como cancelo minha assinatura. Do usuário u cento e vinte e três, na conversa nove."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Primeiro span: reescrever a consulta, doze milissegundos. Segundo: busca híbrida, cento e oitenta milissegundos, vinte trechos."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Terceiro: reranking, duzentos e quarenta milissegundos, cinco trechos. E a generation: o Sonnet, dois vírgula um segundos, três mil e quatrocentos tokens de entrada, trezentos e dez de saída.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora investigue a reclamação, etapa por etapa."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "A busca trouxe o trecho certo? Olhe a saída do span de busca. Se o trecho conta, assinatura, cancelar não está entre os vinte, o problema é a busca."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "O reranking o manteve? Se estava entre os vinte, mas sumiu dos cinco, o culpado é o reranking."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "O prompt o incluiu? Veja a entrada da generation: o trecho chegou ao modelo, ou foi cortado por falta de espaço?"
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "E o modelo o ignorou? Se o trecho estava no prompt, e a resposta o ignorou, o problema é a instrução, ou o modelo.",
+   "concept": true
+  },
+  {
+   "id": "d6",
+   "who": "narr",
+   "text": "Sem trace, você teria só um palpite. Com trace, você aponta a etapa onde a resposta ruim nasceu."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "O que registrar em cada etapa? A entrada, a saída, os tokens, o tempo, e o erro, se houve. E guarde o conteúdo, não só os números: é o texto que mostra o que deu errado."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Mas mascare os dados pessoais antes de enviar para a ferramenta de observabilidade. O log também é um lugar de onde dado vaza.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Use os dois jeitos de olhar. Métricas agregadas mostram tendência: a latência subiu, o custo dobrou. E os traces individuais mostram o porquê."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Para não ficar preso a uma ferramenta, existe o OpenTelemetry, um padrão aberto. As convenções para IA generativa ainda estão em desenvolvimento, então fixe as versões."
+  },
+  {
+   "id": "f2b",
+   "who": "narr",
+   "text": "E se o sistema faz muitas chamadas em paralelo? O trace continua sendo uma árvore: etapas irmãs podem se sobrepor no tempo. O que mantém tudo junto é o contexto, que passa o identificador do trace adiante. Por isso, o usuário e a sessão são definidos uma vez, no topo, e herdados.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "E o mais valioso: traces reais com falha são a matéria prima do seu golden set. Cada reclamação investigada vira um caso de teste.",
+   "concept": true
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "O valor está no hábito. Separe um horário por semana para ler traces, e classificar as causas das falhas. Busca, reranking, prompt ou modelo."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: registre cada etapa da requisição, com entrada, saída, tokens, tempo e erro. Assim você responde onde a resposta ruim nasceu."
+  }
+ ]
+}

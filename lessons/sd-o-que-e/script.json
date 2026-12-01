@@ -1,0 +1,117 @@
+{
+ "title": "O que é system design",
+ "sub": "A planta do sistema",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Antes de assentar o primeiro tijolo, o arquiteto pergunta: quantas pessoas vão morar ali? Tem cadeirante? Vai ter piscina? E só depois desenha."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Uma casa de praia para dois e um prédio de duzentos apartamentos usam os mesmos materiais. Mas os desenhos são completamente diferentes.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Com software é igual. System design é o planejamento de um sistema: quais peças existem, o que cada uma faz, e como elas conversam, para atender o que as pessoas precisam.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "As peças costumam ser de quatro tipos. Os clientes, como o app e o navegador. Os servidores de aplicação, que executam a lógica. O armazenamento, como bancos e arquivos. E as peças de apoio: cache, filas, balanceadores."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Passo um: entender o que se pede. Todo pedido começa vago: faça um encurtador de URL. Antes de desenhar, transforme a frase em requisitos."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Os requisitos funcionais dizem o que o sistema faz. São verbos. O usuário cola uma URL longa e recebe uma curta. Quem abre a curta é levado à longa."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Os não funcionais dizem quão bem ele faz. São adjetivos e números. Latência: redirecionar em menos de cem milissegundos. Vazão: quatro mil por segundo. Disponibilidade: noventa e nove vírgula nove por cento. Durabilidade: nenhum link perdido."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Os funcionais dizem o que construir. Os não funcionais dizem como construir. E são eles que mais mudam o desenho.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Passo dois: a conta de guardanapo. Uma conta rápida, com números redondos, para descobrir a ordem de grandeza do problema."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Suponha cem milhões de URLs novas por mês. Um mês tem cerca de dois vírgula seis milhões de segundos. Dá umas trinta e nove escritas por segundo. Qualquer banco comum aguenta."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Agora a leitura. Encurtadores são lidos muito mais do que escritos: suponha cem cliques por URL. São três mil e novecentas leituras por segundo, na média. E tráfego tem picos."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "E o armazenamento: uns quinhentos bytes por registro. Em um ano, seiscentos gigabytes. Em cinco, uns três terabytes."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "Sem escrever uma linha de código, você descobriu: escrever é fácil, ler é o desafio, na proporção de cem para um. E o volume de dados é moderado. O desenho vai focar em leitura.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Um truque para fazer de cabeça: um milhão de pedidos por dia dá só uns doze por segundo. Um número grande por dia vira um número pequeno por segundo."
+  },
+  {
+   "id": "e1b",
+   "who": "narr",
+   "text": "E um dia tem uns oitenta e seis mil segundos. Para ordem de grandeza, arredonde para cem mil."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Passo três: comece pelo desenho mais simples. Um servidor e um banco. E acrescente uma peça só quando um número mostrar um gargalo."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Se a leitura é o desafio, talvez um cache. Se um servidor não aguenta, mais servidores, com um balanceador na frente. Cada peça desta trilha resolve um problema específico."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "E toda decisão é um trade-off. Um cache deixa a leitura rápida, mas o dado pode ficar velho. Mais servidores aguentam mais, mas custam mais e complicam."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "Sempre diga o que se ganha, e o que se paga.",
+   "concept": true
+  },
+  {
+   "id": "g2z",
+   "who": "narr",
+   "text": "Escolher não é achar a peça perfeita."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: system design é escolher peças e conexões a partir de requisitos, não de tecnologias. Faça a conta de guardanapo, comece simples, e justifique cada peça com um número."
+  }
+ ]
+}

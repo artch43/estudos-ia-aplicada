@@ -1,0 +1,108 @@
+{
+ "title": "Particionamento",
+ "sub": "Dividir os dados",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Uma biblioteca com três milhões de livros. Um prédio só ficaria gigante, e lotado."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Então você abre quatro filiais, e define uma regra para saber em qual filial está cada livro. Por exemplo, pela primeira letra do título. Qualquer leitor aplica a regra e vai direto à filial certa.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Particionar, também chamado de sharding, é dividir um conjunto grande de dados em pedaços, e entregar cada pedaço a uma máquina diferente.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Repare na diferença: replicar copia. Particionar divide. Você particiona quando os dados, ou as escritas, passam do limite de uma máquina só. E na prática, cada partição costuma ter as suas réplicas."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "O objetivo é espalhar os dados e a carga por igual. Uma partição que recebe tudo vira o novo gargalo."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "A primeira estratégia é por intervalo. De A a F na filial um, de G a M na dois, e assim por diante. Ou, com datas, cada mês numa partição."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "É boa para buscar faixas: todos os pedidos de março ficam juntos. Mas favorece partições quentes: se a chave é a data, todas as escritas de hoje caem na mesma partição.",
+   "concept": true
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "A segunda é por hash. Você aplica uma função de hash na chave, e o resultado decide a partição. Ela espalha bem, mesmo com chaves parecidas. Mas perde a ordem: buscar uma faixa exige perguntar a todas."
+  },
+  {
+   "id": "c3x017",
+   "who": "narr",
+   "text": "Uma boa chave de partição é a que aparece em quase todas as consultas, e se distribui bem. O identificador do cliente costuma funcionar."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "E como escolher a partição pelo hash? O jeito ingênuo é o resto da divisão pelo número de máquinas: hash da chave, módulo N."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "O problema aparece quando você adiciona uma máquina. De quatro para cinco, o resto da divisão muda para quase todas as chaves. Quase tudo precisa ser movido. Num sistema grande, isso é uma catástrofe.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "A saída é o consistent hashing, o hashing consistente. Imagine um anel. As máquinas ficam em pontos do anel, e cada chave vai para a primeira máquina seguindo no sentido do relógio."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Quando entra uma máquina nova, ela só pega as chaves do trecho do anel logo antes dela. Só cerca de um sobre N das chaves se move.",
+   "concept": true
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "E para equilibrar, cada máquina ocupa vários pontos no anel: os nós virtuais. Isso espalha melhor, e permite dar mais pontos às máquinas mais potentes."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Mas há um problema que nenhuma regra resolve sozinha: a chave quente. Uma celebridade com cem milhões de seguidores. Todas as leituras do perfil dela caem numa só partição.",
+   "concept": true
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "As saídas: um cache na frente, réplicas extras só daquela chave, ou dividir a chave, acrescentando um sufixo, para espalhar a carga em várias partições."
+  },
+  {
+   "id": "e2x018",
+   "who": "narr",
+   "text": "Repare: o problema não é a regra de divisão. É uma chave só, muito mais popular que as outras."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E rebalancear, mover dados quando o sistema cresce, precisa acontecer sem parar tudo: copiar aos poucos, e só então virar o tráfego. O cliente descobre onde está cada chave por um serviço de roteamento, ou pelo próprio anel."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: particionar divide os dados para passar do limite de uma máquina. Intervalo preserva a ordem, hash espalha. O hash módulo N move quase tudo, o anel move só um sobre N. E chaves quentes pedem cuidado especial."
+  }
+ ]
+}

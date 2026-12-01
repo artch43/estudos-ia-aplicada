@@ -1,0 +1,124 @@
+{
+ "title": "Consenso",
+ "sub": "A maioria decide",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Cinco amigos precisam escolher o restaurante, por mensagem de celular. Alguns ficam sem sinal, outros respondem tarde, e ninguém vê a tela do outro."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "A regra que funciona: vale o restaurante que a maioria confirmou. Três de cinco. Mesmo que dois estejam sumidos, a decisão sai, e não muda depois.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Consenso é o problema de fazer vários computadores concordarem sobre uma única decisão, mesmo quando alguns quebram, e a rede perde ou atrasa mensagens.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Por que é difícil? Porque um computador lento e um computador morto parecem iguais, vistos de fora. E uma mensagem que não chegou pode só estar atrasada."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "A ideia central é a maioria, o quórum. Com cinco nós, a maioria é três."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "E duas maiorias sempre se sobrepõem: qualquer grupo de três, e qualquer outro grupo de três, dividem pelo menos um nó. Por isso nunca há duas decisões conflitantes.",
+   "concept": true
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "E o sistema tolera falhas: com cinco nós, aguenta dois fora do ar. Com três, aguenta um."
+  },
+  {
+   "id": "c3x019",
+   "who": "narr",
+   "text": "Por isso os grupos de consenso têm números ímpares. Com quatro nós, a maioria é três, e você continua tolerando só um. O quarto nó só aumenta o custo."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "O algoritmo mais ensinado é o Raft. Cada nó está em um de três estados: seguidor, candidato ou líder."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Todos começam como seguidores. O líder manda batidas de coração, heartbeats, regularmente. Se um seguidor fica um tempo sem ouvir o líder, vira candidato, aumenta o número do termo, e pede votos."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Cada nó vota uma vez só por termo. Quem recebe a maioria vira o líder daquele termo.",
+   "concept": true
+  },
+  {
+   "id": "d3x020",
+   "who": "narr",
+   "text": "E o tempo de espera de cada seguidor é sorteado. Assim, raramente dois viram candidatos ao mesmo tempo, e a eleição termina rápido."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Agora, as escritas. O cliente manda para o líder. O líder acrescenta a entrada no seu log, e manda para os seguidores. A entrada só está confirmada quando a maioria a gravou."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "E como a maioria tem a entrada, qualquer novo líder, eleito por uma maioria, também a tem. Nada confirmado se perde.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E o líder antigo, que ficou isolado e não sabe que perdeu? Ele pode acordar e tentar escrever."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Os seguidores recusam: o termo dele é menor que o atual. Mas e um recurso externo, como um arquivo, que não conhece termos?"
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Aí entram os leases e os fencing tokens. O lease é uma permissão que expira sozinha. Mas um processo pode pausar, perder o lease e voltar achando que ainda o tem."
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "O fencing token resolve: cada novo dono recebe um número maior. O recurso guarda o maior número que já viu, e recusa qualquer pedido com número menor.",
+   "concept": true
+  },
+  {
+   "id": "e4x021",
+   "who": "narr",
+   "text": "Um pedido do dono antigo, com número velho, simplesmente não passa."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Na prática, quase ninguém implementa consenso do zero. Usa o etcd, o ZooKeeper ou o Consul. O Kubernetes guarda todo o estado do cluster no etcd."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "E consenso serve para metadados e coordenação: quem é o líder, qual a configuração, quem tem a trava. Não para dados volumosos. Cada escrita precisa da maioria, e isso custa tempo.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: consenso é concordar com nós e rede falhos. A maioria garante que duas decisões nunca conflitem. O Raft elege um líder por termo, e só confirma o que a maioria gravou. E o fencing token protege contra o dono antigo."
+  }
+ ]
+}

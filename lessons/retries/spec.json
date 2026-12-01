@@ -1,0 +1,381 @@
+{
+ "boxes": [
+  {
+   "id": "app",
+   "x": 330,
+   "y": 540,
+   "icon": "Code2",
+   "born": "Num dia comum-0.3",
+   "steps": [
+    [
+     "0",
+     "Seu app"
+    ],
+    [
+     "Passo um: classifique",
+     "Classificar o erro"
+    ],
+    [
+     "Passo dois",
+     "SDK · max_retries = 2"
+    ],
+    [
+     "Então não empilhe",
+     "Sem laço extra"
+    ],
+    [
+     "Passo três",
+     "Backoff + jitter"
+    ],
+    [
+     "Aí entra o fallback",
+     "Esgotou: plano B"
+    ],
+    [
+     "Um último cuidado",
+     "Chave de idempotência"
+    ],
+    [
+     "Resumindo",
+     "Seu app"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Queda de rede",
+     "steps": [
+      [
+       "0",
+       "Repetir: rede, timeout, 429, 5xx"
+      ]
+     ],
+     "gone": "Passo dois"
+    },
+    {
+     "born": "nunca repita os erros",
+     "steps": [
+      [
+       "0",
+       "Não repetir: 400, 401, 413"
+      ]
+     ],
+     "gone": "Passo dois",
+     "hot": [
+      [
+       "nunca repita",
+       "O erro de sobrecarga"
+      ]
+     ]
+    },
+    {
+     "born": "Meio segundo",
+     "steps": [
+      [
+       "0",
+       "0,5 s · 1 s · 2 s · 4 s"
+      ]
+     ],
+     "gone": "Quanto o retry ajuda"
+    },
+    {
+     "born": "o jitter",
+     "steps": [
+      [
+       "0",
+       "+ aleatoriedade"
+      ]
+     ],
+     "gone": "Quanto o retry ajuda"
+    }
+   ],
+   "hot": [
+    [
+     "Três tentativas do SDK",
+     "Passo três",
+     "red"
+    ],
+    [
+     "como cobrar um cartão",
+     "Resumindo",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "api",
+   "x": 960,
+   "y": 360,
+   "icon": "Server",
+   "born": "Num dia comum+0.7",
+   "steps": [
+    [
+     "0",
+     "Provedor principal"
+    ],
+    [
+     "Na segunda tentativa",
+     "Falha passageira"
+    ],
+    [
+     "o provedor inteiro",
+     "Fora do ar"
+    ],
+    [
+     "O erro de sobrecarga",
+     "529 · sobrecarga"
+    ],
+    [
+     "Num teste com um servidor",
+     "Servidor falso"
+    ],
+    [
+     "Quanto o retry ajuda",
+     "Falha 50% por tentativa"
+    ],
+    [
+     "Mas com o provedor",
+     "Fora do ar · carga 3×"
+    ],
+    [
+     "Aí entra o fallback",
+     "Principal fora"
+    ],
+    [
+     "Resumindo",
+     "Provedor principal"
+    ]
+   ],
+   "hot": [
+    [
+     "o provedor inteiro",
+     "São dois remédios",
+     "red"
+    ],
+    [
+     "triplica a carga",
+     "Aí entra",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "fb",
+   "x": 960,
+   "y": 760,
+   "icon": "LifeBuoy",
+   "born": "Aí entra o fallback-0.3",
+   "steps": [
+    [
+     "0",
+     "Modelo reserva"
+    ],
+    [
+     "valide o modelo reserva",
+     "Reserva validado por evals"
+    ],
+    [
+     "E registre no trace",
+     "trace: tentativa · modelo"
+    ],
+    [
+     "Resumindo",
+     "Plano B"
+    ]
+   ],
+   "hot": [
+    [
+     "Aí entra o fallback",
+     "Mas valide",
+     "green"
+    ],
+    [
+     "Um reserva que responde mal",
+     "E registre",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "r",
+   "x": 1580,
+   "y": 540,
+   "icon": "BarChart3",
+   "born": "Quanto o retry ajuda-0.3",
+   "steps": [
+    [
+     "0",
+     "Sucesso"
+    ],
+    [
+     "sem retry, metade",
+     "0 retries · 50%"
+    ],
+    [
+     "Com duas repetições, oitenta",
+     "2 retries · 87%"
+    ],
+    [
+     "Com cinco",
+     "5 retries · 98%"
+    ],
+    [
+     "Mas com o provedor",
+     "Fora do ar · 0%"
+    ],
+    [
+     "Aí entra o fallback",
+     "Com fallback · responde"
+    ],
+    [
+     "Resumindo",
+     "Sucesso"
+    ]
+   ],
+   "hot": [
+    [
+     "Com cinco",
+     "Mas com o provedor",
+     "green"
+    ],
+    [
+     "o sucesso fica em zero",
+     "Aí entra",
+     "red"
+    ],
+    [
+     "Aí entra o fallback",
+     "Mas valide",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "app",
+   "b": "api",
+   "born": "Num dia comum+1",
+   "sigs": [
+    [
+     "uma em cada cem",
+     "red",
+     true
+    ],
+    [
+     "Na segunda tentativa",
+     "blue"
+    ],
+    [
+     "o provedor inteiro",
+     "red",
+     true
+    ],
+    [
+     "Num teste com um servidor",
+     "blue"
+    ],
+    [
+     "Num teste com um servidor+1.2",
+     "blue"
+    ],
+    [
+     "Num teste com um servidor+2.6",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Mas com o provedor",
+     "Aí entra o fallback",
+     0.8,
+     "red"
+    ]
+   ]
+  },
+  {
+   "a": "app",
+   "b": "fb",
+   "born": "Aí entra o fallback",
+   "sigs": [
+    [
+     "Aí entra o fallback+0.5",
+     "blue"
+    ],
+    [
+     "Depois de esgotar",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "api",
+   "b": "r",
+   "born": "Quanto o retry ajuda",
+   "sigs": [
+    [
+     "Com duas repetições",
+     "sand"
+    ],
+    [
+     "Com cinco",
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Passo um: classifique",
+    "1. Classifique o erro"
+   ],
+   [
+    "Passo dois",
+    "2. O SDK já repete"
+   ],
+   [
+    "Passo três",
+    "3. Backoff e jitter"
+   ],
+   [
+    "Quanto o retry ajuda",
+    "Retry só cura o passageiro"
+   ],
+   [
+    "Aí entra o fallback",
+    "O plano B"
+   ],
+   [
+    "Um último cuidado",
+    "Efeito colateral: idempotência"
+   ],
+   [
+    "Resumindo",
+    "Repita o passageiro. Tenha um plano B."
+   ]
+  ],
+  "windows": [
+   [
+    "Passo um: classifique",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "São dois remédios diferentes",
+  "term": "Retry e fallback",
+  "def": "ligar de novo, ou ligar para outro número"
+ },
+ "posterTitle": "Retries e fallbacks",
+ "posterSub": "Ligar de novo, ou para outro número"
+}

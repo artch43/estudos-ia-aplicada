@@ -1,0 +1,119 @@
+{
+ "title": "APIs",
+ "sub": "O contrato entre programas",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Num restaurante, você não entra na cozinha. Escolhe um item do cardápio, o garçom leva o pedido, e traz o prato."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "O cardápio é o contrato: o que existe, e como pedir. O garçom é o canal.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Uma API é isso entre programas: o contrato que diz como um programa pede algo a outro. O que pode pedir, em que formato, e o que recebe de volta.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "E um contrato é difícil de mudar. Quando outros programas dependem dele, cada mudança pode quebrar alguém. Por isso merece desenho cuidadoso."
+  },
+  {
+   "id": "b2z",
+   "who": "narr",
+   "text": "Um app antigo, instalado num celular que nunca atualiza, ainda chama a sua API daqui a dois anos."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Existem estilos diferentes. O mais comum é o REST: tudo é um recurso, com um endereço, e você usa os métodos do HTTP. GET para ler, POST para criar, PUT para substituir, DELETE para apagar."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Por exemplo: GET barra clientes barra quarenta e dois barra pedidos traz os pedidos do cliente quarenta e dois."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "O gRPC é para conversa entre serviços: contratos tipados, mensagens binárias e compactas, sobre HTTP dois. Mais rápido, menos legível."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "O GraphQL deixa o cliente escolher exatamente os campos que quer, numa só chamada. Bom para telas que juntam muitos dados.",
+   "concept": true
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "E para tempo real, como um chat ou um jogo, o WebSocket abre um canal nos dois sentidos. Já o SSE é só do servidor para o cliente, ótimo para notificações e para respostas de IA chegando aos poucos."
+  },
+  {
+   "id": "c5b",
+   "who": "narr",
+   "text": "Veja a diferença. Dez mil pessoas com a tela de acompanhamento de entrega aberta. Perguntando a cada cinco segundos, são duas mil requisições por segundo, quase todas respondendo nada mudou."
+  },
+  {
+   "id": "c5c",
+   "who": "narr",
+   "text": "Com SSE, são dez mil conexões abertas, e o servidor só fala quando há novidade."
+  },
+  {
+   "id": "c5d",
+   "who": "narr",
+   "text": "E na prática, uma empresa mistura: REST na borda, para o mundo, gRPC entre os serviços internos, e WebSocket para o chat.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora, três cuidados de desenho. Primeiro, a paginação: nunca devolva tudo de uma vez."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "A paginação por deslocamento é simples: pule vinte, pegue dez. Mas o banco precisa percorrer e descartar os vinte primeiros. Na página mil, isso fica lento. E se alguém inserir um item no meio, você vê um repetido, ou perde um."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "A paginação por cursor diz: me dê dez itens depois do identificador vinte. O banco usa um índice para ir direto ao ponto, e o custo é o mesmo na primeira página e na milésima.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Segundo, o versionamento. Adicionar um campo opcional não quebra ninguém, e não precisa de versão nova."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Mas remover um campo, ou mudar o significado de um, é incompatível. Aí você cria uma versão nova, como barra v dois, e mantém a antiga por um tempo.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Terceiro, a idempotência: repetir sem estragar. A rede falha, e o cliente tenta de novo. Repetir um GET, um PUT ou um DELETE deixa tudo igual. São idempotentes."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Mas repetir um POST cria dois pedidos. A saída é uma chave de idempotência: o cliente manda um identificador único, e o servidor, se já viu aquela chave, devolve o mesmo resultado em vez de criar outro.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: uma API é um contrato, difícil de mudar. Escolha o estilo pelo uso: REST, gRPC, GraphQL ou tempo real. Pagine por cursor, versione só o que quebra, e torne o POST repetível com uma chave."
+  }
+ ]
+}

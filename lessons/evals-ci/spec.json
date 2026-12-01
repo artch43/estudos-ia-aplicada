@@ -1,0 +1,317 @@
+{
+ "boxes": [
+  {
+   "id": "pr",
+   "x": 330,
+   "y": 540,
+   "icon": "GitBranch",
+   "born": "abre um pull request-0.3",
+   "steps": [
+    [
+     "0",
+     "Pull request"
+    ],
+    [
+     "mexe no prompt",
+     "PR: muda o prompt"
+    ],
+    [
+     "Veja o portão",
+     "PR"
+    ],
+    [
+     "Filtre por caminho",
+     "PR: prompt, modelo, busca"
+    ],
+    [
+     "Resumindo",
+     "Pull request"
+    ]
+   ],
+   "hot": [
+    [
+     "e a mudança entra",
+     "as respostas sobre reembolso",
+     "red"
+    ],
+    [
+     "o pull request fica bloqueado",
+     "Veja o portão",
+     "red"
+    ],
+    [
+     "o pull request fica preso",
+     "E tem o ruído",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "ci",
+   "x": 960,
+   "y": 540,
+   "icon": "Activity",
+   "born": "colocar os evals no CI-0.3",
+   "steps": [
+    [
+     "0",
+     "CI · evals"
+    ],
+    [
+     "O CI dispara",
+     "CI roda o golden set"
+    ],
+    [
+     "e calcula a taxa",
+     "Taxa de aprovação"
+    ],
+    [
+     "E compara com um limite",
+     "Limite: 90%"
+    ],
+    [
+     "Na primeira execução",
+     "18/20 · 90%"
+    ],
+    [
+     "Na segunda, só quinze",
+     "15/20 · 75%"
+    ],
+    [
+     "O CI não lê relatórios",
+     "Só o código de saída"
+    ],
+    [
+     "No Promptfoo",
+     "promptfoo eval · sai com 100"
+    ],
+    [
+     "E qual limite usar",
+     "Limite: decisão de produto"
+    ],
+    [
+     "E tem o ruído",
+     "Ruído entre execuções"
+    ],
+    [
+     "rode os casos instáveis",
+     "Repetir · maioria · cache"
+    ],
+    [
+     "E controle o custo",
+     "PR: menor · noite: completo"
+    ],
+    [
+     "Marque o job",
+     "Job obrigatório"
+    ],
+    [
+     "E guarde os resultados",
+     "Histórico de execuções"
+    ],
+    [
+     "Resumindo",
+     "CI · evals"
+    ]
+   ],
+   "hot": [
+    [
+     "O script termina com código zero",
+     "Na segunda",
+     "green"
+    ],
+    [
+     "O script termina com código cem",
+     "O CI não lê",
+     "red"
+    ],
+    [
+     "passou ontem, falhou hoje",
+     "Para lidar",
+     "red"
+    ],
+    [
+     "Marque o job",
+     "E guarde",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "gate",
+   "x": 1580,
+   "y": 540,
+   "icon": "Shield",
+   "born": "Como um segurança na porta-0.3",
+   "steps": [
+    [
+     "0",
+     "Portão"
+    ],
+    [
+     "Acima do limite",
+     "Pode entrar"
+    ],
+    [
+     "Abaixo, o job falha",
+     "Bloqueado"
+    ],
+    [
+     "Na primeira execução",
+     "saída 0 · entra"
+    ],
+    [
+     "Na segunda, só quinze",
+     "saída 100 · bloqueado"
+    ],
+    [
+     "Zero é sucesso",
+     "0 = sucesso"
+    ],
+    [
+     "Sem isso, o bloqueio é só visual",
+     "Só visual?"
+    ],
+    [
+     "Uma queda de um ponto",
+     "Tendência"
+    ],
+    [
+     "Resumindo",
+     "Portão de qualidade"
+    ]
+   ],
+   "hot": [
+    [
+     "Acima do limite",
+     "Abaixo",
+     "green"
+    ],
+    [
+     "Abaixo, o job falha",
+     "Veja o portão",
+     "red"
+    ],
+    [
+     "termina com código zero",
+     "Na segunda",
+     "green"
+    ],
+    [
+     "termina com código cem",
+     "O CI não lê",
+     "red"
+    ],
+    [
+     "o bloqueio é só visual",
+     "E guarde",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "pr",
+   "b": "ci",
+   "born": "O CI dispara",
+   "sigs": [
+    [
+     "O CI dispara",
+     "blue"
+    ],
+    [
+     "Na primeira execução",
+     "blue"
+    ],
+    [
+     "Na segunda, só quinze",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "E controle o custo",
+     "Dois detalhes",
+     1.5,
+     "blue"
+    ],
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "ci",
+   "b": "gate",
+   "born": "E compara com um limite",
+   "sigs": [
+    [
+     "E compara com um limite+0.4",
+     "sand"
+    ],
+    [
+     "termina com código zero",
+     "green"
+    ],
+    [
+     "termina com código cem",
+     "red"
+    ],
+    [
+     "Zero é sucesso",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo+1",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Veja o portão",
+    "O portão de qualidade"
+   ],
+   [
+    "E qual limite usar",
+    "100% com juiz LLM: alarme falso"
+   ],
+   [
+    "E tem o ruído",
+    "Ruído e custo"
+   ],
+   [
+    "Dois detalhes",
+    "Obrigatório e com histórico"
+   ],
+   [
+    "Resumindo",
+    "Qualidade caiu? Não entra."
+   ]
+  ],
+  "windows": [
+   [
+    "Veja o portão",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "colocar os evals no CI",
+  "term": "Evals no CI",
+  "def": "o golden set rodando sozinho a cada mudança"
+ },
+ "posterTitle": "Evals no CI",
+ "posterSub": "O portão de qualidade"
+}

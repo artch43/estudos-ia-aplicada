@@ -5,6 +5,7 @@ ordem: 9
 resumo: "Busca em texto funciona com um índice invertido (palavra para documentos) e um ranking como o BM25; o índice vive num motor próprio, como Elasticsearch, e precisa ser mantido em sincronia com o banco."
 tempo_leitura: "13 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/02-pleno/busca.mp4
 ---
 
 ## Em um parágrafo
@@ -103,7 +104,7 @@ Uma característica importante: a busca é **quase em tempo real** (near real-ti
 3. **Fila de eventos.** Cada mudança no banco publica um evento numa fila, e um consumidor atualiza o índice. Para não perder eventos, se usa o padrão **outbox**: o evento é gravado no próprio banco, na mesma transação da mudança, e um processo o repassa para a fila [6]. O consumidor deve ser **idempotente** (aplicar o mesmo evento duas vezes dá o mesmo resultado), porque a entrega pode se repetir (veja [Filas, pub/sub e eventos](04-filas-e-eventos.md)).
 4. **CDC (Change Data Capture, captura de mudanças).** Uma ferramenta como o Debezium lê o log de transações do banco e transforma cada mudança em evento, sem mexer no código da aplicação [7].
 
-![Fluxo da API que grava o pedido no PostgreSQL, passando por log de transações ou outbox, Debezium (CDC), tópico de eventos e consumidor idempotente até o índice no Elasticsearch (3 shards, 1 réplica). O atraso total é de cerca de 1 a 3 s; uma reindexação completa noturna corrige divergências.](./img/banco-para-indice.png)
+![A API grava o pedido no PostgreSQL, a fonte da verdade (via log de transações ou outbox). O Debezium (CDC) lê as mudanças e publica num tópico de eventos; um consumidor idempotente consome e atualiza o documento no Elasticsearch (3 shards, 1 réplica). As mudanças chegam em 1 a 3 s, e uma reindexação noturna corrige divergências.](./img/banco-para-indice.png)
 
 Kleppmann trata a manutenção de índices derivados, como o de busca, a partir de um fluxo de mudanças do banco [8]. Uma boa prática é combinar métodos: eventos para o fluxo normal e uma reindexação completa ocasional (ou **reconciliação**) para corrigir qualquer divergência que escapou. Ao reindexar, crie um índice novo e troque um **alias** quando ele estiver pronto, em vez de apagar o antigo; assim não há tempo fora do ar.
 

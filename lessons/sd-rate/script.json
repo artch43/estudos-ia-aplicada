@@ -1,0 +1,107 @@
+{
+ "title": "Rate limiting",
+ "sub": "A catraca do serviço",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Na catraca do metrô, passa uma pessoa por vez. Não por maldade: a plataforma não aguenta mil pessoas de uma vez, e ninguém deve furar a fila inteira sozinho."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Rate limiting é a catraca do seu serviço. O limitador conta quantas requisições cada cliente fez, e, passando do limite, responde: muitas requisições, tente mais tarde.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Ele protege contra três coisas. Abuso, como um robô testando senhas. Sobrecarga, como um cliente com um bug, num laço sem fim. E custo, quando cada chamada gasta dinheiro, como uma chamada a um modelo de IA."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "E onde colocar? Na borda, num gateway de API, antes de qualquer trabalho. Ou dentro do serviço, quando o limite depende de regras do negócio, como o plano do cliente."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Agora, os algoritmos. Imagine um limite de cinco requisições a cada dez segundos."
+  },
+  {
+   "id": "c1x018",
+   "who": "narr",
+   "text": "É pouco, de propósito, para ver a conta."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "O primeiro é a janela fixa: um contador por cliente, que zera a cada dez segundos. É simples e leve."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Mas tem o efeito de borda. O cliente manda cinco aos nove segundos, no fim da primeira janela, e mais cinco aos dez, no começo da segunda. Dez requisições em um segundo, e as duas janelas acham que está tudo bem.",
+   "concept": true
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "O segundo é a janela deslizante: guarda o horário de cada requisição, e a cada nova, conta só as dos últimos dez segundos. Resolve a borda, mas gasta memória, um horário por requisição."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "O terceiro é o balde de fichas, o token bucket. Cada cliente tem um balde que enche a um ritmo constante, até um máximo. Cada requisição gasta uma ficha. Sem ficha, recusa."
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "Ele permite rajadas controladas: quem ficou parado acumula fichas, e pode gastar várias de uma vez. É o padrão da indústria.",
+   "concept": true
+  },
+  {
+   "id": "c7",
+   "who": "narr",
+   "text": "E há o balde furado: as requisições entram num balde, e saem por um furo, num ritmo constante. Bom para suavizar o tráfego que vai para um sistema sensível."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Com vários servidores, o limitador precisa de um estado compartilhado, senão cada servidor conta sozinho, e o cliente ganha cinco vezes o limite."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "O lugar comum é o Redis. E as operações precisam ser atômicas: se o código lê o contador, soma em memória e grava, duas requisições simultâneas leem o mesmo valor, e uma some. Por isso se usam comandos atômicos, ou scripts que rodam inteiros dentro do Redis.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "E decida o que fazer se o Redis cair. Deixar passar tudo protege a experiência, e arrisca a sobrecarga. Bloquear tudo protege o sistema, e derruba o produto."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Por fim, o que responder. O código quatrocentos e vinte e nove, muitas requisições. Com o cabeçalho Retry After, dizendo quantos segundos esperar. E, de preferência, cabeçalhos com o limite e quanto ainda resta."
+  },
+  {
+   "id": "e1x017",
+   "who": "narr",
+   "text": "Assim o cliente sabe quanto ainda pode pedir, e quando a cota volta, sem precisar adivinhar."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "E do outro lado, o cliente deve respeitar o Retry After, ou esperar com backoff e jitter. Tentar de novo na hora só piora.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Resumindo: rate limiting controla quantas requisições cada cliente faz por período. Janela fixa é simples e tem a borda, janela deslizante é precisa, e o balde de fichas é o padrão. Estado compartilhado, operações atômicas, e quatrocentos e vinte e nove com o tempo de espera."
+  }
+ ]
+}

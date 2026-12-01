@@ -1,0 +1,123 @@
+{
+ "title": "Feed de rede social",
+ "sub": "O jornal de cada um",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "O feed é o jornal personalizado que cada pessoa recebe ao abrir o app. Imagine uma banca com cem milhões de assinantes, cada um querendo um jornal só com o que os seus amigos publicaram."
+  },
+  {
+   "id": "a1x015",
+   "who": "narr",
+   "text": "Esse é um dos estudos de caso mais clássicos de entrevista, porque a resposta óbvia quebra com números reais."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Há duas formas de montar. Na escrita: assim que alguém publica, o sistema entrega uma cópia na caixa de correio de cada seguidor. Abrir o feed é só pegar a caixa. Isso é o push.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Na leitura: nada é entregue antes. Quando você abre o app, o sistema busca os posts de cada pessoa que você segue, e monta o feed na hora. Isso é o pull.",
+   "concept": true
+  },
+  {
+   "id": "b2x016",
+   "who": "narr",
+   "text": "O push gasta na escrita, e deixa a leitura barata. O pull economiza na escrita, e paga na leitura. Qual vence? Depende das contas."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Agora, as contas. Doze mil leituras de feed por segundo, e duzentos e trinta posts por segundo."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "No push, cada post de uma conta comum, com duzentos seguidores, vira duzentas gravações. São quarenta e seis mil gravações por segundo. Pesado, mas possível."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "No pull, cada feed aberto consulta duzentas pessoas. Doze mil vezes duzentos: dois vírgula quatro milhões de consultas por segundo. Muito pior."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Então o push vence? Quase. E a celebridade com dez milhões de seguidores? Um post dela vira dez milhões de gravações, de uma vez.",
+   "concept": true
+  },
+  {
+   "id": "c4x017",
+   "who": "narr",
+   "text": "E pior: um ator com cinquenta milhões de seguidores posta três vezes por dia. Cada post enfileira milhões de entregas, e os posts das contas comuns ficam esperando atrás."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "O que decide não é o número de posts. É a distribuição de seguidores."
+  },
+  {
+   "id": "d1x021",
+   "who": "narr",
+   "text": "Poucas contas gigantes estragam a conta inteira."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "A saída é o híbrido: push para as contas comuns, e pull para as celebridades. Na hora de abrir o feed, o sistema pega a caixa pronta, busca os posts recentes das poucas celebridades que você segue, e mistura.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E as caixas de entrada guardam só identificadores, em memória, num Redis. O conteúdo dos posts é buscado depois, em lote, num cache separado."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Usuários inativos nem recebem push: quem não abre o app há um mês tem o feed montado por pull, quando voltar."
+  },
+  {
+   "id": "e2x018",
+   "who": "narr",
+   "text": "Isso economiza memória com quem quase nunca aparece, e muitas redes têm milhões de contas assim."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E a ordem? Ranking em duas etapas. Primeiro, juntar candidatos de forma barata: algumas centenas de posts recentes. Depois, dar uma nota a cada um, com um modelo, e ordenar.",
+   "concept": true
+  },
+  {
+   "id": "f1x019",
+   "who": "narr",
+   "text": "A primeira etapa precisa ser rápida e barata, porque roda para todo feed aberto. A segunda pode ser cara, porque só olha algumas centenas de posts."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "E se a entrega atrasar uns segundos? Tudo bem. Um post que aparece no feed do seu amigo três segundos depois não incomoda ninguém."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "Aceitar a consistência eventual no feed é o que torna o sistema disponível e escalável.",
+   "concept": true
+  },
+  {
+   "id": "g2x020",
+   "who": "narr",
+   "text": "E apagar um post? Ele some da fonte, e as caixas que ainda têm o identificador simplesmente ignoram o que não existe mais."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: push entrega na escrita, pull monta na leitura. O que decide é a distribuição de seguidores. O híbrido usa push para contas comuns e pull para celebridades. Caixas guardam identificadores, e o ranking vem em duas etapas."
+  }
+ ]
+}

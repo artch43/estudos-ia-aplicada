@@ -5,6 +5,7 @@ ordem: 6
 resumo: "Batch processa montes de dados parados de tempos em tempos; stream processa cada evento assim que chega; a escolha troca latência por simplicidade e custo."
 tempo_leitura: "11 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/03-senior/batch-e-stream.mp4
 ---
 
 ## Em um parágrafo

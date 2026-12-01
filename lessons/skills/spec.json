@@ -1,0 +1,351 @@
+{
+ "boxes": [
+  {
+   "id": "ag",
+   "x": 960,
+   "y": 200,
+   "icon": "logo:claude",
+   "born": "Você explica ao agente-0.3",
+   "steps": [
+    [
+     "0",
+     "Agente"
+    ],
+    [
+     "o agente esqueceu ontem",
+     "Esqueceu a regra"
+    ],
+    [
+     "O Claude Code tem cinco",
+     "Agente + 5 ferramentas"
+    ],
+    [
+     "Resumindo",
+     "Agente"
+    ]
+   ],
+   "hot": [
+    [
+     "o agente esqueceu",
+     "O Claude Code tem",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "tools",
+   "x": 960,
+   "y": 620,
+   "icon": "Wrench",
+   "born": "O Claude Code tem cinco-0.3",
+   "steps": [
+    [
+     "0",
+     "Cinco ferramentas"
+    ],
+    [
+     "Como escolher",
+     "A dor diz qual"
+    ],
+    [
+     "Resumindo",
+     "Cinco ferramentas"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Skills, que são receitas",
+     "steps": [
+      [
+       "0",
+       "Skill · receita"
+      ],
+      [
+       "Até ser usada",
+       "Skill · só nome e descrição"
+      ],
+      [
+       "Repetiu o mesmo procedimento",
+       "Skill · 3× o mesmo passo"
+      ]
+     ],
+     "hot": [
+      [
+       "Primeiro, as skills",
+       "Segundo, os subagentes"
+      ],
+      [
+       "Repetiu o mesmo procedimento",
+       "Uma regra que nunca"
+      ]
+     ]
+    },
+    {
+     "born": "Subagentes, ajudantes",
+     "steps": [
+      [
+       "0",
+       "Subagente · contexto próprio"
+      ],
+      [
+       "paralelismo, isolamento",
+       "Subagente · paralelo, isolado, revisor"
+      ],
+      [
+       "Uma pesquisa que encheria",
+       "Subagente · pesquisa grande"
+      ]
+     ],
+     "hot": [
+      [
+       "Segundo, os subagentes",
+       "Terceiro, os hooks"
+      ],
+      [
+       "Uma pesquisa que encheria",
+       "Precisa de um sistema"
+      ]
+     ]
+    },
+    {
+     "born": "Comandos, atalhos",
+     "steps": [
+      [
+       "0",
+       "Comando · atalho /"
+      ]
+     ],
+     "hot": [
+      [
+       "E os comandos",
+       "Segundo"
+      ]
+     ]
+    },
+    {
+     "born": "Hooks, gatilhos",
+     "steps": [
+      [
+       "0",
+       "Hook · sempre roda"
+      ],
+      [
+       "se sair com o código dois",
+       "Hook · exit 2 bloqueia"
+      ],
+      [
+       "Uma regra que nunca pode",
+       "Hook · regra sem exceção"
+      ]
+     ],
+     "hot": [
+      [
+       "Terceiro, os hooks",
+       "Quarto, o MCP"
+      ],
+      [
+       "Uma regra que nunca",
+       "Uma pesquisa"
+      ]
+     ]
+    },
+    {
+     "born": "E MCP, conexões",
+     "steps": [
+      [
+       "0",
+       "MCP · serviço externo"
+      ],
+      [
+       "Precisa de um sistema externo",
+       "MCP · sistema externo"
+      ]
+     ],
+     "hot": [
+      [
+       "Quarto, o MCP",
+       "Como escolher"
+      ],
+      [
+       "Precisa de um sistema",
+       "E crie"
+      ]
+     ]
+    }
+   ],
+   "hot": []
+  },
+  {
+   "id": "md",
+   "x": 330,
+   "y": 620,
+   "icon": "FileText",
+   "born": "mesmo estando no CLAUDE-0.3",
+   "steps": [
+    [
+     "0",
+     "CLAUDE.md · skills"
+    ],
+    [
+     "O CLAUDE ponto md e as skills",
+     "Instrução: pode ser ignorada"
+    ],
+    [
+     "Corrigiu o mesmo erro",
+     "Linha no CLAUDE.md"
+    ],
+    [
+     "Resumindo",
+     "Instrução"
+    ]
+   ],
+   "hot": [
+    [
+     "O CLAUDE ponto md e as skills",
+     "Os hooks",
+     "red"
+    ],
+    [
+     "Corrigiu o mesmo erro",
+     "Repetiu",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "hk",
+   "x": 1590,
+   "y": 620,
+   "icon": "Shield",
+   "born": "Os hooks e as regras de negação-0.3",
+   "steps": [
+    [
+     "0",
+     "Hook · deny: imposto"
+    ],
+    [
+     "Para proteger o arquivo",
+     "PreToolUse: confere o caminho"
+    ],
+    [
+     "se sair com o código dois",
+     "exit 2 · edição bloqueada"
+    ],
+    [
+     "E um hook custa zero",
+     "Zero de contexto"
+    ],
+    [
+     "Resumindo",
+     "Imposto"
+    ]
+   ],
+   "hot": [
+    [
+     "são impostos pelo programa",
+     "Para proteger",
+     "green"
+    ],
+    [
+     "a edição é bloqueada",
+     "E um hook",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "ag",
+   "b": "tools",
+   "born": "O Claude Code tem cinco",
+   "sigs": [
+    [
+     "Até ser usada",
+     "sand",
+     true
+    ],
+    [
+     "Eles leem, pesquisam",
+     "blue"
+    ],
+    [
+     "e devolvem só um resumo",
+     "sand",
+     true
+    ],
+    [
+     "Quarto, o MCP",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "md",
+   "b": "tools",
+   "born": "O CLAUDE ponto md e as skills"
+  },
+  {
+   "a": "tools",
+   "b": "hk",
+   "born": "Os hooks e as regras de negação",
+   "sigs": [
+    [
+     "Para proteger o arquivo",
+     "blue"
+    ],
+    [
+     "se sair com o código dois",
+     "red",
+     true
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Primeiro, as skills",
+    "Skills e comandos"
+   ],
+   [
+    "Segundo, os subagentes",
+    "Subagentes: paralelo e isolado"
+   ],
+   [
+    "Terceiro, os hooks",
+    "Hooks: sempre rodam"
+   ],
+   [
+    "Como escolher",
+    "A dor diz qual ferramenta"
+   ],
+   [
+    "Resumindo",
+    "Instrução pode falhar. Hook, não."
+   ]
+  ],
+  "windows": [
+   [
+    "Primeiro, as skills",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "O Claude Code tem cinco ferramentas",
+  "term": "Cinco ferramentas",
+  "def": "skills, subagentes, comandos, hooks e MCP"
+ },
+ "posterTitle": "Skills, subagentes e hooks",
+ "posterSub": "Ensinar e impor"
+}

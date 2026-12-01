@@ -5,6 +5,7 @@ ordem: 4
 resumo: "Filas e logs de eventos desacoplam quem produz trabalho de quem o executa, absorvem picos e permitem repetir o que falhou; o preço é lidar com duplicatas, ordem e mensagens que nunca dão certo."
 tempo_leitura: "14 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/02-pleno/filas-e-eventos.mp4
 ---
 
 ## Em um parágrafo

@@ -1,0 +1,129 @@
+{
+ "title": "PII",
+ "sub": "Dados que identificam pessoas",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Uma cliente escreve no chat: oi, sou Maria Souza, CPF tal, e-mail tal. Meu cartão não passa."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Essa mensagem vai para o modelo. Fica gravada no log. Entra no cache. E, se você indexa as conversas, vai parar no banco de busca do RAG."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "É como uma folha de papel com os dados dela passando de mão em mão. Cada fotocópia é mais um lugar de onde ela pode vazar, um dia.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Esses dados têm nome: PII, informação que identifica uma pessoa. Nome, CPF, e-mail, telefone, endereço.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "O caminho seguro é encontrar esses dados e mascarar antes que se espalhem, e guardar só o que for necessário."
+  },
+  {
+   "id": "b2b",
+   "who": "narr",
+   "text": "Não é só boa prática. Um vazamento expõe pessoas reais, e a empresa responde por isso."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Antes de escolher ferramenta, desenhe o caminho. O dado pessoal escorre por quatro pontos."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Na entrada do usuário, antes de chamar o modelo. Nos documentos, antes de indexar no RAG. Na saída do modelo, antes de mostrar ou gravar. E nos logs e traces, antes de enviar à observabilidade.",
+   "concept": true
+  },
+  {
+   "id": "c2b",
+   "who": "narr",
+   "text": "E proteja também o índice do RAG: guarde a permissão de cada documento, para que a busca de um usuário nunca traga dados de outro."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora, a detecção, passo a passo. A ferramenta de referência, de código aberto, é o Presidio, da Microsoft, que também lê texto em imagens."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Primeiro, analisar: ele percorre o texto e, para cada trecho suspeito, devolve o tipo, a posição e uma pontuação de confiança."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Segundo, validar. Um padrão de onze dígitos casa com muita coisa que não é CPF, como um número de protocolo. O dígito verificador resolve: os dois últimos dígitos são calculados a partir dos nove primeiros."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Atenção: o Presidio não traz o CPF, nem outras entidades brasileiras. Você cria os seus detectores, com essa conta.",
+   "concept": true
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "Terceiro, decidir quais tipos mascarar, e qual confiança mínima aceitar. E quarto, anonimizar: cada trecho vira um rótulo, como pessoa um, CPF um, e-mail um."
+  },
+  {
+   "id": "d6",
+   "who": "narr",
+   "text": "No teste, o nome, o CPF, o e-mail e o telefone foram achados e trocados. O final do cartão ficou intacto: ninguém pediu para procurar cartão, e quatro dígitos soltos não identificam ninguém."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Nenhum detector acha tudo. Calibre o limite de confiança com exemplos rotulados, e priorize não deixar dado passar.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Duas formas de mascarar. A pseudonimização troca o dado por um rótulo, e guarda uma tabela para voltar. Útil quando você precisa do dado no fim, como para responder à Maria pelo nome."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Mas atenção: com a tabela, o dado continua sendo pessoal, e a tabela precisa de proteção."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "A redação irreversível apaga o dado de vez. É mais segura quando o modelo não precisa dele.",
+   "concept": true
+  },
+  {
+   "id": "f3b",
+   "who": "narr",
+   "text": "Na dúvida, prefira não mandar o dado ao modelo. O que não entra, não vaza.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "E a lei? A LGPD pede finalidade, necessidade e segurança. Dá direitos às pessoas, como pedir a eliminação dos dados, e prevê sanções. Decisões legais são do jurídico, mas o desenho do sistema é seu."
+  },
+  {
+   "id": "g1b",
+   "who": "narr",
+   "text": "E a OWASP lembra: proibir no prompt que o modelo revele dados não protege nada. A proteção está em não deixar o dado chegar até ele."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: mapeie por onde o dado passa, detecte e mascare em quatro pontos, valide com o dígito verificador, e guarde só o necessário."
+  }
+ ]
+}

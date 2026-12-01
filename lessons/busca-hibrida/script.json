@@ -1,0 +1,155 @@
+{
+ "title": "Busca híbrida",
+ "sub": "Palavras e significado juntos",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Imagine dois assistentes numa biblioteca."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "O primeiro é ótimo quando você diz o título ou o código exato. Mas não entende sinônimos."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "O segundo entende o que você quer dizer. Mas se atrapalha com nomes e códigos."
+  },
+  {
+   "id": "a4",
+   "who": "narr",
+   "text": "Perguntar aos dois e juntar as respostas funciona melhor que escolher um. Isso é a busca híbrida.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "O primeiro assistente é o BM25, uma fórmula clássica de busca por palavras. Ela se apoia em três ideias."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Palavra rara vale mais. Reembolso diz mais sobre um texto do que a palavra de."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Repetir ajuda, mas com limite. Cinquenta repetições valem pouco mais que o dobro de uma."
+  },
+  {
+   "id": "b4",
+   "who": "narr",
+   "text": "E texto curto ganha de texto longo. Um texto quatro vezes maior que a média fica com menos da metade da nota.",
+   "concept": true
+  },
+  {
+   "id": "b4b",
+   "who": "narr",
+   "text": "Esses dois limites têm botões: o k um controla a saturação, e o b controla o peso do tamanho. O Elasticsearch usa um vírgula dois e zero vírgula sete cinco por padrão."
+  },
+  {
+   "id": "b5",
+   "who": "narr",
+   "text": "Antes, o texto passa por uma análise: separa as palavras, tira as muito comuns e reduz variações à raiz. Bancos e banco viram a mesma coisa. E essa análise depende do idioma."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Agora veja os dois em ação, numa base de cinco pedaços."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Primeira pergunta: erro E quatro zero dois um, nota fiscal. Tem um código exato."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "O BM25 coloca em primeiro o pedaço certo, o único que contém esse código."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "A busca vetorial coloca em primeiro o erro E quatro zero dois dois. Outro código. No mapa de significados, os dois são vizinhos.",
+   "concept": true
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "Segunda pergunta: quero desistir do serviço. Nenhuma palavra em comum com o artigo certo, que fala em encerrar o plano."
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "O BM25 não acha nada. A busca vetorial acha, em primeiro.",
+   "concept": true
+  },
+  {
+   "id": "c7",
+   "who": "narr",
+   "text": "Cada busca cobre o ponto cego da outra."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Mas como juntar as duas listas? As notas não se comparam. A do BM25 não tem teto. A do vetor fica entre menos um e um. Somar é como somar metros e quilos.",
+   "concept": true
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "A saída mais simples ignora as notas e usa só a posição. Chama-se fusão recíproca de rankings."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Para cada lista em que o texto aparece, some um dividido por sessenta mais a posição."
+  },
+  {
+   "id": "d3b",
+   "who": "narr",
+   "text": "Um texto no topo de qualquer lista pontua bem, e quem aparece nas duas soma pontos das duas. Quase não precisa de ajuste, e não exige dados rotulados."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "O pedaço certo foi primeiro no BM25 e segundo no vetor: um sobre sessenta e um, mais um sobre sessenta e dois. Dá zero vírgula zero três dois cinco."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "O erro vizinho foi primeiro só no vetor, e terceiro no BM25. Fica logo atrás. O texto certo ganha, mesmo com o vetor errando a ordem.",
+   "concept": true
+  },
+  {
+   "id": "d6",
+   "who": "narr",
+   "text": "Sessenta é o padrão do Elasticsearch, mas outras ferramentas usam outros valores. E dá para normalizar as notas e somar com pesos, com mais controle e mais ajuste. Comece pela fusão por posição."
+  },
+  {
+   "id": "d6b",
+   "who": "narr",
+   "text": "E onde fazer a fusão? No seu código, juntando as duas listas. Ou dentro do banco: no Postgres, numa consulta só, ou no Qdrant, que já faz buscas híbridas.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Um cuidado no Postgres: a função de ranking de texto que vem nele não é BM25. Para BM25 de verdade, use uma extensão ou outro motor."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "E meça. Compare só vetorial, só palavras e a híbrida, nas suas perguntas.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Resumindo: palavras exatas e significado cobrem os pontos cegos um do outro. Rode as duas buscas e funda pela posição."
+  }
+ ]
+}

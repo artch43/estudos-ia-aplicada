@@ -1,0 +1,428 @@
+{
+ "boxes": [
+  {
+   "id": "tk",
+   "x": 330,
+   "y": 540,
+   "icon": "Inbox",
+   "born": "Você quer resumir tickets-0.3",
+   "steps": [
+    [
+     "0",
+     "Ticket de suporte"
+    ],
+    [
+     "Que horas abrem",
+     "Que horas abrem?"
+    ],
+    [
+     "Compare três estratégias",
+     "Compare 3 estratégias…"
+    ],
+    [
+     "Uma lê o sentimento",
+     "Ticket de suporte"
+    ]
+   ],
+   "hot": [
+    [
+     "Que horas abrem",
+     "Compare três",
+     "blue"
+    ],
+    [
+     "Compare três estratégias",
+     "Paralelização",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "id": "wf",
+   "x": 960,
+   "y": 540,
+   "icon": "Workflow",
+   "born": "Então você desenha-0.3",
+   "steps": [
+    [
+     "0",
+     "Caminho no código"
+    ],
+    [
+     "Isso é um workflow",
+     "Workflow"
+    ],
+    [
+     "São cinco padrões",
+     "Cinco padrões"
+    ],
+    [
+     "bibliotecas como o LangGraph",
+     "LangGraph · grafo"
+    ],
+    [
+     "Imagine um fluxo de dez passos",
+     "Fluxo de 10 passos"
+    ],
+    [
+     "Com estado durável",
+     "Estado durável"
+    ],
+    [
+     "E com retry por passo",
+     "Retry por passo"
+    ],
+    [
+     "precisam ser idempotentes",
+     "Idempotente: chave única"
+    ],
+    [
+     "E quando usar",
+     "Do simples ao agente"
+    ],
+    [
+     "Resumindo",
+     "Workflow"
+    ]
+   ],
+   "hot": [
+    [
+     "cai no sexto",
+     "Com estado durável",
+     "red"
+    ],
+    [
+     "retoma de onde parou",
+     "E com retry",
+     "green"
+    ],
+    [
+     "pode enviar duas vezes",
+     "Por isso, passos",
+     "red"
+    ],
+    [
+     "precisam ser idempotentes",
+     "Ferramentas de workflow",
+     "green"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Primeiro, extrair",
+     "steps": [
+      [
+       "0",
+       "1. Extrair pontos"
+      ],
+      [
+       "Encadeamento: uma chamada",
+       "Encadeamento"
+      ],
+      [
+       "Os nós são funções",
+       "nó: extrair"
+      ]
+     ],
+     "gone": "Imagine um fluxo de dez",
+     "hot": [
+      [
+       "Encadeamento",
+       "Roteamento"
+      ]
+     ]
+    },
+    {
+     "born": "Depois, resumir",
+     "steps": [
+      [
+       "0",
+       "2. Resumir numa frase"
+      ],
+      [
+       "Roteamento: uma função",
+       "Roteamento"
+      ],
+      [
+       "As arestas dão a ordem",
+       "nó: resumir"
+      ]
+     ],
+     "gone": "Imagine um fluxo de dez",
+     "hot": [
+      [
+       "Roteamento",
+       "Paralelização"
+      ]
+     ]
+    },
+    {
+     "born": "Paralelização",
+     "steps": [
+      [
+       "0",
+       "Paralelização"
+      ]
+     ],
+     "gone": "bibliotecas como o LangGraph",
+     "hot": [
+      [
+       "Paralelização",
+       "Orquestrador e auxiliares"
+      ]
+     ]
+    },
+    {
+     "born": "Orquestrador e auxiliares",
+     "steps": [
+      [
+       "0",
+       "Orquestrador e auxiliares"
+      ]
+     ],
+     "gone": "bibliotecas como o LangGraph",
+     "hot": [
+      [
+       "Orquestrador e auxiliares",
+       "E avaliador"
+      ]
+     ]
+    },
+    {
+     "born": "E avaliador e otimizador",
+     "steps": [
+      [
+       "0",
+       "Avaliador e otimizador"
+      ]
+     ],
+     "gone": "bibliotecas como o LangGraph",
+     "hot": [
+      [
+       "E avaliador",
+       "Na prática"
+      ]
+     ]
+    },
+    {
+     "born": "Imagine um fluxo de dez",
+     "steps": [
+      [
+       "0",
+       "Passos 1 a 5 · ok"
+      ],
+      [
+       "recomeça do zero",
+       "Passos 1 a 5 · pagos de novo"
+      ],
+      [
+       "Com estado durável",
+       "Passos 1 a 5 · gravados"
+      ]
+     ],
+     "gone": "E quando usar",
+     "hot": [
+      [
+       "recomeça do zero",
+       "Com estado durável"
+      ]
+     ]
+    },
+    {
+     "born": "cai no sexto",
+     "steps": [
+      [
+       "0",
+       "Passo 6 · caiu"
+      ],
+      [
+       "retoma de onde parou",
+       "Passo 6 · retomado"
+      ],
+      [
+       "E com retry",
+       "Passo 6 · retry com espera"
+      ]
+     ],
+     "gone": "E quando usar",
+     "hot": [
+      [
+       "cai no sexto",
+       "Com estado durável"
+      ],
+      [
+       "retoma de onde parou",
+       "Mas atenção"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m",
+   "x": 1580,
+   "y": 540,
+   "icon": "logo:claude",
+   "born": "chama o modelo só nos pontos-0.3",
+   "steps": [
+    [
+     "0",
+     "Modelo"
+    ],
+    [
+     "vai para um modelo pequeno",
+     "Modelo pequeno"
+    ],
+    [
+     "vai para um modelo grande",
+     "Modelo grande"
+    ],
+    [
+     "Paralelização",
+     "Modelo"
+    ],
+    [
+     "Se ele enviou um e-mail",
+     "Envia e-mail"
+    ],
+    [
+     "Por isso, passos",
+     "Envia e-mail (uma vez)"
+    ],
+    [
+     "E quando usar",
+     "Modelo"
+    ]
+   ],
+   "hot": [
+    [
+     "Que horas abrem",
+     "Compare três",
+     "sand"
+    ],
+    [
+     "pode enviar duas vezes",
+     "Por isso, passos",
+     "red"
+    ],
+    [
+     "Use uma chave única",
+     "Ferramentas",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "tk",
+   "b": "wf",
+   "born": "Então você desenha",
+   "sigs": [
+    [
+     "Primeiro, extrair",
+     "blue"
+    ],
+    [
+     "Roteamento: uma função",
+     "blue"
+    ],
+    [
+     "Imagine um fluxo",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "wf",
+   "b": "m",
+   "born": "chama o modelo só nos pontos",
+   "sigs": [
+    [
+     "Encadeamento: uma chamada",
+     "blue"
+    ],
+    [
+     "Encadeamento: uma chamada+1",
+     "sand",
+     true
+    ],
+    [
+     "vai para um modelo pequeno",
+     "blue"
+    ],
+    [
+     "vai para um modelo grande",
+     "blue"
+    ],
+    [
+     "Paralelização: várias",
+     "blue"
+    ],
+    [
+     "Paralelização: várias+0.4",
+     "blue"
+    ],
+    [
+     "recomeça do zero",
+     "red"
+    ],
+    [
+     "e o fluxo retoma",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "São cinco padrões",
+    "Cinco padrões"
+   ],
+   [
+    "bibliotecas como o LangGraph",
+    "Nós, arestas e estado"
+   ],
+   [
+    "Agora, a parte que separa",
+    "Estado durável"
+   ],
+   [
+    "Mas atenção",
+    "O passo repete: idempotência"
+   ],
+   [
+    "E quando usar",
+    "Comece simples"
+   ],
+   [
+    "Resumindo",
+    "Caminho fixo. Retoma de onde parou."
+   ]
+  ],
+  "windows": [
+   [
+    "São cinco padrões",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Isso é um workflow",
+  "term": "Workflow",
+  "def": "um caminho no código, com o modelo em pontos escolhidos"
+ },
+ "posterTitle": "Workflows",
+ "posterSub": "Um caminho desenhado no código"
+}

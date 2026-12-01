@@ -5,6 +5,7 @@ ordem: 2
 resumo: "Quando uma operação toca vários serviços e bancos, o commit em duas fases trava fácil; na prática se usa saga com compensações, outbox e idempotência para chegar a um efeito de exactly-once."
 tempo_leitura: "14 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/03-senior/transacoes-distribuidas.mp4
 ---
 
 ## Em um parágrafo
@@ -46,7 +47,7 @@ Exemplo, pedido de 40 reais:
 
 Se o passo 3 falha, a saga executa o estorno e a liberação. <mark>Compensar não é voltar no tempo: é uma **nova operação** que desfaz o efeito de negócio</mark>. Você não "apaga" a cobrança, você faz um estorno, que aparece no extrato. Alguns passos nem têm desfazer perfeito (um e-mail enviado não volta), então pense nas compensações desde o desenho e deixe passos irreversíveis para o fim.
 
-![Caminho feliz: Estoque, T1, Pagamento, T2, Envio. Caminho de falha: Envio falha no passo T3, e setas voltam para a esquerda com C2 estornar 40 e C1 liberar camiseta.](./img/saga-pedido.png)
+![Caminho feliz, da esquerda para a direita: Estoque (T1, reserva camiseta), Pagamento (T2, cobra 40) e Envio, em vermelho, onde T3 falhou. As compensações voltam da direita para a esquerda: C2 estornar 40 e C1 liberar camiseta.](./img/saga-pedido.png)
 
 Há duas formas de coordenar a saga:
 
@@ -80,7 +81,7 @@ A solução é o **transactional outbox** (caixa de saída transacional) [3]:
 
 Se o relay cair entre publicar e marcar, ele republica ao voltar. Ou seja, o outbox dá **entrega at-least-once**: nunca perde, mas pode duplicar. E aí entra a segunda peça.
 
-![O serviço de Pedidos grava as tabelas pedidos e outbox numa única transação local. O Relay lê os eventos não enviados do outbox e publica na fila, que pode entregar a mensagem 1 duas vezes. O Faturamento guarda os processados (1 e 2) e descarta a mensagem 1 repetida.](./img/outbox-relay.png)
+![O serviço de pedidos grava a tabela pedidos (pedido 1) e a tabela outbox (evento 1, não enviado) numa única transação local. O Relay lê o outbox e publica na fila, que pode entregar duas vezes: msg 1, msg 2, msg 1. O Faturamento já tinha processado a 1 e descarta a repetida.](./img/outbox-relay.png)
 
 ### Idempotência: a outra metade
 

@@ -1,0 +1,386 @@
+{
+ "boxes": [
+  {
+   "id": "mud",
+   "x": 330,
+   "y": 540,
+   "icon": "GitBranch",
+   "born": "Você mudou o prompt-0.3",
+   "steps": [
+    [
+     "0",
+     "Prompt v2"
+    ],
+    [
+     "Dez casos, duas versões",
+     "v1 · v2"
+    ],
+    [
+     "Resumindo",
+     "Cada mudança"
+    ]
+   ],
+   "hot": [
+    [
+     "Você mudou o prompt",
+     "Testou três",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "id": "gs",
+   "x": 960,
+   "y": 540,
+   "icon": "ClipboardList",
+   "born": "Essa prova é o golden set-0.3",
+   "steps": [
+    [
+     "0",
+     "Golden set"
+    ],
+    [
+     "Cada caso tem poucos campos",
+     "Um caso"
+    ],
+    [
+     "Antes de montar os casos",
+     "O que é bom?"
+    ],
+    [
+     "Depois, junte de trinta",
+     "30 a 50 casos reais"
+    ],
+    [
+     "Agora veja como ler",
+     "10 casos · 2 versões"
+    ],
+    [
+     "Outro cuidado",
+     "Poucos casos, pouca certeza"
+    ],
+    [
+     "E como corrigir cada caso",
+     "Como corrigir"
+    ],
+    [
+     "Resumindo",
+     "Golden set"
+    ]
+   ],
+   "hot": [
+    [
+     "Essa prova é o golden set",
+     "Cada caso",
+     "sand"
+    ],
+    [
+     "Os intervalos se sobrepõem",
+     "E como corrigir",
+     "red"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Um identificador único",
+     "steps": [
+      [
+       "0",
+       "id: reembolso-02"
+      ]
+     ],
+     "gone": "Antes de montar"
+    },
+    {
+     "born": "A pergunta, do jeito",
+     "steps": [
+      [
+       "0",
+       "\"qro devolver o produto\""
+      ]
+     ],
+     "gone": "Antes de montar"
+    },
+    {
+     "born": "A resposta esperada",
+     "steps": [
+      [
+       "0",
+       "fatos: 7 dias · reembolso"
+      ]
+     ],
+     "gone": "Antes de montar"
+    },
+    {
+     "born": "As fontes que a busca",
+     "steps": [
+      [
+       "0",
+       "fontes: política.pdf"
+      ]
+     ],
+     "gone": "Antes de montar"
+    },
+    {
+     "born": "Uma etiqueta com a categoria",
+     "steps": [
+      [
+       "0",
+       "tags: reembolso"
+      ]
+     ],
+     "gone": "Antes de montar"
+    },
+    {
+     "born": "Responde certo",
+     "steps": [
+      [
+       "0",
+       "Responde certo?"
+      ]
+     ],
+     "gone": "Os melhores casos"
+    },
+    {
+     "born": "Cita a fonte",
+     "steps": [
+      [
+       "0",
+       "Cita a fonte?"
+      ]
+     ],
+     "gone": "Os melhores casos"
+    },
+    {
+     "born": "Recusa o que está fora",
+     "steps": [
+      [
+       "0",
+       "Recusa fora do escopo?"
+      ]
+     ],
+     "gone": "Os melhores casos"
+    },
+    {
+     "born": "as perguntas que mais aparecem|Depois, junte",
+     "steps": [
+      [
+       "0",
+       "Perguntas frequentes"
+      ]
+     ],
+     "gone": "Agora veja como ler"
+    },
+    {
+     "born": "as falhas que você já conhece",
+     "steps": [
+      [
+       "0",
+       "Falhas conhecidas"
+      ]
+     ],
+     "gone": "Agora veja como ler"
+    },
+    {
+     "born": "os casos extremos",
+     "steps": [
+      [
+       "0",
+       "Casos extremos"
+      ]
+     ],
+     "gone": "Agora veja como ler"
+    },
+    {
+     "born": "perguntas que o sistema deve recusar",
+     "steps": [
+      [
+       "0",
+       "Perguntas a recusar"
+      ]
+     ],
+     "gone": "Agora veja como ler"
+    },
+    {
+     "born": "Trinta e seis de quarenta",
+     "steps": [
+      [
+       "0",
+       "36/40 · 90% (77% a 96%)"
+      ]
+     ],
+     "gone": "E como corrigir"
+    },
+    {
+     "born": "E noventa e cinco",
+     "steps": [
+      [
+       "0",
+       "38/40 · 95% (83% a 98%)"
+      ]
+     ],
+     "gone": "E como corrigir"
+    },
+    {
+     "born": "quando der, com código",
+     "steps": [
+      [
+       "0",
+       "Código: número certo? fonte?"
+      ]
+     ]
+    },
+    {
+     "born": "Para texto livre, um modelo juiz",
+     "steps": [
+      [
+       "0",
+       "Juiz LLM calibrado"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "res",
+   "x": 1580,
+   "y": 540,
+   "icon": "BarChart3",
+   "born": "A versão um passa-0.3",
+   "steps": [
+    [
+     "0",
+     "v1 · 10/10"
+    ],
+    [
+     "A versão dois, em oito",
+     "v2 · 8/10"
+    ],
+    [
+     "A lista dos casos que mudaram",
+     "Piorou: reembolso-02"
+    ],
+    [
+     "passou a inventar",
+     "Piorou: nao-sei-01"
+    ],
+    [
+     "E as etiquetas mostram",
+     "reembolso 3/4 · sem resposta 0/1"
+    ],
+    [
+     "Outro cuidado",
+     "Resultado"
+    ]
+   ],
+   "hot": [
+    [
+     "A versão dois, em oito",
+     "Mas o número geral",
+     "red"
+    ],
+    [
+     "A lista dos casos",
+     "E as etiquetas",
+     "red"
+    ],
+    [
+     "E as etiquetas mostram",
+     "Outro cuidado",
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "mud",
+   "b": "gs",
+   "born": "Essa prova é o golden set",
+   "sigs": [
+    [
+     "que você roda a cada mudança",
+     "blue"
+    ],
+    [
+     "A versão um passa",
+     "blue"
+    ],
+    [
+     "A versão dois",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "gs",
+   "b": "res",
+   "born": "A versão um passa",
+   "sigs": [
+    [
+     "A versão um passa+0.5",
+     "green"
+    ],
+    [
+     "A versão dois, em oito",
+     "red"
+    ],
+    [
+     "passou a inventar",
+     "red"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo+1",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Agora veja como ler",
+    "Leia caso a caso"
+   ],
+   [
+    "Outro cuidado",
+    "36/40 × 38/40: não dá para distinguir"
+   ],
+   [
+    "E como corrigir cada caso",
+    "Código quando der. Juiz para texto livre."
+   ],
+   [
+    "Resumindo",
+    "Casos reais, a cada mudança."
+   ]
+  ],
+  "windows": [
+   [
+    "Agora veja como ler",
+    "end"
+   ]
+  ],
+  "size": 44
+ },
+ "reveal": {
+  "at": "Essa prova é o golden set",
+  "term": "Golden set",
+  "def": "uma prova fixa, aplicada a cada mudança"
+ },
+ "posterTitle": "Golden set",
+ "posterSub": "A prova do seu sistema"
+}

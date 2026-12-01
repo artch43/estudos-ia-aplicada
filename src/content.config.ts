@@ -10,6 +10,8 @@ const conteudo = defineCollection({
     ordem: z.number(),
     resumo: z.string(),
     tempo_leitura: z.string().optional(),
+    /** Vídeo do tópico, relativo a `public/` (ex.: `videos/01-fundamentos/tokens.mp4`); o pôster é o mesmo nome em .jpg. */
+    video: z.string().optional(),
     atualizado_em: z.union([z.string(), z.date()]).transform((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v)).optional(),
   }),
 });

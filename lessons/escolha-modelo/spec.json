@@ -1,0 +1,345 @@
+{
+ "boxes": [
+  {
+   "id": "fam",
+   "x": 420,
+   "y": 560,
+   "icon": "Layers",
+   "born": "Veja a família-0.3",
+   "steps": [
+    [
+     "0",
+     "Família · US$ por MTok"
+    ],
+    [
+     "Há dois jeitos de começar",
+     "Por onde começar"
+    ],
+    [
+     "E antes de trocar",
+     "Esforço: low → max"
+    ],
+    [
+     "Agora um exemplo",
+     "Família"
+    ],
+    [
+     "Resumindo",
+     "Família"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "O Haiku cinco ponto cinco custa",
+     "steps": [
+      [
+       "0",
+       "Haiku 5.5 · 0,10 / 0,50"
+      ],
+      [
+       "Uma chamada com três mil",
+       "Haiku 5.5 · $0,0005"
+      ]
+     ]
+    },
+    {
+     "born": "O Sonnet, dois",
+     "steps": [
+      [
+       "0",
+       "Sonnet 5.5 · 2 / 10"
+      ],
+      [
+       "Uma chamada com três mil",
+       "Sonnet 5.5 · $0,010"
+      ]
+     ]
+    },
+    {
+     "born": "O Opus, quatro",
+     "steps": [
+      [
+       "0",
+       "Opus 5.5 · 4 / 20"
+      ],
+      [
+       "Uma chamada com três mil",
+       "Opus 5.5 · $0,020"
+      ]
+     ]
+    },
+    {
+     "born": "E o Fable cinco ponto dois",
+     "steps": [
+      [
+       "0",
+       "Fable 5.2 · 8 / 40"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "E a saída custa cinco",
+     "Uma chamada",
+     "sand"
+    ],
+    [
+     "Menos esforço",
+     "Mas cuidado",
+     "green"
+    ],
+    [
+     "o padrão de esforço varia",
+     "Agora um exemplo",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "ev",
+   "x": 420,
+   "y": 190,
+   "icon": "ClipboardList",
+   "born": "um teste seu-0.3",
+   "steps": [
+    [
+     "0",
+     "Seu eval"
+    ],
+    [
+     "Pelo mais barato",
+     "Começa pequeno, sobe se falhar"
+    ],
+    [
+     "Ou pela capacidade",
+     "Começa no Opus, desce"
+    ],
+    [
+     "Refaça o teste",
+     "Refaça o teste"
+    ],
+    [
+     "Resumindo",
+     "Seu eval decide"
+    ]
+   ],
+   "hot": [
+    [
+     "um teste seu",
+     "Veja a família",
+     "sand"
+    ],
+    [
+     "Refaça o teste",
+     "Agora um exemplo",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "pipe",
+   "x": 1340,
+   "y": 560,
+   "icon": "Workflow",
+   "born": "Agora um exemplo-0.3",
+   "steps": [
+    [
+     "0",
+     "Assistente · 4 etapas"
+    ],
+    [
+     "Com tudo no Opus",
+     "Tudo Opus · $0,038"
+    ],
+    [
+     "Agora misture",
+     "Misto · $0,010"
+    ],
+    [
+     "Três vírgula sete vezes",
+     "3,7× mais barato"
+    ],
+    [
+     "E repare onde a conta",
+     "Custo na resposta"
+    ],
+    [
+     "Combinar modelos tem limite",
+     "Quando misturar"
+    ],
+    [
+     "E um gateway",
+     "Gateway"
+    ],
+    [
+     "Resumindo",
+     "Menor modelo que passa"
+    ]
+   ],
+   "hot": [
+    [
+     "Três vírgula sete vezes",
+     "E repare",
+     "green"
+    ],
+    [
+     "quase todo o custo",
+     "Otimize primeiro",
+     "sand"
+    ],
+    [
+     "cada troca perde contexto",
+     "E um gateway",
+     "red"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Entender a intenção",
+     "steps": [
+      [
+       "0",
+       "Intenção"
+      ],
+      [
+       "Agora misture",
+       "Intenção · Haiku · $0,000035"
+      ]
+     ]
+    },
+    {
+     "born": "reescrever a busca",
+     "steps": [
+      [
+       "0",
+       "Reescrever a busca"
+      ],
+      [
+       "Agora misture",
+       "Busca · Haiku · $0,000055"
+      ]
+     ]
+    },
+    {
+     "born": "escrever a resposta",
+     "steps": [
+      [
+       "0",
+       "Resposta"
+      ],
+      [
+       "Agora misture",
+       "Resposta · Sonnet · $0,0100"
+      ]
+     ],
+     "hot": [
+      [
+       "quase todo o custo",
+       "Otimize primeiro"
+      ]
+     ]
+    },
+    {
+     "born": "e conferir",
+     "steps": [
+      [
+       "0",
+       "Conferir"
+      ],
+      [
+       "Agora misture",
+       "Conferir · Haiku · $0,000365"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "ev",
+   "b": "fam",
+   "born": "Veja a família",
+   "sigs": [
+    [
+     "Pelo mais barato",
+     "blue"
+    ],
+    [
+     "Ou pela capacidade",
+     "blue"
+    ],
+    [
+     "Refaça o teste",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "fam",
+   "b": "pipe",
+   "born": "Agora um exemplo",
+   "sigs": [
+    [
+     "Com tudo no Opus",
+     "sand"
+    ],
+    [
+     "Agora misture",
+     "sand"
+    ],
+    [
+     "Agora misture+1",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Uma chamada com três mil",
+    "3.000 de entrada + 400 de saída"
+   ],
+   [
+    "E antes de trocar",
+    "Antes de trocar: o esforço"
+   ],
+   [
+    "Agora um exemplo",
+    "Onde está o dinheiro"
+   ],
+   [
+    "Combinar modelos tem limite",
+    "Misturar tem limite"
+   ],
+   [
+    "Resumindo",
+    "O menor modelo que passa no seu eval."
+   ]
+  ],
+  "windows": [
+   [
+    "Uma chamada com três mil",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Cada etapa do seu sistema",
+  "term": "Escolha de modelo",
+  "def": "o menor modelo que ainda faz o trabalho bem"
+ },
+ "posterTitle": "Escolha de modelo",
+ "posterSub": "O menor que faz bem"
+}

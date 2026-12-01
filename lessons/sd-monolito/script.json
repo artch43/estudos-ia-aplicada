@@ -1,0 +1,98 @@
+{
+ "title": "Monólito e microsserviços",
+ "sub": "A cozinha e a praça",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Um restaurante com uma cozinha só: todo mundo trabalha no mesmo espaço, divide o mesmo estoque, e um chef coordena. Fácil de conversar, e fácil de esbarrar."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Agora uma praça de alimentação: cada barraca tem a sua cozinha, o seu estoque e a sua equipe. Cada uma muda o cardápio quando quer. Mas coordenar um pedido que junta três barracas dá trabalho.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "O monólito é a cozinha única: uma aplicação que roda como uma unidade só. Todo o código vai junto, é publicado junto, e em geral usa um único banco.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Os microsserviços são a praça: a aplicação dividida em vários programas pequenos, cada um dono de uma parte do negócio, conversando pela rede."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "E o monólito não é um erro. É a melhor escolha inicial para quase todo mundo. Uma chamada de função custa nanossegundos, uma transação cobre tudo, e há um só lugar para olhar quando algo quebra.",
+   "concept": true
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Os problemas aparecem com o tamanho: muitas equipes mexendo no mesmo código, um deploy que precisa coordenar todo mundo, e uma parte que precisa escalar arrastando o resto junto."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "O meio termo é o monólito modular: um programa só, mas dividido em módulos com fronteiras claras. Pedidos não mexe nas tabelas de pagamentos: chama a interface dele. Você ganha organização sem pagar a rede, e prepara uma divisão futura."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "E o que os microsserviços mudam, de verdade? Ganham em escala independente: a busca escala sozinha, sem levar o resto. E em autonomia: cada time publica o seu serviço quando quiser."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "E pagam em três coisas. Rede: cada chamada pode falhar, ou demorar. Consistência: não há mais uma transação cobrindo tudo. E operação: muitos serviços para publicar, monitorar e rastrear.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "A regra que dá sentido ao estilo é cada serviço dono dos seus dados. Nenhum outro serviço lê o banco dele diretamente. Isso dá autonomia, e também a dor: juntar dados de dois serviços vira uma conversa pela rede."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Agora, a conta que quase ninguém faz. Um pedido que passa por cinco serviços em sequência, cada um com noventa e nove vírgula nove por cento de disponibilidade."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "As disponibilidades se multiplicam. Um serviço, quarenta e três minutos fora do ar por mês. Três em cadeia, cento e vinte e nove minutos. Cinco em cadeia, noventa e nove vírgula cinco por cento: duzentos e dezesseis minutos.",
+   "concept": true
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Por isso, o que pode esperar vai para uma fila. Enviar o e-mail de confirmação não precisa travar o checkout. Comunicação assíncrona quebra a cadeia."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Duas peças aparecem quase sempre. O API gateway, a porta de entrada única: autenticação, limites e roteamento num só lugar, para o cliente não conhecer cada serviço."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "E o service discovery, que responde onde está o serviço de pagamentos agora. Com máquinas subindo e descendo, os endereços mudam o tempo todo."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Quando dividir? Quando a dor de coordenar times e deploys for maior que a dor da rede. E divida pelas fronteiras do negócio, não pelas camadas técnicas.",
+   "concept": true
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: comece com um monólito, de preferência modular. Microsserviços ganham em escala e autonomia, e custam em rede, dados e operação. Cada serviço dono dos seus dados, e o que pode esperar, vai para uma fila."
+  }
+ ]
+}

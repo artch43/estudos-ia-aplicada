@@ -1,0 +1,113 @@
+{
+ "title": "Filas e eventos",
+ "sub": "O varal da lanchonete",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Numa lanchonete, o caixa anota o pedido num papel e prende no varal. A cozinha puxa um papel de cada vez, no seu ritmo."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "O caixa não espera o lanche ficar pronto para atender o próximo. Se chega uma onda de cinquenta pedidos, o varal segura os papéis até a cozinha dar conta.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Uma fila de mensagens é esse varal. Ela desacopla quem produz de quem consome, em três sentidos.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "No tempo: o produtor não precisa que o consumidor esteja disponível agora. Na velocidade: cada um trabalha no seu ritmo, e a fila absorve os picos. E nas falhas: se o consumidor cai, as mensagens esperam, sem se perder."
+  },
+  {
+   "id": "b2x018",
+   "who": "narr",
+   "text": "Na prática, o checkout de uma loja responde pedido recebido em milissegundos. O e-mail de confirmação, a nota fiscal e a baixa no estoque acontecem logo depois, cada um na sua fila."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "São três modelos. A fila distribui tarefas: cada mensagem vai para um consumidor só. Como os pedidos da lanchonete, divididos entre os cozinheiros."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "O pub sub avisa vários interessados: uma mensagem, pedido criado, chega ao estoque, ao financeiro e ao e-mail, cada um com a sua cópia."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "E o log guarda os eventos em ordem, e deixa reler. É o modelo do Kafka: as mensagens ficam guardadas por um tempo, e cada consumidor sabe até onde já leu. Um serviço novo pode reler a história desde o começo.",
+   "concept": true
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "O RabbitMQ e o SQS, da Amazon, são filas clássicas. O Kafka é o log."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora, as garantias de entrega. Na prática, a entrega é pelo menos uma vez: se o consumidor processa e cai antes de confirmar, a mensagem volta, e é entregue de novo."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Exatamente uma vez, de ponta a ponta, não vem de graça. O efeito de exatamente uma vez vem da idempotência: processar duas vezes dá o mesmo resultado que uma.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Por exemplo, gravar o pedido usando o identificador dele como chave. A segunda gravação não cria nada novo."
+  },
+  {
+   "id": "d3x019",
+   "who": "narr",
+   "text": "E o consumidor só confirma a mensagem depois de terminar o trabalho. Se confirmar antes e cair, a mensagem se perde."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E as mensagens que nunca funcionam? Um pedido com um dado corrompido falha sempre. Depois de algumas tentativas, com espera crescente, ela vai para uma dead letter queue, a fila de mensagens mortas."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Assim ela não trava a fila inteira, e fica guardada para alguém investigar.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E a ordem? Ordem global, de todas as mensagens, é cara e rara. O que existe é ordem por chave, ou por partição: todos os eventos do pedido quarenta e dois chegam em ordem, mas não em relação aos do pedido quarenta e três."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Por isso, escolha a chave pelo que precisa de ordem: o pedido, o cliente, a conta."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "E vigie o tamanho da fila. Se ela só cresce, o consumidor não está dando conta. É o sinal para adicionar consumidores, ou desacelerar quem produz. Isso se chama backpressure."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "Por fim, o custo: o assíncrono traz complexidade. Duplicatas, estados intermediários, como pedido recebido mas ainda não processado, e mais coisa para monitorar. Use quando o ganho pagar.",
+   "concept": true
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: filas desacoplam produtor e consumidor, e absorvem picos. Fila distribui tarefas, pub sub avisa vários, log guarda eventos para reler. A entrega é pelo menos uma vez, então o consumidor precisa ser idempotente."
+  }
+ ]
+}

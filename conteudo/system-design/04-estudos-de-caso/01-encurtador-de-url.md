@@ -5,6 +5,7 @@ ordem: 1
 resumo: "Como desenhar um encurtador de URL do zero: requisitos, contas de capacidade, geração de códigos únicos, cache para um sistema com leitura 100 vezes maior que escrita e os trade-offs de cada escolha."
 tempo_leitura: "16 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/04-estudos-de-caso/encurtador-de-url.mp4
 ---
 
 ## Em um parágrafo
@@ -119,7 +120,7 @@ O desenho mais simples que atende aos requisitos:
 5. Para criar, o servidor gera um código (próxima seção), grava no banco e devolve a URL curta.
 6. Cada clique também é publicado em uma fila para a análise, sem atrasar a resposta.
 
-![Cliente, balanceador de carga e 3 servidores de aplicação stateless. Redirecionar (4.000/s, pico 12.000/s) consulta o cache Redis de 35 GB, em dourado, e em caso de miss o banco de links (3 TB em 5 anos, réplicas de leitura). Criar (40/s) grava no banco. Os cliques vão para uma fila e uma análise em lote.](./img/encurtador-alto-nivel.png)
+![Cliente, load balancer e 3 servidores sem estado. 1: os servidores buscam primeiro no cache Redis de 35 GB (redirecionar 4.000/s, pico 12.000/s). 2: no erro, ou para criar (40/s), vão ao banco de links (3 TB em 5 anos, réplicas de leitura). Os cliques vão para uma fila e uma análise em lote.](./img/encurtador-alto-nivel.png)
 
 Criar e redirecionar são caminhos independentes: dá para escalar cada um separadamente.
 

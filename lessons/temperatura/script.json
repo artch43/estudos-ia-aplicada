@@ -1,0 +1,195 @@
+{
+ "title": "Temperatura e top-p",
+ "sub": "A roleta do próximo token",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você usa uma IA para separar e-mails de clientes por assunto."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Hoje, um e-mail cai em Cobrança. Amanhã, o mesmo e-mail, palavra por palavra, cai em Suporte."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Ninguém mudou nada. Então de onde vem essa diferença?",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Ela vem do jeito como o modelo escreve. A cada passo, ele não escolhe uma palavra."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Ele dá uma nota para cada token possível. Todos eles."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Veja com a frase: a capital da França é."
+  },
+  {
+   "id": "b4",
+   "who": "narr",
+   "text": "Paris ganha nota cinco. A palavra a, um e meio. Lyon, zero vírgula oito. Londres, zero vírgula dois."
+  },
+  {
+   "id": "b5",
+   "who": "narr",
+   "text": "Essas notas viram porcentagens que somam cem."
+  },
+  {
+   "id": "b6",
+   "who": "narr",
+   "text": "Paris fica com quase noventa e cinco por cento. Os outros três dividem o resto."
+  },
+  {
+   "id": "b7",
+   "who": "narr",
+   "text": "Agora imagine uma roleta, com uma fatia para cada palavra, do tamanho da porcentagem."
+  },
+  {
+   "id": "b8",
+   "who": "narr",
+   "text": "O modelo gira a roleta e escreve a palavra sorteada. E faz isso de novo, para a próxima.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Esse sorteio tem nome: amostragem.",
+   "concept": true
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Na maioria das vezes, sai Paris. Mas de vez em quando sai outra coisa. É daí que vem a variação."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "No seu classificador, a fatia de Cobrança era grande, mas Suporte também tinha a sua. Um giro diferente, uma resposta diferente.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Existem dois botões para mexer nessa roleta."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "O primeiro é a temperatura. Ela divide as notas antes de virar porcentagem."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Temperatura baixa, zero vírgula dois: as notas se afastam, e Paris ocupa a roleta inteira. Cem por cento."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Temperatura alta, dois: as notas se aproximam. Paris cai para setenta e dois por cento, e Londres sobe para seis e meio."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "Em mil sorteios, Londres sai oitenta e duas vezes. A resposta fica mais variada, e também mais sujeita a escorregões.",
+   "concept": true
+  },
+  {
+   "id": "d6",
+   "who": "narr",
+   "text": "Repare: a temperatura muda o formato da roleta, mas não tira nenhuma fatia."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "O segundo botão é o top-p. Ele corta a cauda."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Pegue uma frase aberta: o gato subiu no."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Telhado, trinta e dois por cento. Muro, vinte e seis. Sofá, dezenove. Armário, quatorze. Carro, seis. Lua, menos de dois."
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "Com top-p de zero vírgula nove, você soma as fatias, da maior para a menor, até passar de noventa."
+  },
+  {
+   "id": "e5",
+   "who": "narr",
+   "text": "Telhado, muro, sofá e armário entram. Carro e lua saem do sorteio."
+  },
+  {
+   "id": "e6",
+   "who": "narr",
+   "text": "E na frase da França? Paris sozinho já passa de noventa. Sobra um candidato só.",
+   "concept": true
+  },
+  {
+   "id": "e7",
+   "who": "narr",
+   "text": "Essa é a graça do top-p: o grupo cresce quando o modelo tem dúvida e encolhe quando ele tem certeza."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Então, como usar isso direito?"
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Primeiro: mexa em um botão de cada vez, e teste com várias execuções, não com uma só."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "Segundo: confira se o seu modelo aceita esses botões."
+  },
+  {
+   "id": "f4",
+   "who": "narr",
+   "text": "O Claude Sonnet cinco ponto cinco recusa temperatura e top-p: a chamada volta com erro. No Claude Haiku cinco ponto cinco, a orientação é deixar os dois de fora."
+  },
+  {
+   "id": "f5",
+   "who": "narr",
+   "text": "Ali, quem controla o comportamento é o prompt: instruções claras, exemplos e um formato de saída definido.",
+   "concept": true
+  },
+  {
+   "id": "f6",
+   "who": "narr",
+   "text": "Terceiro: temperatura zero não é garantia."
+  },
+  {
+   "id": "f7",
+   "who": "narr",
+   "text": "Mesmo baixa, ela não promete a mesma resposta letra por letra. E com certeza não promete a resposta certa."
+  },
+  {
+   "id": "f8",
+   "who": "narr",
+   "text": "Se o seu código precisa ler a resposta, como no classificador de e-mails, use saída estruturada, com um schema que só aceita as categorias que existem.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: o modelo sorteia cada token numa roleta. A temperatura muda o formato dela, e o top-p corta a cauda."
+  }
+ ]
+}

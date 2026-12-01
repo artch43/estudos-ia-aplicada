@@ -76,6 +76,82 @@ Critérios de pronto: você sabe dizer quantos tokens cada chamada usou e quanto
 
 Armadilhas comuns: contar tokens com a ferramenta de outro provedor; indexar o texto inteiro num vetor só em vez de trechos; usar modelos de embedding diferentes para os trechos e para as perguntas; esquecer de reservar espaço de saída ao calcular o contexto. Esse exercício é um RAG em miniatura, e a próxima etapa o faz crescer.
 
+## Quiz: Fundamentos
+
+Pense na resposta antes de abrir. Cada pergunta aplica um tópico da etapa a um caso novo; se errar, o link leva ao tópico.
+
+<details class="quiz">
+<summary><span class="quiz-n">1</span> Você trocou o modelo do seu chatbot por uma versão mais nova, manteve os mesmos prompts, e a conta do mês veio uns 30% mais alta para o mesmo número de perguntas. O que provavelmente explica isso?</summary>
+
+Tokens. Cada modelo tem o seu tokenizador, e o mesmo texto pode virar mais pedaços no modelo novo (nos Claude 4.7 em diante, cerca de 30% a mais). Mesma pergunta, mais tokens, mais custo. Reconte o prompt com o modelo que você vai usar e revise o `max_tokens`.
+
+Reveja: [Tokens](01-tokens.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">2</span> Você pede ao modelo um resumo de 2.000 palavras e a resposta para no meio de uma frase, sem erro. Onde você olha primeiro?</summary>
+
+No `stop_reason`. Se vier `max_tokens`, a saída esgotou o orçamento que você reservou. Entrada e saída dividem o espaço: aumente `max_tokens` com folga ou peça um texto menor.
+
+Reveja: [Tokens](01-tokens.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">3</span> Um colega quer "travar" as respostas de um classificador baixando a temperatura para zero e diz que, assim, o modelo vai sempre acertar. O que está certo e o que está errado nessa ideia?</summary>
+
+Temperatura baixa só deixa o sorteio do próximo token quase determinístico: reduz variação, não garante resposta idêntica nem verdadeira. E alguns modelos atuais nem aceitam o parâmetro; ali, quem fixa o comportamento é o prompt e o schema.
+
+Reveja: [Temperatura e top-p](02-temperatura-e-top-p.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">4</span> Sua empresa troca a tabela de preços toda semana e alguém propõe fazer fine-tuning para o modelo "aprender os preços". O que você responde?</summary>
+
+Fine-tuning muda comportamento (formato, tom, critério), não é o lugar para fatos que mudam. Para preços, ponha o dado no contexto na hora da pergunta (RAG). A ordem é: avaliação, prompt, RAG e só depois fine-tuning, se volume e custo justificarem.
+
+Reveja: [Fine-tuning](04-fine-tuning.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">5</span> Numa conversa de suporte com 80 mensagens, o modelo começa a esquecer o que o cliente disse no início, embora o total ainda caiba na janela. Por quê, e o que você faz?</summary>
+
+A qualidade cai antes do limite (context rot), e o que está no meio de muito texto é o que mais se perde. Resuma turnos antigos, anote os fatos importantes fora da janela e recoloque só o que for preciso.
+
+Reveja: [Janela de contexto](05-janela-de-contexto.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">6</span> Você deu ao modelo o contrato de um cliente e perguntou a multa por rescisão. O contrato não fala disso, mas o modelo respondeu "10% do valor" com toda a confiança. Que três mudanças no pedido reduzem esse tipo de erro?</summary>
+
+Dar a fonte (o contrato já está lá), permitir explicitamente "não sei" e exigir citação do trecho que sustenta a resposta. Depois meça com perguntas que o material não responde, contando acerto, erro e abstenção.
+
+Reveja: [Alucinação](06-alucinacao.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">7</span> Com structured output ligado, o JSON sempre chega válido, mas às vezes o campo <code>valor_total</code> vem com um número que não bate com a soma dos itens. O schema falhou?</summary>
+
+Não. O schema garante a forma, não o conteúdo. Valide o conteúdo no código (some os itens e compare) e confira o `stop_reason`, porque `max_tokens` ou `refusal` podem quebrar até a forma.
+
+Reveja: [Structured output](07-structured-output.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">8</span> A busca semântica do seu FAQ acha "como cancelo meu plano?" quando o usuário pergunta "quero encerrar a assinatura", mas falha quando ele digita o código do erro "E-4012". Por quê, e como resolver?</summary>
+
+Embeddings capturam sentido, então são ótimos para paráfrases e fracos em códigos e nomes exatos. Combine com busca por palavra-chave (busca híbrida). E confira se perguntas e documentos passam pelo mesmo modelo de embedding.
+
+Reveja: [Embeddings](08-embeddings.md)
+
+</details>
+
 ## Vídeos para estudar
 
 - **"[1hr Talk] Intro to Large Language Models"**, canal Andrej Karpathy, em inglês. Introdução geral aos modelos de linguagem; um bom panorama da etapa para quem entende inglês. https://www.youtube.com/watch?v=zjkBMFhNj_g

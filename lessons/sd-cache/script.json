@@ -1,0 +1,125 @@
+{
+ "title": "Cache",
+ "sub": "A bancada da cozinha",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Na cozinha de um restaurante, o estoque fica no depósito, no fim do corredor. Mas o cozinheiro deixa sal, azeite e cebola na bancada, ao alcance da mão, porque usa o tempo todo."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "A bancada é pequena, e só cabe o que é mais usado. O depósito tem tudo, mas custa uma caminhada.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Em software, o cache é a bancada: uma cópia de um dado, guardada num lugar mais rápido e mais próximo de quem vai usar.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Veja com o produto quarenta e dois. A aplicação pergunta primeiro ao cache, um Redis em memória. Se ele tem, é um acerto: o dado volta em um milissegundo."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Se não tem, é um erro. A aplicação vai ao banco, que leva vinte milissegundos. E grava a resposta no cache, com um prazo de cinco minutos. A próxima leitura já acerta.",
+   "concept": true
+  },
+  {
+   "id": "b4",
+   "who": "narr",
+   "text": "Esse padrão se chama cache aside: ler do cache, no erro ler do banco e gravar. E ao escrever um dado novo, apagar a chave do cache."
+  },
+  {
+   "id": "b4b",
+   "who": "narr",
+   "text": "Existem outros padrões, que mudam quem fala com o banco, e quando a escrita acontece. No write through, por exemplo, toda escrita vai ao cache e ao banco ao mesmo tempo. O cache fica sempre fresco, mas cada escrita fica mais lenta."
+  },
+  {
+   "id": "b4c",
+   "who": "narr",
+   "text": "Mas o cache aside é o padrão mais usado, e o que vale saber de cor.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "E a taxa de acerto manda em tudo. Com noventa por cento de acerto, dez em cada cem leituras vão ao banco. Com noventa e nove, só uma."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Subir de noventa para noventa e nove por cento corta a carga do banco por dez.",
+   "concept": true
+  },
+  {
+   "id": "c2z",
+   "who": "narr",
+   "text": "É a diferença entre um banco tranquilo e um banco sob pressão."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "O prazo de validade, o TTL, limita quanto o dado pode ficar velho. Com cinco minutos, o preço de um produto pode estar até cinco minutos atrasado."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Invalidar na hora certa é o problema difícil. Se você atualiza o banco e esquece de apagar a chave, o cache mostra o dado antigo até o prazo vencer."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "E quando o cache enche, alguém precisa sair. A política mais comum é a LRU: sai quem foi usado há mais tempo.",
+   "concept": true
+  },
+  {
+   "id": "d3z",
+   "who": "narr",
+   "text": "Num cache de três itens, quando chega o quarto, sai o que ninguém pediu há mais tempo."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Agora, a manada. Um produto famoso tem a chave expirada exatamente às nove horas. Mil requisições chegam no mesmo segundo, todas erram, e todas vão ao banco ao mesmo tempo."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Isso é o cache stampede. O banco, que estava protegido, recebe tudo de uma vez.",
+   "concept": true
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "As saídas: uma trava, para que só a primeira requisição busque no banco, e as outras esperem. Um pouco de aleatoriedade no prazo, para que as chaves não expirem juntas. E renovar a chave antes de ela vencer."
+  },
+  {
+   "id": "e3b",
+   "who": "narr",
+   "text": "Com a trava, as mil requisições viram uma consulta ao banco. As outras novecentas e noventa e nove esperam um instante, e leem do cache já preenchido."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Onde cachear? No navegador, numa CDN, na própria aplicação, ou num serviço como o Redis ou o Memcached. O Redis tem mais tipos de dados e recursos. O Memcached é mais simples."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "E lembre do trade-off: cache troca frescor por velocidade. Antes de cachear, pergunte quanto atraso o negócio tolera. Um preço velho por cinco minutos é aceitável? E um saldo bancário?",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: cache é uma cópia rápida de um dado caro. Acerto devolve na hora, erro vai à fonte e guarda. Cuide do prazo, da invalidação e da manada."
+  }
+ ]
+}

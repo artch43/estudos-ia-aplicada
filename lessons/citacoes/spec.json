@@ -1,0 +1,348 @@
+{
+ "posterTitle": "Citações",
+ "posterSub": "De onde veio cada informação",
+ "boxes": [
+  {
+   "id": "tr",
+   "x": 420,
+   "y": 560,
+   "icon": "FileText",
+   "born": "Você numera os trechos-0.3",
+   "steps": [
+    [
+     "0",
+     "Trechos enviados"
+    ],
+    [
+     "o formato feito para isso",
+     "search_result · blocos"
+    ],
+    [
+     "Para vídeo e áudio",
+     "Pedaços com origem"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "um, dois, três",
+     "steps": [
+      [
+       "0",
+       "[1] Prazo: 7 dias corridos"
+      ],
+      [
+       "Para vídeo e áudio",
+       "ep. 87 · 0:00-1:23"
+      ]
+     ]
+    },
+    {
+     "born": "um, dois, três+0.4",
+     "steps": [
+      [
+       "0",
+       "[2] Renovação anual"
+      ],
+      [
+       "Para vídeo e áudio",
+       "ep. 87 · 1:23-2:20"
+      ]
+     ]
+    },
+    {
+     "born": "um, dois, três+0.8",
+     "steps": [
+      [
+       "0",
+       "[3] Plano mensal"
+      ],
+      [
+       "Para vídeo e áudio",
+       "manual · p. 12"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "Mas você só mandou três",
+     "O cinco não existe+1",
+     "sand"
+    ],
+    [
+     "guardou, desde o chunking",
+     "A citação aponta",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "m",
+   "x": 960,
+   "y": 360,
+   "icon": "logo:claude",
+   "born": "O primeiro é pelo prompt-0.3",
+   "steps": [
+    [
+     "0",
+     "Modelo"
+    ],
+    [
+     "função nativa de citações",
+     "Modelo · citations ligado"
+    ],
+    [
+     "três detalhes que costumam",
+     "Modelo"
+    ]
+   ],
+   "hot": [
+    [
+     "Citações e structured output",
+     "É tudo ou nada",
+     "red"
+    ],
+    [
+     "citações ligadas",
+     "E não cita imagens",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "r",
+   "x": 1480,
+   "y": 560,
+   "icon": "MessageSquare",
+   "born": "A resposta vem assim-0.3",
+   "steps": [
+    [
+     "0",
+     "Resposta"
+    ],
+    [
+     "A API devolve a resposta",
+     "Resposta em blocos"
+    ],
+    [
+     "Resumindo",
+     "Resposta com fontes"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "o prazo é de sete dias",
+     "steps": [
+      [
+       "0",
+       "Prazo de 7 dias [1]"
+      ],
+      [
+       "Cada citação traz",
+       "Prazo de 7 dias → trecho [1]"
+      ],
+      [
+       "Para vídeo e áudio",
+       "Prazo → ep. 87, 0:00"
+      ]
+     ]
+    },
+    {
+     "born": "A renovação é anual",
+     "steps": [
+      [
+       "0",
+       "Renovação anual [2][5]"
+      ],
+      [
+       "Cada citação traz",
+       "Renovação → trecho [2]"
+      ]
+     ],
+     "hot": [
+      [
+       "O cinco não existe",
+       "Um validador"
+      ]
+     ]
+    },
+    {
+     "born": "um número que existe e não sustenta",
+     "steps": [
+      [
+       "0",
+       "[3] não sustenta a frase"
+      ]
+     ],
+     "gone": "O segundo jeito",
+     "hot": [
+      [
+       "um número que existe",
+       "O segundo jeito"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "O cinco não existe",
+     "Um validador",
+     "red"
+    ],
+    [
+     "garantidos como válidos",
+     "Para um pipeline",
+     "green"
+    ],
+    [
+     "citação torna a alucinação",
+     "Resumindo",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "src",
+   "x": 960,
+   "y": 860,
+   "icon": "Link",
+   "born": "quem converte a citação-0.3",
+   "steps": [
+    [
+     "0",
+     "Seu código"
+    ],
+    [
+     "A citação aponta o pedaço",
+     "Citação → pedaço → minuto"
+    ],
+    [
+     "Confira por amostragem",
+     "Amostragem: sustenta?"
+    ]
+   ],
+   "hot": [
+    [
+     "e o pedaço aponta o minuto",
+     "Por isso a origem",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "tr",
+   "b": "m",
+   "born": "O primeiro é pelo prompt",
+   "sigs": [
+    [
+     "E instrui",
+     "blue"
+    ],
+    [
+     "função nativa de citações+0.5",
+     "blue"
+    ],
+    [
+     "o formato feito para isso",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "m",
+   "b": "r",
+   "born": "A resposta vem assim",
+   "sigs": [
+    [
+     "A resposta vem assim",
+     "sand"
+    ],
+    [
+     "A API devolve a resposta",
+     "sand"
+    ],
+    [
+     "os ponteiros são garantidos",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "r",
+   "b": "src",
+   "born": "quem converte a citação",
+   "sigs": [
+    [
+     "A citação aponta o pedaço",
+     "sand"
+    ],
+    [
+     "Confira por amostragem",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "src",
+   "b": "tr",
+   "born": "quem converte a citação+0.4",
+   "sigs": [
+    [
+     "e o pedaço aponta o minuto",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Um validador",
+    "Validar pega número inventado"
+   ],
+   [
+    "função nativa",
+    "Citações nativas: ponteiros válidos"
+   ],
+   [
+    "três detalhes que costumam",
+    "Sem structured output · tudo ou nada · sem imagens"
+   ],
+   [
+    "Para vídeo e áudio",
+    "A origem vem do chunking"
+   ],
+   [
+    "citação torna",
+    "Detectável, não impossível"
+   ],
+   [
+    "Resumindo",
+    "Cite. Guarde a origem desde o começo."
+   ]
+  ],
+  "windows": [
+   [
+    "Um validador",
+    "end"
+   ]
+  ],
+  "size": 44
+ },
+ "reveal": {
+  "at": "Citar é apontar",
+  "term": "Citação",
+  "def": "apontar de onde veio cada informação"
+ }
+}

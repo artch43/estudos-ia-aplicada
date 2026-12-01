@@ -1,6 +1,6 @@
 ---
 import BlocoTopico from './BlocoTopico.astro';
-import BlocoProjeto from './BlocoProjeto.astro';
+import BlocoQuiz from './BlocoQuiz.astro';
 import { urlDe, type Etapa } from '../lib/roadmap';
 
 interface Props { etapas: Etapa[] }
@@ -19,7 +19,7 @@ const idDe = (e: Etapa) => `etapa-${e.pasta.replace(/\//g, '-')}`;
         <BlocoTopico href={urlDe(t, base)} titulo={t.data.titulo} resumo={t.data.resumo} />
       ))}
     </div>
-    {etapa.projeto && <BlocoProjeto href={`${urlDe(etapa.visaoGeral, base)}#${etapa.projeto.ancora}`} titulo={etapa.projeto.titulo} />}
+    {etapa.quiz && <BlocoQuiz href={`${urlDe(etapa.visaoGeral, base)}#${etapa.quiz.ancora}`} titulo={etapa.quiz.titulo} />}
   </section>
 ))}
 

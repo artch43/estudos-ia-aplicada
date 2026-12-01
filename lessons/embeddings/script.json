@@ -1,0 +1,161 @@
+{
+ "title": "Embeddings",
+ "sub": "Um mapa de significados",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Seu centro de ajuda tem um artigo: como encerrar seu plano."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Um cliente digita: quero cancelar minha assinatura."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Uma busca comum compara palavras. Encerrar não está na pergunta. Cancelar não está no título."
+  },
+  {
+   "id": "a4",
+   "who": "narr",
+   "text": "Se o artigo tivesse outro nome, a busca não acharia nada. E os dois falam da mesma coisa.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "O que falta é buscar por sentido, não por palavra."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Imagine um mapa, em que cada texto ganha um endereço. Textos com sentido parecido moram perto, mesmo usando palavras diferentes."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Esse endereço é o embedding.",
+   "concept": true
+  },
+  {
+   "id": "b3b",
+   "who": "narr",
+   "text": "A ideia é antiga. Em dois mil e treze, o word2vec deu vetores a palavras. E um exemplo ficou famoso: rei, menos homem, mais mulher, cai perto de rainha. As direções no mapa carregam sentido.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Veja o caminho. Um modelo de embedding recebe o texto: quero cancelar minha assinatura."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Corta em tokens. Passa por uma rede neural, treinada para que textos de sentido próximo virem números próximos."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "E devolve uma lista de números de tamanho fixo. Neste modelo, trezentos e oitenta e quatro números. Para três palavras ou para trezentas."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Os números sozinhos não querem dizer nada. Zero vírgula um um um não significa assinatura. Só importa a posição de um ponto em relação aos outros.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "E como medir quão perto?"
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "A régua mais usada é o cosseno. Ele compara a direção para onde dois vetores apontam."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Dois vetores que apontam quase para o mesmo lado: cosseno perto de um. Perpendiculares, como duas ruas que se cruzam: zero.",
+   "concept": true
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Agora com os textos de verdade. A pergunta contra quatro artigos."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "Como encerrar seu plano: zero vírgula quarenta e nove. Trocar a senha: trinta e quatro. Reembolso: vinte e três. Receita de bolo de cenoura: treze."
+  },
+  {
+   "id": "d6",
+   "who": "narr",
+   "text": "O artigo certo fica em primeiro. A receita de bolo, em último.",
+   "concept": true
+  },
+  {
+   "id": "d6b",
+   "who": "narr",
+   "text": "Um detalhe que confunde: se os vetores têm tamanho um, o que se chama normalizado, cosseno e produto escalar dão o mesmo ranking. E o produto escalar é mais rápido."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Três cuidados."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Primeiro: documentos e perguntas têm de passar pelo mesmo modelo. Vetores de modelos diferentes vivem em mapas diferentes. Trocou de modelo, refaça todos os vetores."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Segundo: embeddings são ótimos para sinônimos e paráfrases, e fracos em nomes exatos, códigos e negação. O código de erro E quatro zero um dois pode se perder.",
+   "concept": true
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "Por isso é comum combinar com a busca por palavra. Isso se chama busca híbrida."
+  },
+  {
+   "id": "e5",
+   "who": "narr",
+   "text": "Terceiro: não há um modelo que seja o melhor em tudo. Teste com os seus textos, no seu idioma.",
+   "concept": true
+  },
+  {
+   "id": "e5b",
+   "who": "narr",
+   "text": "E dois ajustes de custo. Dá para guardar cada número com menos precisão, a quantização: menos espaço, um pouco menos de precisão."
+  },
+  {
+   "id": "e5c",
+   "who": "narr",
+   "text": "E alguns modelos deixam pedir um vetor menor. Se você mesmo cortar o vetor, renormalize, para ele voltar a ter tamanho um."
+  },
+  {
+   "id": "e5d",
+   "who": "narr",
+   "text": "Por fim, avise o papel do texto. Na Voyage, o parâmetro de tipo diz se é uma pergunta ou um documento. A documentação manda não omitir.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Com isso, você consegue, entre milhares de trechos, achar os poucos que valem entrar na janela de contexto. Essa é a base do RAG, a próxima etapa."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: embedding é o endereço de um texto num mapa de significados. Perto quer dizer parecido."
+  }
+ ]
+}

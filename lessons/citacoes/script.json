@@ -1,0 +1,134 @@
+{
+ "title": "Citações",
+ "sub": "De onde veio cada informação",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Num trabalho de escola, a fotossíntese produz oxigênio, sem fonte, é só uma afirmação. Com livro tal, página quarenta e dois, você pode ir lá e conferir."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Com IA isso importa ainda mais. O modelo escreve com a mesma segurança quando acerta e quando erra.",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Citar é apontar de onde veio cada informação: o documento, a página, o minuto do vídeo. Assim qualquer pessoa confere.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Existem dois jeitos de conseguir citações. O primeiro é pelo prompt."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Você numera os trechos que mandou: um, dois, três. E instrui: responda só com base nos trechos, e cite o número. Se não estiver neles, diga que não sabe."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "É simples e funciona em qualquer modelo. A resposta vem assim: o prazo é de sete dias corridos, trecho um. A renovação é anual, trechos dois e cinco."
+  },
+  {
+   "id": "b4",
+   "who": "narr",
+   "text": "Mas você só mandou três trechos. O cinco não existe: a resposta inventou uma fonte.",
+   "concept": true
+  },
+  {
+   "id": "b5",
+   "who": "narr",
+   "text": "Um validador de poucas linhas pega esse caso. Mas não pega o pior: um número que existe e não sustenta a frase. Para isso, é preciso um segundo passo, com um modelo juiz ou uma amostragem feita por uma pessoa.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "O segundo jeito é a função nativa de citações da API do Claude."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Aqui o modelo não escreve o número. A API devolve a resposta em blocos, e cada bloco traz a lista de citações que o sustentam, com ponteiros para o que você enviou."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Cada citação traz o trecho citado, que não conta como token de saída. E os ponteiros são garantidos como válidos.",
+   "concept": true
+  },
+  {
+   "id": "c3b",
+   "who": "narr",
+   "text": "O formato da citação muda com o que você envia. Num texto simples, ela aponta caracteres. Num PDF, páginas. E em blocos que você mesmo monta, aponta o bloco."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Para um pipeline de RAG, o formato feito para isso é o resultado de busca. Cada bloco de texto que você envia vira uma unidade citável."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "Se você quer citações mais finas, divida em blocos menores. O modelo cita blocos inteiros, não pedaços de uma frase."
+  },
+  {
+   "id": "c5b",
+   "who": "narr",
+   "text": "E só o conteúdo é citável. O título e o contexto que você passa junto ajudam o modelo a entender, mas não entram no que é citado. Os documentos são numerados a partir do zero, na ordem em que aparecem."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora, três detalhes que costumam surpreender."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Citações e structured output não combinam: ligar os dois na mesma requisição dá erro."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "É tudo ou nada: numa requisição, ou todos os documentos têm citações ligadas, ou nenhum."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "E não cita imagens. Um PDF escaneado, sem texto extraível, não tem o que citar.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Para vídeo e áudio, quem converte a citação em minuto é o seu código. Cada pedaço guardou, desde o chunking, o arquivo e o intervalo de tempo. A citação aponta o pedaço, e o pedaço aponta o minuto."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Por isso a origem precisa entrar em cada pedaço lá no começo. Sem ela, não há o que citar no fim.",
+   "concept": true
+  },
+  {
+   "id": "e2b",
+   "who": "narr",
+   "text": "Na tela, você transforma cada ponteiro numa referência que a pessoa entende: o nome do documento, a página, ou um link que abre o vídeo no minuto certo."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Um lembrete: citação torna a alucinação detectável, não impossível. Confira por amostragem se o trecho sustenta mesmo a frase."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: cite de onde veio cada informação, prefira a função nativa, que devolve ponteiros válidos, e guarde a origem em cada pedaço desde o começo."
+  }
+ ]
+}

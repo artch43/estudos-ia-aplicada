@@ -5,6 +5,7 @@ ordem: 5
 resumo: "Rate limiting limita quantas requisições cada cliente pode fazer num período, protegendo o serviço contra abuso e sobrecarga; os algoritmos diferem em como tratam rajadas, e a versão distribuída exige cuidado com concorrência."
 tempo_leitura: "14 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/02-pleno/rate-limiting.mp4
 ---
 
 ## Em um parágrafo

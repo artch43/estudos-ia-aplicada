@@ -1,0 +1,339 @@
+{
+ "boxes": [
+  {
+   "id": "r",
+   "x": 330,
+   "y": 540,
+   "icon": "MessageSquare",
+   "born": "Seu golden set tem quinhentas-0.3",
+   "steps": [
+    [
+     "0",
+     "500 respostas"
+    ],
+    [
+     "Cem respostas avaliadas",
+     "100 respostas"
+    ],
+    [
+     "Divida os exemplos",
+     "Exemplos rotulados"
+    ],
+    [
+     "Os critérios evoluem",
+     "500 respostas"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "noventa boas e dez ruins",
+     "steps": [
+      [
+       "0",
+       "90 boas · 10 ruins"
+      ]
+     ],
+     "gone": "Divida os exemplos"
+    },
+    {
+     "born": "Alguns vão dentro do prompt",
+     "steps": [
+      [
+       "0",
+       "Exemplos no prompt"
+      ]
+     ],
+     "gone": "E conheça os vícios"
+    },
+    {
+     "born": "Outros servem para ajustar",
+     "steps": [
+      [
+       "0",
+       "Desenvolvimento · ajustar"
+      ]
+     ],
+     "gone": "E conheça os vícios"
+    },
+    {
+     "born": "um último grupo fica guardado",
+     "steps": [
+      [
+       "0",
+       "Teste final · uma vez"
+      ]
+     ],
+     "gone": "E conheça os vícios"
+    }
+   ],
+   "hot": [
+    [
+     "Ler todas",
+     "A saída é",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "j",
+   "x": 960,
+   "y": 360,
+   "icon": "Scale",
+   "born": "A saída é pedir a um modelo-0.3",
+   "steps": [
+    [
+     "0",
+     "Juiz LLM"
+    ],
+    [
+     "Segundo, você escreve os critérios",
+     "Passa ou falha + crítica"
+    ],
+    [
+     "Um juiz que aprova tudo",
+     "Juiz A · aprova tudo"
+    ],
+    [
+     "Um segundo juiz",
+     "Juiz B"
+    ],
+    [
+     "E conheça os vícios",
+     "Vícios do juiz"
+    ],
+    [
+     "Viés de posição",
+     "Posição: troque a ordem"
+    ],
+    [
+     "Viés de verbosidade",
+     "Verbosidade: vigie o tamanho"
+    ],
+    [
+     "E autopreferência",
+     "Autopreferência: outra família"
+    ],
+    [
+     "Os critérios evoluem",
+     "Recalibrar"
+    ],
+    [
+     "Resumindo",
+     "Juiz LLM calibrado"
+    ]
+   ],
+   "hot": [
+    [
+     "Mas ele não pegou",
+     "Por isso se medem",
+     "red"
+    ],
+    [
+     "Mas ele pega a maioria",
+     "E o kappa",
+     "green"
+    ],
+    [
+     "Viés de posição",
+     "Resumindo",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "h",
+   "x": 960,
+   "y": 800,
+   "icon": "UserRound",
+   "born": "conferir se ele concorda-0.3",
+   "steps": [
+    [
+     "0",
+     "Especialista"
+    ],
+    [
+     "um especialista avalia",
+     "Especialista · boa ou ruim"
+    ],
+    [
+     "Terceiro, você roda o juiz",
+     "Comparar com o especialista"
+    ],
+    [
+     "Resumindo",
+     "Especialista"
+    ]
+   ],
+   "hot": [
+    [
+     "um especialista avalia",
+     "Segundo, você escreve",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "m",
+   "x": 1580,
+   "y": 540,
+   "icon": "BarChart3",
+   "born": "Noventa por cento de concordância-0.3",
+   "steps": [
+    [
+     "0",
+     "Concordância · 0,90"
+    ],
+    [
+     "Por isso se medem",
+     "Duas taxas"
+    ],
+    [
+     "O juiz que aprova tudo",
+     "A · TPR 1,0 · TNR 0"
+    ],
+    [
+     "Um segundo juiz",
+     "B · concordância 0,91"
+    ],
+    [
+     "Mas ele pega a maioria",
+     "B · TPR 0,93 · TNR 0,70"
+    ],
+    [
+     "E o kappa",
+     "kappa · A 0 · B 0,56"
+    ],
+    [
+     "Divida os exemplos",
+     "Métricas"
+    ]
+   ],
+   "hot": [
+    [
+     "Noventa por cento",
+     "Parece ótimo+1",
+     "sand"
+    ],
+    [
+     "Mas ele não pegou",
+     "Por isso se medem",
+     "red"
+    ],
+    [
+     "O juiz que aprova tudo",
+     "Inútil+1",
+     "red"
+    ],
+    [
+     "Mas ele pega a maioria",
+     "E o kappa+3",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "r",
+   "b": "j",
+   "born": "A saída é pedir",
+   "sigs": [
+    [
+     "Terceiro, você roda o juiz",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Isso é o LLM como juiz",
+     "Mas só dá",
+     0.8,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "r",
+   "b": "h",
+   "born": "um especialista avalia-0.5",
+   "sigs": [
+    [
+     "um especialista avalia",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "j",
+   "b": "m",
+   "born": "Noventa por cento de concordância",
+   "sigs": [
+    [
+     "Noventa por cento",
+     "sand"
+    ],
+    [
+     "O juiz que aprova tudo",
+     "red"
+    ],
+    [
+     "Um segundo juiz",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "h",
+   "b": "m",
+   "born": "Noventa por cento de concordância+0.3",
+   "sigs": [
+    [
+     "Noventa por cento+0.3",
+     "sand"
+    ],
+    [
+     "Um segundo juiz+0.3",
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "E aqui está a armadilha",
+    "A armadilha dos 90%"
+   ],
+   [
+    "Por isso se medem",
+    "Meça as duas taxas"
+   ],
+   [
+    "Divida os exemplos",
+    "Exemplo · ajuste · teste"
+   ],
+   [
+    "E conheça os vícios",
+    "Os vícios dos juízes"
+   ],
+   [
+    "Resumindo",
+    "Calibre contra uma pessoa."
+   ]
+  ],
+  "windows": [
+   [
+    "E aqui está a armadilha",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Isso é o LLM como juiz",
+  "term": "LLM-as-judge",
+  "def": "um modelo corrige as respostas de outro"
+ },
+ "posterTitle": "LLM-as-judge",
+ "posterSub": "Um modelo que corrige outro"
+}

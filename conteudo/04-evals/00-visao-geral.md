@@ -49,7 +49,7 @@ A ordem do roadmap funciona bem, porque cada tópico usa o anterior:
 
 Se você tem pressa, leia 1, 4 e 3 primeiro. <mark>Casos de teste, recall@k e CI já pegam a maioria das regressões usando só código</mark>, sem juiz LLM. O juiz e as rubricas entram para as respostas que o código não consegue avaliar.
 
-Pré-requisito: ter o RAG da etapa 02 funcionando, porque ele é o objeto do projeto prático.
+Pré-requisito: ter passado pela etapa 02. Os exemplos avaliam um RAG, e fica mais fácil se você tiver o seu funcionando para testar.
 
 ## Tópicos
 
@@ -70,45 +70,81 @@ Pré-requisito: ter o RAG da etapa 02 funcionando, porque ele é o objeto do pro
 
 São alternativas para o mesmo ciclo. Escolha uma e aprenda os conceitos, que valem em qualquer uma; um script próprio de 50 linhas também funciona. As APIs mudam, então confirme a sintaxe na documentação da versão que instalar.
 
-## Projeto prático: Evals do seu RAG
+## Quiz: Evals
 
-### Objetivo
+Pense na resposta antes de abrir. Cada pergunta aplica um tópico da etapa a um caso novo; se errar, o link leva ao tópico.
 
-Construir um sistema de avaliação para o RAG da etapa 02 que responda, a cada mudança, a pergunta "a qualidade subiu ou caiu?". Ao final, você terá um golden set versionado, métricas de busca, um juiz LLM conferido contra rótulos humanos e um workflow de CI que bloqueia regressões.
+<details class="quiz">
+<summary><span class="quiz-n">1</span> Você mudou o prompt do seu RAG e, lendo cinco respostas, achou que "ficou melhor". Por que isso não basta para publicar?</summary>
 
-### Passos sugeridos
+Cinco leituras são impressão, não medida. Monte um golden set: 30 a 50 casos reais com gabarito, incluindo falhas conhecidas, casos extremos e perguntas que o sistema deve recusar, e rode a cada mudança. Compare caso por caso para ver o que melhorou e o que quebrou.
 
-1. **Monte o golden set (30 a 50 perguntas).** Use perguntas reais (de logs, de colegas, ou geradas por IA a partir dos seus documentos e revisadas por você). Para cada uma, registre a resposta esperada ou os fatos obrigatórios, e os IDs dos trechos ou documentos relevantes. Inclua pelo menos 5 casos difíceis: perguntas sem resposta nos documentos, perguntas ambíguas e perguntas com siglas. Guarde num arquivo versionado (JSONL ou YAML).
-2. **Meça a busca.** Escreva um script que roda só a busca e calcula recall@k, precision@k e MRR (veja [Métricas de retrieval](04-metricas-de-retrieval.md)). Use o mesmo k que o seu sistema manda ao modelo. Anote o resultado inicial: é a linha de base.
-3. **Defina a rubrica.** Rotule à mão 30 respostas do sistema como passou/falhou, com uma frase de crítica. Agrupe os motivos de falha e escreva de 3 a 5 critérios sim/não (por exemplo: responde à pergunta, cita a fonte, fiel ao contexto). Veja [Rubricas](05-rubricas.md).
-4. **Construa e confira o juiz.** Faça um prompt por critério, com exemplos de crítica. Compare com os seus rótulos usando TPR e TNR, em casos que não estão no prompt. Ajuste até concordar de forma aceitável e documente os números.
-5. **Junte tudo num só comando.** Ele roda busca, geração, métricas de retrieval, juiz e verificações por código, e imprime um resumo por métrica e por critério.
-6. **Coloque no CI.** Crie um workflow que rode o comando em PRs que mexem em prompts, chunking, busca ou modelo. Defina um limite de aprovação e faça o job falhar abaixo dele. Use cache e, se possível, um subconjunto rápido no PR.
-7. **Prove que funciona.** Abra um PR que piora algo de propósito (chunks minúsculos, prompt ruim) e confirme que o CI falha e que o resumo mostra qual métrica caiu. Depois abra um PR que melhora algo e compare os números.
-8. **Realimente.** Pegue as falhas reais que o eval encontrou e acrescente-as ao golden set.
+Reveja: [Golden set](01-golden-set.md)
 
-### Critérios de pronto
+</details>
 
-- Golden set com 30 a 50 casos em arquivo versionado, incluindo casos difíceis e sem resposta.
-- Linha de base registrada de recall@k, MRR e taxa de aprovação por critério.
-- Juiz conferido contra rótulos humanos, com TPR e TNR reportados em casos separados dos exemplos do prompt.
-- Workflow de CI que falha quando a métrica cai abaixo do limite definido por você, com o motivo visível no log ou no comentário do PR.
-- Evidência de que o CI pega regressão: um PR ruim barrado e um PR bom aprovado.
-- Um README curto explicando como rodar no seu computador, o custo aproximado de cada execução e como adicionar um caso novo.
+<details class="quiz">
+<summary><span class="quiz-n">2</span> No seu golden set de 40 casos, a versão A passou em 36 e a B em 38. B é melhor?</summary>
 
-### Armadilhas comuns
+Não dá para afirmar. Com poucos casos, os intervalos são largos, e 36/40 e 38/40 não se distinguem. Para diferenças pequenas, você precisa de centenas de casos. Olhe também quais casos mudaram, e em que área.
 
-- **Golden set tirado só da sua cabeça.** Perguntas inventadas por quem construiu o sistema são fáceis demais. Misture com perguntas reais de outras pessoas.
-- **Gabarito gerado pela própria busca.** Você mede se ela concorda consigo mesma. O gabarito vem de humano.
-- **Juiz que nunca foi conferido.** Um juiz sem TPR e TNR é uma opinião com cara de número.
-- **Limite no chute.** Defina o limite a partir da linha de base medida, não de um valor redondo.
-- **Rodar tudo em todo PR.** Se a execução leva horas e custa caro, ninguém mais a usa. Use um subconjunto no PR e o conjunto completo à noite.
-- **Resultado instável.** Se o CI falha numa rodada e passa na seguinte sem mudança, o limite está apertado demais ou o golden set é pequeno demais para o ruído do juiz.
-- **Esquecer os casos sem resposta.** Eles testam se o sistema diz "não sei" em vez de inventar.
+Reveja: [Golden set](01-golden-set.md)
 
-### Como saber se está bom
+</details>
 
-Você deve conseguir trocar o modelo que responde, ver o impacto em minutos e decidir com números. Se o resultado só "parece" melhor, falta caso no golden set ou critério na rubrica.
+<details class="quiz">
+<summary><span class="quiz-n">3</span> Seu juiz LLM concorda com o especialista em 90% dos casos. Ele está pronto?</summary>
+
+Não necessariamente. Se 90% das respostas são boas, um juiz que aprova tudo também "acerta 90%". Meça a taxa de verdadeiros positivos e a de verdadeiros negativos (ou o kappa), num conjunto de teste separado dos exemplos usados no prompt.
+
+Reveja: [LLM-as-judge](02-llm-as-judge.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">4</span> O juiz LLM dá notas mais altas às respostas mais longas, mesmo quando dizem menos. Que vício é esse, e o que fazer?</summary>
+
+Viés de verbosidade. Vigie o comprimento, prefira veredictos binários com crítica escrita a notas de 1 a 5, e troque a ordem das respostas nas comparações (viés de posição). Considere um juiz de outro modelo, contra a autopreferência.
+
+Reveja: [LLM-as-judge](02-llm-as-judge.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">5</span> Você colocou os evals no CI, mas um PR que derrubou a taxa de aprovação foi mesclado mesmo com o job vermelho. O que faltou?</summary>
+
+Marcar o job como obrigatório na proteção de branch. Sem isso, o bloqueio é só visual. E o CI só olha o código de saída: configure o limite (por exemplo, com PROMPTFOO_PASS_RATE_THRESHOLD) para o comando falhar de verdade.
+
+Reveja: [Evals no CI](03-evals-no-ci.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">6</span> Seu RAG responde errado. O recall@5 da busca está em 95%. Onde procurar o problema primeiro?</summary>
+
+Na geração. Se o trecho certo vem em 95% das vezes entre os 5 enviados ao modelo, a busca está fazendo o seu trabalho. Por isso se mede a busca separada da geração. E confirme que o k da avaliação é o mesmo k que vai ao modelo.
+
+Reveja: [Métricas de retrieval](04-metricas-de-retrieval.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">7</span> Dois sistemas trazem o trecho certo entre os 10 primeiros, mas um o coloca em 1º e o outro em 9º. Que métrica mostra a diferença?</summary>
+
+O MRR, que mede a posição do primeiro relevante (1, 1/2, 1/3...). O recall@10 é igual nos dois, porque não enxerga a ordem. Com vários relevantes de importâncias diferentes, use o nDCG.
+
+Reveja: [Métricas de retrieval](04-metricas-de-retrieval.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">8</span> Sua rubrica tem um critério "qualidade da resposta, de 1 a 5". Os avaliadores discordam o tempo todo. Como melhorar?</summary>
+
+Quebre em critérios pequenos, cada um sim ou não, com uma definição de uma frase (cita a fonte? responde o que foi perguntado?). Descubra os critérios rotulando uns 30 casos reais e agrupando as falhas. Segurança entra como critério eliminatório.
+
+Reveja: [Rubricas](05-rubricas.md)
+
+</details>
 
 ## Vídeos para estudar
 

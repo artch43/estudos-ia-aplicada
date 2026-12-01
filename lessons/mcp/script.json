@@ -1,0 +1,145 @@
+{
+ "title": "MCP",
+ "sub": "O conector padrão da IA",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você quer que o Claude leia as suas anotações. Escreve uma integração. Depois quer o mesmo no ChatGPT, e no seu editor de código. Três integrações para a mesma coisa."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "E com o calendário, o banco e o drive, a conta explode: cada aplicação vezes cada sistema.",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Antes do USB-C, cada aparelho tinha um carregador diferente. Com um conector padrão, qualquer cabo serve em qualquer aparelho."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "O MCP é esse conector, para a IA. Model Context Protocol: um padrão aberto que define como aplicações de IA conversam com ferramentas e fontes de dados.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Você escreve um servidor uma vez, e qualquer aplicação compatível usa."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Hoje ele é suportado por várias aplicações."
+  },
+  {
+   "id": "b3b",
+   "who": "narr",
+   "text": "Incluindo o Claude, o ChatGPT e vários editores de código."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "São três papéis. O host é a aplicação que você usa, como o Claude Desktop."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "O client é o conector dentro do host. Um por servidor."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "E o server é o seu código, que expõe as capacidades. As mensagens entre eles seguem um formato padrão, chamado JSON RPC.",
+   "concept": true
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Um servidor pode oferecer três coisas. Tools, que o modelo chama. Resources, que a aplicação lê. E prompts, que o usuário escolhe."
+  },
+  {
+   "id": "c4b",
+   "who": "narr",
+   "text": "Tools são ações, como buscar notas ou criar um evento. Resources são dados para leitura, como um arquivo. E prompts são modelos prontos de pedido, que aparecem num menu para você escolher."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Veja um pedido de ponta a ponta. Você digita: o que anotei sobre RAG?"
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Ao abrir, o host liga o servidor de notas. Client e servidor fazem um aperto de mão: combinam a versão do protocolo e o que cada um suporta."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Depois, a descoberta: o client pergunta quais tools existem. O servidor responde: buscar notas, que recebe um termo."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "O host entrega ao modelo a sua pergunta e a lista de tools. O modelo escolhe: buscar notas, com o termo RAG."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "Antes de executar, o host pede o seu consentimento. Permitir?",
+   "concept": true
+  },
+  {
+   "id": "d6",
+   "who": "narr",
+   "text": "O client manda o pedido, o servidor roda a função e devolve: RAG busca trechos relevantes antes de responder. E o modelo escreve a resposta."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "São dois jeitos de conectar. O stdio, local: o host inicia o servidor como um processo filho, e conversa pela entrada e saída padrão."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "E o HTTP, remoto, para servidores na internet, com login pelo OAuth.",
+   "concept": true
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Uma regra de ouro do stdio: nunca escreva na saída padrão do servidor. Um simples print quebra a conversa, porque essa saída é o canal das mensagens. Use a saída de erro para os logs.",
+   "concept": true
+  },
+  {
+   "id": "e3b",
+   "who": "narr",
+   "text": "Nas versões mais recentes, o protocolo ficou mais simples de escalar: cada pedido carrega o que precisa, e o servidor remoto pode atender sem guardar estado da conversa."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E a segurança está no desenho, não no protocolo. O protocolo não impõe nada sozinho. O host precisa pedir consentimento antes de cada tool."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "E as descrições que um servidor desconhecido manda não são confiáveis. Uma descrição pode esconder instruções. Instale só servidores em que você confia.",
+   "concept": true
+  },
+  {
+   "id": "f2b",
+   "who": "narr",
+   "text": "E dê ao servidor só o acesso necessário. Um servidor de notas não precisa ler o seu e-mail.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: o MCP é um conector padrão entre aplicações de IA e sistemas. Host, client e server, com tools, resources e prompts. Escreva o servidor uma vez, e use em qualquer lugar."
+  }
+ ]
+}

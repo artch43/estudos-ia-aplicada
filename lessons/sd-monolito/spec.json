@@ -1,0 +1,293 @@
+{
+ "boxes": [
+  {
+   "id": "mono",
+   "x": 420,
+   "y": 540,
+   "icon": "Box",
+   "born": "O monólito é a cozinha única-0.3",
+   "steps": [
+    [
+     "0",
+     "Monólito"
+    ],
+    [
+     "E o monólito não é um erro",
+     "Monólito: comece aqui"
+    ],
+    [
+     "Os problemas aparecem",
+     "Times esbarrando"
+    ],
+    [
+     "O meio termo é o monólito modular",
+     "Monólito modular"
+    ],
+    [
+     "Resumindo",
+     "Monólito modular"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Pedidos não mexe",
+     "steps": [
+      [
+       "0",
+       "Módulo pedidos"
+      ]
+     ],
+     "gone": "E o que os microsserviços"
+    },
+    {
+     "born": "Pedidos não mexe+0.6",
+     "steps": [
+      [
+       "0",
+       "Módulo pagamentos"
+      ]
+     ],
+     "gone": "E o que os microsserviços"
+    },
+    {
+     "born": "Pedidos não mexe+1.2",
+     "steps": [
+      [
+       "0",
+       "Módulo catálogo"
+      ]
+     ],
+     "gone": "E o que os microsserviços"
+    }
+   ],
+   "hot": [
+    [
+     "uma transação cobre tudo",
+     "Os problemas",
+     "green"
+    ],
+    [
+     "um deploy que precisa coordenar",
+     "O meio termo",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "gw",
+   "x": 1060,
+   "y": 200,
+   "icon": "DoorOpen",
+   "born": "O API gateway-0.3",
+   "steps": [
+    [
+     "0",
+     "API gateway"
+    ],
+    [
+     "E o service discovery",
+     "Gateway + discovery"
+    ],
+    [
+     "Resumindo",
+     "Gateway"
+    ]
+   ]
+  },
+  {
+   "id": "ms",
+   "x": 1060,
+   "y": 600,
+   "icon": "Boxes",
+   "born": "Os microsserviços são a praça-0.3",
+   "steps": [
+    [
+     "0",
+     "Microsserviços"
+    ],
+    [
+     "Ganham em escala",
+     "Escala e autonomia"
+    ],
+    [
+     "E pagam em três coisas",
+     "Rede · dados · operação"
+    ],
+    [
+     "cada serviço dono dos seus dados",
+     "Cada um com seu banco"
+    ],
+    [
+     "Agora, a conta",
+     "Cadeia síncrona"
+    ],
+    [
+     "Por isso, o que pode esperar",
+     "Fila para o que espera"
+    ],
+    [
+     "Quando dividir",
+     "Fronteiras do negócio"
+    ],
+    [
+     "Resumindo",
+     "Microsserviços"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Um serviço, quarenta e três",
+     "steps": [
+      [
+       "0",
+       "1 serviço · 99,9% · 43 min"
+      ]
+     ]
+    },
+    {
+     "born": "Três em cadeia",
+     "steps": [
+      [
+       "0",
+       "3 em cadeia · 99,7% · 129 min"
+      ]
+     ]
+    },
+    {
+     "born": "Cinco em cadeia",
+     "steps": [
+      [
+       "0",
+       "5 em cadeia · 99,5% · 216 min"
+      ]
+     ],
+     "hot": [
+      [
+       "Cinco em cadeia",
+       "Por isso"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "As disponibilidades se multiplicam",
+     "Por isso",
+     "red"
+    ],
+    [
+     "Comunicação assíncrona quebra",
+     "Duas peças",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "q",
+   "x": 1640,
+   "y": 600,
+   "icon": "ListOrdered",
+   "born": "vai para uma fila-0.3",
+   "steps": [
+    [
+     "0",
+     "Fila · e-mail"
+    ],
+    [
+     "Resumindo",
+     "Fila"
+    ]
+   ],
+   "hot": [
+    [
+     "quebra a cadeia",
+     "Duas peças",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "gw",
+   "b": "ms",
+   "born": "O API gateway",
+   "sigs": [
+    [
+     "a porta de entrada",
+     "blue"
+    ],
+    [
+     "onde está o serviço de pagamentos",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "ms",
+   "b": "q",
+   "born": "vai para uma fila",
+   "sigs": [
+    [
+     "Enviar o e-mail",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "mono",
+   "b": "ms",
+   "born": "Os microsserviços são a praça"
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "E o monólito não é um erro",
+    "Monólito: a escolha inicial"
+   ],
+   [
+    "E o que os microsserviços mudam",
+    "Ganhos e custos"
+   ],
+   [
+    "Agora, a conta",
+    "Disponibilidade em cadeia"
+   ],
+   [
+    "Duas peças aparecem",
+    "Gateway e discovery"
+   ],
+   [
+    "Quando dividir",
+    "Divida pelo negócio"
+   ],
+   [
+    "Resumindo",
+    "Comece simples. Divida com motivo."
+   ]
+  ],
+  "windows": [
+   [
+    "E o monólito não é um erro",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "O monólito é a cozinha única",
+  "term": "Monólito × microsserviços",
+  "def": "uma unidade só, ou vários serviços pela rede"
+ },
+ "posterTitle": "Monólito e microsserviços",
+ "posterSub": "A cozinha e a praça"
+}

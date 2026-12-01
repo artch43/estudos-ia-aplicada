@@ -1,0 +1,331 @@
+{
+ "boxes": [
+  {
+   "id": "l",
+   "x": 960,
+   "y": 300,
+   "icon": "Crown",
+   "born": "O algoritmo mais ensinado-0.3",
+   "steps": [
+    [
+     "0",
+     "Nó 1 · seguidor"
+    ],
+    [
+     "vira candidato",
+     "Nó 1 · candidato · termo 2"
+    ],
+    [
+     "Quem recebe a maioria",
+     "Nó 1 · líder · termo 2"
+    ],
+    [
+     "O cliente manda para o líder",
+     "Líder: grava no log"
+    ],
+    [
+     "A entrada só está confirmada",
+     "Confirmada (3 de 5)"
+    ],
+    [
+     "E o líder antigo",
+     "Líder atual · termo 3"
+    ],
+    [
+     "Resumindo",
+     "Líder"
+    ]
+   ],
+   "hot": [
+    [
+     "Quem recebe a maioria",
+     "Agora, as escritas",
+     "green"
+    ],
+    [
+     "A entrada só está confirmada",
+     "E como a maioria",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "n2",
+   "x": 420,
+   "y": 620,
+   "icon": "Server",
+   "born": "O algoritmo mais ensinado-0.1",
+   "steps": [
+    [
+     "0",
+     "Nó 2"
+    ],
+    [
+     "Cada nó vota",
+     "Nó 2 · vota no 1"
+    ],
+    [
+     "e manda para os seguidores",
+     "Nó 2 · gravou"
+    ],
+    [
+     "Resumindo",
+     "Nó 2"
+    ]
+   ]
+  },
+  {
+   "id": "n3",
+   "x": 960,
+   "y": 700,
+   "icon": "Server",
+   "born": "O algoritmo mais ensinado+0.1",
+   "steps": [
+    [
+     "0",
+     "Nó 3"
+    ],
+    [
+     "Cada nó vota",
+     "Nó 3 · vota no 1"
+    ],
+    [
+     "e manda para os seguidores",
+     "Nó 3 · gravou"
+    ],
+    [
+     "Resumindo",
+     "Nó 3"
+    ]
+   ]
+  },
+  {
+   "id": "n4",
+   "x": 1500,
+   "y": 620,
+   "icon": "Server",
+   "born": "O algoritmo mais ensinado+0.3",
+   "steps": [
+    [
+     "0",
+     "Nó 4"
+    ],
+    [
+     "Com cinco nós, aguenta dois",
+     "Nó 4 · fora"
+    ],
+    [
+     "O algoritmo mais",
+     "Nó 4 · fora do ar"
+    ],
+    [
+     "Resumindo",
+     "Nó 4"
+    ]
+   ],
+   "hot": [
+    [
+     "Com cinco nós, aguenta dois",
+     "Com três",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "old",
+   "x": 1500,
+   "y": 300,
+   "icon": "Ghost",
+   "born": "E o líder antigo, que ficou isolado-0.3",
+   "steps": [
+    [
+     "0",
+     "Líder antigo · termo 1"
+    ],
+    [
+     "Os seguidores recusam",
+     "Recusado: termo 1 < 3"
+    ],
+    [
+     "Aí entram os leases",
+     "Lease expirado"
+    ],
+    [
+     "O fencing token resolve",
+     "Token 33 < 34: recusado"
+    ],
+    [
+     "Na prática",
+     "Nó 5"
+    ]
+   ],
+   "hot": [
+    [
+     "Os seguidores recusam",
+     "Mas e um recurso",
+     "red"
+    ],
+    [
+     "recusa qualquer pedido",
+     "Na prática",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "q",
+   "x": 420,
+   "y": 200,
+   "icon": "Users",
+   "born": "A ideia central é a maioria-0.3",
+   "steps": [
+    [
+     "0",
+     "Maioria: 3 de 5"
+    ],
+    [
+     "E duas maiorias",
+     "Maiorias se cruzam"
+    ],
+    [
+     "E o sistema tolera",
+     "5 nós: tolera 2 fora"
+    ],
+    [
+     "Na prática, quase ninguém",
+     "etcd · ZooKeeper · Consul"
+    ],
+    [
+     "E consenso serve",
+     "Metadados, não dados"
+    ],
+    [
+     "Resumindo",
+     "Quórum"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "l",
+   "b": "n2",
+   "born": "O algoritmo mais ensinado",
+   "sigs": [
+    [
+     "O líder manda batidas",
+     "sand"
+    ],
+    [
+     "e pede votos",
+     "blue"
+    ],
+    [
+     "Cada nó vota",
+     "green",
+     true
+    ],
+    [
+     "e manda para os seguidores",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "l",
+   "b": "n3",
+   "born": "O algoritmo mais ensinado+0.2",
+   "sigs": [
+    [
+     "O líder manda batidas+0.3",
+     "sand"
+    ],
+    [
+     "e pede votos+0.3",
+     "blue"
+    ],
+    [
+     "Cada nó vota+0.3",
+     "green",
+     true
+    ],
+    [
+     "e manda para os seguidores+0.3",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "l",
+   "b": "n4",
+   "born": "O algoritmo mais ensinado+0.4",
+   "sigs": [
+    [
+     "O líder manda batidas+0.6",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "old",
+   "b": "n4",
+   "born": "Ele pode acordar",
+   "sigs": [
+    [
+     "Ele pode acordar",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "A ideia central",
+    "A maioria decide"
+   ],
+   [
+    "O algoritmo mais ensinado",
+    "Raft: eleição"
+   ],
+   [
+    "Agora, as escritas",
+    "Raft: o log"
+   ],
+   [
+    "E o líder antigo",
+    "O dono antigo"
+   ],
+   [
+    "Na prática",
+    "etcd, ZooKeeper, Consul"
+   ],
+   [
+    "Resumindo",
+    "A maioria decide, sempre."
+   ]
+  ],
+  "windows": [
+   [
+    "A ideia central",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Consenso é o problema",
+  "term": "Consenso",
+  "def": "vários computadores concordam em uma decisão"
+ },
+ "posterTitle": "Consenso",
+ "posterSub": "A maioria decide"
+}

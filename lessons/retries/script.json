@@ -1,0 +1,120 @@
+{
+ "title": "Retries e fallbacks",
+ "sub": "Ligar de novo, ou para outro número",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Num dia comum, uma em cada cem chamadas à API falha: a rede oscila, o servidor fica sobrecarregado por um instante. Na segunda tentativa, funciona."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Em outro dia, o provedor inteiro fica fora do ar por meia hora. E não adianta tentar de novo.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "São dois remédios diferentes. Retry é ligar de novo quando a linha cai. Fallback é ligar para outro número, quando o primeiro continua fora do ar.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Os dois juntos mantêm o produto respondendo, desde que cada um seja usado no momento certo, e com limite."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Passo um: classifique o erro. A regra de bolso: repita o que pode dar certo mais tarde. Queda de rede, tempo esgotado, limite por minuto, erro do servidor."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "E nunca repita os erros que são culpa sua. Uma requisição inválida, uma chave errada, um pedido grande demais. Esses vão falhar do mesmo jeito, quantas vezes você tentar.",
+   "concept": true
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "O erro de sobrecarga, o quinhentos e vinte e nove, é passageiro: repita com espera, e considere o fallback."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Passo dois: saiba o que o SDK já faz. Os SDKs oficiais da Anthropic repetem sozinhos até duas vezes, só nos erros passageiros, e obedecem ao tempo de espera que o servidor indica."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Num teste com um servidor falso, o erro quatrocentos foi tentado uma vez só. A sobrecarga, três vezes, com espera crescente.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Então não empilhe outro laço de retry por cima. Três tentativas do SDK, vezes três do seu laço, viram nove, e você martela um serviço que já está sofrendo."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Passo três: espere cada vez mais. Meio segundo, um, dois, quatro, até um teto. Isso é backoff exponencial."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "E acrescente um pouco de aleatoriedade, o jitter. Sem ele, mil clientes que falharam juntos tentam de novo juntos, e causam um novo pico.",
+   "concept": true
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Sempre limite o número de tentativas, e use um tempo máximo por chamada. Sem limite, uma falha vira um laço."
+  },
+  {
+   "id": "e3b",
+   "who": "narr",
+   "text": "E o streaming muda as regras. Se o erro aparece depois que a resposta começou a chegar, o servidor já respondeu duzentos, e o SDK não repete. Quem decide é o seu código: tentar de novo, ou mostrar o que chegou como incompleto.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Quanto o retry ajuda? Numa simulação em que cada tentativa falha metade das vezes, sem retry, metade das requisições dá certo. Com duas repetições, oitenta e sete por cento. Com cinco, noventa e oito."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Mas com o provedor totalmente fora do ar, o sucesso fica em zero, com ou sem retry. E com duas repetições, você triplica a carga num serviço que já caiu.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Aí entra o fallback: o plano B. Depois de esgotar as tentativas, chame outro modelo, ou outro provedor."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "Mas valide o modelo reserva com os seus evals antes. Um reserva que responde mal é pior do que uma mensagem honesta de indisponível."
+  },
+  {
+   "id": "g3",
+   "who": "narr",
+   "text": "E registre no trace qual tentativa e qual modelo respondeu. Sem isso, você não sabe quanto tráfego está indo para o reserva.",
+   "concept": true
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Um último cuidado: repetir uma ferramenta que tem efeito colateral, como cobrar um cartão, exige idempotência. Use uma chave única, para que a segunda tentativa não cobre duas vezes."
+  },
+  {
+   "id": "i1",
+   "who": "narr",
+   "text": "Resumindo: classifique o erro, deixe o SDK repetir o que é passageiro, espere com backoff e jitter, e tenha um plano B validado para quando o provedor cair."
+  }
+ ]
+}

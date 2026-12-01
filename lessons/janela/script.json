@@ -1,0 +1,170 @@
+{
+ "title": "Janela de contexto",
+ "sub": "A mesa do modelo",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Imagine um colega brilhante que, toda vez que você fala com ele, acorda sem lembrar de nada."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Para ele ajudar, você entrega uma pasta com tudo: o que vocês combinaram, os documentos e a pergunta nova."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "E a pasta tem um tamanho máximo.",
+   "concept": true
+  },
+  {
+   "id": "a4",
+   "who": "narr",
+   "text": "É assim que um modelo de linguagem funciona. Ele não guarda memória entre uma chamada e outra."
+  },
+  {
+   "id": "a5",
+   "who": "narr",
+   "text": "A sensação de conversa vem do seu programa, que reenvia o histórico inteiro a cada mensagem.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Esse espaço tem nome: janela de contexto. É a mesa onde o modelo espalha tudo o que precisa para responder.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Sobre a mesa vão as instruções do sistema, as definições de tools, cada mensagem da conversa, os documentos. E também a própria resposta, que é escrita ali."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "O que não está na mesa, o modelo não enxerga. E a mesa é medida em tokens."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Veja o que acontece, turno a turno, num assistente de suporte."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "As instruções ocupam vinte e cinco tokens. Cada pergunta, vinte. Cada resposta, quarenta e cinco."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "No turno um, você envia quarenta e cinco tokens."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "No turno dois, a pergunta nova, mais a pergunta e a resposta antigas: cento e dez."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "No turno três, cento e setenta e cinco. Cada turno reenvia sessenta e cinco tokens a mais."
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "No turno dez, você envia seiscentos e trinta numa chamada só."
+  },
+  {
+   "id": "c7",
+   "who": "narr",
+   "text": "E somando tudo o que você já pagou de entrada: três mil, trezentos e setenta e cinco tokens. Para uma conversa que tem uns seiscentos e cinquenta.",
+   "concept": true
+  },
+  {
+   "id": "c8",
+   "who": "narr",
+   "text": "O começo da conversa é reenviado de novo, e de novo. Conversas longas custam mais do que o tamanho final sugere."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "E a mesa tem limite."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Em novembro de dois mil e vinte e seis, o Claude Opus, o Sonnet e o Haiku cinco ponto cinco têm um milhão de tokens. Outros modelos Claude, duzentos mil."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Se só a entrada já não cabe, a API devolve erro."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Se a resposta enche o que sobrou, ela para no meio, e o motivo da parada avisa: janela de contexto excedida. Se o seu código ignora esse aviso, entrega texto cortado como se estivesse completo.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Mas tem um detalhe: a qualidade cai antes do limite."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Um estudo de dois mil e vinte e três, chamado Perdido no Meio, mostrou que o modelo usa melhor o que está no começo ou no fim do texto."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "O que fica no meio de muito texto tende a ser esquecido."
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "A Anthropic chama isso de apodrecimento do contexto. Mais papel na mesa nem sempre ajuda.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Então, o que fazer quando a conversa cresce? Quatro estratégias."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Primeira: limpar. Resultados antigos de tools raramente precisam ficar."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "Segunda: resumir. Perto do limite, troque o histórico por um resumo e continue."
+  },
+  {
+   "id": "f4",
+   "who": "narr",
+   "text": "Numa janela de mil tokens, a entrada chegou a oitocentos e vinte e cinco. O resumo derrubou para sessenta e oito, e a conversa seguiu.",
+   "concept": true
+  },
+  {
+   "id": "f5",
+   "who": "narr",
+   "text": "Terceira: anotar fora da janela, num arquivo de notas que o agente relê depois."
+  },
+  {
+   "id": "f6",
+   "who": "narr",
+   "text": "Quarta: buscar só na hora de precisar. Em vez de colar o manual inteiro, traga o trecho certo. É a ideia do RAG, a próxima etapa.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: o modelo só vê o que está na janela. Ela é finita, custa a cada turno, e escolher o que entra importa tanto quanto o tamanho."
+  }
+ ]
+}

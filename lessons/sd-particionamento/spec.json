@@ -1,0 +1,272 @@
+{
+ "boxes": [
+  {
+   "id": "k",
+   "x": 330,
+   "y": 540,
+   "icon": "Key",
+   "born": "Você aplica uma função de hash-0.3",
+   "steps": [
+    [
+     "0",
+     "Chave → hash"
+    ],
+    [
+     "O jeito ingênuo",
+     "hash % N"
+    ],
+    [
+     "A saída é o consistent hashing",
+     "Chave → anel"
+    ],
+    [
+     "a chave quente",
+     "Celebridade (100 M)"
+    ],
+    [
+     "dividir a chave",
+     "celebridade#1 · #2 · #3"
+    ],
+    [
+     "Resumindo",
+     "Chave"
+    ]
+   ],
+   "hot": [
+    [
+     "a chave quente",
+     "As saídas",
+     "red"
+    ],
+    [
+     "dividir a chave",
+     "E rebalancear",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "p",
+   "x": 1000,
+   "y": 540,
+   "icon": "Boxes",
+   "born": "Particionar, também chamado-0.3",
+   "steps": [
+    [
+     "0",
+     "Partições"
+    ],
+    [
+     "A primeira estratégia",
+     "Por intervalo"
+    ],
+    [
+     "A segunda é por hash",
+     "Por hash"
+    ],
+    [
+     "De quatro para cinco",
+     "4 → 5: quase tudo move"
+    ],
+    [
+     "Imagine um anel",
+     "Anel"
+    ],
+    [
+     "Quando entra uma máquina",
+     "Nova máquina: ~1/N move"
+    ],
+    [
+     "os nós virtuais",
+     "Nós virtuais"
+    ],
+    [
+     "a chave quente",
+     "Partição quente"
+    ],
+    [
+     "E rebalancear",
+     "Rebalancear sem parar"
+    ],
+    [
+     "Resumindo",
+     "Partições"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "De A a F na filial um",
+     "steps": [
+      [
+       "0",
+       "A–F · partição 1"
+      ],
+      [
+       "A segunda é por hash",
+       "hash → partição 1"
+      ]
+     ],
+     "gone": "De quatro para cinco"
+    },
+    {
+     "born": "de G a M na dois",
+     "steps": [
+      [
+       "0",
+       "G–M · partição 2"
+      ],
+      [
+       "A segunda é por hash",
+       "hash → partição 2"
+      ]
+     ],
+     "gone": "De quatro para cinco",
+     "hot": [
+      [
+       "todas as escritas de hoje",
+       "A segunda"
+      ]
+     ]
+    },
+    {
+     "born": "e assim por diante",
+     "steps": [
+      [
+       "0",
+       "N–Z · partições 3, 4"
+      ]
+     ],
+     "gone": "De quatro para cinco"
+    }
+   ],
+   "hot": [
+    [
+     "Quase tudo precisa ser movido",
+     "A saída",
+     "red"
+    ],
+    [
+     "Só cerca de um sobre N",
+     "E para equilibrar",
+     "green"
+    ],
+    [
+     "Todas as leituras do perfil",
+     "As saídas",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "lib",
+   "x": 1600,
+   "y": 540,
+   "icon": "Library",
+   "born": "Uma biblioteca com três milhões-0.3",
+   "steps": [
+    [
+     "0",
+     "1 prédio · 3 M livros"
+    ],
+    [
+     "Então você abre quatro filiais",
+     "4 filiais + regra"
+    ],
+    [
+     "Repare na diferença",
+     "Replicar copia · particionar divide"
+    ],
+    [
+     "E rebalancear",
+     "Roteamento: onde está cada chave"
+    ],
+    [
+     "Resumindo",
+     "Filiais"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "k",
+   "b": "p",
+   "born": "Você aplica uma função de hash",
+   "sigs": [
+    [
+     "Você aplica uma função",
+     "blue"
+    ],
+    [
+     "hash da chave, módulo N",
+     "blue"
+    ],
+    [
+     "cada chave vai para a primeira",
+     "blue"
+    ],
+    [
+     "Todas as leituras do perfil",
+     "red"
+    ]
+   ],
+   "bg": [
+    [
+     "Todas as leituras do perfil",
+     "As saídas",
+     0.4,
+     "red"
+    ],
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "lib",
+   "b": "p",
+   "born": "Particionar, também chamado"
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "A primeira estratégia",
+    "Intervalo × hash"
+   ],
+   [
+    "E como escolher a partição",
+    "hash % N: o problema"
+   ],
+   [
+    "A saída é o consistent",
+    "O anel: ~1/N se move"
+   ],
+   [
+    "Mas há um problema",
+    "Chave quente"
+   ],
+   [
+    "Resumindo",
+    "Divida por igual. Cuide do quente."
+   ]
+  ],
+  "windows": [
+   [
+    "A primeira estratégia",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Particionar, também chamado",
+  "term": "Particionamento",
+  "def": "dividir os dados entre várias máquinas"
+ },
+ "posterTitle": "Particionamento",
+ "posterSub": "Dividir os dados"
+}

@@ -1,0 +1,340 @@
+{
+ "boxes": [
+  {
+   "id": "cli",
+   "x": 330,
+   "y": 540,
+   "icon": "Smartphone",
+   "born": "Uma API é isso entre programas-0.3",
+   "steps": [
+    [
+     "0",
+     "Cliente"
+    ],
+    [
+     "Por exemplo: GET",
+     "GET /clientes/42/pedidos"
+    ],
+    [
+     "Primeiro, a paginação",
+     "?depois_de=20&limite=10"
+    ],
+    [
+     "Terceiro, a idempotência",
+     "Tenta de novo"
+    ],
+    [
+     "A saída é uma chave",
+     "Idempotency-Key: abc123"
+    ],
+    [
+     "Resumindo",
+     "Cliente"
+    ]
+   ],
+   "hot": [
+    [
+     "Mas repetir um POST",
+     "A saída é",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "api",
+   "x": 960,
+   "y": 540,
+   "icon": "Braces",
+   "born": "Uma API é isso entre programas-0.1",
+   "steps": [
+    [
+     "0",
+     "API: o contrato"
+    ],
+    [
+     "Existem estilos diferentes",
+     "Estilos"
+    ],
+    [
+     "Agora, três cuidados",
+     "Três cuidados"
+    ],
+    [
+     "Resumindo",
+     "Contrato"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "O mais comum é o REST",
+     "steps": [
+      [
+       "0",
+       "REST · recursos + métodos"
+      ]
+     ],
+     "gone": "Agora, três cuidados",
+     "hot": [
+      [
+       "O mais comum",
+       "O gRPC"
+      ]
+     ]
+    },
+    {
+     "born": "O gRPC é para conversa",
+     "steps": [
+      [
+       "0",
+       "gRPC · tipado, binário"
+      ]
+     ],
+     "gone": "Agora, três cuidados",
+     "hot": [
+      [
+       "O gRPC",
+       "O GraphQL"
+      ]
+     ]
+    },
+    {
+     "born": "O GraphQL deixa",
+     "steps": [
+      [
+       "0",
+       "GraphQL · cliente escolhe campos"
+      ]
+     ],
+     "gone": "Agora, três cuidados",
+     "hot": [
+      [
+       "O GraphQL",
+       "E para tempo real"
+      ]
+     ]
+    },
+    {
+     "born": "E para tempo real",
+     "steps": [
+      [
+       "0",
+       "WebSocket · SSE"
+      ]
+     ],
+     "gone": "Agora, três cuidados",
+     "hot": [
+      [
+       "E para tempo real",
+       "Agora, três"
+      ]
+     ]
+    },
+    {
+     "born": "Primeiro, a paginação",
+     "steps": [
+      [
+       "0",
+       "Paginação"
+      ],
+      [
+       "A paginação por cursor",
+       "Paginação por cursor"
+      ]
+     ]
+    },
+    {
+     "born": "Segundo, o versionamento",
+     "steps": [
+      [
+       "0",
+       "Versionamento"
+      ],
+      [
+       "Aí você cria uma versão",
+       "/v2 para o que quebra"
+      ]
+     ]
+    },
+    {
+     "born": "Terceiro, a idempotência",
+     "steps": [
+      [
+       "0",
+       "Idempotência"
+      ],
+      [
+       "A saída é uma chave",
+       "Chave de idempotência"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "E um contrato é difícil",
+     "Existem estilos",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "srv",
+   "x": 1580,
+   "y": 540,
+   "icon": "Server",
+   "born": "traz os pedidos do cliente-0.3",
+   "steps": [
+    [
+     "0",
+     "Pedidos do cliente 42"
+    ],
+    [
+     "pule vinte, pegue dez",
+     "Descarta 20, devolve 10"
+    ],
+    [
+     "Na página mil",
+     "Página 1000: lento"
+    ],
+    [
+     "O banco usa um índice",
+     "Índice: vai direto"
+    ],
+    [
+     "Mas repetir um POST",
+     "2 pedidos criados!"
+    ],
+    [
+     "se já viu aquela chave",
+     "Mesmo resultado"
+    ],
+    [
+     "Resumindo",
+     "Servidor"
+    ]
+   ],
+   "hot": [
+    [
+     "Na página mil",
+     "A paginação por cursor",
+     "red"
+    ],
+    [
+     "e o custo é o mesmo",
+     "Segundo",
+     "green"
+    ],
+    [
+     "Mas repetir um POST",
+     "A saída",
+     "red"
+    ],
+    [
+     "se já viu aquela chave",
+     "Resumindo",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "cli",
+   "b": "api",
+   "born": "Por exemplo: GET",
+   "sigs": [
+    [
+     "Por exemplo: GET",
+     "blue"
+    ],
+    [
+     "pule vinte",
+     "blue"
+    ],
+    [
+     "me dê dez itens",
+     "blue"
+    ],
+    [
+     "o cliente tenta de novo",
+     "blue"
+    ],
+    [
+     "A saída é uma chave",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "api",
+   "b": "srv",
+   "born": "Por exemplo: GET",
+   "sigs": [
+    [
+     "Por exemplo: GET+0.5",
+     "blue"
+    ],
+    [
+     "traz os pedidos",
+     "sand",
+     true
+    ],
+    [
+     "Mas repetir um POST",
+     "red"
+    ],
+    [
+     "se já viu aquela chave",
+     "sand",
+     true
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Existem estilos diferentes",
+    "Estilos de API"
+   ],
+   [
+    "Primeiro, a paginação",
+    "1. Pagine por cursor"
+   ],
+   [
+    "Segundo, o versionamento",
+    "2. Versione só o que quebra"
+   ],
+   [
+    "Terceiro, a idempotência",
+    "3. Repetir sem estragar"
+   ],
+   [
+    "Resumindo",
+    "Uma API é um contrato."
+   ]
+  ],
+  "windows": [
+   [
+    "Existem estilos diferentes",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Uma API é isso entre programas",
+  "term": "API",
+  "def": "o contrato de como um programa pede algo a outro"
+ },
+ "posterTitle": "APIs",
+ "posterSub": "O contrato entre programas"
+}

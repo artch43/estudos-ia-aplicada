@@ -1,0 +1,129 @@
+{
+ "title": "Multi-agente",
+ "sub": "Um líder e seus subagentes",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Um editor de jornal precisa de uma reportagem sobre dez empresas."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Se apurar tudo sozinho, vai ler milhares de páginas. E a mesa dele, a janela de contexto, não comporta tudo isso."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Então ele manda dez repórteres, um por empresa. Cada repórter investiga, e volta com um resumo de uma página."
+  },
+  {
+   "id": "a4",
+   "who": "narr",
+   "text": "O editor nunca lê as milhares de páginas. Lê dez resumos, e escreve a matéria.",
+   "concept": true
+  },
+  {
+   "id": "a5",
+   "who": "narr",
+   "text": "E as dez apurações acontecem ao mesmo tempo."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Isso é um sistema multi-agente. Um agente líder, o orquestrador, divide a tarefa, entrega cada parte a um subagente com contexto próprio, e junta as respostas.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Os ganhos vêm de duas coisas. Isolamento: cada subagente usa a sua própria janela, e só o resumo volta. E paralelismo: os dez trabalham ao mesmo tempo."
+  },
+  {
+   "id": "b2b",
+   "who": "narr",
+   "text": "Cada um pode até usar um modelo menor."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "A Anthropic usa isso no seu sistema de pesquisa. Num teste interno, um líder Opus quatro com subagentes Sonnet quatro superou um Opus quatro sozinho em noventa vírgula dois por cento. É um número da própria empresa, num teste de pesquisa.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "O centro de tudo é delegar bem. O subagente não herda a conversa do líder: ele só recebe a instrução de delegação."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Por isso a instrução precisa dizer o objetivo, o formato da resposta, as ferramentas que pode usar e os limites. Pesquise a empresa tal, devolva cinco tópicos, use só a busca na web, no máximo dez buscas."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Uma instrução vaga, como pesquise sobre semicondutores, faz dois subagentes repetirem o mesmo trabalho, ou deixarem buracos.",
+   "concept": true
+  },
+  {
+   "id": "c3b",
+   "who": "narr",
+   "text": "E o líder também precisa saber quantos subagentes criar. Uma pergunta simples pede um ou dois. Uma pesquisa ampla, muitos. Sem essa regra, o líder pode disparar dez agentes para uma resposta de uma linha."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "E tem preço. Segundo a Anthropic, um agente gasta cerca de quatro vezes mais tokens que uma conversa comum. Um sistema multi-agente, cerca de quinze vezes."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Num teste de navegação na web, o uso de tokens sozinho explicou oitenta por cento da variação no desempenho. Parte do ganho vem simplesmente de gastar mais.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E nem sempre funciona. A Cognition, a empresa do agente de código Devin, publicou uma crítica com um exemplo."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "A tarefa: fazer um clone do Flappy Bird. Um subagente faz o fundo, outro faz o pássaro."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "O primeiro faz um fundo no estilo Super Mario. O segundo faz um pássaro que nem parece nem se move como o original. Na hora de juntar, nada combina.",
+   "concept": true
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "As partes paralelas assumiram coisas diferentes, sem ver o que a outra decidia."
+  },
+  {
+   "id": "e4b",
+   "who": "narr",
+   "text": "Daí os dois princípios da crítica: compartilhe o contexto completo, não só mensagens soltas. E lembre que cada ação carrega decisões implícitas."
+  },
+  {
+   "id": "e5",
+   "who": "narr",
+   "text": "As duas visões se conciliam. Multi-agente é ruim quando as partes compartilham contexto e dependem umas das outras, o que inclui a maior parte da programação. E é bom em pesquisa ampla, com partes independentes."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Então, comece com um agente só. Divida quando o contexto não couber, ou quando o tempo exigir paralelismo, e quando o valor da tarefa pagar a conta.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: um líder delega partes independentes a subagentes com contexto próprio, com instruções completas, e junta só os resumos. Mas custa muitos tokens."
+  }
+ ]
+}

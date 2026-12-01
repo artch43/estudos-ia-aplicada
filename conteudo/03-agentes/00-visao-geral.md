@@ -55,44 +55,81 @@ Uma regra que atravessa todos os tópicos, vinda da Anthropic: <mark>encontre a 
 - **"Agentes de IA (O que são e como trabalhar com eles) // Dicionário do Programador"**, canal Código Fonte TV, cerca de 19 minutos, em português. Introdução em português ao que são agentes de IA, para o primeiro contato. https://www.youtube.com/watch?v=wxD8MaD0xXk
 - **"Tips for building AI agents"**, canal Anthropic, cerca de 18 minutos, em inglês. Dicas do canal oficial para construir agentes, para quem já entendeu o básico. https://www.youtube.com/watch?v=LP5OCa20Zpg
 
-## Projeto prático: servidor MCP para o seu RAG
+## Quiz: Agentes
 
-### Objetivo
+Pense na resposta antes de abrir. Cada pergunta aplica um tópico da etapa a um caso novo; se errar, o link leva ao tópico.
 
-Pegar o RAG que você construiu na etapa 02 e expô-lo como uma **tool MCP**, de modo que o Claude Desktop ou o Claude Code consiga buscar na sua base de conhecimento. Depois, adicionar uma segunda tool que **age** (criar uma nota ou abrir uma issue) e exigir aprovação humana antes de ela executar.
+<details class="quiz">
+<summary><span class="quiz-n">1</span> Seu agente tem uma tool deletar_arquivo. Um colega pergunta: "e se o modelo decidir apagar tudo?". Quem de fato apaga o arquivo?</summary>
 
-Ao terminar, você terá usado a etapa inteira: tool use (o modelo pede), MCP (o encaixe padrão) e human-in-the-loop (a barreira antes da ação). Repare que <mark>o projeto **não precisa de um agente**</mark>: uma tool de leitura e uma de ação bastam, e esse é o ponto da regra "o mais simples que resolve".
+O seu código. O modelo nunca executa nada: ele devolve um pedido estruturado (tool_use), e o seu código decide se executa. É ali que entram validação, permissões e confirmação.
 
-### Passos sugeridos
+Reveja: [Tool use](01-tool-use.md)
 
-1. **Escolha o ambiente.** Python (`pip install mcp`, ou `uv add "mcp[cli]"`, classe `MCPServer`) ou TypeScript (`@modelcontextprotocol/server` e `zod`). Use o tutorial "Build an MCP server" como molde [2]. Comece pelo servidor `notas.py` do tópico de [MCP](04-mcp.md) e troque o dicionário pela sua busca.
-2. **Tool de leitura.** Crie `buscar_base(pergunta)` que chama a busca do seu RAG (a [busca vetorial](../02-rag/05-busca-vetorial.md) da etapa anterior) e devolve os melhores trechos com a fonte de cada um (documento, página ou minuto). Devolva texto curto e legível, não ids crus.
-3. **Descrição boa.** Escreva a descrição como se explicasse a um colega: quando usar, o que recebe, o que devolve. A descrição é o que o modelo lê para escolher a tool. Teste se ele escolhe a certa.
-4. **Valide sem host.** Antes de ligar ao Claude, teste com o MCP Inspector (`npx @modelcontextprotocol/inspector`) ou com um cliente de teste em Python. Aqui vale a regra do stdio: nada de `print` ou `console.log` no stdout, só no stderr [2].
-5. **Conecte e teste.** Rode o servidor via stdio e registre no `claude_desktop_config.json` (caminhos absolutos, depois reinicie o app) ou no Claude Code com `claude mcp add <nome> -- <comando>` [2][4]. Pergunte algo que só está na sua base e confira se a resposta cita a fonte.
-6. **Tool que age.** Adicione `criar_nota(titulo, texto)` ou `abrir_issue(titulo, descricao)`, com efeito real (gravar um arquivo, chamar a API do GitHub).
-7. **Aprovação.** O host já deve pedir consentimento ao invocar tools, mas desenhe também a sua barreira. Uma ideia, no servidor de notas: a tool, na primeira chamada, só devolve uma **prévia** ("PRÉVIA, nada foi gravado: criar a nota 'mcp' com o texto '...'") e um código de confirmação de uso único; só uma segunda chamada com o código grava. Reusar o código dá erro. Cuidado: esse truque **não é uma barreira de verdade**, porque o modelo pode chamar as duas etapas em sequência sem ninguém ver. A barreira real é o consentimento do host, ou uma aprovação do seu código fora do alcance do modelo (veja [human-in-the-loop](06-human-in-the-loop.md)).
-8. **Segurança mínima.** Dê à tool o menor escopo possível (um repositório, uma pasta) e trate o texto dos documentos como dado, nunca como instrução ([prompt injection](../06-seguranca/01-prompt-injection.md)).
-9. **Medida.** Anote 10 perguntas e verifique se o modelo chama a tool certa, com os argumentos certos, e se recusar a aprovação realmente impede a ação.
+</details>
 
-### Critérios de pronto
+<details class="quiz">
+<summary><span class="quiz-n">2</span> O modelo vive escolhendo a tool buscar_pedido quando deveria usar buscar_cliente. O código das duas está certo. Onde olhar primeiro?</summary>
 
-- O Claude Desktop ou Claude Code lista seu servidor e chama `buscar_base`, e a resposta cita a fonte dos trechos.
-- A tool de ação só executa depois de uma aprovação explícita; ao recusar, nada é criado e o modelo recebe uma mensagem clara.
-- Falhas viram mensagens úteis (por exemplo, "nenhum trecho encontrado, tente outros termos"), sem derrubar o servidor.
-- Nada é escrito no stdout do servidor stdio.
-- Você consegue explicar, em duas frases, por que esse caso é uma tool e não um agente, e por que a ação exige aprovação.
-- Opcional: rode o servidor de forma remota (HTTP) e compare com o modo local.
+Na descrição. O modelo só enxerga o name, a description e o input_schema, e a descrição é o que mais pesa na escolha. Deixe claro quando usar cada uma, e evite tools parecidas demais.
 
-### Armadilhas comuns
+Reveja: [Tool use](01-tool-use.md)
 
-- **Servidor "mudo".** O host não lista as tools: quase sempre é caminho relativo no JSON, app não reiniciado, ou erro de importação do servidor (rode o servidor sozinho primeiro).
-- **Conexão quebrada sem motivo aparente.** Um `print` esquecido no stdout mistura texto às mensagens do protocolo.
-- **O modelo não usa a tool.** A descrição está vaga ou parecida demais com a de outra tool. Reescreva dizendo quando usar.
-- **Resposta sem fonte.** A tool devolveu só o texto do trecho. Inclua documento e página no resultado.
-- **Ação duplicada.** Um retry ou uma retomada repete a criação da nota. Torne a ação idempotente (por exemplo, o mesmo título sobrescreve em vez de duplicar).
-- **Aprovação de fachada.** A pessoa vê só "executar ação?". Mostre exatamente o que será criado.
-- **Poder demais.** Uma tool com acesso a todo o disco ou a todos os repositórios. Restrinja o escopo.
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">3</span> Você precisa classificar e-mails em três filas, sempre da mesma forma, com a mesma sequência de passos. Agente ou workflow?</summary>
+
+Workflow. O caminho é conhecido, então o código decide o caminho e o modelo entra em pontos escolhidos, como um roteamento. Você ganha previsibilidade, testes por passo e um modelo barato por etapa. Agente é para quando o próprio caminho depende do que for encontrado.
+
+Reveja: [Workflows](05-workflows.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">4</span> Um agente de suporte entra em loop chamando a mesma tool 40 vezes, e a conta dispara. O que faltou?</summary>
+
+Limites. Todo agente precisa de max_turns, orçamento e permissões mínimas. Cada volta aumenta o contexto e o custo, e erros se acumulam.
+
+Reveja: [Agentes](02-agentes.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">5</span> Para corrigir um bug num módulo, você quer dividir o trabalho entre cinco subagentes, um por arquivo. Faz sentido?</summary>
+
+Provavelmente não. Multi-agente brilha em tarefas amplas e independentes, como pesquisa. Na programação, as partes compartilham contexto e dependem umas das outras. E custa cerca de 15 vezes mais tokens que um chat. Comece com um agente só.
+
+Reveja: [Multi-agente](03-multi-agente.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">6</span> Seu servidor MCP via stdio funciona no terminal, mas o host diz que as mensagens chegam corrompidas. Você deixou uns print() de depuração. Qual a relação?</summary>
+
+No transporte stdio, o stdout é o canal das mensagens JSON-RPC. Qualquer print ali corrompe o protocolo. Escreva logs no stderr.
+
+Reveja: [MCP](04-mcp.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">7</span> Um agente prepara um reembolso de R$ 5.000 e precisa da aprovação do gerente, que pode responder só amanhã. O que precisa existir para isso funcionar?</summary>
+
+Uma pausa de verdade, com o estado gravado (um checkpointer), porque o processo não pode ficar esperando na memória por um dia. E como o passo roda de novo ao retomar, o reembolso precisa vir depois da aprovação, ou ser idempotente.
+
+Reveja: [Human-in-the-loop](06-human-in-the-loop.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">8</span> Um workflow de cinco passos falha no quarto, que envia um e-mail, e o retry roda esse passo de novo. Que cuidado ele exige?</summary>
+
+Idempotência. O passo que falhou roda de novo, então passos com efeito colateral não podem duplicar o efeito: use uma chave de idempotência, ou confira se o e-mail já saiu. Com estado durável, os três primeiros passos não precisam rodar outra vez.
+
+Reveja: [Workflows](05-workflows.md)
+
+</details>
 
 ## Fontes
 

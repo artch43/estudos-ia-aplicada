@@ -69,6 +69,64 @@ Os dois casos usam quase as mesmas peças, em proporções diferentes. O encurta
 
 ![Matriz das peças em cada caso. O encurtador usa cache (peça central), banco e fila de cliques, e só mais tarde CDN e particionamento; não usa ranking. O feed usa todas as peças, com a fila como peça central.](./img/pecas-nos-dois-casos.png)
 
+## Quiz: Estudos de caso
+
+Pense na resposta antes de abrir. Cada pergunta aplica um tópico da etapa a um caso novo; se errar, o link leva ao tópico.
+
+<details class="quiz">
+<summary><span class="quiz-n">1</span> No encurtador de URL, a estimativa deu 40 criações e 4.000 leituras por segundo. O que essa proporção diz sobre o desenho?</summary>
+
+A leitura é 100 vezes maior que a escrita, então cache primeiro e banco depois. Os links mais abertos ficam num cache, e só os erros vão ao banco.
+
+Reveja: [Encurtador de URL](01-encurtador-de-url.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">2</span> Gerar o código curto com um contador em blocos nunca colide. Qual é o preço?</summary>
+
+Os códigos ficam previsíveis: alguém pode percorrer os links em sequência. As alternativas têm outros preços: hash da URL cortado precisa tratar colisões, e código aleatório precisa de uma restrição de único no banco.
+
+Reveja: [Encurtador de URL](01-encurtador-de-url.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">3</span> O produto quer contar cada clique nos links curtos. 301 ou 302?</summary>
+
+302, temporário: todo clique passa pelo seu servidor e pode ser contado. O 301 é guardado pelo navegador, poupa carga e perde os cliques seguintes. E a contagem vai para uma fila, fora do caminho do redirecionamento.
+
+Reveja: [Encurtador de URL](01-encurtador-de-url.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">4</span> Num feed, entregar cada post na caixa de cada seguidor (push) funciona bem, até que uma celebridade com 10 milhões de seguidores publica. O que fazer?</summary>
+
+Um modelo híbrido: push para as contas comuns e pull para as celebridades. Ao abrir o feed, o sistema pega a caixa pronta e mistura com os posts recentes das poucas celebridades que a pessoa segue.
+
+Reveja: [Feed de rede social](02-feed-de-rede-social.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">5</span> Por que montar o feed sempre na leitura (pull) é pior, no caso estudado, que o push?</summary>
+
+Pela conta: 12 mil feeds abertos por segundo, cada um consultando 200 pessoas, dão 2,4 milhões de consultas por segundo, contra 46 mil gravações por segundo no push. O que decide é a distribuição de seguidores.
+
+Reveja: [Feed de rede social](02-feed-de-rede-social.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">6</span> Um post aparece no feed de um amigo três segundos depois de publicado. Isso é um defeito a corrigir?</summary>
+
+Não. Aceitar a consistência eventual no feed é o que torna o sistema disponível e escalável. Num feed, ninguém percebe três segundos.
+
+Reveja: [Feed de rede social](02-feed-de-rede-social.md)
+
+</details>
+
 ## Vídeos para estudar
 
 - **"Passo a passo: como acertar na entrevista de System Design!"**, canal Rocketseat, cerca de 15 minutos, em português. Apresenta um passo a passo para conduzir a resposta, bom para quem quer ver o roteiro aplicado por alguém falando português. https://www.youtube.com/watch?v=O_p4Nk8w0kc

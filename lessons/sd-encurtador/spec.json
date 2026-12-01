@@ -1,0 +1,353 @@
+{
+ "boxes": [
+  {
+   "id": "c",
+   "x": 280,
+   "y": 540,
+   "icon": "Link",
+   "born": "Quando alguém abre o apelido-0.3",
+   "steps": [
+    [
+     "0",
+     "enc.to/aZ3kP9x"
+    ],
+    [
+     "Uma para criar",
+     "POST /links"
+    ],
+    [
+     "E uma para abrir",
+     "GET /aZ3kP9x"
+    ],
+    [
+     "O trezentos e um",
+     "301: navegador guarda"
+    ],
+    [
+     "O trezentos e dois",
+     "302: todo clique passa"
+    ],
+    [
+     "Resumindo",
+     "Cliente"
+    ]
+   ]
+  },
+  {
+   "id": "s",
+   "x": 760,
+   "y": 540,
+   "icon": "Server",
+   "born": "servidores sem estado-0.3",
+   "steps": [
+    [
+     "0",
+     "Servidores sem estado"
+    ],
+    [
+     "como gerar o código",
+     "Gerar o código"
+    ],
+    [
+     "Primeiro: hash da URL",
+     "Hash + corte: colisão"
+    ],
+    [
+     "Segundo: um código aleatório",
+     "Aleatório + UNIQUE"
+    ],
+    [
+     "Terceiro: um contador",
+     "Contador em blocos"
+    ],
+    [
+     "E o crescimento",
+     "Mais servidores"
+    ],
+    [
+     "Resumindo",
+     "Servidores"
+    ]
+   ],
+   "hot": [
+    [
+     "É preciso tratar a colisão",
+     "Segundo",
+     "red"
+    ],
+    [
+     "Nunca colide",
+     "Outro detalhe",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "ca",
+   "x": 1240,
+   "y": 300,
+   "icon": "Zap",
+   "born": "consultam primeiro o cache-0.3",
+   "steps": [
+    [
+     "0",
+     "Cache · links quentes"
+    ],
+    [
+     "E o crescimento",
+     "Mais cache"
+    ],
+    [
+     "Resumindo",
+     "Cache"
+    ]
+   ],
+   "hot": [
+    [
+     "consultam primeiro o cache",
+     "e só no erro",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "db",
+   "x": 1240,
+   "y": 780,
+   "icon": "Database",
+   "born": "e só no erro vão ao banco-0.3",
+   "steps": [
+    [
+     "0",
+     "Banco · código → URL"
+    ],
+    [
+     "E o crescimento",
+     "Particionado pelo código"
+    ],
+    [
+     "Resumindo",
+     "Banco"
+    ]
+   ]
+  },
+  {
+   "id": "q",
+   "x": 1680,
+   "y": 540,
+   "icon": "ListOrdered",
+   "born": "o clique vai para uma fila-0.3",
+   "steps": [
+    [
+     "0",
+     "Fila de cliques"
+    ],
+    [
+     "Resumindo",
+     "Análise fora do caminho"
+    ]
+   ]
+  },
+  {
+   "id": "n",
+   "x": 960,
+   "y": 180,
+   "icon": "Calculator",
+   "born": "Agora, as estimativas-0.3",
+   "gone": "A API tem duas rotas",
+   "steps": [
+    [
+     "0",
+     "Estimativas"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "uns quarenta por segundo",
+     "steps": [
+      [
+       "0",
+       "40 criações/s"
+      ]
+     ]
+    },
+    {
+     "born": "quatro mil leituras",
+     "steps": [
+      [
+       "0",
+       "4.000 leituras/s"
+      ]
+     ]
+    },
+    {
+     "born": "Em cinco anos",
+     "steps": [
+      [
+       "0",
+       "6 bilhões · 3 TB"
+      ]
+     ]
+    },
+    {
+     "born": "E sete caracteres em base",
+     "steps": [
+      [
+       "0",
+       "62⁷ ≈ 3,5 trilhões"
+      ]
+     ]
+    },
+    {
+     "born": "A conclusão mais importante",
+     "steps": [
+      [
+       "0",
+       "Leitura 100× escrita"
+      ]
+     ],
+     "hot": [
+      [
+       "A conclusão mais importante",
+       "A API"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "c",
+   "b": "s",
+   "born": "servidores sem estado",
+   "sigs": [
+    [
+     "Uma para criar",
+     "blue"
+    ],
+    [
+     "E uma para abrir",
+     "blue"
+    ],
+    [
+     "Todo clique passa",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "O desenho de alto nível",
+     "Agora, o aprofundamento",
+     0.8,
+     "blue"
+    ],
+    [
+     "Resumindo",
+     "end-1",
+     1.2,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "s",
+   "b": "ca",
+   "born": "consultam primeiro o cache",
+   "sigs": [
+    [
+     "consultam primeiro o cache",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo+0.3",
+     "end-1",
+     1.2,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "s",
+   "b": "db",
+   "born": "e só no erro vão ao banco",
+   "sigs": [
+    [
+     "e só no erro",
+     "blue"
+    ],
+    [
+     "restrição de único",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "s",
+   "b": "q",
+   "born": "o clique vai para uma fila",
+   "sigs": [
+    [
+     "o clique vai para uma fila",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo+0.6",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Agora, as estimativas",
+    "Estimativas com conta"
+   ],
+   [
+    "A API tem duas rotas",
+    "API e dados"
+   ],
+   [
+    "O desenho de alto nível",
+    "Alto nível"
+   ],
+   [
+    "como gerar o código",
+    "Gerar o código"
+   ],
+   [
+    "Outro detalhe",
+    "301 × 302"
+   ],
+   [
+    "E o crescimento",
+    "Crescer por peças"
+   ],
+   [
+    "Resumindo",
+    "Cache primeiro, banco depois."
+   ]
+  ],
+  "windows": [
+   [
+    "Agora, as estimativas",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Quando alguém abre o apelido",
+  "term": "Encurtador de URL",
+  "def": "uma agenda de apelidos para endereços"
+ },
+ "posterTitle": "Encurtador de URL",
+ "posterSub": "A agenda de apelidos"
+}

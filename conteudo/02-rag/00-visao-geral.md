@@ -62,51 +62,81 @@ A ordem do roadmap agrupa por tema. Para aprender, funciona melhor seguir o cami
 - Os metadados guardados no banco (documento, página, minuto) são o que permite citar a fonte no final.
 - Cada etapa pode ser medida separadamente. Isso será tema da etapa de Evals: <mark>quando o RAG erra, quase sempre é na busca, e não na geração</mark>.
 
-## Projeto prático: RAG de uma base de conhecimento
+## Quiz: RAG
 
-### Objetivo
+Pense na resposta antes de abrir. Cada pergunta aplica um tópico da etapa a um caso novo; se errar, o link leva ao tópico.
 
-Construir um sistema que responde perguntas sobre um conteúdo real que você conhece, citando de onde tirou cada resposta. O projeto percorre todos os tópicos da etapa, e <mark>a regra de ouro é mudar **uma coisa por vez** e medir</mark>.
+<details class="quiz">
+<summary><span class="quiz-n">1</span> Seu RAG de manuais técnicos acerta perguntas como "como trocar o filtro?", mas erra feio quando o usuário digita só o código da peça, "FX-2210". O que está faltando?</summary>
 
-### Escolha o conteúdo
+Busca lexical. A busca vetorial compara significado e tem um ponto cego em termos exatos, como códigos, siglas e nomes. Acrescente BM25 e funda as duas listas por posição (RRF), em vez de somar as notas, que não são comparáveis.
 
-Algo que você domine, para saber se as respostas estão certas: documentação de um produto, PDFs, artigos, ou transcrições de vídeos e podcasts. Comece pequeno: entre 20 e 100 páginas (ou 2 a 5 horas de áudio) já bastam. Evite conteúdo que você não conhece: sem isso, você não consegue dizer se a resposta está certa.
+Reveja: [Busca híbrida (BM25)](06-busca-hibrida-bm25.md)
 
-### Passos sugeridos
+</details>
 
-1. **Prepare o conteúdo.** Reúna os arquivos e converta tudo para texto limpo. Para áudio, use o Whisper e guarde os minutos ([RAG multimodal](04-rag-multimodal.md)). Confira alguns textos à mão: PDF mal extraído (colunas misturadas, rodapés no meio das frases) estraga tudo adiante.
-2. **Escolha 15 a 20 perguntas de teste.** Escreva a pergunta e onde está a resposta (documento e página ou minuto). Inclua 3 ou 4 perguntas cuja resposta não existe no conteúdo. Misture tipos: umas com palavras do próprio texto, outras com sinônimos, e pelo menos duas com um código ou sigla exata. Você vai usá-las ao longo de todo o projeto.
-3. **Faça o chunking.** Comece com pedaços de 256 a 512 tokens e guarde documento, página ou minuto em cada um ([Chunking](01-chunking.md)).
-4. **Gere os embeddings e indexe.** Pode ser Postgres com pgvector, que costuma bastar ([Vector database](02-vector-database.md)). Use o mesmo modelo de embedding na indexação e na consulta.
-5. **Implemente a busca vetorial.** Para cada pergunta de teste, veja se o pedaço certo está entre os 20 primeiros ([Busca vetorial](05-busca-vetorial.md)). Anote o resultado: é a sua linha de base.
-6. **Gere a resposta com citações.** Envie os melhores pedaços à Claude API com citações ligadas, e instrua o modelo a dizer "não sei" quando não houver base ([Citações](07-citacoes.md)).
-7. **Melhore a busca, uma mudança por vez.** Acrescente BM25 com fusão por RRF ([Busca híbrida](06-busca-hibrida-bm25.md)). Depois, um reranker ([Reranking](03-reranking.md)). Depois, teste outros tamanhos de pedaço. Após cada mudança, rode as perguntas de teste e anote o resultado numa tabela.
-8. **Interface simples.** Pode ser um script de terminal ou uma página que mostre a resposta e, ao lado, os trechos citados com documento e página (ou minuto).
+<details class="quiz">
+<summary><span class="quiz-n">2</span> Você cortou os documentos a cada 200 caracteres. As buscas trazem pedaços como "Ele deve ser feito antes do prazo.", sem dizer o que é "ele". O que mudar?</summary>
 
-### Critérios de pronto
+O chunking. Pedaço pequeno demais perde o contexto. Corte pela estrutura (seções, títulos), comece com 256 a 512 tokens e guarde metadados. O Contextual Retrieval vai além: cola um contexto curto antes de cada pedaço. Depois de mudar, reindexe tudo e compare com perguntas reais.
 
-- [ ] O conteúdo está indexado, com origem (documento e página ou minuto) guardada em cada pedaço.
-- [ ] Para pelo menos 80% das suas perguntas de teste, o pedaço correto aparece entre os 5 primeiros recuperados. Se não chegar lá, investigue chunking e busca antes de mexer no prompt.
-- [ ] Toda resposta mostra as fontes, e ao conferir 10 respostas por amostragem, as citações de fato sustentam o que foi dito.
-- [ ] Nas perguntas sem resposta no conteúdo, o sistema diz que não sabe em vez de inventar.
-- [ ] Você tem uma tabelinha antes/depois comparando busca só vetorial, híbrida e híbrida com reranking nas suas perguntas de teste.
-- [ ] Você consegue explicar, em 2 minutos, por que escolheu o tamanho de pedaço e o banco que usou.
+Reveja: [Chunking](01-chunking.md)
 
-O número de 80% é uma meta de partida sugerida, não um padrão da indústria; ajuste ao seu caso.
+</details>
 
-### Armadilhas comuns
+<details class="quiz">
+<summary><span class="quiz-n">3</span> Num RAG com vários clientes no mesmo banco vetorial, um teste mostra o documento da empresa B como primeiro resultado para uma pergunta da empresa A. É um problema de relevância?</summary>
 
-- **Mexer no prompt quando o problema é a busca.** Antes de reescrever o prompt, olhe os pedaços que voltaram. <mark>Se o trecho certo não está entre eles, o modelo não tem como acertar</mark>.
-- **Mudar várias coisas de uma vez.** Se você troca o tamanho do pedaço e o banco juntos, não sabe qual dos dois ajudou.
-- **Perguntas de teste fáceis demais.** Se todas usam as palavras do texto, a busca vetorial parecerá perfeita e você só descobrirá o problema em produção. Inclua sinônimos, siglas e perguntas sem resposta.
-- **Perder a origem dos pedaços.** Sem documento e página em cada chunk, não há citação possível depois.
-- **Trocar o modelo de embedding sem reindexar tudo.**
-- **Confiar na citação sem conferir.** Citação mostra a base da resposta; não prova que o trecho sustenta a frase. Amostre.
-- **Começar pela mídia difícil.** Deixe áudio e imagem para quando o texto já funcionar.
+Não, é de segurança. O filtro por cliente (multitenancy) precisa estar em toda consulta. E com índice aproximado, o filtro pode rodar depois da busca e devolver menos resultados que o pedido: use scan iterativo, índice parcial ou particionamento.
 
-### Dica final
+Reveja: [Vector database](02-vector-database.md)
 
-Este projeto é a base das próximas etapas: servir a busca como ferramenta de um agente, medir com evals e colocar em produção. Guarde suas perguntas de teste: elas viram o golden set da etapa de Evals.
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">4</span> O trecho certo aparece em 15º lugar na busca, e você só manda os 5 primeiros para o modelo. Mexer no prompt resolve?</summary>
+
+Não: o modelo nunca vê o trecho. Busque mais candidatos (30 a 100) e use um reranker, um cross-encoder que lê pergunta e trecho juntos e reordena. Mas o reranker só ajuda se o trecho certo estiver entre os candidatos.
+
+Reveja: [Reranking](03-reranking.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">5</span> Você trocou o modelo de embedding para um mais novo, mas só para as perguntas. Os documentos continuam indexados com o modelo antigo. O que acontece?</summary>
+
+A busca quebra. Os vetores de modelos diferentes vivem em espaços diferentes, e a distância entre eles não significa nada. Use o mesmo modelo (e a mesma dimensão) na indexação e na consulta; trocou o modelo, reindexe tudo.
+
+Reveja: [Busca vetorial](05-busca-vetorial.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">6</span> Ao aumentar a base para milhões de pedaços, a busca ficou rápida com HNSW, mas às vezes deixa de trazer um resultado que a busca exata traria. Isso é um bug?</summary>
+
+Não, é a troca da busca aproximada: velocidade em troca de recall. Meça o recall contra a busca exata numa amostra e ajuste o ef_search, que define recall e velocidade de cada consulta.
+
+Reveja: [Busca vetorial](05-busca-vetorial.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">7</span> A empresa quer pôr no RAG 200 horas de gravações de reuniões. Qual é o caminho mais simples?</summary>
+
+Converter para texto. Transcreva com o Whisper, guarde o minuto de cada trecho e siga o pipeline normal de chunking e busca. Guardar a origem (arquivo e minuto) é o que permite citar depois.
+
+Reveja: [RAG multimodal](04-rag-multimodal.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">8</span> O cliente pede respostas com fontes "para não haver alucinação". As citações garantem isso?</summary>
+
+Não. Citações tornam a alucinação detectável, não impossível: o usuário pode conferir. Confira por amostragem se o trecho citado sustenta a frase, use a função nativa de citações da Claude API, que devolve ponteiros válidos, e instrua o modelo a dizer "não sei" quando não houver base.
+
+Reveja: [Citações](07-citacoes.md)
+
+</details>
 
 ## Vídeos para estudar
 

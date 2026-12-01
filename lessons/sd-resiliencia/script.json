@@ -1,0 +1,118 @@
+{
+ "title": "Resiliência",
+ "sub": "O disjuntor do prédio",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Num prédio, o quadro elétrico tem disjuntores. Se um chuveiro entra em curto, só o circuito dele desliga. O resto da casa continua com luz."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Sem disjuntor, o curto pode queimar a fiação toda.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Sistemas distribuídos precisam do mesmo cuidado. Com dezenas de serviços chamando uns aos outros, uma dependência lenta pode puxar todos os que dependem dela. É a falha em cascata."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Resiliência é a capacidade de continuar funcionando, talvez de forma reduzida, quando partes do sistema falham. E falhas não são exceção: são rotina.",
+   "concept": true
+  },
+  {
+   "id": "b2x016",
+   "who": "narr",
+   "text": "A pergunta não é se uma dependência vai falhar, mas quando, e o que o seu sistema faz nessa hora."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Primeira defesa: timeouts. Toda chamada pela rede precisa de um tempo máximo. Sem ele, uma dependência travada prende as threads de quem chama, uma por uma, até o serviço inteiro parar."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "E os timeouts devem diminuir a cada camada. Se a borda espera dois segundos, o serviço de dentro não pode esperar cinco. Melhor ainda: propagar o prazo restante junto com a chamada.",
+   "concept": true
+  },
+  {
+   "id": "c2x017",
+   "who": "narr",
+   "text": "E um timeout precisa de um valor pensado. Olhe o p noventa e nove da dependência, e dê uma folga. Nem tão curto que corte pedidos normais, nem tão longo que prenda tudo."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Segunda: retries, tentar de novo. Úteis para falhas passageiras, perigosos no resto."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Só repita erro transitório, como um tempo esgotado, e só operações idempotentes. Use espera exponencial com jitter. E repita em uma camada só: três camadas com três tentativas cada viram vinte e sete chamadas.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Terceira: o circuit breaker, o disjuntor. Ele conta as falhas de uma dependência. Passou do limite, ele abre: para de chamar, e falha na hora, sem esperar."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Depois de um tempo, fica meio aberto: deixa passar uma chamada de teste. Se ela funciona, fecha de novo. Se falha, volta a abrir.",
+   "concept": true
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Assim, o serviço doente ganha tempo para se recuperar, em vez de receber uma enxurrada de pedidos."
+  },
+  {
+   "id": "e3x020",
+   "who": "narr",
+   "text": "E quem chama pode usar um plano B, como uma resposta guardada em cache."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Quarta: bulkheads, os compartimentos, como os de um navio. Cada dependência recebe o seu próprio grupo de conexões. Se a de recomendações trava, ela esgota só o grupo dela, e o checkout continua."
+  },
+  {
+   "id": "f1x018",
+   "who": "narr",
+   "text": "O mesmo vale para grupos de threads e até para máquinas separadas por tipo de cliente."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Quinta: backpressure. Dizer devagar a quem manda demais. Uma fila com limite, que recusa quando enche, em vez de crescer até estourar a memória."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "E sexta: load shedding. Sob carga extrema, recuse parte dos pedidos de propósito, de preferência os menos importantes, para atender bem o resto. Melhor servir oitenta por cento bem do que cem por cento mal.",
+   "concept": true
+  },
+  {
+   "id": "g2x019",
+   "who": "narr",
+   "text": "E quando recusar, devolva uma resposta rápida e clara, como o código quinhentos e três, para o cliente saber que deve voltar depois."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "E teste as defesas. Derrube uma dependência de propósito, num ambiente controlado, e veja o que acontece. As defesas só valem se funcionarem no dia ruim."
+  },
+  {
+   "id": "i1",
+   "who": "narr",
+   "text": "Resumindo: falhas são rotina, e a resiliência impede que uma falha local vire queda geral. Timeouts em todo lugar, retries com cuidado, disjuntor para o que está doente, compartimentos para isolar, e recusar para sobreviver."
+  }
+ ]
+}

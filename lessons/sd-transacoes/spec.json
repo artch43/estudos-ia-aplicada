@@ -1,0 +1,354 @@
+{
+ "boxes": [
+  {
+   "id": "t",
+   "x": 420,
+   "y": 540,
+   "icon": "ArrowLeftRight",
+   "born": "Uma transferência bancária-0.3",
+   "steps": [
+    [
+     "0",
+     "Transferência: A → B"
+    ],
+    [
+     "Uma transação é um pacote",
+     "Transação: tudo ou nada"
+    ],
+    [
+     "Em volta dela",
+     "ACID"
+    ],
+    [
+     "O difícil é o isolamento",
+     "Concorrência"
+    ],
+    [
+     "E como se defender",
+     "Defesa"
+    ],
+    [
+     "Resumindo",
+     "Transação"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Atomicidade: tudo ou nada",
+     "steps": [
+      [
+       "0",
+       "Atomicidade"
+      ]
+     ],
+     "gone": "O difícil é o isolamento"
+    },
+    {
+     "born": "Consistência: as regras",
+     "steps": [
+      [
+       "0",
+       "Consistência"
+      ]
+     ],
+     "gone": "O difícil é o isolamento"
+    },
+    {
+     "born": "Isolamento: transações",
+     "steps": [
+      [
+       "0",
+       "Isolamento"
+      ]
+     ],
+     "gone": "O difícil é o isolamento"
+    },
+    {
+     "born": "E durabilidade",
+     "steps": [
+      [
+       "0",
+       "Durabilidade"
+      ]
+     ],
+     "gone": "O difícil é o isolamento"
+    },
+    {
+     "born": "Primeiro, uma instrução atômica",
+     "steps": [
+      [
+       "0",
+       "1. Instrução atômica"
+      ]
+     ]
+    },
+    {
+     "born": "Segundo, travar",
+     "steps": [
+      [
+       "0",
+       "2. SELECT … FOR UPDATE"
+      ]
+     ]
+    },
+    {
+     "born": "Terceiro, o nível Serializable",
+     "steps": [
+      [
+       "0",
+       "3. Serializable + retry"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "o dinheiro não pode sumir",
+     "Uma transação",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "an",
+   "x": 1080,
+   "y": 540,
+   "icon": "AlertTriangle",
+   "born": "aparecem anomalias-0.3",
+   "steps": [
+    [
+     "0",
+     "Anomalias"
+    ],
+    [
+     "Por isso o isolamento tem níveis",
+     "Níveis de isolamento"
+    ],
+    [
+     "Como o banco faz isso",
+     "MVCC: versões"
+    ],
+    [
+     "A diferença entre os níveis",
+     "Quando a foto é tirada"
+    ],
+    [
+     "E como se defender",
+     "Anomalias"
+    ],
+    [
+     "Resumindo",
+     "Anomalias"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Leitura suja",
+     "steps": [
+      [
+       "0",
+       "Leitura suja"
+      ]
+     ],
+     "gone": "Por isso o isolamento"
+    },
+    {
+     "born": "Leitura não repetível",
+     "steps": [
+      [
+       "0",
+       "Não repetível"
+      ]
+     ],
+     "gone": "Por isso o isolamento"
+    },
+    {
+     "born": "Fantasma: contar",
+     "steps": [
+      [
+       "0",
+       "Fantasma"
+      ]
+     ],
+     "gone": "Por isso o isolamento"
+    },
+    {
+     "born": "o write skew",
+     "steps": [
+      [
+       "0",
+       "Write skew"
+      ]
+     ],
+     "gone": "Por isso o isolamento",
+     "hot": [
+      [
+       "o write skew",
+       "Por isso o isolamento"
+      ]
+     ]
+    },
+    {
+     "born": "Read Uncommitted",
+     "steps": [
+      [
+       "0",
+       "Read Uncommitted"
+      ]
+     ],
+     "gone": "Como o banco faz"
+    },
+    {
+     "born": "Read Committed, Repeatable",
+     "steps": [
+      [
+       "0",
+       "Read Committed · Repeatable Read"
+      ]
+     ],
+     "gone": "Como o banco faz"
+    },
+    {
+     "born": "e Serializable",
+     "steps": [
+      [
+       "0",
+       "Serializable"
+      ]
+     ],
+     "gone": "Como o banco faz",
+     "hot": [
+      [
+       "Só o Serializable",
+       "Como o banco"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h",
+   "x": 1640,
+   "y": 540,
+   "icon": "Hospital",
+   "born": "Um hospital exige-0.3",
+   "steps": [
+    [
+     "0",
+     "Plantão: Ana e Bia"
+    ],
+    [
+     "cada uma confere",
+     "Cada uma: tem outra, posso sair"
+    ],
+    [
+     "As duas saem",
+     "Ninguém de plantão!"
+    ],
+    [
+     "Segundo, travar",
+     "Uma de cada vez"
+    ],
+    [
+     "Resumindo",
+     "Plantão garantido"
+    ]
+   ],
+   "hot": [
+    [
+     "As duas saem",
+     "Nenhuma linha",
+     "red"
+    ],
+    [
+     "Ana e Bia passam",
+     "Terceiro",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "t",
+   "b": "an",
+   "born": "aparecem anomalias",
+   "sigs": [
+    [
+     "Leitura suja",
+     "red"
+    ],
+    [
+     "Fantasma",
+     "red"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "an",
+   "b": "h",
+   "born": "Um hospital exige",
+   "sigs": [
+    [
+     "cada uma confere",
+     "blue"
+    ],
+    [
+     "As duas saem",
+     "red",
+     true
+    ],
+    [
+     "Segundo, travar",
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "O difícil é o isolamento",
+    "Anomalias"
+   ],
+   [
+    "Por isso o isolamento tem níveis",
+    "Níveis de isolamento"
+   ],
+   [
+    "Como o banco faz isso",
+    "MVCC"
+   ],
+   [
+    "E como se defender",
+    "Defesa, do simples ao forte"
+   ],
+   [
+    "Resumindo",
+    "Tudo ou nada, com cuidado."
+   ]
+  ],
+  "windows": [
+   [
+    "O difícil é o isolamento",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Uma transação é um pacote",
+  "term": "Transação",
+  "def": "um bloco de operações: tudo ou nada"
+ },
+ "posterTitle": "Transações e isolamento",
+ "posterSub": "Tudo ou nada"
+}

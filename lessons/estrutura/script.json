@@ -1,0 +1,134 @@
+{
+ "title": "Estrutura do projeto",
+ "sub": "Um lugar para cada coisa",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Num projeto com um agente de código, aparecem muitos arquivos de instrução: regras, configurações, specs, planos, skills."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Se cada pessoa do time guarda num lugar diferente, o agente não acha metade. E o que é só seu acaba indo para o git.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Organizar o projeto é dar um lugar fixo a cada coisa. Usando os nomes que o programa reconhece, quando existe uma regra, e nomes combinados pelo time, no resto.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Passo um: separe o oficial da convenção. Nomes oficiais têm efeito automático: o CLAUDE ponto md, a pasta ponto claude, o arquivo de servidores MCP."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Convenções são combinados do time: uma pasta de specs, uma de planos, o DESIGN ponto md. Elas só funcionam porque alguém aponta para elas.",
+   "concept": true
+  },
+  {
+   "id": "c2z",
+   "who": "narr",
+   "text": "Uma pasta chamada specs não faz nada sozinha. Uma linha no CLAUDE ponto md dizendo onde ela fica faz toda a diferença."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Passo dois: a árvore de um projeto real. Uma lista de tarefas."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Na raiz, o CLAUDE ponto md, com regras curtas. O CLAUDE ponto local ponto md, só seu. O README, para pessoas. E o DESIGN ponto md."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Na pasta ponto claude: as configurações do time, com permissões e hooks. As suas configurações locais. As regras por caminho. As skills. Os subagentes. E os scripts de hook."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "E na pasta docs, as specs, uma por funcionalidade, e os planos.",
+   "concept": true
+  },
+  {
+   "id": "d4b",
+   "who": "narr",
+   "text": "Repare nos comentários: cada pasta tem um papel. Se você não sabe onde guardar algo novo, a árvore responde."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Passo três: quem lê o quê, e quando. Cada coisa carrega num momento diferente."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "O CLAUDE ponto md, no início de toda sessão. As regras por caminho e as skills, só quando a tarefa precisa. E as specs, só quando alguém cita."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Isso protege a janela de contexto: o que não é necessário agora, não ocupa espaço.",
+   "concept": true
+  },
+  {
+   "id": "e3b",
+   "who": "narr",
+   "text": "Um erro comum é colocar tudo no CLAUDE ponto md: as regras de testes, o guia de estilo, o passo a passo do deploy. Ele fica enorme, e carrega em toda sessão, mesmo quando a tarefa é só corrigir um texto."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Passo quatro: o CLAUDE ponto md aponta para o resto. Uma linha dizendo que as specs ficam em docs barra specs, e que o guia visual é o DESIGN ponto md."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "E separe orientação de imposição. O CLAUDE ponto md guarda orientação. O arquivo de configurações, com permissões e hooks, guarda o que é imposto.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Passo cinco: o que vai para o git, e o que fica local. O que o time compartilha vai para o git: o CLAUDE ponto md, as configurações do time, as skills, as specs."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "E o CLAUDE ponto local ponto md e as configurações locais ficam fora, no gitignore. São os seus atalhos e preferências.",
+   "concept": true
+  },
+  {
+   "id": "g2b",
+   "who": "narr",
+   "text": "E o arquivo de servidores MCP do time, se existir, também vai para o git, para todo mundo ter as mesmas ferramentas. Mas sem chaves: credenciais ficam em variáveis de ambiente."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Passo seis: na sua máquina existe o mesmo desenho, numa pasta pessoal, que vale para todos os seus projetos."
+  },
+  {
+   "id": "h2",
+   "who": "narr",
+   "text": "E confira com barra context o que o agente realmente carregou."
+  },
+  {
+   "id": "h2z",
+   "who": "narr",
+   "text": "Organize uma vez, e todo agente novo, e toda pessoa nova, acha as coisas no mesmo lugar."
+  },
+  {
+   "id": "i1",
+   "who": "narr",
+   "text": "Resumindo: um lugar fixo para cada coisa. Nomes oficiais onde há regra, convenções combinadas no resto, cada coisa carregando na hora certa, e o pessoal fora do git."
+  }
+ ]
+}

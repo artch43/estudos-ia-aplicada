@@ -1,0 +1,120 @@
+{
+ "title": "Golden set",
+ "sub": "A prova do seu sistema",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você mudou o prompt do seu assistente. Testou três perguntas, as respostas pareceram melhores, e publicou."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Uma semana depois, um cliente reclama: o assistente passou a dizer que aceita pagamento em criptomoeda. Ninguém viu, porque ninguém testou essa pergunta.",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Parece melhor não é um número. Você precisa de uma prova fixa, aplicada toda vez que algo muda, do mesmo jeito."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Essa prova é o golden set: uma lista fixa de perguntas, com a resposta esperada, que você roda a cada mudança para saber, com números, se melhorou ou piorou.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Cada caso tem poucos campos. Um identificador único. A pergunta, do jeito que o usuário escreve, com erro de digitação e gíria. A resposta esperada, ou os fatos que ela precisa conter."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "As fontes que a busca deveria trazer. Uma etiqueta com a categoria: reembolso, cancelamento, pergunta sem resposta. E a origem do caso.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Antes de montar os casos, defina o que é bom, de um jeito que dê para medir. Responde certo? Cita a fonte? Recusa o que está fora do escopo?"
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Depois, junte de trinta a cinquenta casos reais. As perguntas que mais aparecem, as falhas que você já conhece, os casos extremos, e perguntas que o sistema deve recusar.",
+   "concept": true
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Os melhores casos vêm da produção e dos bugs reportados. Casos gerados por IA ajudam a cobrir lacunas, mas confira um por um."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora veja como ler os números. Dez casos, duas versões."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "A versão um passa nos dez. A versão dois, em oito. Cem por cento contra oitenta. Algo piorou."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Mas o número geral não diz o quê. A lista dos casos que mudaram diz: a versão dois deixou de reconhecer devolver como pedido de reembolso, e passou a inventar que aceita criptomoeda.",
+   "concept": true
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "E as etiquetas mostram a área: reembolso, três de quatro. Pergunta sem resposta, zero de um. Compare por caso, não só pela média."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Outro cuidado: poucos casos dão pouca certeza."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Trinta e seis de quarenta contra trinta e oito de quarenta parece uma melhora. Mas noventa por cento pode estar entre setenta e sete e noventa e seis. E noventa e cinco, entre oitenta e três e noventa e oito."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Os intervalos se sobrepõem: com quarenta casos, você não distingue essa diferença. Para diferenças pequenas, você precisa de centenas.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E como corrigir cada caso? Quando der, com código: a resposta contém o número certo? Cita a fonte esperada? Para texto livre, um modelo juiz, calibrado contra uma pessoa. É o próximo tópico."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "E continue lendo as respostas. Os números mostram onde olhar. Olhar os dados mostra o que está errado.",
+   "concept": true
+  },
+  {
+   "id": "f2b",
+   "who": "narr",
+   "text": "Uma dica prática: monte um visualizador simples, que mostre numa tela só a pergunta, a resposta e o contexto, com botões de certo e errado. Comece com julgamentos binários. Fica fácil revisar dezenas de casos por dia."
+  },
+  {
+   "id": "f2c",
+   "who": "narr",
+   "text": "E pense em níveis. Testes rápidos, que rodam a cada mudança de código. Avaliação por pessoas e por modelos, sobre o histórico. E testes com usuários reais, os mais caros, quando o produto amadurece.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: uma lista fixa de casos reais, com gabarito e etiquetas, rodada a cada mudança. Compare caso a caso, e desconfie de diferenças pequenas com poucos casos."
+  }
+ ]
+}

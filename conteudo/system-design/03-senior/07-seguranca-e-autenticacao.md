@@ -5,6 +5,7 @@ ordem: 7
 resumo: "Segurança de sistema é provar quem é quem (autenticação), decidir o que cada um pode fazer (autorização) e não confiar em nada por padrão: da senha ao JWT, do OAuth ao mTLS."
 tempo_leitura: "13 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/03-senior/seguranca-e-autenticacao.mp4
 ---
 
 ## Em um parágrafo

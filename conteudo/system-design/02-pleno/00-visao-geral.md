@@ -65,6 +65,82 @@ Veja uma loja online que cresceu. O cliente chega por um [load balancer](../01-j
 
 Repare em como as decisões se influenciam. <mark>Particionar cria a pergunta das transações entre partições. Replicar cria o lag que o CAP descreve.</mark> Filas introduzem duplicatas, e a resposta é a idempotência. Nenhuma escolha é isolada, e é isso que se treina nesta etapa.
 
+## Quiz: System Design Pleno
+
+Pense na resposta antes de abrir. Cada pergunta aplica um tópico da etapa a um caso novo; se errar, o link leva ao tópico.
+
+<details class="quiz">
+<summary><span class="quiz-n">1</span> A Ana muda a foto do perfil, recarrega a página e vê a foto antiga. O banco tem um líder e réplicas de leitura. O que aconteceu, e como resolver?</summary>
+
+A leitura caiu numa réplica atrasada (lag de replicação). A garantia que resolve é ler as próprias escritas: por um tempo depois de escrever, as leituras dessa pessoa vão para o líder.
+
+Reveja: [Replicação](01-replicacao.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">2</span> Seu cluster usa hash(chave) % 4 para escolher a máquina. Ao adicionar a quinta, quase todos os dados precisaram mudar de lugar. Que alternativa evita isso?</summary>
+
+O consistent hashing: as máquinas ficam num anel, e uma máquina nova só pega o trecho logo antes dela, cerca de 1/N das chaves. Nós virtuais equilibram a distribuição.
+
+Reveja: [Particionamento](02-particionamento.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">3</span> A rede entre duas regiões cai. A região A pode aceitar um saque sem confirmar com a B, ou recusar. Que teorema descreve essa escolha, e como decidir?</summary>
+
+O CAP: durante uma partição, escolha entre consistência e disponibilidade. Decida por operação, pelo que o negócio tolera: um saque tende a recusar; um feed tende a responder com dado um pouco velho.
+
+Reveja: [CAP e consistência](03-cap-e-consistencia.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">4</span> O consumidor de uma fila processa "cobrar pedido 77", cai antes de confirmar e recebe a mensagem de novo. Como evitar a cobrança dupla?</summary>
+
+A entrega é pelo menos uma vez, então o consumidor precisa ser idempotente: gravar pelo identificador do pedido, e ignorar o que já foi processado. Exatamente uma vez é um efeito, não uma garantia da fila.
+
+Reveja: [Filas e eventos](04-filas-e-eventos.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">5</span> Com uma janela fixa de 100 pedidos por minuto, um cliente manda 100 aos 59 s e mais 100 aos 61 s. O que aconteceu, e que algoritmo evita?</summary>
+
+O efeito de borda: 200 pedidos em 2 segundos, e as duas janelas acham que está tudo bem. A janela deslizante resolve; o token bucket permite rajadas controladas e é o padrão da indústria.
+
+Reveja: [Rate limiting](05-rate-limiting.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">6</span> Duas médicas de plantão, ao mesmo tempo, conferem que há outra e pedem para sair. As duas saem. Nenhuma linha foi sobrescrita. Que anomalia é essa?</summary>
+
+Write skew: cada transação decide algo válido sozinha e escreve em linhas diferentes, e o conjunto viola uma regra. Defenda-se travando o que vai decidir (SELECT ... FOR UPDATE) ou usando Serializable com retry.
+
+Reveja: [Transações e isolamento](06-transacoes-e-isolamento.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">7</span> Uma startup de três pessoas quer começar com 12 microsserviços "para escalar depois". O que você recomenda?</summary>
+
+Um monólito, de preferência modular. Microsserviços custam em rede, consistência de dados e operação, e cinco serviços em cadeia a 99,9% dão só 99,5%. Divida quando a dor de coordenar times e deploys for maior que a dor da rede.
+
+Reveja: [Monólito e microsserviços](07-monolito-e-microsservicos.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">8</span> Você publicou um novo logo.png, mas os usuários continuam vendo o antigo por dias, por causa da CDN. Como evitar isso nas próximas vezes?</summary>
+
+Mude o nome quando o conteúdo mudar: logo.a1b2c3.png, com um hash do conteúdo no nome. Arquivo novo, nome novo, e nada velho para invalidar. Assim dá para usar um cache longo, de um ano.
+
+Reveja: [Objetos e CDN](08-armazenamento-de-objetos-e-cdn.md)
+
+</details>
+
 ## Vídeos para estudar
 
 - **"CAP Theorem Simplified"**, canal ByteByteGo, em inglês. Explicação visual e curta de um dos conceitos centrais da etapa; serve como aquecimento antes do tópico de consistência. https://www.youtube.com/watch?v=BHqjEjzAicA

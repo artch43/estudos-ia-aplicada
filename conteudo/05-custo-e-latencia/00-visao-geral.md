@@ -57,83 +57,81 @@ Os números citados nesta etapa (preços, descontos, TTLs e limites) são da doc
 
 Pré-requisitos: [Tokens](../01-fundamentos/01-tokens.md) e [Golden set](../04-evals/01-golden-set.md).
 
-## Projeto prático: cortar custo e latência
+## Quiz: Custo e latência
 
-### Objetivo
+Pense na resposta antes de abrir. Cada pergunta aplica um tópico da etapa a um caso novo; se errar, o link leva ao tópico.
 
-Em palavras simples: você vai pegar o sistema que já fez, medir quanto ele custa e quanto demora, aplicar as técnicas desta etapa e provar com números que ficou melhor. Pegue o RAG da etapa 2 (com os evals da etapa 4) e reduza custo por pergunta e latência p95, mostrando com números que a qualidade não caiu.
+<details class="quiz">
+<summary><span class="quiz-n">1</span> Seu chatbot usa o maior modelo em todas as etapas: classificar a pergunta, buscar e responder. Como decidir onde trocar por um modelo menor?</summary>
 
-### Passos
+Pelo eval. Cada etapa merece o menor modelo que passa no seu eval, e sem eval a escolha é palpite. Comece por onde a conta se concentra, geralmente a resposta. E tente reduzir o esforço antes de trocar de modelo.
 
-1. **Congele o baseline.** Fixe o golden set (30 a 50 perguntas), o código, o modelo e os prompts. Rode tudo e guarde os resultados em um arquivo. Sem esse ponto de partida, nenhuma melhoria é demonstrável.
-2. **Instrumente.** Em cada chamada, registre: etapa, modelo, `usage` (entrada, saída, leitura e escrita de cache), TTFT e tempo total. Grave numa tabela ou num arquivo `.jsonl`.
-3. **Diagnostique.** Some o custo por etapa. Quase sempre uma ou duas etapas dominam (por exemplo, a geração final com o modelo grande): ataque essas primeiro.
-4. **Troque etapas para modelos menores.** Classificação, reescrita de query e validação são candidatas ao Haiku 5.5; teste também reduzir `effort`. Aprove cada troca só se os evals se mantiverem.
-5. **Enxugue o contexto.** Mande menos chunks (rerank e k menor), poda de resultados antigos de tools, system prompt mais curto.
-6. **Ligue prompt caching.** Reordene o prompt para o estável vir primeiro e o variável por último. Verifique `cache_read_input_tokens` maior que zero e acompanhe a taxa de leitura.
-7. **Ligue streaming** na interface e meça o TTFT.
-8. **Mova o que dá para batch:** rodar o próprio golden set e a indexação de conteúdo novo.
-9. **Rode os mesmos evals** e compare com o baseline.
+Reveja: [Escolha de modelo](01-escolha-de-modelo.md)
 
-<mark>Faça uma mudança por vez, anotando o efeito de cada uma.</mark> Assim você sabe qual alavanca rendeu, e consegue desfazer a que piorou.
+</details>
 
-### Como medir
+<details class="quiz">
+<summary><span class="quiz-n">2</span> Os usuários reclamam que o assistente "demora". A resposta completa leva 8 segundos. Ligar o streaming reduz o custo e o tempo total?</summary>
 
-**Custo por pergunta.** Para cada pergunta, some o custo de todas as chamadas feitas para respondê-la. Para cada chamada, use os campos de `usage`. O código abaixo calcula o custo de uma chamada, com os preços em dólares por milhão de tokens:
+Não. O custo e o tempo total continuam iguais. O que cai é a espera até a primeira palavra (TTFT), que é o que o usuário sente. Meça TTFT e tempo total em percentis, e desligue o buffer de proxies, senão o streaming chega todo de uma vez.
 
-```python
-# preços em USD por milhão de tokens (confira na página de preços; nov/2026)
-PRECOS = {
-    "claude-haiku-5-5":  {"in": 0.10, "out": 0.50, "leitura": 0.01},
-    "claude-sonnet-5-5": {"in": 2.00, "out": 10.00, "leitura": 0.10},
-}
+Reveja: [Streaming](02-streaming.md)
 
-def custo(modelo: str, u) -> float:
-    p = PRECOS[modelo]
-    # tokens gravados no cache (custam 1,25x o preço de entrada)
-    escrita = u.cache_creation_input_tokens * p["in"] * 1.25   # cache de 5 min
-    leitura = u.cache_read_input_tokens * p["leitura"]   # lidos do cache
-    # tokens normais de entrada e de saída
-    normal = u.input_tokens * p["in"]
-    saida = u.output_tokens * p["out"]
-    return (escrita + leitura + normal + saida) / 1_000_000
-```
+</details>
 
-Se usar cache de 1 hora, a escrita custa 2x o preço de entrada; se usar batch, multiplique tudo por 0,5 [1]. Reporte a média e a mediana de custo por pergunta, e o total do golden set.
+<details class="quiz">
+<summary><span class="quiz-n">3</span> Durante o streaming de uma chamada de ferramenta, você tenta ler o JSON dos argumentos a cada pedaço e o parser vive quebrando. Por quê?</summary>
 
-**Latência p95.** Meça o tempo de relógio de ponta a ponta (da pergunta até o último token) para cada pergunta. Para o p95, ordene os tempos e pegue o do percentil 95. Com 40 perguntas, o p95 é praticamente o 38º valor, então repita a rodada 3 a 5 vezes para ter amostra melhor. O NumPy faz a conta a partir de uma lista de tempos em segundos:
+Os pedaços de argumentos de ferramenta são JSON incompleto. Junte os pedaços e só interprete quando o bloco terminar.
 
-```python
-import numpy as np
-p95 = float(np.percentile(tempos_em_segundos, 95))
-```
+Reveja: [Streaming](02-streaming.md)
 
-Meça também o TTFT. Rode em horários parecidos entre baseline e versão final, e diferencie chamada com cache frio (primeira vez) da com cache quente.
+</details>
 
-**Qualidade.** Use a mesma pontuação dos evals (acerto, recall@k, nota do juiz) no baseline e na versão final.
+<details class="quiz">
+<summary><span class="quiz-n">4</span> Um agente de suporte carrega, no começo de cada conversa, o manual inteiro de 300 páginas "para garantir". O que isso custa, e qual a alternativa?</summary>
 
-### Critérios de pronto
+Você paga por todo o contexto a cada volta, e a qualidade tende a cair quando ele enche (context rot). Busque o menor conjunto de tokens de alto sinal e traga a informação sob demanda, por uma ferramenta de busca no manual.
 
-- Existe uma tabela antes e depois com: custo médio por pergunta, latência p95 total, TTFT p95 e nota nos evals.
-- O custo por pergunta caiu de forma mensurável. Uma meta razoável é um corte grande, como 50% ou mais, mas o importante é o número real e a causa.
-- A nota nos evals não caiu além de uma margem que você definiu **antes** de começar (por exemplo, no máximo 2 pontos percentuais).
-- Cada troca de modelo está justificada por eval, não por palpite.
-- `cache_read_input_tokens` é maior que zero nas chamadas repetidas, e a taxa de leitura está registrada.
-- O streaming está ligado na interface e o TTFT medido.
-- Pelo menos uma tarefa sem pressa (evals ou indexação) roda em batch.
-- Um README curto lista o que foi feito, o efeito de cada mudança e o que você não conseguiu melhorar.
+Reveja: [Context engineering](03-context-engineering.md)
 
-### Armadilhas comuns
+</details>
 
-- **Otimizar sem baseline.** Sem a rodada inicial guardada, "ficou mais rápido" é impressão, não resultado.
-- **Mudar várias coisas de uma vez.** Se custo e qualidade mudam juntos, você não sabe quem causou o quê.
-- **Esquecer a primeira chamada do cache.** Ela custa mais que uma chamada normal (gravar custa 1,25x). Meça a média de várias perguntas, não uma só [2].
-- **Cache que nunca acerta.** Um dado variável no começo do prompt (data, nome do usuário) muda o prefixo e zera `cache_read_input_tokens`.
-- **Medir a latência só com média.** Um p95 alto com média boa é o que os usuários reclamam.
-- **Trocar para um modelo menor sem rodar os evals.** A queda de qualidade pode ser silenciosa.
-- **Ignorar tokenizador e `max_tokens` ao trocar de modelo.** Modelos mais novos podem gerar cerca de 30% mais tokens para o mesmo texto [1]; um `max_tokens` apertado pode cortar a resposta.
-- **Pôr batch onde há usuário esperando.** O lote pode levar até 24 horas [3].
-- **Confiar em preços decorados.** Eles mudam; leia a página de preços na data do experimento.
+<details class="quiz">
+<summary><span class="quiz-n">5</span> Você ligou o prompt caching, mas o usage mostra cache_read_input_tokens sempre zero. Seu system prompt começa com a data e a hora atuais. Qual a relação?</summary>
+
+O cache guarda o prefixo, e só vale se ele for idêntico até o ponto de corte. A hora muda a cada chamada, então o prefixo nunca se repete. O que é fixo vai no começo, o que muda vai no fim. Confira também o tamanho mínimo: abaixo dele não há cache, sem aviso.
+
+Reveja: [Prompt caching](04-prompt-caching.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">6</span> Gravar no cache custa mais que a entrada normal. Vale a pena para um system prompt usado só duas vezes?</summary>
+
+Em geral, sim. A gravação custa 1,25 vez a entrada (cache de 5 minutos), e a leitura custa uma fração dela, então compensa já na primeira releitura. E cada leitura renova o prazo.
+
+Reveja: [Prompt caching](04-prompt-caching.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">7</span> Toda noite você gera resumos de 50 mil documentos para o relatório da manhã. Que recurso da API corta essa conta?</summary>
+
+A API de lote (batch): 50% de desconto em entrada e saída, em troca de até 24 horas de espera (em geral, menos de uma). Soma com o prompt caching e com um modelo menor. Ligue cada resultado ao pedido pelo custom_id, porque a ordem não é garantida.
+
+Reveja: [Batch](05-batch.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">8</span> Dá para usar a API de lote no chat de atendimento, para economizar?</summary>
+
+Não. O lote não serve para o que tem usuário esperando, porque a resposta pode levar horas. Para o chat, os caminhos são o prompt caching, um modelo menor por etapa e um contexto mais enxuto.
+
+Reveja: [Batch](05-batch.md)
+
+</details>
 
 ## Vídeos para estudar
 

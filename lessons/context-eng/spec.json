@@ -1,0 +1,327 @@
+{
+ "boxes": [
+  {
+   "id": "ag",
+   "x": 330,
+   "y": 540,
+   "icon": "logo:claude",
+   "born": "Veja o tamanho do efeito-0.3",
+   "steps": [
+    [
+     "0",
+     "Agente · 40 passos"
+    ],
+    [
+     "Agora mantenha só os três",
+     "Agente com poda"
+    ],
+    [
+     "Para tarefas longas",
+     "Agente em tarefa longa"
+    ],
+    [
+     "Resumindo",
+     "Agente"
+    ]
+   ],
+   "hot": [
+    [
+     "Sem arrumar",
+     "Agora mantenha",
+     "red"
+    ],
+    [
+     "Agora mantenha",
+     "Cerca de oitenta",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "j",
+   "x": 960,
+   "y": 540,
+   "icon": "Layers",
+   "born": "O modelo também tem uma mesa-0.3",
+   "steps": [
+    [
+     "0",
+     "Janela de contexto"
+    ],
+    [
+     "context engineering",
+     "Mesa arrumada"
+    ],
+    [
+     "Sem arrumar",
+     "Passo 40 · 80 mil tokens"
+    ],
+    [
+     "Agora mantenha só os três",
+     "Passo 40 · 6,6 mil tokens"
+    ],
+    [
+     "As peças da mesa",
+     "As peças"
+    ],
+    [
+     "Para tarefas longas",
+     "Tarefas longas"
+    ],
+    [
+     "Mas atenção",
+     "Poda × cache"
+    ],
+    [
+     "Resumindo",
+     "Mesa arrumada"
+    ]
+   ],
+   "hot": [
+    [
+     "E qualidade",
+     "Veja o tamanho",
+     "red"
+    ],
+    [
+     "Sem arrumar",
+     "Agora mantenha",
+     "red"
+    ],
+    [
+     "Agora mantenha",
+     "Cerca de oitenta",
+     "green"
+    ],
+    [
+     "cada poda quebra o cache",
+     "Por isso, limpe",
+     "red"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Instruções enxutas",
+     "steps": [
+      [
+       "0",
+       "Instruções enxutas"
+      ]
+     ],
+     "gone": "Para tarefas longas"
+    },
+    {
+     "born": "Ferramentas claras",
+     "steps": [
+      [
+       "0",
+       "Ferramentas sem sobreposição"
+      ]
+     ],
+     "gone": "Para tarefas longas"
+    },
+    {
+     "born": "Poucos exemplos",
+     "steps": [
+      [
+       "0",
+       "Poucos exemplos bons"
+      ]
+     ],
+     "gone": "Para tarefas longas"
+    },
+    {
+     "born": "E informação sob demanda",
+     "steps": [
+      [
+       "0",
+       "Sob demanda (just-in-time)"
+      ]
+     ],
+     "gone": "Para tarefas longas"
+    },
+    {
+     "born": "Compactação: perto",
+     "steps": [
+      [
+       "0",
+       "Compactação"
+      ]
+     ]
+    },
+    {
+     "born": "Anotações em arquivo",
+     "steps": [
+      [
+       "0",
+       "Notas em arquivo"
+      ]
+     ]
+    },
+    {
+     "born": "E subagentes com janela limpa",
+     "steps": [
+      [
+       "0",
+       "Subagentes com janela limpa"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "x": 1580,
+   "y": 540,
+   "icon": "Coins",
+   "born": "E você paga por ela-0.3",
+   "steps": [
+    [
+     "0",
+     "Custo por chamada"
+    ],
+    [
+     "E a soma de tudo",
+     "Soma: 1,565 milhão"
+    ],
+    [
+     "E a soma cai",
+     "Soma: 240 mil"
+    ],
+    [
+     "Cerca de oitenta e cinco",
+     "-85%"
+    ],
+    [
+     "são três dólares",
+     "US$ 3,13 × US$ 0,48"
+    ],
+    [
+     "A API do Claude oferece",
+     "API: edição, compactação, memória"
+    ],
+    [
+     "Mas atenção",
+     "Cache invalidado após a poda"
+    ],
+    [
+     "Por isso, limpe",
+     "Limpe em saltos grandes"
+    ],
+    [
+     "Resumindo",
+     "Custo e nota"
+    ]
+   ],
+   "hot": [
+    [
+     "E a soma de tudo",
+     "Agora mantenha",
+     "red"
+    ],
+    [
+     "Cerca de oitenta e cinco",
+     "As peças",
+     "green"
+    ],
+    [
+     "cada poda quebra",
+     "Por isso",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "ag",
+   "b": "j",
+   "born": "Veja o tamanho do efeito",
+   "sigs": [
+    [
+     "E a cada chamada",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Sem arrumar",
+     "Agora mantenha",
+     0.5,
+     "blue"
+    ],
+    [
+     "Agora mantenha",
+     "Cerca de oitenta",
+     1.2,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "j",
+   "b": "c",
+   "born": "E você paga por ela",
+   "sigs": [
+    [
+     "E a soma de tudo",
+     "red"
+    ],
+    [
+     "E a soma cai",
+     "green"
+    ],
+    [
+     "são três dólares",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Veja o tamanho do efeito",
+    "Quanto custa não arrumar"
+   ],
+   [
+    "As peças da mesa",
+    "As peças, do fixo ao dinâmico"
+   ],
+   [
+    "Para tarefas longas",
+    "Tarefas longas"
+   ],
+   [
+    "Mas atenção",
+    "Poda quebra o cache"
+   ],
+   [
+    "Resumindo",
+    "Na mesa, só o que importa."
+   ]
+  ],
+  "windows": [
+   [
+    "Veja o tamanho do efeito",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "context engineering",
+  "term": "Context engineering",
+  "def": "deixar na janela só a informação realmente útil"
+ },
+ "posterTitle": "Context engineering",
+ "posterSub": "Arrumar a mesa do modelo"
+}

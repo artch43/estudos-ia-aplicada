@@ -1,0 +1,108 @@
+{
+ "title": "Observabilidade e SLOs",
+ "sub": "O painel do carro",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "O seu serviço está lento? Ou está fora do ar para alguns clientes? Você não abre o motor do carro para saber se algo vai mal: olha o painel. A velocidade, a temperatura, a luz de alerta."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Observabilidade é a capacidade de entender o que acontece dentro de um sistema olhando apenas para o que ele emite para fora: métricas, logs e traces.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "As métricas dizem que há um problema: a taxa de erro subiu. Os traces dizem onde: o atraso está no serviço de pagamentos. E os logs dizem por quê: tempo esgotado ao chamar o banco. E um identificador de trace, em cada linha, liga os três."
+  },
+  {
+   "id": "b2x016",
+   "who": "narr",
+   "text": "Sem esse identificador, você tem três pilhas de dados soltas, e passa a madrugada tentando juntar as peças."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "O que medir primeiro? Os quatro sinais dourados. Latência: quanto tempo cada pedido leva. Tráfego: quantos pedidos chegam. Erros: quantos falham. E saturação: quão cheio está o sistema.",
+   "concept": true
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "E na latência, nunca só a média. Imagine dez mil requisições: noventa e oito por cento levam oitenta milissegundos, e dois por cento travam por um vírgula cinco a três segundos."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "A média fica em cento e vinte e três milissegundos, o que parece ótimo. Mas um em cada cinquenta usuários espera mais de um segundo e meio. Use percentis, como o p noventa e nove.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora, a pergunta que o painel não responde: o serviço está bom o bastante?"
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "O SLI é a medida: a porcentagem de requisições bem sucedidas e rápidas. O SLO é a meta: noventa e nove vírgula nove por cento, nos últimos trinta dias. E o SLA é o contrato com o cliente, com multa se não cumprir."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "E o SLO nunca deve ser cem por cento. Nenhum sistema chega lá, e tentar paralisa qualquer mudança.",
+   "concept": true
+  },
+  {
+   "id": "d3x017",
+   "who": "narr",
+   "text": "E o SLA costuma ser mais frouxo que o SLO, para sobrar margem antes da multa."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Com o SLO, vem o orçamento de erro: um menos a meta. Com noventa e nove vírgula nove, sobra zero vírgula um por cento para falhar."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Num serviço com dez requisições por segundo, são vinte e cinco milhões e novecentas mil em trinta dias. O orçamento permite vinte e cinco mil e novecentas falhas. Em tempo, quarenta e três minutos fora do ar por mês."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Cada nove a mais aperta muito. Noventa e nove por cento permitem sete horas por mês. Noventa e nove vírgula nove nove, só quatro minutos."
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "E o orçamento vira regra de decisão. Sobrou orçamento? O time lança com calma. Gastou tudo? Para de lançar novidades, e cuida da estabilidade. Produto e operação param de brigar, e olham o mesmo número.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Por fim, os alertas. Acorde alguém só quando importa. Alerte sobre sintomas que o usuário sente, não sobre cada CPU alta."
+  },
+  {
+   "id": "f1x018",
+   "who": "narr",
+   "text": "CPU alta sem ninguém sofrendo não é emergência."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "E use a taxa de queima: quão rápido o orçamento está sendo gasto. Taxa um gasta o orçamento exatamente em trinta dias. Uma taxa muito alta, numa janela curta, é emergência. Uma taxa um pouco alta, numa janela longa, é um problema lento, que pode esperar a manhã.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: métricas dizem que há um problema, traces dizem onde, logs dizem por quê. Meça os quatro sinais dourados, em percentis. SLI é a medida, SLO é a meta, SLA é o contrato, e o orçamento de erro decide quando lançar."
+  }
+ ]
+}

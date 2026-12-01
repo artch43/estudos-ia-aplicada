@@ -1,0 +1,285 @@
+{
+ "boxes": [
+  {
+   "id": "cmd",
+   "x": 330,
+   "y": 540,
+   "icon": "Terminal",
+   "born": "O lado de escrita recebe-0.3",
+   "steps": [
+    [
+     "0",
+     "Comandos"
+    ],
+    [
+     "e grava eventos",
+     "Valida e grava"
+    ],
+    [
+     "você deposita",
+     "Depositar 50"
+    ],
+    [
+     "Resumindo",
+     "Escrita"
+    ]
+   ]
+  },
+  {
+   "id": "ev",
+   "x": 960,
+   "y": 540,
+   "icon": "ScrollText",
+   "born": "Event sourcing é isso-0.3",
+   "steps": [
+    [
+     "0",
+     "Eventos"
+    ],
+    [
+     "Os eventos são imutáveis",
+     "Só acrescenta"
+    ],
+    [
+     "Para isso existem os snapshots",
+     "Snapshot + eventos novos"
+    ],
+    [
+     "A concorrência otimista",
+     "Versão esperada: 3"
+    ],
+    [
+     "Se a versão mudou",
+     "Versão mudou: tente de novo"
+    ],
+    [
+     "Agora, a segunda ideia",
+     "Eventos"
+    ],
+    [
+     "Os eventos vivem para sempre",
+     "Eventos v1 · v2"
+    ],
+    [
+     "Resumindo",
+     "Eventos"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "depositado cem",
+     "steps": [
+      [
+       "0",
+       "Depositado 100"
+      ]
+     ]
+    },
+    {
+     "born": "sacado trinta",
+     "steps": [
+      [
+       "0",
+       "Sacado 30"
+      ]
+     ]
+    },
+    {
+     "born": "O estado atual é derivado",
+     "steps": [
+      [
+       "0",
+       "Saldo = 70"
+      ]
+     ],
+     "gone": "Agora, a segunda ideia"
+    }
+   ],
+   "hot": [
+    [
+     "Se a versão mudou",
+     "Agora, a segunda",
+     "red"
+    ],
+    [
+     "como apagar o que nunca",
+     "Uma saída comum",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "pr",
+   "x": 1580,
+   "y": 540,
+   "icon": "Projector",
+   "born": "O elo é o projetor-0.3",
+   "steps": [
+    [
+     "0",
+     "Projetor → visões"
+    ],
+    [
+     "Mas o projetor roda depois",
+     "Atrasado: saldo antigo"
+    ],
+    [
+     "A interface precisa",
+     "Em processamento"
+    ],
+    [
+     "o replay",
+     "Replay: horas"
+    ],
+    [
+     "Resumindo",
+     "Visões de leitura"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "o saldo atual",
+     "steps": [
+      [
+       "0",
+       "Saldo atual"
+      ]
+     ]
+    },
+    {
+     "born": "o extrato do mês",
+     "steps": [
+      [
+       "0",
+       "Extrato do mês"
+      ]
+     ]
+    },
+    {
+     "born": "o total de saques",
+     "steps": [
+      [
+       "0",
+       "Saques do dia"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "e a tela ainda mostra",
+     "A interface",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "t",
+   "x": 960,
+   "y": 200,
+   "icon": "History",
+   "born": "viagem no tempo-0.3",
+   "steps": [
+    [
+     "0",
+     "Saldo em qualquer dia"
+    ],
+    [
+     "Por isso, o conselho",
+     "CQRS primeiro"
+    ],
+    [
+     "Resumindo",
+     "Histórico"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "cmd",
+   "b": "ev",
+   "born": "O lado de escrita recebe",
+   "sigs": [
+    [
+     "e grava eventos",
+     "blue"
+    ],
+    [
+     "você deposita",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "ev",
+   "b": "pr",
+   "born": "O elo é o projetor",
+   "sigs": [
+    [
+     "Ele lê os eventos",
+     "blue"
+    ],
+    [
+     "Mas o projetor roda depois+0.8",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "ev",
+   "b": "t",
+   "born": "viagem no tempo"
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Mas uma conta com dez anos",
+    "Snapshots e versão"
+   ],
+   [
+    "Agora, a segunda ideia",
+    "CQRS"
+   ],
+   [
+    "Mas o projetor roda depois",
+    "Consistência eventual"
+   ],
+   [
+    "E há outros custos",
+    "Os custos"
+   ],
+   [
+    "Por isso, o conselho",
+    "CQRS primeiro"
+   ],
+   [
+    "Resumindo",
+    "Fatos imutáveis. Visões sob medida."
+   ]
+  ],
+  "windows": [
+   [
+    "Mas uma conta com dez anos",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Event sourcing é isso",
+  "term": "Event sourcing",
+  "def": "guardar os fatos, e derivar o estado"
+ },
+ "posterTitle": "Event sourcing e CQRS",
+ "posterSub": "O extrato bancário"
+}

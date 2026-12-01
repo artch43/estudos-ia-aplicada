@@ -1,0 +1,128 @@
+{
+ "title": "Números de latência",
+ "sub": "A escala humana do tempo",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Uma estrada. A latência é o tempo que um carro leva de uma ponta à outra. O throughput, a vazão, é quantos carros passam por hora."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Uma estrada de dez faixas não deixa nenhum carro mais rápido. Mas deixa passar muito mais carros. Latência e vazão são coisas diferentes.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Para projetar sistemas, você precisa ter uma noção dos números. Quanto custa ler da memória? Do disco? Atravessar o oceano?"
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Use um truque: finja que um nanossegundo dura um segundo."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Ler do cache da CPU: meio segundo. Ler da memória RAM, cem nanossegundos: um minuto e meio, mais ou menos."
+  },
+  {
+   "id": "b4",
+   "who": "narr",
+   "text": "Ler quatro kilobytes aleatórios de um SSD, cento e cinquenta microssegundos: quase dois dias. Uma ida e volta dentro do mesmo datacenter: quase seis dias."
+  },
+  {
+   "id": "b5",
+   "who": "narr",
+   "text": "Uma busca num disco rígido, dez milissegundos: quatro meses. E um pacote da Califórnia à Holanda e de volta, cento e cinquenta milissegundos: quase cinco anos.",
+   "concept": true
+  },
+  {
+   "id": "b5x018",
+   "who": "narr",
+   "text": "Do minuto e meio da memória aos cinco anos do oceano. É essa distância que guia as decisões de desenho."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "O que esses números ensinam? Primeiro: memória é muito mais rápida que disco e que rede. Por isso um cache em memória funciona tão bem."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Segundo: ler em sequência é muito mais barato que ler aleatório. Um megabyte em sequência do disco custa menos que alguns saltos de busca."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Terceiro: a rede dentro do datacenter não é de graça. Cada chamada entre serviços custa meio milissegundo só de ida e volta. Uma página que faz cem chamadas em sequência gasta cinquenta milissegundos só no caminho.",
+   "concept": true
+  },
+  {
+   "id": "c3x019",
+   "who": "narr",
+   "text": "Por isso, prefira uma chamada que traz tudo a cem chamadas pequenas. E chamadas independentes podem ir em paralelo."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora, como medir. A média engana."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Num teste, a média foi setenta e nove milissegundos, e a mediana, cinquenta e um. Parece tudo bem. Mas o p noventa e nove foi um vírgula seis segundo."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Um pedido em cada cem demorou trinta vezes mais que o normal. Quem mede só a média não vê.",
+   "concept": true
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Por isso se usam percentis. O p cinquenta é a mediana: metade dos pedidos é mais rápida. O p noventa e cinco deixa de fora os cinco por cento mais lentos. E o p noventa e nove, só o um por cento pior."
+  },
+  {
+   "id": "d4x021",
+   "who": "narr",
+   "text": "Para quem usa o produto, o que dói é o pior caso. Um em cada cem cliques lento, todo dia, é uma reclamação garantida."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "E a cauda se multiplica. Uma página que faz cem chamadas internas, cada uma com um por cento de chance de ser lenta, tem sessenta e três por cento de chance de pegar pelo menos uma lenta.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Por fim, a lei de Little: o número de pedidos em andamento é a taxa de chegada vezes a latência."
+  },
+  {
+   "id": "e1x022",
+   "who": "narr",
+   "text": "Ela vale para qualquer fila: uma loja, um restaurante, um servidor."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Se chegam mil pedidos por segundo, e cada um leva duzentos milissegundos, há duzentos pedidos em andamento ao mesmo tempo. É isso que você precisa de capacidade: conexões, threads, memória.",
+   "concept": true
+  },
+  {
+   "id": "e2x020",
+   "who": "narr",
+   "text": "E dá para usar ao contrário: se você tem cem conexões e cada pedido leva cem milissegundos, aguenta uns mil pedidos por segundo."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Resumindo: latência é o tempo de cada pedido, vazão é quantos por segundo. Memória é milhares de vezes mais rápida que disco, e milhões de vezes mais que outro continente. Meça percentis, não só a média."
+  }
+ ]
+}

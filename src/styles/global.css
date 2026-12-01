@@ -156,3 +156,28 @@ mark {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+
+/* Quiz socrático: pergunta aberta, resposta revelável. */
+details.quiz {
+  border: 1px solid var(--edge); border-radius: var(--radius);
+  background: var(--surface); margin: 0 0 12px; padding: 0 20px;
+}
+details.quiz[open] { border-color: var(--gold); }
+details.quiz > summary {
+  cursor: pointer; list-style: none; padding: 16px 0; color: var(--ink);
+  display: flex; gap: 12px; line-height: 1.5;
+}
+details.quiz > summary::-webkit-details-marker { display: none; }
+details.quiz > summary::after { content: 'Ver resposta'; margin-left: auto; flex: none; font-size: 13px; color: var(--gold); white-space: nowrap; }
+details.quiz[open] > summary::after { content: 'Esconder'; }
+.quiz-n { flex: none; font-family: var(--font-mono); color: var(--gold); }
+details.quiz > :not(summary) { margin: 0 0 16px; }
+
+/* Diagramas SVG inline (padrão lesson): herdam fontes e tokens do site. */
+.diagrama { margin: 24px 0; }
+.diagrama svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); overflow: visible; }
+
+/* Vídeo-resumo no topo do tópico. */
+.video-topico { margin: 0 0 32px; }
+.video-topico video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--edge); border-radius: var(--radius); }
+.video-topico figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }

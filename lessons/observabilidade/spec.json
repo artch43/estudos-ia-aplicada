@@ -1,0 +1,271 @@
+{
+ "boxes": [
+  {
+   "id": "q",
+   "x": 330,
+   "y": 540,
+   "icon": "UserRound",
+   "born": "Chega uma reclamação-0.3",
+   "steps": [
+    [
+     "0",
+     "Reclamação: mandou ligar"
+    ],
+    [
+     "Veja o trace da pergunta",
+     "Como cancelo minha assinatura?"
+    ],
+    [
+     "Resumindo",
+     "Usuário"
+    ]
+   ],
+   "hot": [
+    [
+     "Chega uma reclamação",
+     "Você olha o painel",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "tr",
+   "x": 960,
+   "y": 540,
+   "icon": "Activity",
+   "born": "Veja o trace-0.3",
+   "steps": [
+    [
+     "0",
+     "trace · u_123 · conversa_9"
+    ],
+    [
+     "Agora investigue",
+     "Investigar etapa por etapa"
+    ],
+    [
+     "O que registrar",
+     "Em cada etapa"
+    ],
+    [
+     "Use os dois jeitos",
+     "Métricas e traces"
+    ],
+    [
+     "existe o OpenTelemetry",
+     "OpenTelemetry"
+    ],
+    [
+     "E o mais valioso",
+     "Trace com falha → golden set"
+    ],
+    [
+     "Resumindo",
+     "Trace"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Primeiro span: reescrever",
+     "steps": [
+      [
+       "0",
+       "span · reescrever · 12 ms"
+      ]
+     ]
+    },
+    {
+     "born": "Segundo: busca híbrida",
+     "steps": [
+      [
+       "0",
+       "span · busca · 180 ms · 20 trechos"
+      ]
+     ],
+     "hot": [
+      [
+       "A busca trouxe o trecho",
+       "O reranking o manteve"
+      ]
+     ]
+    },
+    {
+     "born": "Terceiro: reranking",
+     "steps": [
+      [
+       "0",
+       "span · reranking · 240 ms · 5 trechos"
+      ]
+     ],
+     "hot": [
+      [
+       "O reranking o manteve",
+       "O prompt o incluiu"
+      ]
+     ]
+    },
+    {
+     "born": "E a generation: o Sonnet",
+     "steps": [
+      [
+       "0",
+       "generation · Sonnet · 2,1 s · 3.400 / 310"
+      ]
+     ],
+     "hot": [
+      [
+       "O prompt o incluiu",
+       "Sem trace"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "Cada reclamação investigada",
+     "O valor está",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "p",
+   "x": 1580,
+   "y": 540,
+   "icon": "Gauge",
+   "born": "Você olha o painel-0.3",
+   "steps": [
+    [
+     "0",
+     "Painel: 200 OK"
+    ],
+    [
+     "Isso é observabilidade",
+     "Caixa-preta"
+    ],
+    [
+     "O que registrar",
+     "Entrada · saída · tokens · tempo · erro"
+    ],
+    [
+     "Mas mascare",
+     "Mascarar dados pessoais"
+    ],
+    [
+     "Use os dois jeitos",
+     "Métricas: latência, custo"
+    ],
+    [
+     "E o mais valioso",
+     "Golden set"
+    ],
+    [
+     "O valor está no hábito",
+     "Hábito semanal"
+    ],
+    [
+     "Resumindo",
+     "Onde a resposta nasceu"
+    ]
+   ],
+   "hot": [
+    [
+     "A requisição devolveu duzentos",
+     "Com modelos",
+     "red"
+    ],
+    [
+     "Mas mascare",
+     "Use os dois",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "q",
+   "b": "tr",
+   "born": "Veja o trace",
+   "sigs": [
+    [
+     "Veja o trace+0.5",
+     "blue"
+    ],
+    [
+     "A busca trouxe",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "tr",
+   "b": "p",
+   "born": "Você olha o painel",
+   "sigs": [
+    [
+     "Você olha o painel+0.4",
+     "sand"
+    ],
+    [
+     "O que registrar",
+     "sand"
+    ],
+    [
+     "Use os dois jeitos",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Três palavras importam",
+    "Trace · span · generation"
+   ],
+   [
+    "Agora investigue",
+    "Onde a resposta ruim nasceu?"
+   ],
+   [
+    "O que registrar",
+    "Guarde o conteúdo. Mascare o pessoal."
+   ],
+   [
+    "Use os dois jeitos",
+    "Métricas e traces"
+   ],
+   [
+    "E o mais valioso",
+    "Traces viram casos de teste"
+   ],
+   [
+    "Resumindo",
+    "Registre cada etapa."
+   ]
+  ],
+  "windows": [
+   [
+    "Três palavras importam",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Isso é observabilidade",
+  "term": "Observabilidade",
+  "def": "a caixa-preta de cada requisição"
+ },
+ "posterTitle": "Observabilidade",
+ "posterSub": "A caixa-preta da IA"
+}

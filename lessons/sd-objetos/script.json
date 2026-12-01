@@ -1,0 +1,108 @@
+{
+ "title": "Objetos e CDN",
+ "sub": "O depósito e a borda",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "O seu app deixa o usuário mandar a foto de perfil. Onde guardar essa foto? No banco de dados, numa coluna? No disco do servidor?"
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "No banco, as fotos incham as tabelas, os backups e as consultas. No disco do servidor, a foto some quando o servidor é trocado, e os outros servidores nem a enxergam.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "O lugar certo é um armazenamento de objetos, como o Amazon S3: um depósito gigante de arquivos. Você guarda objetos, como uma foto, um vídeo ou um PDF, dentro de baldes, cada um com um nome, e pede de volta pelo nome.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Ele não é um banco, nem um disco. Não edita um pedaço do arquivo: só guarda e devolve o arquivo inteiro. Em troca, escala quase sem limite, e guarda os dados com altíssima durabilidade."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "O padrão é simples: o objeto vive no storage, e o banco guarda só o ponteiro. A tabela de usuários tem a chave da foto, como fotos barra quarenta e dois ponto jpg, e alguns metadados: tamanho, tipo, data.",
+   "concept": true
+  },
+  {
+   "id": "c1x016",
+   "who": "narr",
+   "text": "Assim o banco continua leve e rápido, e qualquer servidor encontra a foto pelo nome."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "E como a foto chega lá? O jeito ingênuo é o usuário mandar para o seu servidor, e o servidor repassar ao storage. Os bytes passam duas vezes, e o seu servidor fica ocupado carregando arquivos."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "O jeito certo é a URL pré assinada. O app pede ao seu servidor permissão para subir uma foto. O servidor gera um endereço temporário, assinado, que vale por poucos minutos, e só para aquele arquivo."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "E o app envia a foto direto para o storage, sem passar pelo seu servidor. O prazo e a permissão vêm amarrados na assinatura.",
+   "concept": true
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Para arquivos grandes, como um vídeo, existe o upload em partes. O arquivo é dividido em pedaços, enviados em paralelo. Se um pedaço falha, só ele é reenviado."
+  },
+  {
+   "id": "d4x018",
+   "who": "narr",
+   "text": "E se a conexão cair no meio do vídeo, você não recomeça do zero."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Agora, a entrega. Um usuário no Japão pede a foto, e o storage fica no Brasil. Do outro lado do mundo, cada pedido custa centenas de milissegundos."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "A CDN resolve isso: uma rede de servidores espalhados pelo mundo, que guardam cópias perto de quem pede. O primeiro pedido no Japão busca na origem, e guarda. Os próximos saem da borda, ali perto.",
+   "concept": true
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Isso reduz a latência para o usuário, e a carga na origem."
+  },
+  {
+   "id": "e3x017",
+   "who": "narr",
+   "text": "Na prática, quase todo site serve imagens, scripts e estilos por uma CDN. É uma das melhorias mais baratas que existem."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E quem decide o que a CDN guarda, e por quanto tempo, são os cabeçalhos de cache. Cache Control, public, max age de trinta e um milhões de segundos, diz que qualquer cache pode guardar o arquivo por um ano."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Mas e quando o arquivo muda? Invalidar a CDN no mundo inteiro é lento, e às vezes caro."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "O truque é não invalidar: mude o nome do arquivo quando o conteúdo mudar. Em vez de trocar logo ponto png, publique logo ponto a um b dois c três ponto png, com um hash do conteúdo no nome. Arquivo novo, nome novo, e nada velho para limpar.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: arquivos vão para o armazenamento de objetos, e o banco guarda só a chave. Upload direto com URL pré assinada, em partes para os grandes. E a CDN entrega perto do usuário, com nomes que mudam quando o conteúdo muda."
+  }
+ ]
+}

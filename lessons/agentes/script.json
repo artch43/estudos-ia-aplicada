@@ -1,0 +1,150 @@
+{
+ "title": "Agentes",
+ "sub": "O modelo dirige o trabalho",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Uma tarefa: descubra por que o teste de desconto falha, e corrija."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Você não sabe de antemão o caminho. Pode ser o teste, pode ser o código, pode ser um arquivo que você nem lembra."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Um roteiro fixo não dá conta. Você precisaria prever cada passo no código.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "É aí que entra um agente: um sistema em que o modelo dirige o próprio trabalho.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "A cada volta, ele escolhe qual ferramenta usar, olha o resultado e decide se continua ou se já terminou."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Compare uma receita com um cozinheiro experiente. A receita diz cada passo, na ordem. O cozinheiro prova, ajusta o tempero e decide o próximo passo sozinho.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Veja o agente trabalhando. Ele tem três ferramentas: rodar os testes, ler um arquivo e editar um arquivo."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Turno um, observar: ele roda os testes. Falhou: desconto de cem devolveu dez, e o esperado era noventa."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Turno dois, investigar: ele lê o arquivo desconto ponto py."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Turno três, agir: edita a linha com o erro. A função devolvia só o desconto, e não o preço com desconto."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "Turno quatro, verificar: roda os testes de novo. Passou."
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "Turno cinco, terminar: responde em texto, sem pedir ferramenta. Esse é o fim do laço.",
+   "concept": true
+  },
+  {
+   "id": "c7",
+   "who": "narr",
+   "text": "Repare: o caminho foi decidido no meio da execução, a partir do que cada resultado mostrou."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Mas e se o agente nunca terminar? Esse é o risco central."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Com um limite de só três turnos, o mesmo agente para depois de editar, sem verificar. O resultado é erro por limite de turnos.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Por isso, sempre ponha limites: um número máximo de turnos, um orçamento, e as permissões mínimas para a tarefa."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "E cada volta aumenta o contexto e o custo. Os erros também se acumulam: um passo errado no turno dois contamina os seguintes.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "O agente funciona melhor quando há um sinal claro de progresso. Testes que passam, erros de compilação, um formulário validado. Sem sinal, ele não sabe se avançou."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "E as ferramentas precisam ser bem descritas. O agente só é tão bom quanto as ferramentas que recebe."
+  },
+  {
+   "id": "e2b",
+   "who": "narr",
+   "text": "Trate as ferramentas como uma interface para pessoas: descrições claras, exemplos de uso, e limites bem marcados entre ferramentas parecidas. Teste muito, para ver onde o modelo erra."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "E controle o contexto. Em tarefas longas, o histórico cresce a cada volta. Kits como o Claude Agent SDK resumem o histórico antigo quando ele chega perto do limite.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Então, quando usar? Comece pela solução mais simples. Uma chamada só resolve? Ótimo."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Os passos são conhecidos? Use um workflow, em que o seu código decide o caminho."
+  },
+  {
+   "id": "f2b",
+   "who": "narr",
+   "text": "Existem cinco padrões clássicos de workflow: encadear chamadas, rotear para o caminho certo, rodar em paralelo, um orquestrador que delega, e um gerador com um avaliador. Todos com o caminho decidido no código."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "Só quando o caminho depende do que se descobre no meio, use um agente, em que o modelo decide.",
+   "concept": true
+  },
+  {
+   "id": "f3b",
+   "who": "narr",
+   "text": "Para montar um agente, há kits prontos: o Claude Agent SDK, com o mesmo laço e as ferramentas do Claude Code, e o Agents SDK da OpenAI. Mas o laço é simples o bastante para você escrever o seu."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: um agente é um modelo decidindo o próximo passo em laço, observando cada resultado, até terminar. Com limite de turnos, orçamento e permissões mínimas."
+  }
+ ]
+}

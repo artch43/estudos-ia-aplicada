@@ -1,0 +1,365 @@
+{
+ "boxes": [
+  {
+   "id": "ag",
+   "x": 330,
+   "y": 540,
+   "icon": "logo:claude",
+   "born": "Você pede a um agente-0.3",
+   "steps": [
+    [
+     "0",
+     "Agente"
+    ],
+    [
+     "Ele cria",
+     "Tela criada"
+    ],
+    [
+     "O agente não errou",
+     "Agente adivinhou"
+    ],
+    [
+     "Primeiro, a entrevista",
+     "Entrevista"
+    ],
+    [
+     "Segundo, uma sessão nova",
+     "Sessão nova constrói"
+    ],
+    [
+     "Terceiro, a revisão",
+     "Revisor compara com a spec"
+    ],
+    [
+     "Resumindo",
+     "Agente"
+    ]
+   ],
+   "hot": [
+    [
+     "as cores não são",
+     "O agente não errou",
+     "red"
+    ],
+    [
+     "Terceiro, a revisão",
+     "E valide",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "dm",
+   "x": 960,
+   "y": 360,
+   "icon": "Palette",
+   "born": "O DESIGN ponto md descreve-0.3",
+   "steps": [
+    [
+     "0",
+     "DESIGN.md"
+    ],
+    [
+     "Ele tem duas camadas",
+     "Duas camadas"
+    ],
+    [
+     "Esse formato vem",
+     "Google Labs · alpha"
+    ],
+    [
+     "o agente só usa o arquivo",
+     "Precisa ser apontado"
+    ],
+    [
+     "E valide",
+     "Validar referências e contraste"
+    ],
+    [
+     "Resumindo",
+     "DESIGN.md"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "A primeira são os tokens",
+     "steps": [
+      [
+       "0",
+       "Tokens YAML: cor, fonte, espaço"
+      ],
+      [
+       "Cada token é referenciado",
+       "{cor.primaria}"
+      ]
+     ],
+     "hot": [
+      [
+       "uma referência quebrada",
+       "Esse formato"
+      ]
+     ],
+     "gone": "Agora a spec"
+    },
+    {
+     "born": "A segunda é a prosa",
+     "steps": [
+      [
+       "0",
+       "Prosa: o porquê"
+      ]
+     ],
+     "gone": "Agora a spec"
+    },
+    {
+     "born": "Dá para citar no pedido",
+     "steps": [
+      [
+       "0",
+       "No pedido"
+      ]
+     ],
+     "gone": "Agora a spec"
+    },
+    {
+     "born": "Dá para importar no CLAUDE",
+     "steps": [
+      [
+       "0",
+       "Import no CLAUDE.md"
+      ]
+     ],
+     "gone": "Agora a spec"
+    },
+    {
+     "born": "Ou criar uma regra",
+     "steps": [
+      [
+       "0",
+       "Regra por caminho"
+      ]
+     ],
+     "gone": "Agora a spec"
+    }
+   ]
+  },
+  {
+   "id": "sp",
+   "x": 960,
+   "y": 780,
+   "icon": "ClipboardList",
+   "born": "E a spec descreve-0.3",
+   "steps": [
+    [
+     "0",
+     "Spec"
+    ],
+    [
+     "Agora a spec",
+     "Spec curta"
+    ],
+    [
+     "Requisito verificável",
+     "Verificável"
+    ],
+    [
+     "A documentação do Claude Code",
+     "Processo em 3 tempos"
+    ],
+    [
+     "Resumindo",
+     "Spec"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "o objetivo em uma frase",
+     "steps": [
+      [
+       "0",
+       "Objetivo · quem usa"
+      ]
+     ],
+     "gone": "A documentação do Claude"
+    },
+    {
+     "born": "os requisitos numerados",
+     "steps": [
+      [
+       "0",
+       "R1. Título até 100 caracteres"
+      ]
+     ],
+     "gone": "A documentação do Claude",
+     "hot": [
+      [
+       "Requisito verificável",
+       "A documentação"
+      ]
+     ]
+    },
+    {
+     "born": "os casos de borda",
+     "steps": [
+      [
+       "0",
+       "Bordas · fora do escopo · pronto quando"
+      ]
+     ],
+     "gone": "A documentação do Claude"
+    }
+   ],
+   "hot": [
+    [
+     "Não é título razoável",
+     "A documentação",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "t",
+   "x": 1580,
+   "y": 540,
+   "icon": "Laptop",
+   "born": "crie a tela de lista-0.3",
+   "steps": [
+    [
+     "0",
+     "Tela: lista de tarefas"
+    ],
+    [
+     "as cores não são",
+     "Cores e espaço errados"
+    ],
+    [
+     "Resumindo",
+     "Tela consistente"
+    ]
+   ],
+   "hot": [
+    [
+     "as cores não são",
+     "O agente não errou",
+     "red"
+    ],
+    [
+     "Resumindo",
+     "end",
+     "green"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "ag",
+   "b": "t",
+   "born": "Ele cria",
+   "sigs": [
+    [
+     "Ele cria",
+     "sand"
+    ],
+    [
+     "Segundo, uma sessão nova",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "dm",
+   "b": "ag",
+   "born": "o agente só usa o arquivo",
+   "sigs": [
+    [
+     "Dá para citar no pedido",
+     "blue"
+    ],
+    [
+     "Dá para importar",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "sp",
+   "b": "ag",
+   "born": "Primeiro, a entrevista",
+   "sigs": [
+    [
+     "Ele pergunta",
+     "sand",
+     true
+    ],
+    [
+     "Segundo, uma sessão nova",
+     "blue"
+    ],
+    [
+     "Terceiro, a revisão",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo+1",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Comece pelo DESIGN",
+    "Tokens e o porquê"
+   ],
+   [
+    "Um detalhe importante",
+    "Aponte o arquivo"
+   ],
+   [
+    "Agora a spec",
+    "Requisitos verificáveis"
+   ],
+   [
+    "A documentação do Claude Code",
+    "Entrevista · sessão nova · revisão"
+   ],
+   [
+    "E valide",
+    "Valide o que dá"
+   ],
+   [
+    "Resumindo",
+    "Não deixe o agente adivinhar."
+   ]
+  ],
+  "windows": [
+   [
+    "Comece pelo DESIGN",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Dois documentos tiram",
+  "term": "DESIGN.md e spec",
+  "def": "como deve parecer, e o que construir"
+ },
+ "posterTitle": "DESIGN.md e specs",
+ "posterSub": "Sem adivinhar"
+}

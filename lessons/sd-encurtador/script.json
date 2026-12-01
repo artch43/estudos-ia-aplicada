@@ -1,0 +1,122 @@
+{
+ "title": "Encurtador de URL",
+ "sub": "A agenda de apelidos",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Um encurtador de URL é uma agenda de apelidos. Você entrega um endereço enorme, cheio de parâmetros, e recebe um apelido curto, de sete caracteres."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Quando alguém abre o apelido, o sistema consulta a agenda, acha o endereço grande, e manda a pessoa para lá.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Vamos desenhar como numa entrevista. Primeiro, os requisitos: criar um link curto, redirecionar rápido, e o link não pode quebrar. Fora do escopo: contas de usuário e edição de links."
+  },
+  {
+   "id": "b1x019",
+   "who": "narr",
+   "text": "E os requisitos não funcionais: o redirecionamento precisa ser rápido, uns poucos milissegundos, e o serviço precisa estar quase sempre no ar. Um link quebrado num e-mail enviado a um milhão de pessoas não tem conserto."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Agora, as estimativas. Cem milhões de links novos por mês: uns quarenta por segundo. E cada link é aberto, em média, cem vezes: quatro mil leituras por segundo."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Em cinco anos, seis bilhões de links. Com uns quinhentos bytes cada, três terabytes. Cabe com folga."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "E sete caracteres em base sessenta e dois, letras maiúsculas, minúsculas e dígitos, dão três trilhões e meio de combinações. Sobra muito.",
+   "concept": true
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "A conclusão mais importante: a leitura é cem vezes maior que a escrita. Isso pede cache primeiro, banco depois.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "A API tem duas rotas. Uma para criar, que recebe a URL longa e devolve o código. E uma para abrir o código, que devolve o redirecionamento."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "O modelo de dados é uma tabela simples: o código, como chave, a URL longa, a data de criação, e a de expiração."
+  },
+  {
+   "id": "d2x020",
+   "who": "narr",
+   "text": "Repare que não há relações entre tabelas. É uma busca por chave, o tipo de acesso mais simples que existe. Um banco chave e valor também serviria."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "O desenho de alto nível: o cliente chega no balanceador, que distribui para servidores sem estado. Eles consultam primeiro o cache, e só no erro vão ao banco."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Agora, o aprofundamento: como gerar o código. Há três jeitos."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Primeiro: hash da URL e cortar sete caracteres. Simples, mas dois endereços podem gerar o mesmo corte. É preciso tratar a colisão."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "Segundo: um código aleatório, com uma restrição de único no banco. Se já existe, sorteia outro. Com trilhões de opções, quase nunca repete."
+  },
+  {
+   "id": "f4",
+   "who": "narr",
+   "text": "Terceiro: um contador. Cada servidor pega um bloco de mil números, e converte cada número para base sessenta e dois. Nunca colide, mas os códigos ficam previsíveis.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Outro detalhe: o tipo de redirecionamento. O trezentos e um é permanente: o navegador guarda, e nem volta ao seu servidor. Poupa carga, e você perde a contagem de cliques."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "O trezentos e dois é temporário: todo clique passa por você. Mais carga, e mais dados.",
+   "concept": true
+  },
+  {
+   "id": "g3",
+   "who": "narr",
+   "text": "E a análise de cliques fica fora do caminho crítico. O redirecionamento responde na hora, e o clique vai para uma fila, processada depois."
+  },
+  {
+   "id": "g3x021",
+   "who": "narr",
+   "text": "E links expirados? Uma limpeza periódica remove os vencidos. E contra spam e malware, os endereços longos são conferidos numa lista de sites perigosos antes de virar link."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "E o crescimento vem por peças, não por reescrita: mais servidores, mais cache, e por fim particionar o banco pelo código."
+  },
+  {
+   "id": "i1",
+   "who": "narr",
+   "text": "Resumindo: quarenta escritas e quatro mil leituras por segundo, então cache primeiro. Três jeitos de gerar o código, cada um com uma troca. Trezentos e um poupa carga, trezentos e dois conta cliques. E a análise vai para uma fila."
+  }
+ ]
+}

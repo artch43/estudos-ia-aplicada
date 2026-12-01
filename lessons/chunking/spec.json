@@ -1,0 +1,35 @@
+{
+ "posterTitle": "Chunking", "posterSub": "Cortar no tamanho certo",
+ "boxes": [
+  {"id": "man", "x": 380, "y": 540, "icon": "FileText", "born": "usando o manual-0.3",
+   "steps": [["0", "Manual · 80 páginas"], ["a receita cresceu", "\"A receita cresceu 3%\""], ["escreve uma frase de contexto", "+ contexto da empresa"], ["Resumindo", "Manual · 80 páginas"]],
+   "hot": [["a receita cresceu", "Então um modelo", "red"], ["escreve uma frase de contexto", "Nos testes deles", "green"], ["Limpe o texto", "Escolha um tamanho", "sand"]]},
+  {"id": "mid", "x": 960, "y": 540, "icon": "Layers", "born": "vira um embedding-0.3",
+   "steps": [["0", "Endereço no mapa"], ["Esse endereço seria", "Mistura de tudo"], ["Corte em pedaços", "Pedaço minúsculo"], ["tem nome: chunking", "Chunk"], ["O caminho é sempre", "O caminho"], ["A decisão de verdade", "Três jeitos de cortar"], ["E a sobreposição", "Pedaços do manual"]],
+   "hot": [["seria uma mistura", "O oposto", "red"], ["fica longe de", "Cortar o documento", "red"], ["tem nome", "A regra de ouro+2", "sand"], ["Estrutura primeiro", "E a sobreposição", "green"]],
+   "rows": [
+    {"born": "Limpe o texto", "gone": "A decisão de verdade", "steps": [["0", "1. Limpar o texto"]]},
+    {"born": "Escolha um tamanho", "gone": "A decisão de verdade", "steps": [["0", "2. Escolher o tamanho"]]},
+    {"born": "Corte.|Escolha um tamanho", "gone": "A decisão de verdade", "steps": [["0", "3. Cortar"]]},
+    {"born": "Anexe de onde", "gone": "A decisão de verdade", "steps": [["0", "4. Anexar a origem"]], "hot": [["Esse anexo importa", "A decisão de verdade"]]},
+    {"born": "gere os embeddings", "gone": "A decisão de verdade", "steps": [["0", "5. Gerar embeddings"]]},
+    {"born": "Primeiro: tamanho fixo", "steps": [["0", "Fixo: a cada 60 tokens"], ["foi partida ao meio", "\"mensal nunca\" | \"tem reembolso\""], ["Simples e rápido", "Fixo: rápido, mas cego"]], "hot": [["foi partida ao meio", "Simples e rápido+1"]]},
+    {"born": "Segundo: recursivo", "steps": [["0", "Recursivo: parágrafo, linha, frase"], ["o título reembolso", "Título \"Reembolso\" sozinho"], ["Terceiro: por estrutura", "Recursivo: títulos soltos"]], "hot": [["o título reembolso", "Terceiro: por estrutura"]]},
+    {"born": "Terceiro: por estrutura", "steps": [["0", "Estrutura: seção vira pedaço"], ["vira uma etiqueta", "Seção + etiqueta \"Reembolso\""], ["Estrutura primeiro", "Estrutura, depois recursivo"]], "hot": [["vira uma etiqueta", "E a sobreposição"]]}
+   ]},
+  {"id": "perg", "x": 1540, "y": 540, "icon": "UserRound", "born": "alguém pergunta-0.3",
+   "steps": [["0", "Prazo de reembolso?"], ["E a sobreposição", "Sobreposição: meça"], ["as falhas de busca", "Falhas de busca: -35%"], ["sessenta e sete", "Falhas de busca: -67%"], ["ache pelo pedaço", "Pedaço + vizinhos"], ["Resumindo", "Prazo de reembolso?"]],
+   "hot": [["nenhum endereço fica", "O oposto", "red"], ["caíram trinta", "E uma ideia", "green"], ["entregue ao modelo", "Resumindo", "sand"]]}
+ ],
+ "wires": [
+  {"a": "man", "b": "mid", "born": "vira um embedding",
+   "sigs": [["vira um embedding+0.4", "blue"], ["Corte.|Escolha um tamanho", "blue"], ["Primeiro: tamanho fixo+0.5", "blue"], ["Segundo: recursivo+0.5", "blue"], ["Terceiro: por estrutura+0.5", "blue"], ["cola na frente", "green"]],
+   "bg": [["E a sobreposição", "Um último truque", 2.4, "blue"]]},
+  {"a": "mid", "b": "perg", "born": "alguém pergunta",
+   "sigs": [["alguém pergunta+0.4", "blue", true], ["nenhum endereço fica", "red"], ["fica longe de", "red"], ["caíram trinta", "sand"], ["entregue ao modelo", "sand"]],
+   "bg": [["Estrutura primeiro", "E a sobreposição", 2.4, "sand"], ["Resumindo", "end-1", 2.4, "sand"]]}
+ ],
+ "title": {"steps": [["Pedaços menores", "Pequeno: detalhe · Grande: contexto"], ["Primeiro: tamanho fixo", "1. Tamanho fixo"], ["Segundo: recursivo", "2. Recursivo"], ["Terceiro: por estrutura", "3. Por estrutura"], ["E a sobreposição", "Sobreposição"], ["Um último truque", "Contexto antes do pedaço"], ["E uma ideia complementar", "Pedaço pequeno, entrega com vizinhos"], ["Resumindo", "Pedaços que fazem sentido sozinhos."]],
+  "windows": [["Pedaços menores", "O caminho é sempre"], ["Primeiro: tamanho fixo", "end"]]},
+ "reveal": {"at": "chunking.", "term": "Chunking", "def": "cortar o documento em pedaços que fazem sentido sozinhos"}
+}

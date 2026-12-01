@@ -1,0 +1,133 @@
+{
+ "title": "Permissões de tools",
+ "sub": "A chave certa para cada sala",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "O assistente de e-mail da Ana tem três ferramentas: ler e-mails, criar rascunhos, e enviar e-mails."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Um e-mail malicioso consegue convencer o modelo a encaminhar as faturas. Isso é a injeção do tópico anterior."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Mas repare: a injeção só fez estrago porque a ferramenta de enviar existia, e funcionava sem nenhuma trava.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Uma injeção só faz o estrago que as ferramentas do agente permitem. Então limite o que elas permitem, desde o início.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Pense num estagiário novo. Você não entrega a chave mestra do prédio no primeiro dia. Dá a chave da sala dele, e pede que consulte alguém antes de qualquer coisa grave."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "A OWASP descreve três botões para girar."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Menos funcionalidade: exponha só as ferramentas necessárias, e remova as de teste ou abandonadas. Prefira ferramentas estreitas, como consultar pedido pelo número, a abertas, como um terminal ou SQL livre."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Menos permissão: cada ferramenta com o menor acesso possível. Banco só de leitura. Escopos mínimos."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "E menos autonomia: o que não tem volta, passa por uma pessoa.",
+   "concept": true
+  },
+  {
+   "id": "c4b",
+   "who": "narr",
+   "text": "Esses botões se reforçam. Uma ferramenta estreita, com permissão mínima e aprovação humana, deixa pouca coisa para um ataque explorar."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Aplique no assistente da Ana, passo a passo."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Primeiro, liste o que ele precisa fazer: resumir e-mails e redigir respostas. Ele não precisa enviar sozinho."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Segundo, remova a ferramenta de enviar. Ele fica com ler e-mails e criar rascunho. A perna da comunicação externa, da trifeta letal, some."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Terceiro, troque a credencial. A ferramenta de leitura usa o token da própria Ana, com escopo só de leitura. Mesmo que um erro faça o modelo pedir apagar tudo, o servidor de e-mail responde: este token não permite.",
+   "concept": true
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "Quarto, o envio fica com a pessoa. A Ana vê o rascunho, com o destinatário e o texto reais, e clica em enviar."
+  },
+  {
+   "id": "d6",
+   "who": "narr",
+   "text": "E quinto, registre e limite. Cada chamada de ferramenta vira uma linha de log: quem, o quê, quando. E há um teto de chamadas por minuto."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Repare: nenhum desses passos depende de o modelo entender a segurança. Todos acontecem no seu código, ou no sistema de destino.",
+   "concept": true
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Pedir educadamente no prompt, nunca apague nada, não é controle de acesso. É só uma sugestão, que um ataque derruba."
+  },
+  {
+   "id": "e2b",
+   "who": "narr",
+   "text": "O modelo pode ser enganado. O banco de dados, com um usuário só de leitura, não pode."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E na identidade de quem? A ferramenta deve agir com a credencial do usuário que pediu, não com uma conta de serviço que pode tudo. Assim, o agente nunca vê mais do que a pessoa poderia ver."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "O OAuth entrega tokens temporários, com escopos: a lista do que o token autoriza. Ler pedidos, mas não apagar."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "No MCP, o token vale para um servidor específico. Um servidor não aceita token emitido para outro destino. Isso impede que um servidor malicioso reaproveite o seu token em outro lugar.",
+   "concept": true
+  },
+  {
+   "id": "f3b",
+   "who": "narr",
+   "text": "E registre tudo, e limite a taxa. Isso não evita o problema, mas reduz o dano e mostra o que aconteceu."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: limite o que as ferramentas permitem. Menos funcionalidade, menos permissão e menos autonomia. A credencial é a do usuário, a regra é aplicada no código, e o que não tem volta passa por uma pessoa."
+  }
+ ]
+}

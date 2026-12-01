@@ -1,0 +1,342 @@
+{
+ "boxes": [
+  {
+   "id": "r1",
+   "x": 420,
+   "y": 540,
+   "icon": "Building",
+   "born": "Uma rede de padarias-0.3",
+   "steps": [
+    [
+     "0",
+     "Região A · São Paulo"
+    ],
+    [
+     "Há quatro degraus",
+     "Região principal"
+    ],
+    [
+     "Se alguém apaga uma tabela",
+     "Tabela apagada!"
+    ],
+    [
+     "você volta para antes",
+     "Restaurada do backup"
+    ],
+    [
+     "No ativo passivo",
+     "A: manda"
+    ],
+    [
+     "No ativo ativo",
+     "A: aceita escritas"
+    ],
+    [
+     "O usuário do Brasil",
+     "A: dona dos dados do Brasil"
+    ],
+    [
+     "E o mais importante: ensaie",
+     "A: derrubada de propósito"
+    ],
+    [
+     "Resumindo",
+     "Região A"
+    ]
+   ],
+   "hot": [
+    [
+     "Se alguém apaga uma tabela",
+     "O backup",
+     "red"
+    ],
+    [
+     "você volta para antes",
+     "No ativo passivo",
+     "green"
+    ],
+    [
+     "Derrube uma região",
+     "Resumindo",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "x": 1500,
+   "y": 540,
+   "icon": "Building",
+   "born": "Com uma segunda padaria-0.3",
+   "steps": [
+    [
+     "0",
+     "Região B · Virgínia"
+    ],
+    [
+     "O primeiro é backup",
+     "B: só backups · horas"
+    ],
+    [
+     "O segundo é a luz piloto",
+     "B: banco replica · dezenas de min"
+    ],
+    [
+     "O terceiro é a reserva morna",
+     "B: sistema pequeno · minutos"
+    ],
+    [
+     "E o quarto é o ativo ativo",
+     "B: atende tráfego · perto de zero"
+    ],
+    [
+     "a réplica apaga também",
+     "B: apagou também"
+    ],
+    [
+     "No ativo passivo",
+     "B: espera"
+    ],
+    [
+     "No ativo ativo",
+     "B: aceita escritas"
+    ],
+    [
+     "O da Europa",
+     "B: dona dos dados da Europa"
+    ],
+    [
+     "veja quanto tempo",
+     "B: assume"
+    ],
+    [
+     "Resumindo",
+     "Região B"
+    ]
+   ],
+   "hot": [
+    [
+     "a réplica apaga também",
+     "Ela protege",
+     "red"
+    ],
+    [
+     "o mesmo dado mudado",
+     "O jeito mais seguro",
+     "red"
+    ],
+    [
+     "veja quanto tempo",
+     "É torcida",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "m",
+   "x": 960,
+   "y": 200,
+   "icon": "Gauge",
+   "born": "Duas métricas mandam-0.3",
+   "steps": [
+    [
+     "0",
+     "RPO · RTO"
+    ],
+    [
+     "Os dois são decisões",
+     "Menor = mais caro"
+    ],
+    [
+     "Há quatro degraus",
+     "Quatro degraus"
+    ],
+    [
+     "Atenção a uma confusão",
+     "Backup ≠ replicação"
+    ],
+    [
+     "No ativo passivo",
+     "Ativo-passivo × ativo-ativo"
+    ],
+    [
+     "E o mais importante",
+     "Ensaie"
+    ],
+    [
+     "Resumindo",
+     "RPO · RTO"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "O RPO é quanto dado",
+     "steps": [
+      [
+       "0",
+       "RPO: quanto dado perder"
+      ]
+     ],
+     "gone": "Há quatro degraus"
+    },
+    {
+     "born": "O RTO é quanto tempo",
+     "steps": [
+      [
+       "0",
+       "RTO: quanto tempo fora"
+      ]
+     ],
+     "gone": "Há quatro degraus"
+    }
+   ]
+  },
+  {
+   "id": "u",
+   "x": 960,
+   "y": 840,
+   "icon": "Globe",
+   "born": "E o roteamento leva-0.3",
+   "steps": [
+    [
+     "0",
+     "Roteamento por região"
+    ],
+    [
+     "Resumindo",
+     "Roteamento"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "r1",
+   "b": "r2",
+   "born": "Com uma segunda padaria",
+   "sigs": [
+    [
+     "você só copia os dados",
+     "blue"
+    ],
+    [
+     "o banco já replica",
+     "blue"
+    ],
+    [
+     "o banco já replica+1",
+     "blue"
+    ],
+    [
+     "A replicação copia tudo",
+     "blue"
+    ],
+    [
+     "a réplica apaga também",
+     "red"
+    ],
+    [
+     "o mesmo dado mudado",
+     "red"
+    ],
+    [
+     "o mesmo dado mudado+0.3",
+     "red",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "E o quarto é o ativo",
+     "Atenção",
+     1.2,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "u",
+   "b": "r1",
+   "born": "E o roteamento leva",
+   "sigs": [
+    [
+     "E o roteamento leva",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "u",
+   "b": "r2",
+   "born": "E o roteamento leva+0.2",
+   "sigs": [
+    [
+     "E o roteamento leva+0.4",
+     "blue"
+    ],
+    [
+     "veja quanto tempo",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo+1",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Duas métricas",
+    "RPO e RTO"
+   ],
+   [
+    "Há quatro degraus",
+    "Os quatro degraus de DR"
+   ],
+   [
+    "Atenção a uma confusão",
+    "Backup não é replicação"
+   ],
+   [
+    "No ativo passivo",
+    "Ativo-passivo × ativo-ativo"
+   ],
+   [
+    "E o mais importante",
+    "Ensaie o failover"
+   ],
+   [
+    "Resumindo",
+    "Plano ensaiado, não torcida."
+   ]
+  ],
+  "windows": [
+   [
+    "Duas métricas",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Multi região é ter",
+  "term": "Multi-região e DR",
+  "def": "sobreviver à perda de uma região inteira"
+ },
+ "posterTitle": "Multi-região e DR",
+ "posterSub": "A segunda padaria"
+}

@@ -5,6 +5,7 @@ ordem: 4
 resumo: "Bancos relacionais, de documentos, chave-valor, colunares e de grafos guardam dados de formas diferentes; escolher bem e usar índices (B-tree) decide se uma consulta leva 4 microssegundos ou 17 milissegundos."
 tempo_leitura: "15 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/01-junior/bancos-de-dados.mp4
 ---
 
 ## Em um parágrafo

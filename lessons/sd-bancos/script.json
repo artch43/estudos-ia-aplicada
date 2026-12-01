@@ -1,0 +1,113 @@
+{
+ "title": "Bancos de dados",
+ "sub": "A biblioteca e o catálogo",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Numa biblioteca, os livros são os dados. O jeito de organizar as prateleiras, por assunto ou por autor, é o modelo de dados."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "E o catálogo, com fichas ordenadas que dizem em que prateleira está cada livro, é o índice. Sem catálogo, achar um livro exige passar por todas as prateleiras.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Um banco de dados é um sistema especializado em guardar informação de forma duradoura, e achar rápido.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Existem famílias. O relacional guarda tabelas, com linhas e colunas, e responde perguntas em SQL. É o ponto de partida mais seguro: comece por um, como o PostgreSQL, e mude só por uma razão concreta."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Os outros são especialistas. Chave e valor, para buscas por uma chave, muito rápidas. Documento, para registros flexíveis. Colunar, para relatórios sobre milhões de linhas. Wide column, para escrita massiva. E grafo, para relações, como quem segue quem.",
+   "concept": true
+  },
+  {
+   "id": "b3b",
+   "who": "narr",
+   "text": "Cada família é boa num tipo de pergunta. Nenhuma é a melhor em tudo. Muitas empresas usam duas ou três, cada uma no seu papel."
+  },
+  {
+   "id": "b3c",
+   "who": "narr",
+   "text": "Mas cada banco a mais é mais uma coisa para operar, fazer backup e monitorar. Por isso, um relacional bem usado leva você muito longe."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Na modelagem, há uma escolha clássica. Normalizar é guardar cada informação num lugar só. O nome do cliente fica na tabela de clientes, e o pedido só aponta para ele."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Isso evita duplicação: mudou o nome, muda num lugar."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Desnormalizar é copiar o nome para dentro do pedido. A leitura fica mais rápida, sem juntar tabelas. Mas agora você precisa manter as cópias em dia.",
+   "concept": true
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "E modele pelas perguntas que você vai fazer. Que telas existem? Que buscas são mais frequentes? O desenho segue as perguntas."
+  },
+  {
+   "id": "c4z",
+   "who": "narr",
+   "text": "Se a tela principal lista os pedidos de um cliente, essa consulta precisa ser rápida."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora, o índice. Sem ele, para achar os pedidos do cliente quatro mil duzentos e quarenta e dois, o banco varre a tabela inteira, linha por linha."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Com um índice do tipo B tree, ele desce uma árvore. Cada página guarda centenas de chaves, então três níveis cobrem dezenas de milhões de linhas. Trezentos vezes trezentos vezes trezentos: vinte e sete milhões.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Num teste com um milhão de pedidos, a mesma consulta levou dezessete milissegundos sem índice, e menos de um centésimo de milissegundo com índice. Milhares de vezes mais rápido."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Mas índice não é de graça. Ele ocupa espaço, e cada escrita fica um pouco mais lenta, porque o índice também precisa ser atualizado. Crie para as consultas que importam."
+  },
+  {
+   "id": "d4b",
+   "who": "narr",
+   "text": "Pense de novo no catálogo da biblioteca: cada livro novo exige uma ficha nova. Mais fichas, mais trabalho para quem guarda, e menos para quem procura."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E confira se o índice está sendo usado. O comando EXPLAIN mostra o plano: varrer tudo, ou buscar pelo índice. Rode antes de criar o índice, e depois."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Um erro comum: aplicar uma função à coluna na consulta. No teste, somar zero ao identificador fez o banco ignorar o índice e voltar a varrer tudo.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Resumindo: existem famílias de bancos, cada uma boa num uso. Comece relacional, normalize, e desnormalize com motivo. Crie índices para as perguntas que importam, e confira com o EXPLAIN."
+  }
+ ]
+}

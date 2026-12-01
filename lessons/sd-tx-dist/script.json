@@ -1,0 +1,119 @@
+{
+ "title": "Transações distribuídas",
+ "sub": "A viagem em três partes",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Reservar uma viagem: passagem, hotel e carro, cada um numa empresa diferente. Você não quer o hotel confirmado sem a passagem."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Dentro de um banco só, uma transação resolve. Mas com um banco por serviço, não existe uma transação que cubra todos.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Uma transação distribuída é uma operação que muda dados em mais de um lugar, e precisa dar certo em todos, ou em nenhum.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "A primeira família de solução é o commit em duas fases, o 2PC. Um coordenador pergunta a todos: podem confirmar? Cada um prepara, trava os dados, e responde sim ou não."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Se todos disseram sim, o coordenador manda confirmar. Se um disse não, manda desfazer em todos."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Ele dá atomicidade. Mas tem um problema sério: se o coordenador cai depois do sim, os participantes ficam travados, esperando, sem poder decidir sozinhos. E basta um participante fora do ar para nada andar.",
+   "concept": true
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Por isso, entre serviços independentes, evite o 2PC."
+  },
+  {
+   "id": "c4x017",
+   "who": "narr",
+   "text": "Ele ainda aparece dentro de um mesmo sistema de banco de dados, onde todos os participantes estão sob o mesmo controle. Entre empresas, ou entre times, a saga é o caminho."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "A segunda família é a saga: uma sequência de transações locais, cada uma no seu serviço. Se um passo falha, os anteriores são desfeitos por compensações."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Reserva a passagem, reserva o hotel, tenta o carro. Sem carro? Cancela o hotel, cancela a passagem. Cada passo tem o seu desfazer.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Há dois estilos. Na coreografia, cada serviço reage aos eventos dos outros, sem chefe. Simples no começo, mas a lógica fica espalhada. Na orquestração, um orquestrador conduz os passos, e a lógica fica num lugar só."
+  },
+  {
+   "id": "d3x018",
+   "who": "narr",
+   "text": "Uma regra de ouro: cada compensação precisa ser segura para repetir. Se o cancelamento do hotel for enviado duas vezes, o resultado deve ser o mesmo."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E atenção: a saga não tem isolamento. Entre um passo e outro, o mundo vê estados intermediários. O hotel está reservado, e a passagem ainda não."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Por isso modele esses estados: reserva pendente, em vez de fingir que não existem.",
+   "concept": true
+  },
+  {
+   "id": "e2x019",
+   "who": "narr",
+   "text": "E alguns passos nem têm desfazer de verdade: um e-mail enviado não volta. Deixe esses passos para o fim da saga, quando o resto já deu certo."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Outro problema: a escrita dupla. O serviço grava no banco e publica um evento. Se cair entre os dois, o banco mudou e ninguém foi avisado."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "A solução é o outbox: gravar o evento numa tabela de saída, na mesma transação do banco. Um processo separado lê essa tabela e publica. Ou os dois acontecem, ou nenhum.",
+   "concept": true
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "E o processo pode publicar o mesmo evento duas vezes. Por isso o consumidor precisa ser idempotente, guardando os identificadores que já processou."
+  },
+  {
+   "id": "f3x020",
+   "who": "narr",
+   "text": "Por exemplo, o pagamento chega com o identificador do pedido. Se esse identificador já foi processado, o consumidor só confirma, e não cobra de novo."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "E o famoso exatamente uma vez? Na prática, é um efeito: entrega pelo menos uma vez, mais idempotência.",
+   "concept": true
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: com um banco por serviço, não há transação que cubra tudo. O 2PC bloqueia e derruba a disponibilidade. A saga encadeia transações locais com compensações. E o outbox, com idempotência, garante que os eventos não se percam nem dupliquem."
+  }
+ ]
+}

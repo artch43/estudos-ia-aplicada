@@ -1,0 +1,127 @@
+{
+ "title": "Loja online completa",
+ "sub": "Do clique ao e-mail",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Uma loja online parece simples por fora: você procura um produto, põe no carrinho e paga. Por dentro, essa compra passa por umas doze peças diferentes."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "E cada uma resolve um problema específico: achar o servidor, aguentar muitos acessos, responder rápido, não perder o pedido. Vamos montar a loja, peça por peça, seguindo uma compra.",
+   "concept": true
+  },
+  {
+   "id": "a2x017",
+   "who": "narr",
+   "text": "É o fechamento de tudo o que vimos: cada peça tem o seu tópico, e aqui elas trabalham juntas."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "O cliente abre a loja. Ele só conhece o endereço, loja ponto com. O DNS traduz o nome para um endereço IP."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "As fotos, o JavaScript e o CSS chegam pela CDN, de um servidor perto do usuário. A maior parte dos bytes de uma loja é foto, e quase nenhum deles precisa passar pelos seus servidores.",
+   "concept": true
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "A origem dessas fotos é um armazenamento de objetos, como o S3."
+  },
+  {
+   "id": "b3x018",
+   "who": "narr",
+   "text": "Uma foto nova entra no storage uma vez, e a CDN a espalha pelo mundo conforme os pedidos chegam."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Ele busca tênis azul. A requisição chega ao balanceador, que distribui entre as cópias dos serviços."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Antes, passa pelo API gateway, a porta de entrada: confere o login, e limita quantas requisições cada um faz, para um robô não derrubar a loja."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "E chega aos serviços: catálogo, carrinho, pedidos e pagamentos. Todos sem estado: nada fica na memória do servidor entre uma requisição e outra.",
+   "concept": true
+  },
+  {
+   "id": "c3x019",
+   "who": "narr",
+   "text": "Por isso o balanceador pode mandar cada clique para uma cópia diferente, e dá para ligar mais cópias na Black Friday, e desligar depois."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "O catálogo consulta o índice de busca, que tolera erro de digitação e aplica filtros. O banco SQL não foi feito para isso. E os produtos mais vistos vêm do cache, um Redis."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Ele põe um par no carrinho e clica em pagar. O serviço de pagamentos chama o provedor externo."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Aprovado, o serviço de pedidos grava o pedido no banco SQL. Um primário recebe as escritas, e réplicas atendem as leituras. É onde ficam os dados que não podem se perder."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Em seguida, publica pedido criado numa fila, e já responde pedido confirmado na tela.",
+   "concept": true
+  },
+  {
+   "id": "d3x020",
+   "who": "narr",
+   "text": "Repare: o cliente recebe a confirmação assim que o pedido está seguro no banco. O resto pode esperar alguns segundos."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Segundos depois, os workers leem a fila: mandam o e-mail, baixam o estoque, emitem a nota. O cliente não espera nada disso."
+  },
+  {
+   "id": "e1x021",
+   "who": "narr",
+   "text": "E se o serviço de e-mail estiver fora do ar? A mensagem espera na fila, e é processada quando ele voltar. Nenhum pedido se perde."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "E durante tudo, a observabilidade registra logs, métricas e traces de cada peça, com alertas quando os erros sobem, a latência cresce, ou a fila não para de aumentar.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Por que essas peças, e não outras? Cada uma está ali porque um problema pediu. A CDN porque foto é pesada. O cache porque a leitura domina. A fila porque o e-mail pode esperar."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "E não é o único jeito certo de montar uma loja. Uma loja pequena começa com um servidor e um banco, e cresce até aqui quando os números pedirem."
+  },
+  {
+   "id": "f2x022",
+   "who": "narr",
+   "text": "Comece pequeno, meça, e acrescente a peça que o gargalo do momento pedir."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: DNS e CDN na entrada, balanceador e gateway na porta, serviços sem estado no meio, cache, busca e banco para os dados, e uma fila para o que pode esperar. Tudo observado, do clique ao e-mail."
+  }
+ ]
+}

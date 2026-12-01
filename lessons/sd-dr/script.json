@@ -1,0 +1,129 @@
+{
+ "title": "Multi-região e DR",
+ "sub": "A segunda padaria",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Uma rede de padarias. Uma padaria só é barata, mas se faltar luz na rua, você vende zero. Com uma segunda padaria, em outro bairro, você ainda vende."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "A questão difícil é o estoque e o caixa: se as duas anotam pedidos ao mesmo tempo, como ficam iguais?",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Multi região é ter o seu sistema rodando em mais de uma região do mundo, para que um desastre numa delas não tire tudo do ar. E recuperação de desastre, o DR, é o plano para quando isso acontecer.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Duas métricas mandam em tudo. O RPO é quanto dado você aceita perder: os últimos cinco minutos? Nenhum segundo?"
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "O RTO é quanto tempo você aceita ficar fora do ar: horas? Minutos?"
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Os dois são decisões de negócio, e têm preço. Quanto menores, mais caro.",
+   "concept": true
+  },
+  {
+   "id": "c3x018",
+   "who": "narr",
+   "text": "Um sistema de pagamentos pode exigir perda zero e poucos minutos fora. Um blog aguenta perder uma hora de comentários, e voltar no dia seguinte."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Há quatro degraus. O primeiro é backup e restauração: você só copia os dados para outra região. No desastre, reconstrói tudo. É barato, e leva horas."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "O segundo é a luz piloto: o banco já replica continuamente, e o resto são servidores desligados, prontos para ligar. Dezenas de minutos."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "O terceiro é a reserva morna: o sistema completo roda na outra região, só que pequeno. No desastre, você aumenta a escala. Minutos."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "E o quarto é o ativo ativo: as duas regiões atendem tráfego o tempo todo. Perto de zero de recuperação, e o custo mais alto.",
+   "concept": true
+  },
+  {
+   "id": "d4x019",
+   "who": "narr",
+   "text": "Repare: cada degrau acima reduz o RTO e o RPO, e aumenta o custo e a complexidade. A escolha depende de quanto custa uma hora fora do ar."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Atenção a uma confusão comum: backup não é replicação."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "A replicação copia tudo, na hora, inclusive os erros. Se alguém apaga uma tabela por engano, a réplica apaga também. Ela protege contra a perda de uma região."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "O backup, com recuperação a um ponto no tempo, protege contra o erro humano: você volta para antes do engano. Um não substitui o outro.",
+   "concept": true
+  },
+  {
+   "id": "e3x020",
+   "who": "narr",
+   "text": "E um backup que nunca foi restaurado não é um backup confiável. Teste a restauração, de verdade, de tempos em tempos."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "No ativo passivo, uma região manda, e a outra espera. Simples, sem conflitos."
+  },
+  {
+   "id": "f1x022",
+   "who": "narr",
+   "text": "É o caminho mais comum para começar."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "No ativo ativo, as duas aceitam escritas, e aparecem os conflitos: o mesmo dado mudado nas duas regiões ao mesmo tempo."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "O jeito mais seguro é dar a cada dado uma região dona. O usuário do Brasil escreve na região do Brasil. O da Europa, na da Europa. E o roteamento leva cada usuário à sua região.",
+   "concept": true
+  },
+  {
+   "id": "f3x021",
+   "who": "narr",
+   "text": "E a replicação entre regiões distantes é quase sempre assíncrona. A luz leva tempo para atravessar o oceano, e esperar a confirmação da outra região deixaria cada escrita lenta. Por isso, no desastre, os últimos segundos podem se perder."
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "E o mais importante: ensaie. Derrube uma região de propósito, num dia calmo, e veja quanto tempo leva para voltar. Failover que nunca foi ensaiado não é plano. É torcida.",
+   "concept": true
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: RPO é quanto dado perder, RTO é quanto tempo fora. Quatro degraus, do backup ao ativo ativo, cada um mais rápido e mais caro. Replicação não é backup. Dê a cada dado uma região dona. E ensaie o failover."
+  }
+ ]
+}

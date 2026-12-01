@@ -1,0 +1,330 @@
+{
+ "boxes": [
+  {
+   "id": "b",
+   "x": 330,
+   "y": 540,
+   "icon": "Laptop",
+   "born": "Você digita o endereço-0.3",
+   "steps": [
+    [
+     "0",
+     "Navegador"
+    ],
+    [
+     "O navegador olha primeiro",
+     "Cache do navegador"
+    ],
+    [
+     "Passo dois, a ligação",
+     "SYN · SYN-ACK · ACK"
+    ],
+    [
+     "Passo quatro, o pedido",
+     "GET /produtos"
+    ],
+    [
+     "A resposta traz",
+     "200 OK"
+    ],
+    [
+     "Resumindo",
+     "Navegador"
+    ]
+   ],
+   "hot": [
+    [
+     "Isso custa uma ida e volta",
+     "Passo três",
+     "sand"
+    ],
+    [
+     "Dois zero zero é sucesso",
+     "Três é",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "dns",
+   "x": 960,
+   "y": 220,
+   "icon": "BookOpen",
+   "born": "Passo um, a lista-0.3",
+   "steps": [
+    [
+     "0",
+     "DNS"
+    ],
+    [
+     "pergunta a um resolvedor",
+     "Resolvedor → raiz → .com → autoritativo"
+    ],
+    [
+     "A resposta vem com um TTL",
+     "IP · TTL 300 s"
+    ],
+    [
+     "Isso torna o DNS rápido",
+     "Cache em camadas"
+    ],
+    [
+     "Resumindo",
+     "DNS"
+    ]
+   ],
+   "hot": [
+    [
+     "A resposta vem com um TTL",
+     "Isso torna",
+     "green"
+    ],
+    [
+     "trocar um IP leva tempo",
+     "Passo dois",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "srv",
+   "x": 1580,
+   "y": 540,
+   "icon": "Server",
+   "born": "Passo dois, a ligação-0.3",
+   "steps": [
+    [
+     "0",
+     "Servidor da loja"
+    ],
+    [
+     "Passo três, o código secreto",
+     "Certificado · TLS"
+    ],
+    [
+     "Passo quatro, o pedido",
+     "Servidor responde"
+    ],
+    [
+     "No caminho, quase sempre",
+     "Atrás do proxy reverso"
+    ],
+    [
+     "E as versões do HTTP",
+     "HTTP/2 · HTTP/3"
+    ],
+    [
+     "Resumindo",
+     "Servidor"
+    ]
+   ],
+   "hot": [
+    [
+     "Ele prova que você fala",
+     "e cifra a conversa",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "px",
+   "x": 960,
+   "y": 860,
+   "icon": "Shuffle",
+   "born": "No caminho, quase sempre-0.3",
+   "steps": [
+    [
+     "0",
+     "Proxy reverso"
+    ],
+    [
+     "Uma CDN é uma rede",
+     "CDN"
+    ],
+    [
+     "Já o proxy de encaminhamento",
+     "Forward proxy: pelo cliente"
+    ],
+    [
+     "E as versões do HTTP",
+     "HTTP/2 multiplexa · HTTP/3 QUIC"
+    ],
+    [
+     "Resumindo",
+     "Proxy"
+    ]
+   ],
+   "hot": [
+    [
+     "Uma CDN é uma rede",
+     "Já o proxy",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "t",
+   "x": 960,
+   "y": 540,
+   "icon": "Timer",
+   "born": "Isso custa uma ida e volta-0.3",
+   "steps": [
+    [
+     "0",
+     "TCP · 1 RTT · 25 ms"
+    ],
+    [
+     "Na versão mais nova",
+     "+ TLS · 1 RTT"
+    ],
+    [
+     "Somando",
+     "DNS + TCP + TLS antes do pedido"
+    ],
+    [
+     "Passo quatro",
+     "Tempo"
+    ],
+    [
+     "Resumindo",
+     "Cada ida e volta custa"
+    ]
+   ],
+   "hot": [
+    [
+     "Somando",
+     "Por isso",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "b",
+   "b": "dns",
+   "born": "Passo um, a lista",
+   "sigs": [
+    [
+     "pergunta a um resolvedor",
+     "blue"
+    ],
+    [
+     "A resposta vem com um TTL",
+     "sand",
+     true
+    ]
+   ]
+  },
+  {
+   "a": "b",
+   "b": "t",
+   "born": "Passo dois, a ligação",
+   "sigs": [
+    [
+     "quero conversar",
+     "blue"
+    ],
+    [
+     "eu também",
+     "sand",
+     true
+    ],
+    [
+     "combinado",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "t",
+   "b": "srv",
+   "born": "Passo dois, a ligação+0.2",
+   "sigs": [
+    [
+     "quero conversar+0.3",
+     "blue"
+    ],
+    [
+     "eu também+0.2",
+     "sand",
+     true
+    ],
+    [
+     "Passo quatro, o pedido",
+     "blue"
+    ],
+    [
+     "A resposta traz",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "px",
+   "b": "srv",
+   "born": "No caminho, quase sempre",
+   "sigs": [
+    [
+     "ele recebe o pedido",
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Passo um, a lista",
+    "1. DNS"
+   ],
+   [
+    "Passo dois, a ligação",
+    "2. TCP"
+   ],
+   [
+    "Passo três, o código",
+    "3. TLS"
+   ],
+   [
+    "Passo quatro, o pedido",
+    "4. HTTP"
+   ],
+   [
+    "No caminho, quase sempre",
+    "Proxies e CDN"
+   ],
+   [
+    "E as versões do HTTP",
+    "HTTP/2 e HTTP/3"
+   ],
+   [
+    "Resumindo",
+    "DNS, TCP, TLS, HTTP."
+   ]
+  ],
+  "windows": [
+   [
+    "Passo um, a lista",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "É como pedir uma pizza",
+  "term": "O caminho de uma requisição",
+  "def": "DNS, TCP, TLS e HTTP, nessa ordem"
+ },
+ "posterTitle": "O caminho de uma requisição",
+ "posterSub": "DNS, TCP, TLS e HTTP"
+}

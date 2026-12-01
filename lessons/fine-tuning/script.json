@@ -1,0 +1,176 @@
+{
+ "title": "Fine-tuning",
+ "sub": "Comportamento, não conhecimento",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "A sua empresa quer que a IA conheça os produtos dela."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "E alguém propõe: vamos treinar o modelo com os nossos documentos."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Parece lógico. Mas costuma dar errado."
+  },
+  {
+   "id": "a4",
+   "who": "narr",
+   "text": "É como pedir a um funcionário que decore o manual inteiro. Na hora de usar, ele mistura trechos e inventa com confiança."
+  },
+  {
+   "id": "a5",
+   "who": "narr",
+   "text": "E o manual muda toda semana. Cada mudança pediria um treino novo.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Para entender por quê, veja o que o treino faz por dentro."
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Um modelo é uma enorme tabela de números, os pesos. No treino original, eles foram ajustados bilhões de vezes, para acertar o próximo token."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Fine-tuning repete isso em escala pequena, com exemplos seus.",
+   "concept": true
+  },
+  {
+   "id": "b4",
+   "who": "narr",
+   "text": "Cada exemplo é um par: entrada e saída certa. Fui cobrado duas vezes, cobrança."
+  },
+  {
+   "id": "b5",
+   "who": "narr",
+   "text": "Você separa uma parte dos exemplos para a prova, que o modelo nunca vê no treino."
+  },
+  {
+   "id": "b6",
+   "who": "narr",
+   "text": "Depois o modelo tenta responder, compara com a resposta certa e ajusta um pouquinho os pesos. Algumas passadas pelos dados."
+  },
+  {
+   "id": "b7",
+   "who": "narr",
+   "text": "E, no fim, a prova: ele melhorou em relação ao prompt sem treino?",
+   "concept": true
+  },
+  {
+   "id": "b7b",
+   "who": "narr",
+   "text": "Existem dois jeitos comuns. No supervisionado, você mostra a resposta certa. No de preferência, mostra uma resposta boa e uma ruim para o mesmo pedido, e o modelo aprende a preferir a boa. Esse é ótimo para tom e estilo."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "O que fica no modelo é uma tendência de comportamento. Não uma biblioteca de fatos que você possa consultar."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Por isso o treino com documentos falha: o modelo absorve o estilo do texto, mas não guarda o conteúdo de um jeito confiável.",
+   "concept": true
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Então a pergunta certa é: o que está faltando?"
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Faltou conhecimento, como fatos, preços ou documentos recentes? Use RAG: busque o trecho certo e entregue junto com a pergunta."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "Faltou comportamento, como formato, tom ou critério? Tente um prompt com exemplos. Se não bastar, aí sim, fine-tuning.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "A ordem prática é uma escada, do mais barato ao mais caro."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Primeiro, avaliação, para saber onde você está. Depois, o prompt. Depois, RAG."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "E só então fine-tuning, quando o volume e o custo justificam. Por exemplo: mover instruções longas para dentro do modelo e encurtar milhões de chamadas.",
+   "concept": true
+  },
+  {
+   "id": "d3b",
+   "who": "narr",
+   "text": "Uma estimativa de dois mil e vinte e três ajuda a calibrar: um prompt vale mais ou menos cem exemplos. Com bem mais exemplos que isso, o treino tende a ganhar. Mas varia por tarefa, então meça."
+  },
+  {
+   "id": "d3c",
+   "who": "narr",
+   "text": "E faça a conta do custo: os tokens economizados por chamada, vezes o preço, vezes as chamadas do mês. Compare com o custo de montar os dados, treinar e manter.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Treinar um modelo inteiro é caro. São bilhões de números para mexer."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Por isso existe o LoRA. Ele congela os pesos originais e cola um adesivo pequeno por cima."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Pegue uma camada de quatro mil e noventa e seis por quatro mil e noventa e seis. São quase dezessete milhões de números."
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "O adesivo do LoRA, com tamanho oito, tem sessenta e cinco mil. Menos de meio por cento.",
+   "concept": true
+  },
+  {
+   "id": "e5",
+   "who": "narr",
+   "text": "E como o adesivo é pequeno, você pode guardar um por tarefa e trocar sobre o mesmo modelo base."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Um último cuidado: a disponibilidade muda rápido."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Em novembro de dois mil e vinte e seis, a plataforma de fine-tuning da OpenAI está sendo descontinuada. E a API da Anthropic não oferece fine-tuning dos modelos Claude."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "Com modelos abertos, você controla o treino, mas precisa de GPU e de operação própria.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: fine-tuning muda comportamento, não conhecimento. Para fatos, use RAG. E suba a escada só quando precisar."
+  }
+ ]
+}

@@ -5,6 +5,7 @@ ordem: 5
 resumo: "Cache é guardar perto, e de forma rápida, uma cópia de algo caro de buscar ou calcular; acelera e alivia o banco, mas cobra em dados desatualizados e em complexidade."
 tempo_leitura: "13 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/01-junior/cache.mp4
 ---
 
 ## Em um parágrafo

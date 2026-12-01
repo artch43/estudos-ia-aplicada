@@ -5,6 +5,7 @@ ordem: 3
 resumo: "Quando os dados vivem em várias máquinas e a rede falha, é preciso escolher entre responder sempre e responder certo; o CAP nomeia essa escolha, o PACELC completa o quadro, e os quóruns permitem ajustá-la."
 tempo_leitura: "13 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/02-pleno/cap-e-consistencia.mp4
 ---
 
 ## Em um parágrafo

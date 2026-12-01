@@ -1,0 +1,352 @@
+{
+ "posterTitle": "Reranking",
+ "posterSub": "A segunda passada",
+ "boxes": [
+  {
+   "id": "p",
+   "x": 960,
+   "y": 190,
+   "icon": "UserRound",
+   "born": "Um cliente pergunta-0.3",
+   "steps": [
+    [
+     "0",
+     "Cancelar depois de 30 dias?"
+    ]
+   ],
+   "hot": [
+    [
+     "Um cliente pergunta",
+     "A busca vetorial",
+     "blue"
+    ],
+    [
+     "sobre o prazo",
+     "Por que a busca",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "id": "bi",
+   "x": 560,
+   "y": 590,
+   "icon": "Search",
+   "born": "A busca vetorial-0.3",
+   "steps": [
+    [
+     "0",
+     "Busca vetorial"
+    ],
+    [
+     "Isso se chama bi-encoder",
+     "Bi-encoder"
+    ],
+    [
+     "Por isso o funil",
+     "Busca rápida · 30 a 100"
+    ]
+   ],
+   "hot": [
+    [
+     "Rápido, mas grosseiro",
+     "A solução é",
+     "sand"
+    ],
+    [
+     "Por isso o funil",
+     "O reranker lê",
+     "sand"
+    ],
+    [
+     "se a busca rápida não trouxe",
+     "Resumindo",
+     "red"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Em primeiro",
+     "steps": [
+      [
+       "0",
+       "1. Cancelar a qualquer momento"
+      ]
+     ]
+    },
+    {
+     "born": "Em segundo",
+     "steps": [
+      [
+       "0",
+       "2. Como cancelar: configurações"
+      ]
+     ]
+    },
+    {
+     "born": "E só em terceiro",
+     "steps": [
+      [
+       "0",
+       "3. Reembolso em até 30 dias"
+      ]
+     ],
+     "hot": [
+      [
+       "E só em terceiro",
+       "Por que a busca"
+      ]
+     ]
+    },
+    {
+     "born": "E só em terceiro+1",
+     "steps": [
+      [
+       "0",
+       "4. Devolução de produtos"
+      ]
+     ]
+    },
+    {
+     "born": "E só em terceiro+1.4",
+     "steps": [
+      [
+       "0",
+       "5. Trocar a senha"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rr",
+   "x": 1360,
+   "y": 590,
+   "icon": "Filter",
+   "born": "segunda passada-0.2",
+   "steps": [
+    [
+     "0",
+     "Reranker"
+    ],
+    [
+     "o cross-encoder",
+     "Cross-encoder"
+    ],
+    [
+     "Por isso o funil",
+     "Reranker · 3 a 10"
+    ],
+    [
+     "Resumindo",
+     "Reranker"
+    ]
+   ],
+   "hot": [
+    [
+     "lê a pergunta e cada trecho",
+     "Veja o resultado",
+     "sand"
+    ],
+    [
+     "deixa passar poucos",
+     "Quanto ajuda",
+     "green"
+    ],
+    [
+     "A nota do reranker",
+     "E o reranking não faz",
+     "sand"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "sobe para primeiro",
+     "steps": [
+      [
+       "0",
+       "1. Reembolso em até 30 dias · 0,91"
+      ]
+     ],
+     "hot": [
+      [
+       "sobe para primeiro",
+       "E o trecho de"
+      ]
+     ]
+    },
+    {
+     "born": "sobe para primeiro+0.6",
+     "steps": [
+      [
+       "0",
+       "2. Cancelar a qualquer momento"
+      ]
+     ]
+    },
+    {
+     "born": "sobe para primeiro+0.9",
+     "steps": [
+      [
+       "0",
+       "3. Devolução de produtos"
+      ]
+     ]
+    },
+    {
+     "born": "sobe para primeiro+1.2",
+     "steps": [
+      [
+       "0",
+       "4. Trocar a senha"
+      ]
+     ]
+    },
+    {
+     "born": "cai para último",
+     "steps": [
+      [
+       "0",
+       "5. Como cancelar · -6,3"
+      ]
+     ],
+     "hot": [
+      [
+       "cai para último",
+       "Por que não usar"
+      ],
+      [
+       "até menos seis",
+       "Cada modelo tem"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "p",
+   "b": "bi",
+   "born": "A busca vetorial",
+   "sigs": [
+    [
+     "A busca vetorial+0.3",
+     "blue"
+    ],
+    [
+     "Na hora da busca",
+     "blue"
+    ],
+    [
+     "se a busca rápida não trouxe",
+     "red"
+    ]
+   ],
+   "bg": [
+    [
+     "Rápido, mas grosseiro",
+     "A solução é",
+     1.0,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "bi",
+   "b": "rr",
+   "born": "segunda passada",
+   "sigs": [
+    [
+     "Veja o resultado",
+     "sand"
+    ],
+    [
+     "traz muitos",
+     "sand"
+    ],
+    [
+     "somar reranking",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "lê a pergunta e cada trecho",
+     "Veja o resultado",
+     1.1,
+     "sand"
+    ],
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "p",
+   "b": "rr",
+   "born": "lê a pergunta e cada trecho",
+   "sigs": [
+    [
+     "lê a pergunta e cada trecho+0.3",
+     "blue"
+    ],
+    [
+     "Como uma pessoa",
+     "blue"
+    ],
+    [
+     "ler cada par",
+     "blue"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Rápido, mas grosseiro",
+    "Rápido, mas grosseiro"
+   ],
+   [
+    "Por isso o funil",
+    "Busque muitos, entregue poucos"
+   ],
+   [
+    "Quanto ajuda",
+    "Falhas: 2,9% → 1,9%"
+   ],
+   [
+    "A nota do reranker",
+    "A nota serve para ordenar"
+   ],
+   [
+    "E o reranking não faz",
+    "Não acha o que a busca perdeu"
+   ],
+   [
+    "Resumindo",
+    "Busque muitos. Reordene. Entregue poucos."
+   ]
+  ],
+  "windows": [
+   [
+    "Rápido, mas grosseiro",
+    "A solução é"
+   ],
+   [
+    "Por isso o funil",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "o reranking.",
+  "term": "Reranking",
+  "def": "uma segunda passada que reordena os candidatos"
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "title": "Structured output",
+ "sub": "Um formulário, não uma carta",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Chega um e-mail: João Silva quer o plano Enterprise e uma demo na terça."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Uma pessoa entende na hora. Mas o seu sistema precisa gravar isso num banco: nome, plano, quer demo. Campos separados."
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Então você pede ao modelo: responda em JSON."
+  },
+  {
+   "id": "a4",
+   "who": "narr",
+   "text": "E ele responde: claro! Aqui estão os dados. Seguido de um JSON com uma vírgula a mais."
+  },
+  {
+   "id": "a5",
+   "who": "narr",
+   "text": "O seu código tenta ler, e quebra.",
+   "concept": true
+  },
+  {
+   "id": "a6",
+   "who": "narr",
+   "text": "A solução antiga era validar e repetir a chamada quando falhava. Funciona, mas é frágil, e gasta tokens com tentativas."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Existe um jeito melhor: structured output. Em vez de pedir uma carta, você entrega um formulário.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "O formulário é um JSON Schema. Ele diz quais campos existem, de que tipo são, e quais são obrigatórios."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Nome é texto. E-mail é texto. Quer demo é verdadeiro ou falso."
+  },
+  {
+   "id": "b4",
+   "who": "narr",
+   "text": "E plano só aceita três valores: Starter, Pro ou Enterprise. Isso se chama enum.",
+   "concept": true
+  },
+  {
+   "id": "b5",
+   "who": "narr",
+   "text": "Você não precisa escrever o schema na mão. Em Python, a Pydantic gera a partir de uma classe. Em TypeScript, a Zod."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Mas como o modelo é obrigado a seguir?"
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Lembre: ele escreve um token de cada vez, escolhendo entre milhares. Sem restrição, qualquer token pode vir, inclusive o claro que quebra tudo."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Agora imagine um teclado que só deixa apertar as teclas permitidas naquele ponto do formulário."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "A API compila o schema numa gramática. A cada token, a gramática diz quais são válidos. Os outros ficam fora da escolha.",
+   "concept": true
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "Depois de abrir a chave, só cabem aspas. Depois de plano, só Starter, Pro ou Enterprise."
+  },
+  {
+   "id": "c6",
+   "who": "narr",
+   "text": "Um teste de brinquedo: um modelo que sorteia tokens ao acaso. Sem restrição, zero de mil saídas válidas. Com a gramática, mil de mil.",
+   "concept": true
+  },
+  {
+   "id": "c7",
+   "who": "narr",
+   "text": "Um modelo real já acerta quase sempre. O recurso transforma o quase sempre em sempre. E isso importa quando milhares de chamadas alimentam um sistema."
+  },
+  {
+   "id": "c7b",
+   "who": "narr",
+   "text": "Um custo pequeno: a primeira chamada com um schema novo é mais lenta, porque a gramática precisa ser compilada. Depois ela fica guardada em cache, e as próximas chamadas saem rápidas."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Na API do Claude, são dois recursos."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Para a resposta final, como extrair os dados do e-mail, use o formato de saída com JSON Schema."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Para quando o modelo chama uma função sua, use strict nas tools, e os argumentos chegam válidos.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Agora, os cuidados."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Primeiro: formato válido não é conteúdo correto. O JSON pode vir perfeito, com o plano errado. Valide o conteúdo no seu código."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "Segundo: olhe o motivo da parada. Se a resposta bateu no limite de tokens, ou se o modelo recusou, o JSON pode vir incompleto."
+  },
+  {
+   "id": "e4",
+   "who": "narr",
+   "text": "Terceiro: mantenha o schema simples. Poucos campos opcionais. E limites como valor mínimo ou tamanho máximo nem são aceitos: confira no código.",
+   "concept": true
+  },
+  {
+   "id": "e5",
+   "who": "narr",
+   "text": "E se a tarefa exige raciocínio, deixe o modelo pensar livre antes. A gramática vale só para a resposta final."
+  },
+  {
+   "id": "e5b",
+   "who": "narr",
+   "text": "Isso tem motivo. Um estudo de dois mil e vinte e quatro, chamado Me Deixe Falar Livremente, relatou que forçar formatos rígidos pode piorar o raciocínio. Então pense livre primeiro, e só depois preencha o formulário.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Resumindo: structured output é um formulário que o modelo preenche. O formato vem garantido. O conteúdo, você ainda valida."
+  }
+ ]
+}

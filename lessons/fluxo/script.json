@@ -1,0 +1,134 @@
+{
+ "title": "Fluxo de trabalho",
+ "sub": "Ciclos curtos, com verificação",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você pede ao Claude Code: adicione login com Google. Ele escreve trezentas linhas, diz que terminou, e você descobre depois que os testes nem rodam."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "O agente não mentiu. Ele não tinha como saber se estava pronto. Ninguém deu a ele uma forma de conferir.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "A regra que mais importa: dê ao agente algo que ele possa rodar para saber se o trabalho está mesmo pronto. E trabalhe em ciclos curtos.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "O ciclo tem cinco tempos. Explorar: o agente lê o código relevante, sem mudar nada ainda."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Planejar: ele propõe como vai fazer, e você corrige o plano antes de qualquer linha. No plan mode, o agente só lê e planeja."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Implementar: ele escreve o código, seguindo o plano."
+  },
+  {
+   "id": "c3z",
+   "who": "narr",
+   "text": "Com o plano aprovado, o código segue um caminho que você já viu."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Verificar: ele roda os testes, o build, o linter, e mostra a evidência."
+  },
+  {
+   "id": "c5",
+   "who": "narr",
+   "text": "E commitar: guarda o trabalho, com uma mensagem clara. Em tarefas pequenas, como corrigir um texto, pule o plano.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Agora, a verificação. O prumo do agente é qualquer coisa que responda passou ou falhou: um arquivo de teste, o código de saída do build, um linter, uma captura de tela ao lado do mockup."
+  },
+  {
+   "id": "d1b",
+   "who": "narr",
+   "text": "Se o repositório já tem testes, aponte quais. Se não tem, peça ao agente que escreva um teste que falha antes da mudança, e passa depois."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "A documentação descreve quatro níveis de rigor. O primeiro é pedir no prompt: rode os testes de autenticação, e continue até passarem."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "O segundo é o comando barra goal: você define uma condição, como todos os testes passam e o lint está limpo, e um modelo separado confere a cada turno."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "O terceiro é um hook de parada: quando o agente tenta terminar, o Claude Code roda o seu script. Se o script falha, o agente volta a trabalhar. É imposto pelo programa, não pedido por texto."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "E o quarto é a revisão por quem não escreveu: um subagente revisa o diff, sem ter visto a conversa.",
+   "concept": true
+  },
+  {
+   "id": "d5b",
+   "who": "narr",
+   "text": "E peça evidência, não promessa. Em vez de aceitar está pronto, peça a saída do teste, o resultado do build, ou a captura de tela.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Depois, o contexto. Ele é caro, e enche."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Entre uma tarefa e outra, limpe a conversa com barra clear. Numa tarefa longa, use barra compact, dizendo o que deve ser mantido."
+  },
+  {
+   "id": "e3",
+   "who": "narr",
+   "text": "E uma regra de ouro: depois de duas correções que não funcionaram, pare. Recomece com uma conversa limpa, e um prompt melhor, que conte o que você aprendeu.",
+   "concept": true
+  },
+  {
+   "id": "e3b",
+   "who": "narr",
+   "text": "Uma conversa cheia de tentativas erradas puxa o agente para os mesmos erros. Começar limpo costuma ser mais rápido do que insistir."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Prompts melhores dizem o que o agente não enxerga: o porquê da tarefa, as restrições, onde está o exemplo a seguir."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "E o esforço: o nível médio basta no dia a dia. Suba para alto em casos sutis, e reserve o máximo para trabalho autônomo difícil."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "Por fim, as permissões. Defina o que o Claude pode fazer sem perguntar, e o que exige confirmação. E regras que não admitem exceção, como nunca apagar a pasta de produção, vão num hook ou numa regra de negação, não em texto.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: ciclos curtos de explorar, planejar, implementar, verificar e commitar. E, acima de tudo, uma forma de verificação que o agente possa rodar."
+  }
+ ]
+}

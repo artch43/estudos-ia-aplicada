@@ -1,0 +1,124 @@
+{
+ "title": "Streaming",
+ "sub": "A primeira palavra, cedo",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você manda uma pergunta ao assistente, e a tela fica parada. Dois, três segundos. Até que a resposta aparece inteira, de uma vez."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Três segundos olhando para uma tela vazia parece uma eternidade. A pessoa acha que travou, e clica de novo.",
+   "concept": true
+  },
+  {
+   "id": "a3",
+   "who": "narr",
+   "text": "Agora imagine a mesma resposta aparecendo palavra por palavra, desde o primeiro segundo. O tempo total é o mesmo. A sensação, não."
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Isso é streaming: como uma conversa ao vivo, em vez de uma carta. Você recebe as palavras conforme são ditas, sem esperar o texto inteiro ficar pronto.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Repare no que muda e no que não muda. O tempo total e o custo são os mesmos. O que cai é a espera até a primeira palavra."
+  },
+  {
+   "id": "b3",
+   "who": "narr",
+   "text": "Essa espera tem nome: TTFT, o tempo até o primeiro token. Num exemplo, a primeira palavra aparece em zero vírgula oito seis segundo, e a resposta termina em dois vírgula nove.",
+   "concept": true
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Por baixo, a conexão fica aberta, e o servidor manda eventos, um atrás do outro, num formato chamado server sent events."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "Primeiro, o início da mensagem, ainda vazia. Depois, para cada bloco de conteúdo, um início, vários pedacinhos de texto, e um fim."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "Depois, uma atualização geral, com o motivo da parada e a contagem de tokens. Cuidado: essa contagem é acumulada, não incremental. E por fim, o fim da mensagem.",
+   "concept": true
+  },
+  {
+   "id": "c3b",
+   "who": "narr",
+   "text": "No meio, podem aparecer eventos de ping, só para manter a conexão viva. O seu código pode ignorá-los."
+  },
+  {
+   "id": "c4",
+   "who": "narr",
+   "text": "Os pedaços têm tipos: texto, raciocínio, e argumentos de ferramenta. Os argumentos chegam como um JSON incompleto, em partes. Só interprete quando o bloco terminar."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "E de onde vem a espera antes da primeira palavra? O servidor precisa receber a requisição, esperar a vez, ler o prompt inteiro e, se houver, raciocinar."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Por isso o TTFT cresce com o tamanho do prompt. E com modelos que raciocinam, há uma pegadinha: o primeiro evento chega cedo, mas é raciocínio. O primeiro texto para o usuário só aparece depois.",
+   "concept": true
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Então meça certo: o tempo até o primeiro texto, e o tempo total. E em percentis, não só a média: o que dói é o pior caso."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Onde o streaming ajuda mais? Em chats e telas de leitura, o ganho é óbvio. Em agentes, você mostra buscando documentos assim que a ferramenta começa."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "E em respostas muito longas, o SDK exige streaming, para a conexão não estourar o tempo limite. Você pode usar streaming por dentro, e receber só a mensagem final."
+  },
+  {
+   "id": "e2b",
+   "who": "narr",
+   "text": "Para um classificador que devolve uma palavra, o ganho é quase nenhum."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Três cuidados. Trate o evento de erro: ele pode chegar no meio do fluxo, depois de várias palavras."
+  },
+  {
+   "id": "f1b",
+   "who": "narr",
+   "text": "Esse é um modo de falha novo: o servidor já respondeu duzentos, tudo certo, e a resposta ainda pode quebrar depois. Para retomar, guarde o que já chegou, e peça a continuação a partir do último bloco de texto.",
+   "concept": true
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Cancele a requisição quando o usuário sair da tela, para não pagar por uma resposta que ninguém vai ler."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "E desligue o buffer de proxies no caminho. Um proxy que junta tudo antes de repassar desfaz o streaming sem você perceber.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Resumindo: streaming não deixa a resposta mais rápida, nem mais barata. Ele faz a primeira palavra chegar cedo. Meça o tempo até o primeiro texto, e trate erro e cancelamento."
+  }
+ ]
+}

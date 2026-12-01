@@ -5,6 +5,7 @@ ordem: 5
 resumo: "Sobreviver à queda de uma região inteira é uma escolha de quanto dado você aceita perder (RPO), quanto tempo aceita ficar fora (RTO) e quanto está disposto a pagar por isso."
 tempo_leitura: "12 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/03-senior/multi-regiao-e-dr.mp4
 ---
 
 ## Em um parágrafo

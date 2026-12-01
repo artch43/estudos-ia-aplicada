@@ -1,0 +1,341 @@
+{
+ "boxes": [
+  {
+   "id": "u",
+   "x": 330,
+   "y": 540,
+   "icon": "Users",
+   "born": "O seu assistente cresce-0.3",
+   "steps": [
+    [
+     "0",
+     "Usuários"
+    ],
+    [
+     "E um único cliente",
+     "Um script consumiu tudo"
+    ],
+    [
+     "Dê a cada usuário",
+     "Um balde por usuário"
+    ],
+    [
+     "Resumindo",
+     "Usuários"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Dê a cada usuário",
+     "steps": [
+      [
+       "0",
+       "Ana · 20/min"
+      ]
+     ]
+    },
+    {
+     "born": "Dê a cada usuário+0.5",
+     "steps": [
+      [
+       "0",
+       "Bruno · 20/min"
+      ]
+     ]
+    },
+    {
+     "born": "O script mal feito esgota",
+     "steps": [
+      [
+       "0",
+       "Script · balde vazio"
+      ]
+     ],
+     "hot": [
+      [
+       "O script mal feito",
+       "Resumindo"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "E um único cliente",
+     "O rate limit",
+     "red"
+    ],
+    [
+     "e os outros continuam",
+     "Resumindo",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "app",
+   "x": 960,
+   "y": 540,
+   "icon": "Gauge",
+   "born": "A sua aplicação precisa-0.3",
+   "steps": [
+    [
+     "0",
+     "Sua aplicação"
+    ],
+    [
+     "Faça a conta",
+     "Teto real?"
+    ],
+    [
+     "O seu teto real",
+     "~1.666 req/min (entrada)"
+    ],
+    [
+     "Aí entra um truque",
+     "Cache: 2 M → 10 M tokens"
+    ],
+    [
+     "Três detalhes",
+     "Balde de fichas"
+    ],
+    [
+     "Um salto brusco",
+     "Suba aos poucos"
+    ],
+    [
+     "As respostas trazem",
+     "Cabeçalhos: remaining"
+    ],
+    [
+     "E o SDK já repete",
+     "SDK respeita retry-after"
+    ],
+    [
+     "Por fim, duas camadas",
+     "Limite por usuário"
+    ],
+    [
+     "Resumindo",
+     "Sua aplicação"
+    ]
+   ],
+   "hot": [
+    [
+     "O seu teto real",
+     "Aí entra",
+     "sand"
+    ],
+    [
+     "Com oitenta por cento",
+     "E a saída",
+     "green"
+    ],
+    [
+     "Por fim, duas camadas",
+     "Resumindo",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "api",
+   "x": 1580,
+   "y": 540,
+   "icon": "Server",
+   "born": "O rate limit é a catraca-0.3",
+   "steps": [
+    [
+     "0",
+     "Catraca do provedor"
+    ],
+    [
+     "Na API do Claude",
+     "3 medidores"
+    ],
+    [
+     "do teto de gasto",
+     "Teto de gasto: sem retry"
+    ],
+    [
+     "O provedor limita",
+     "Limita a organização"
+    ],
+    [
+     "Resumindo",
+     "Catraca"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Requisições por minuto",
+     "steps": [
+      [
+       "0",
+       "RPM"
+      ],
+      [
+       "Pelas requisições",
+       "RPM · 10.000"
+      ]
+     ]
+    },
+    {
+     "born": "Tokens de entrada por minuto",
+     "steps": [
+      [
+       "0",
+       "ITPM"
+      ],
+      [
+       "Pela entrada",
+       "ITPM · 5 M ÷ 3.000 = 1.666"
+      ]
+     ],
+     "hot": [
+      [
+       "O seu teto real",
+       "Aí entra"
+      ]
+     ]
+    },
+    {
+     "born": "E tokens de saída por minuto",
+     "steps": [
+      [
+       "0",
+       "OTPM"
+      ],
+      [
+       "Pela saída",
+       "OTPM · 1 M ÷ 400 = 2.500"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "voltar com erro",
+     "E um único",
+     "red"
+    ],
+    [
+     "uma rajada curta pode dar",
+     "Um salto",
+     "red"
+    ],
+    [
+     "repetir não adianta",
+     "O comum",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "u",
+   "b": "app",
+   "born": "A sua aplicação precisa",
+   "sigs": [
+    [
+     "por dentro, repartir",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "O seu assistente cresce",
+     "E um único",
+     0.5,
+     "blue"
+    ],
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "app",
+   "b": "api",
+   "born": "O rate limit é a catraca",
+   "sigs": [
+    [
+     "Cada pergunta manda",
+     "blue"
+    ],
+    [
+     "uma rajada curta",
+     "blue"
+    ],
+    [
+     "uma rajada curta+0.3",
+     "blue"
+    ],
+    [
+     "uma rajada curta+0.6",
+     "red",
+     true
+    ],
+    [
+     "As respostas trazem",
+     "sand",
+     true
+    ]
+   ],
+   "bg": [
+    [
+     "O seu assistente cresce",
+     "E um único",
+     0.6,
+     "red"
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "E o menor teto efetivo",
+    "O menor teto manda"
+   ],
+   [
+    "Aí entra um truque",
+    "Cache não conta na entrada"
+   ],
+   [
+    "Três detalhes",
+    "Balde, saltos e teto de gasto"
+   ],
+   [
+    "As respostas trazem",
+    "Leia o painel"
+   ],
+   [
+    "Por fim, duas camadas",
+    "Proteja um usuário do outro"
+   ],
+   [
+    "Resumindo",
+    "Respeite a catraca. Reparta a cota."
+   ]
+  ],
+  "windows": [
+   [
+    "E o menor teto efetivo",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "O rate limit é a catraca",
+  "term": "Rate limit",
+  "def": "a catraca do provedor: um volume por minuto"
+ },
+ "posterTitle": "Rate limits",
+ "posterSub": "A catraca do provedor"
+}

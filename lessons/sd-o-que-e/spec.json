@@ -1,0 +1,349 @@
+{
+ "boxes": [
+  {
+   "id": "req",
+   "x": 420,
+   "y": 560,
+   "icon": "ClipboardList",
+   "born": "Passo um: entender-0.3",
+   "steps": [
+    [
+     "0",
+     "Requisitos"
+    ],
+    [
+     "Os requisitos funcionais",
+     "Funcionais: verbos"
+    ],
+    [
+     "Os não funcionais dizem",
+     "Não funcionais: números"
+    ],
+    [
+     "Passo dois: a conta",
+     "Requisitos com tamanho"
+    ],
+    [
+     "Resumindo",
+     "Requisitos"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "O usuário cola uma URL longa",
+     "steps": [
+      [
+       "0",
+       "Encurtar a URL"
+      ]
+     ],
+     "gone": "Os não funcionais dizem"
+    },
+    {
+     "born": "Quem abre a curta",
+     "steps": [
+      [
+       "0",
+       "Redirecionar"
+      ]
+     ],
+     "gone": "Os não funcionais dizem"
+    },
+    {
+     "born": "Latência: redirecionar",
+     "steps": [
+      [
+       "0",
+       "Latência < 100 ms"
+      ]
+     ],
+     "gone": "Passo dois: a conta"
+    },
+    {
+     "born": "Vazão: quatro mil",
+     "steps": [
+      [
+       "0",
+       "Vazão: 4 mil/s"
+      ]
+     ],
+     "gone": "Passo dois: a conta"
+    },
+    {
+     "born": "Disponibilidade: noventa",
+     "steps": [
+      [
+       "0",
+       "Disponibilidade 99,9%"
+      ]
+     ],
+     "gone": "Passo dois: a conta"
+    },
+    {
+     "born": "Durabilidade: nenhum",
+     "steps": [
+      [
+       "0",
+       "Nenhum link perdido"
+      ]
+     ],
+     "gone": "Passo dois: a conta"
+    }
+   ],
+   "hot": [
+    [
+     "E são eles que mais mudam",
+     "Passo dois",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "conta",
+   "x": 960,
+   "y": 560,
+   "icon": "Calculator",
+   "born": "Passo dois: a conta de guardanapo-0.3",
+   "steps": [
+    [
+     "0",
+     "Conta de guardanapo"
+    ],
+    [
+     "Sem escrever uma linha",
+     "Ler é o desafio · 100:1"
+    ],
+    [
+     "Um truque para fazer",
+     "1 M/dia ≈ 12/s"
+    ],
+    [
+     "Passo três",
+     "Conta de guardanapo"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Dá umas trinta e nove",
+     "steps": [
+      [
+       "0",
+       "Escrita · ~39/s"
+      ]
+     ]
+    },
+    {
+     "born": "São três mil e novecentas",
+     "steps": [
+      [
+       "0",
+       "Leitura · ~3.900/s"
+      ]
+     ],
+     "hot": [
+      [
+       "São três mil e novecentas",
+       "E o armazenamento"
+      ]
+     ]
+    },
+    {
+     "born": "Em um ano, seiscentos",
+     "steps": [
+      [
+       "0",
+       "Dados · 600 GB/ano · 3 TB em 5"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "Sem escrever uma linha",
+     "Um truque",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "des",
+   "x": 1540,
+   "y": 560,
+   "icon": "Network",
+   "born": "Passo três: comece-0.3",
+   "steps": [
+    [
+     "0",
+     "Servidor + banco"
+    ],
+    [
+     "talvez um cache",
+     "+ cache"
+    ],
+    [
+     "mais servidores, com um balanceador",
+     "+ balanceador + servidores"
+    ],
+    [
+     "E toda decisão",
+     "Trade-offs"
+    ],
+    [
+     "Resumindo",
+     "Desenho justificado"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Um cache deixa a leitura",
+     "steps": [
+      [
+       "0",
+       "Cache: rápido × dado velho"
+      ]
+     ]
+    },
+    {
+     "born": "Mais servidores aguentam mais",
+     "steps": [
+      [
+       "0",
+       "Servidores: aguenta × custo"
+      ]
+     ]
+    }
+   ],
+   "hot": [
+    [
+     "talvez um cache",
+     "Se um servidor",
+     "green"
+    ],
+    [
+     "Sempre diga",
+     "Resumindo",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "casa",
+   "x": 960,
+   "y": 200,
+   "icon": "House",
+   "born": "Antes de assentar-0.3",
+   "steps": [
+    [
+     "0",
+     "Planta da casa"
+    ],
+    [
+     "Uma casa de praia",
+     "Casa de praia × prédio"
+    ],
+    [
+     "System design é o planejamento",
+     "Planta do sistema"
+    ],
+    [
+     "Resumindo",
+     "Planta do sistema"
+    ]
+   ],
+   "hot": [
+    [
+     "E só depois desenha",
+     "Uma casa de praia",
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "req",
+   "b": "conta",
+   "born": "Passo dois: a conta",
+   "sigs": [
+    [
+     "Suponha cem milhões",
+     "blue"
+    ],
+    [
+     "Agora a leitura",
+     "blue"
+    ],
+    [
+     "E o armazenamento",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "conta",
+   "b": "des",
+   "born": "Passo três: comece",
+   "sigs": [
+    [
+     "Se a leitura é o desafio",
+     "sand"
+    ],
+    [
+     "Se um servidor não aguenta",
+     "sand"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "casa",
+   "b": "conta",
+   "born": "System design é o planejamento"
+  }
+ ],
+ "title": {
+  "y": 905,
+  "steps": [
+   [
+    "Passo um: entender",
+    "1. Requisitos"
+   ],
+   [
+    "Passo dois: a conta",
+    "2. Conta de guardanapo"
+   ],
+   [
+    "Passo três: comece",
+    "3. Comece simples"
+   ],
+   [
+    "E toda decisão",
+    "Todo design é um trade-off"
+   ],
+   [
+    "Resumindo",
+    "Requisitos primeiro. Números depois."
+   ]
+  ],
+  "windows": [
+   [
+    "Passo um: entender",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "System design é o planejamento",
+  "term": "System design",
+  "def": "quais peças, o que fazem, e como conversam"
+ },
+ "posterTitle": "O que é system design",
+ "posterSub": "A planta do sistema"
+}

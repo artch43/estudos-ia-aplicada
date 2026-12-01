@@ -1,0 +1,130 @@
+{
+ "title": "Rate limits",
+ "sub": "A catraca do provedor",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "O seu assistente cresce. Numa segunda de manhã, todo mundo pergunta ao mesmo tempo, e as chamadas começam a voltar com erro quatrocentos e vinte e nove: muitas requisições."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "E um único cliente, com um script mal feito, consumiu a cota inteira da sua empresa. Os outros ficaram sem resposta.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "O rate limit é a catraca do provedor: só deixa passar um certo volume por minuto.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "A sua aplicação precisa respeitar essa catraca. E, por dentro, repartir a cota entre os usuários, para ninguém furar a fila."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Na API do Claude, são três medidores por modelo. Requisições por minuto. Tokens de entrada por minuto. E tokens de saída por minuto."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "E o menor teto efetivo é o que manda.",
+   "concept": true
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Faça a conta. Uma conta numa faixa intermediária, usando o Haiku: dez mil requisições, cinco milhões de tokens de entrada, e um milhão de saída, por minuto."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Cada pergunta manda três mil tokens de entrada novos, e recebe quatrocentos de saída."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Pelas requisições, dez mil por minuto. Pela entrada, cinco milhões divididos por três mil: cerca de mil seiscentas e sessenta e seis. Pela saída, um milhão dividido por quatrocentos: duas mil e quinhentas."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "O seu teto real é mil seiscentas e sessenta e seis por minuto. E o gargalo é a entrada, não o número de chamadas.",
+   "concept": true
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Aí entra um truque: tokens lidos do cache não contam no limite de entrada. Com oitenta por cento de acerto, uma cota de dois milhões processa até dez milhões de tokens de entrada por minuto.",
+   "concept": true
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "E a saída é medida pelo que foi gerado de verdade. Pedir um teto alto de tokens de saída não gasta cota."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "Três detalhes surpreendem. O limite é um balde de fichas, reposto continuamente, não zerado a cada minuto. Por isso uma rajada curta pode dar quatrocentos e vinte e nove, mesmo abaixo do limite por minuto."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Um salto brusco de uso também pode dar erro. Suba o tráfego aos poucos, e comece os trabalhos em massa devagar."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "E o quatrocentos e vinte e nove do teto de gasto mensal é diferente: ele não traz o tempo de espera, e repetir não adianta. O comum traz o tempo de espera, e deve ser respeitado.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "As respostas trazem cabeçalhos com quanto resta da cota. Leia esses números, e desacelere antes de bater no limite, como quem olha o painel do carro antes de ficar sem gasolina."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "E o SDK já repete o quatrocentos e vinte e nove, esperando o tempo indicado pelo servidor."
+  },
+  {
+   "id": "g2b",
+   "who": "narr",
+   "text": "Então não escreva outro laço de retry por cima dele. Deixe o SDK esperar, e use os cabeçalhos para desacelerar antes."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Por fim, duas camadas de proteção. O provedor limita a sua organização inteira. Mas quem protege um usuário do outro é você."
+  },
+  {
+   "id": "h2",
+   "who": "narr",
+   "text": "Dê a cada usuário o seu próprio balde, com um limite por minuto. O script mal feito esgota só o balde dele, e os outros continuam sendo atendidos.",
+   "concept": true
+  },
+  {
+   "id": "h2b",
+   "who": "narr",
+   "text": "E dá para separar ambientes. Com workspaces, você define limites menores para os testes, e protege a produção de um teste que saiu do controle."
+  },
+  {
+   "id": "h2c",
+   "who": "narr",
+   "text": "Assim, um erro num lugar não derruba os outros.",
+   "concept": true
+  },
+  {
+   "id": "i1",
+   "who": "narr",
+   "text": "Resumindo: três medidores, e o menor manda. O cache aumenta a vazão. Respeite o tempo de espera, leia os cabeçalhos, e limite cada usuário por dentro."
+  }
+ ]
+}

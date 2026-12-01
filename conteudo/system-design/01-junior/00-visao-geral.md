@@ -74,6 +74,82 @@ Cada peça tem um motivo: o cache existe porque o banco é lento e caro; o balan
 
 Repare que o desenho não tem nada exótico. O trabalho de system design está em decidir o tamanho de cada caixa, o que fica onde, e o que acontece quando uma delas falha.
 
+## Quiz: System Design Júnior
+
+Pense na resposta antes de abrir. Cada pergunta aplica um tópico da etapa a um caso novo; se errar, o link leva ao tópico.
+
+<details class="quiz">
+<summary><span class="quiz-n">1</span> Pediram para você "desenhar um sistema de agendamento de consultas". Antes de escolher banco ou cache, o que você precisa descobrir?</summary>
+
+Os requisitos. Os funcionais (o que o sistema faz) e, principalmente, os não funcionais: quantos usuários, que latência, que disponibilidade, que custo. São eles que mais influenciam o desenho. Depois, a conta de guardanapo transforma "muitos usuários" em requisições por segundo.
+
+Reveja: [O que é system design](01-o-que-e-system-design.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">2</span> Um app no Brasil chama uma API hospedada nos Estados Unidos e cada primeira requisição demora bem mais que as seguintes. O que acontece antes de o HTTP começar?</summary>
+
+DNS, depois TCP e depois TLS, cada um com idas e voltas pela rede. TCP e TLS custam cerca de uma ida e volta cada, e com 150 ms de distância isso pesa. As seguintes reaproveitam a conexão e o DNS em cache.
+
+Reveja: [O caminho de uma requisição](02-caminho-de-uma-requisicao.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">3</span> O app de pagamento perdeu a conexão depois de enviar um POST /pagamentos e tentou de novo. O cliente foi cobrado duas vezes. Como evitar?</summary>
+
+POST não é idempotente. Use uma chave de idempotência: o cliente manda o mesmo identificador nas duas tentativas, e o servidor reconhece que já processou e devolve o mesmo resultado.
+
+Reveja: [APIs](03-apis.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">4</span> A consulta "pedidos do cliente 42" ficou lenta quando a tabela passou de 10 milhões de linhas. Qual o primeiro passo?</summary>
+
+Rodar EXPLAIN para ver se ela varre a tabela inteira, e criar um índice em cliente_id. O índice B-tree troca espaço e escritas um pouco mais lentas por leituras muito mais rápidas: em vez de varrer milhões de linhas, desce 3 ou 4 níveis.
+
+Reveja: [Bancos de dados](04-bancos-de-dados.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">5</span> A taxa de acerto do seu cache subiu de 90% para 99%. O que acontece com a carga no banco?</summary>
+
+Cai para um décimo. Com 90%, 10 em cada 100 leituras vão ao banco; com 99%, só 1. Por isso a taxa de acerto é o número que manda num cache.
+
+Reveja: [Cache](05-cache.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">6</span> Você pôs três servidores atrás de um balanceador, e os usuários começaram a perder o carrinho de compras. Por quê?</summary>
+
+O carrinho estava na memória de um servidor, e o balanceador mandou o clique seguinte para outro. Para escalar na horizontal, os servidores precisam ser sem estado: o carrinho vai para um Redis ou para o banco.
+
+Reveja: [Escalabilidade](06-escalabilidade.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">7</span> Seus pedidos têm custos muito diferentes: a maioria leva 10 ms, alguns relatórios levam 2 s. O round robin deixa um servidor sobrecarregado. Que algoritmo ajuda?</summary>
+
+Menos conexões (least connections): manda cada pedido para o servidor com menos pedidos em andamento naquele momento. O round robin ignora o custo de cada pedido.
+
+Reveja: [Load balancer](07-load-balancer.md)
+
+</details>
+
+<details class="quiz">
+<summary><span class="quiz-n">8</span> O painel mostra latência média de 80 ms, e mesmo assim os usuários reclamam de lentidão. O que olhar?</summary>
+
+Os percentis. A média esconde a cauda: o p99 pode estar em segundos. E se cada página faz muitas chamadas internas, a chance de pegar pelo menos uma lenta se multiplica.
+
+Reveja: [Números de latência](08-numeros-de-latencia.md)
+
+</details>
+
 ## Vídeos para estudar
 
 - **"8 Most Important System Design Concepts You Should Know"**, canal ByteByteGo, cerca de 6 minutos, em inglês. Resumo rápido dos conceitos centrais, bom como mapa antes de entrar nos tópicos. https://www.youtube.com/watch?v=BTjxUS_PylA

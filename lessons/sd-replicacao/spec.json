@@ -1,0 +1,333 @@
+{
+ "boxes": [
+  {
+   "id": "ld",
+   "x": 620,
+   "y": 420,
+   "icon": "Crown",
+   "born": "Todas as escritas vão para o líder-0.3",
+   "steps": [
+    [
+     "0",
+     "Líder"
+    ],
+    [
+     "A segunda é multi líder",
+     "Líder · região A"
+    ],
+    [
+     "A terceira é sem líder",
+     "Réplica 1"
+    ],
+    [
+     "Agora, o atraso",
+     "Líder"
+    ],
+    [
+     "ler as próprias escritas",
+     "Leituras da Ana vão ao líder"
+    ],
+    [
+     "Por fim, o ponto frágil",
+     "Líder caiu"
+    ],
+    [
+     "se o líder antigo volta",
+     "Dois líderes · split brain"
+    ],
+    [
+     "Resumindo",
+     "Líder"
+    ]
+   ],
+   "hot": [
+    [
+     "Por fim, o ponto frágil",
+     "Se o seguidor",
+     "red"
+    ],
+    [
+     "Isso se chama split brain",
+     "Resumindo",
+     "red"
+    ],
+    [
+     "ler as próprias escritas",
+     "Outra anomalia",
+     "green"
+    ]
+   ]
+  },
+  {
+   "id": "f1",
+   "x": 1300,
+   "y": 300,
+   "icon": "Copy",
+   "born": "manda as mudanças para os seguidores-0.3",
+   "steps": [
+    [
+     "0",
+     "Seguidor 1"
+    ],
+    [
+     "A segunda é multi líder",
+     "Líder · região B"
+    ],
+    [
+     "A terceira é sem líder",
+     "Réplica 2"
+    ],
+    [
+     "Agora, o atraso",
+     "Seguidor 1 · em dia"
+    ],
+    [
+     "um seguidor assume",
+     "Seguidor 1 → novo líder"
+    ],
+    [
+     "Resumindo",
+     "Seguidor"
+    ]
+   ],
+   "hot": [
+    [
+     "duas regiões podem mudar",
+     "e aí há conflitos",
+     "red"
+    ],
+    [
+     "um seguidor assume",
+     "Se o seguidor",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "id": "f2",
+   "x": 1300,
+   "y": 620,
+   "icon": "Copy",
+   "born": "manda as mudanças para os seguidores-0.1",
+   "steps": [
+    [
+     "0",
+     "Seguidor 2"
+    ],
+    [
+     "A terceira é sem líder",
+     "Réplica 3"
+    ],
+    [
+     "Agora, o atraso",
+     "Seguidor 2 · atrasado"
+    ],
+    [
+     "A foto antiga volta",
+     "Foto antiga!"
+    ],
+    [
+     "A garantia que resolve",
+     "Seguidor 2"
+    ],
+    [
+     "Resumindo",
+     "Seguidor"
+    ]
+   ],
+   "hot": [
+    [
+     "A foto antiga volta",
+     "A garantia",
+     "red"
+    ],
+    [
+     "O comentário que apareceu, some",
+     "A garantia de leituras",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "ana",
+   "x": 330,
+   "y": 800,
+   "icon": "UserRound",
+   "born": "A Ana muda a foto-0.3",
+   "steps": [
+    [
+     "0",
+     "Ana muda a foto"
+    ],
+    [
+     "recarrega a página",
+     "Ana recarrega"
+    ],
+    [
+     "Outra anomalia",
+     "Usuário recarrega 2×"
+    ],
+    [
+     "E a de prefixo",
+     "Pergunta antes da resposta"
+    ],
+    [
+     "Por fim",
+     "Usuário"
+    ]
+   ],
+   "hot": [
+    [
+     "A foto antiga volta",
+     "A garantia",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "lag",
+   "x": 960,
+   "y": 860,
+   "icon": "Timer",
+   "born": "se chama lag de replicação-0.3",
+   "steps": [
+    [
+     "0",
+     "Lag · milissegundos"
+    ],
+    [
+     "Sob carga, pode chegar",
+     "Lag · segundos"
+    ],
+    [
+     "A consequência é a consistência",
+     "Consistência eventual"
+    ],
+    [
+     "Resumindo",
+     "Lag"
+    ]
+   ],
+   "hot": [
+    [
+     "A consequência é a consistência",
+     "E isso cria",
+     "sand"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "ld",
+   "b": "f1",
+   "born": "manda as mudanças para os seguidores",
+   "sigs": [
+    [
+     "manda as mudanças",
+     "blue"
+    ],
+    [
+     "Agora, o atraso",
+     "blue"
+    ],
+    [
+     "ler as próprias escritas",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "ld",
+   "b": "f2",
+   "born": "manda as mudanças para os seguidores+0.2",
+   "sigs": [
+    [
+     "manda as mudanças+0.2",
+     "blue"
+    ],
+    [
+     "Sob carga, pode chegar",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "ana",
+   "b": "ld",
+   "born": "A Ana muda a foto",
+   "sigs": [
+    [
+     "A Ana muda a foto",
+     "blue"
+    ],
+    [
+     "ler as próprias escritas+0.5",
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "ana",
+   "b": "f2",
+   "born": "recarrega a página",
+   "sigs": [
+    [
+     "recarrega a página",
+     "blue"
+    ],
+    [
+     "A foto antiga volta",
+     "red",
+     true
+    ]
+   ]
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "São três arquiteturas",
+    "Três arquiteturas"
+   ],
+   [
+    "Agora, o atraso",
+    "Lag de replicação"
+   ],
+   [
+    "E isso cria anomalias",
+    "Anomalias e garantias"
+   ],
+   [
+    "Por fim, o ponto frágil",
+    "Failover"
+   ],
+   [
+    "Resumindo",
+    "Cópias para ler e sobreviver."
+   ]
+  ],
+  "windows": [
+   [
+    "São três arquiteturas",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "Replicação é guardar",
+  "term": "Replicação",
+  "def": "a mesma informação em mais de uma máquina"
+ },
+ "posterTitle": "Replicação",
+ "posterSub": "Cópias em várias máquinas"
+}

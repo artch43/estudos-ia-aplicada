@@ -1,0 +1,145 @@
+{
+ "title": "Evals no CI",
+ "sub": "O portão de qualidade",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Você montou um golden set. Mas ele só ajuda se alguém lembrar de rodar. E numa sexta à tarde, com pressa, ninguém lembra."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Uma pessoa do time muda o prompt, abre um pull request, e a mudança entra. Na segunda, as respostas sobre reembolso pioraram.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "A saída é colocar os evals no CI: o golden set rodando sozinho a cada mudança no projeto.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Como um segurança na porta, que só deixa o código entrar se a qualidade não tiver caído desde a última vez."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "O ciclo é simples. Alguém abre um pull request que mexe no prompt, no modelo ou na busca. O CI dispara a execução."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "A ferramenta de evals roda todos os casos do golden set, corrige cada um, e calcula a taxa de aprovação."
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "E compara com um limite. Acima do limite, a mudança pode entrar. Abaixo, o job falha, e o pull request fica bloqueado.",
+   "concept": true
+  },
+  {
+   "id": "c3b",
+   "who": "narr",
+   "text": "Rodar evals custa dinheiro: cada caso chama o modelo, e o juiz chama de novo. Por isso o CI só dispara quando algo relevante muda."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "Veja o portão funcionando. Vinte casos, limite de noventa por cento."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Na primeira execução, dezoito passam. Noventa por cento. O script termina com código zero: passou."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Na segunda, só quinze passam. Setenta e cinco por cento. O script termina com código cem: falhou, e o CI bloqueia.",
+   "concept": true
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "O CI não lê relatórios. Ele só olha o código de saída. Zero é sucesso. Qualquer outro número é falha."
+  },
+  {
+   "id": "d5",
+   "who": "narr",
+   "text": "No Promptfoo, por exemplo, o comando de eval sai com código cem quando a taxa fica abaixo do limite que você configura."
+  },
+  {
+   "id": "d5b",
+   "who": "narr",
+   "text": "No exemplo, baixar o limite para setenta faria a mesma execução passar. O número decide tudo."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "E qual limite usar? Noventa? Noventa e cinco? É uma decisão de produto."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "Cem por cento, com um juiz LLM, costuma gerar alarme falso: o juiz erra de vez em quando, e o pull request fica preso sem motivo.",
+   "concept": true
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E tem o ruído: passou ontem, falhou hoje, sem ninguém mudar nada. Modelos variam entre execuções."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Para lidar com isso, rode os casos instáveis algumas vezes, e decida pela maioria. Use cache para não pagar de novo pelo que não mudou."
+  },
+  {
+   "id": "f3",
+   "who": "narr",
+   "text": "E controle o custo. Filtre por caminho: só rode os evals quando o pull request mexer em prompt, modelo ou busca. Rode um conjunto menor no pull request, e o completo à noite.",
+   "concept": true
+  },
+  {
+   "id": "f3b",
+   "who": "narr",
+   "text": "Pense em duas camadas. A barata e determinística roda em todo pull request: formato válido, fatos obrigatórios, recusa nas perguntas fora do escopo."
+  },
+  {
+   "id": "f3c",
+   "who": "narr",
+   "text": "A camada cara, com juiz LLM e métricas de busca, roda só quando prompts ou busca mudam, ou à noite."
+  },
+  {
+   "id": "f3d",
+   "who": "narr",
+   "text": "Cuidado com o cache: se você trocou o prompt e o cache devolve a resposta antiga, o teste passa sem ter testado nada. A chave do cache precisa incluir o prompt e o modelo.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Dois detalhes que fazem toda a diferença."
+  },
+  {
+   "id": "g2",
+   "who": "narr",
+   "text": "Marque o job como obrigatório na proteção da branch. Sem isso, o bloqueio é só visual: o botão de merge continua funcionando."
+  },
+  {
+   "id": "g3",
+   "who": "narr",
+   "text": "E guarde os resultados de cada execução. Uma queda de um ponto por semana não dispara o limite, mas aparece na tendência.",
+   "concept": true
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: o golden set roda sozinho a cada pull request relevante, compara a taxa de aprovação com um limite, e bloqueia a mudança se a qualidade cair. Com job obrigatório, cache e histórico."
+  }
+ ]
+}

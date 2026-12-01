@@ -1,0 +1,308 @@
+{
+ "boxes": [
+  {
+   "id": "q",
+   "x": 330,
+   "y": 540,
+   "icon": "Search",
+   "born": "O cliente digita-0.3",
+   "steps": [
+    [
+     "0",
+     "tênis de corrida vermelho"
+    ],
+    [
+     "Passo um: analisar",
+     "tênis · corr · vermelho"
+    ],
+    [
+     "O padrão é o BM25",
+     "Ordenar por relevância"
+    ],
+    [
+     "Passo quatro: o motor",
+     "Busca em todos os shards"
+    ],
+    [
+     "Resumindo",
+     "Busca"
+    ]
+   ],
+   "hot": [
+    [
+     "varre os dois milhões",
+     "Um motor",
+     "red"
+    ],
+    [
+     "Se o produto foi indexado",
+     "Passo dois",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "ix",
+   "x": 960,
+   "y": 540,
+   "icon": "BookOpen",
+   "born": "o índice invertido-0.3",
+   "steps": [
+    [
+     "0",
+     "Índice invertido"
+    ],
+    [
+     "Passo dois: construir",
+     "Termo → documentos"
+    ],
+    [
+     "Passo três",
+     "Ranking"
+    ],
+    [
+     "Passo quatro",
+     "Shards e réplicas"
+    ],
+    [
+     "Passo cinco",
+     "Cópia derivada"
+    ],
+    [
+     "os dois divergem",
+     "Preço antigo!"
+    ],
+    [
+     "As saídas",
+     "Eventos · outbox · CDC"
+    ],
+    [
+     "E nem toda busca",
+     "Ou a busca do banco"
+    ],
+    [
+     "Resumindo",
+     "Índice"
+    ]
+   ],
+   "rows": [
+    {
+     "born": "Tênis aponta para",
+     "steps": [
+      [
+       "0",
+       "tênis → 1, 7, 9"
+      ]
+     ],
+     "gone": "Passo três"
+    },
+    {
+     "born": "Corr aponta para",
+     "steps": [
+      [
+       "0",
+       "corr → 7, 12"
+      ]
+     ],
+     "gone": "Passo três"
+    },
+    {
+     "born": "Vermelho, para sete",
+     "steps": [
+      [
+       "0",
+       "vermelho → 7, 30"
+      ]
+     ],
+     "gone": "Passo três",
+     "hot": [
+      [
+       "o produto sete aparece",
+       "Passo três"
+      ]
+     ]
+    },
+    {
+     "born": "Termos raros pesam mais",
+     "steps": [
+      [
+       "0",
+       "Raro pesa mais"
+      ]
+     ],
+     "gone": "Passo quatro"
+    },
+    {
+     "born": "Repetir a palavra ajuda",
+     "steps": [
+      [
+       "0",
+       "Repetir satura"
+      ]
+     ],
+     "gone": "Passo quatro"
+    },
+    {
+     "born": "documentos longos são normalizados",
+     "steps": [
+      [
+       "0",
+       "Longos normalizados"
+      ]
+     ],
+     "gone": "Passo quatro"
+    }
+   ],
+   "hot": [
+    [
+     "o produto sete aparece",
+     "Passo três",
+     "green"
+    ],
+    [
+     "os dois divergem",
+     "As saídas",
+     "red"
+    ]
+   ]
+  },
+  {
+   "id": "db",
+   "x": 1580,
+   "y": 540,
+   "icon": "Database",
+   "born": "Um comando de banco-0.3",
+   "steps": [
+    [
+     "0",
+     "Banco · 2 M produtos"
+    ],
+    [
+     "O banco é a fonte",
+     "Fonte da verdade"
+    ],
+    [
+     "O preço mudou no banco",
+     "Preço novo"
+    ],
+    [
+     "E nem toda busca",
+     "PostgreSQL: busca de texto"
+    ],
+    [
+     "Resumindo",
+     "Banco"
+    ]
+   ],
+   "hot": [
+    [
+     "varre os dois milhões",
+     "Um motor",
+     "red"
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  {
+   "a": "q",
+   "b": "ix",
+   "born": "o índice invertido",
+   "sigs": [
+    [
+     "A busca cruza as listas",
+     "blue"
+    ],
+    [
+     "A busca vai a todos",
+     "blue"
+    ]
+   ],
+   "bg": [
+    [
+     "Resumindo",
+     "end-1",
+     2.4,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "a": "db",
+   "b": "ix",
+   "born": "Passo cinco",
+   "sigs": [
+    [
+     "O preço mudou",
+     "red"
+    ],
+    [
+     "publicar um evento",
+     "sand"
+    ],
+    [
+     "o padrão outbox",
+     "sand"
+    ],
+    [
+     "o CDC",
+     "sand"
+    ]
+   ]
+  },
+  {
+   "a": "q",
+   "b": "db",
+   "born": "Um comando de banco",
+   "sigs": [
+    [
+     "varre os dois milhões",
+     "red"
+    ]
+   ],
+   "gone": "Um motor de busca faz"
+  }
+ ],
+ "title": {
+  "y": 96,
+  "steps": [
+   [
+    "Passo um: analisar",
+    "1. Analisar o texto"
+   ],
+   [
+    "Passo dois: construir",
+    "2. Índice invertido"
+   ],
+   [
+    "Passo três",
+    "3. Ranking com BM25"
+   ],
+   [
+    "Passo quatro",
+    "4. O motor"
+   ],
+   [
+    "Passo cinco",
+    "5. Sincronizar com o banco"
+   ],
+   [
+    "Resumindo",
+    "Índice invertido. Mesmo analisador."
+   ]
+  ],
+  "windows": [
+   [
+    "Passo um: analisar",
+    "end"
+   ]
+  ]
+ },
+ "reveal": {
+  "at": "o índice invertido",
+  "term": "Índice invertido",
+  "def": "cada palavra aponta para os documentos que a contêm"
+ },
+ "posterTitle": "Busca",
+ "posterSub": "O índice remissivo"
+}

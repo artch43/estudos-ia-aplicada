@@ -7,6 +7,7 @@ export type Dados = {
   ordem: number;
   resumo: string;
   tempo_leitura?: string;
+  video?: string;
   atualizado_em?: string;
 };
 export type Entrada = { id: string; data: Dados; body: string };
@@ -21,7 +22,7 @@ export type Etapa = {
   nome: string;
   visaoGeral: Entrada;
   topicos: Entrada[];
-  projeto: { titulo: string; ancora: string } | null;
+  quiz: { titulo: string; ancora: string } | null;
 };
 
 const pastaDe = (id: string) => id.split('/').slice(0, -1).join('/');
@@ -36,7 +37,7 @@ export function trilhaDe(id: string): Trilha {
 }
 const ehVisaoGeral = (id: string) => id.endsWith('/00-visao-geral');
 
-export function extrairProjeto(body: string): { titulo: string; ancora: string } | null {
+export function extrairQuiz(body: string): { titulo: string; ancora: string } | null {
   let cerca: string | null = null;
   for (const linha of body.split('\n')) {
     const f = linha.match(/^ {0,3}(`{3,}|~{3,})/);
@@ -46,7 +47,7 @@ export function extrairProjeto(body: string): { titulo: string; ancora: string }
       continue;
     }
     if (cerca !== null) continue;
-    const m = linha.match(/^## +(Projeto prático: *(.+?))\s*#*\s*$/i);
+    const m = linha.match(/^## +(Quiz: *(.+?))\s*#*\s*$/i);
     if (m) return { titulo: m[2], ancora: new GithubSlugger().slug(m[1]) };
   }
   return null;
@@ -68,7 +69,7 @@ export function montarEtapas(todas: Entrada[], trilha: Trilha = 'ia-aplicada'): 
       nome: resto.join(' · '),
       visaoGeral,
       topicos: doGrupo.filter((e) => !ehVisaoGeral(e.id)).sort((a, b) => a.data.ordem - b.data.ordem),
-      projeto: extrairProjeto(visaoGeral.body),
+      quiz: extrairQuiz(visaoGeral.body),
     };
   });
 }

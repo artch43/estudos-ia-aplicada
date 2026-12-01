@@ -5,6 +5,7 @@ ordem: 4
 resumo: "Resiliência é o conjunto de defesas que impede uma falha pequena de virar uma queda geral: timeouts, retries com backoff e jitter, circuit breaker, bulkheads, backpressure e load shedding."
 tempo_leitura: "14 min"
 atualizado_em: 2026-11-29
+video: videos/system-design/03-senior/resiliencia.mp4
 ---
 
 ## Em um parágrafo

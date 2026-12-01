@@ -1,0 +1,113 @@
+{
+ "title": "Load balancer",
+ "sub": "O recepcionista do restaurante",
+ "lang": "pt",
+ "lines": [
+  {
+   "id": "a1",
+   "who": "narr",
+   "text": "Um restaurante com vários garçons. Se todo cliente corre para o mesmo garçom, ele se afoga, e os outros ficam parados."
+  },
+  {
+   "id": "a2",
+   "who": "narr",
+   "text": "Por isso existe o recepcionista: ele fica na porta, olha quem está livre, e manda cada cliente para uma mesa. Se um garçom passa mal, para de mandar gente para ele.",
+   "concept": true
+  },
+  {
+   "id": "b1",
+   "who": "narr",
+   "text": "Em software, esse recepcionista é o load balancer, o balanceador de carga. Ele recebe todos os pedidos num endereço único, e distribui entre vários servidores iguais.",
+   "concept": true
+  },
+  {
+   "id": "b2",
+   "who": "narr",
+   "text": "Passo a passo: o cliente manda o pedido para o endereço do balanceador. O balanceador escolhe um servidor, repassa o pedido, recebe a resposta e devolve ao cliente. O cliente nem sabe quantos servidores existem."
+  },
+  {
+   "id": "b2x017",
+   "who": "narr",
+   "text": "Do lado de fora, parece um servidor só. Do lado de dentro, você pode adicionar ou retirar servidores sem que ninguém perceba."
+  },
+  {
+   "id": "c1",
+   "who": "narr",
+   "text": "Existem dois tipos. O de camada quatro olha só o IP e a porta, e repassa os bytes. É rápido e simples."
+  },
+  {
+   "id": "c2",
+   "who": "narr",
+   "text": "O de camada sete entende HTTP. Ele pode mandar o caminho barra api para um grupo de servidores, e barra imagens para outro. Decide por caminho, por nome e por cabeçalhos.",
+   "concept": true
+  },
+  {
+   "id": "c3",
+   "who": "narr",
+   "text": "O de camada sete é um proxy reverso: um intermediário do lado do servidor, que também pode terminar o TLS e guardar respostas em cache."
+  },
+  {
+   "id": "d1",
+   "who": "narr",
+   "text": "E como ele escolhe o servidor? O padrão simples é o rodízio: A, B, C, A, B, C. Funciona quando os servidores são iguais e os pedidos parecidos."
+  },
+  {
+   "id": "d2",
+   "who": "narr",
+   "text": "Mas os pedidos têm custos diferentes. Um relatório pesado demora dez vezes mais que uma consulta simples. O rodízio ignora isso, e um servidor acumula o trabalho pesado."
+  },
+  {
+   "id": "d3",
+   "who": "narr",
+   "text": "Aí entra o menos conexões: manda para o servidor com menos pedidos em andamento naquele momento. Quando os pedidos são desiguais, ele equilibra melhor.",
+   "concept": true
+  },
+  {
+   "id": "d3x018",
+   "who": "narr",
+   "text": "Numa simulação com trezentos pedidos, a maioria curta e alguns dez vezes mais longos, o menos conexões deixou os três servidores com cargas bem mais parecidas que o rodízio."
+  },
+  {
+   "id": "d4",
+   "who": "narr",
+   "text": "Há também o rodízio com pesos, para servidores de capacidades diferentes, e o hash do IP, que mantém o mesmo cliente no mesmo servidor. O nginx, por exemplo, usa rodízio por padrão, e oferece os outros."
+  },
+  {
+   "id": "e1",
+   "who": "narr",
+   "text": "Agora, a saúde. O balanceador faz verificações: a cada poucos segundos, chama um endereço de saúde em cada servidor. Se um falha algumas vezes seguidas, sai da roda."
+  },
+  {
+   "id": "e2",
+   "who": "narr",
+   "text": "São os health checks ativos. Os passivos observam os pedidos reais: se um servidor começa a devolver erros, ele é afastado.",
+   "concept": true
+  },
+  {
+   "id": "e2x019",
+   "who": "narr",
+   "text": "Quando o servidor volta a responder bem, ele retorna à roda, automaticamente."
+  },
+  {
+   "id": "f1",
+   "who": "narr",
+   "text": "E quem balanceia o balanceador? Se ele for uma máquina só, virou o ponto único de falha do sistema inteiro."
+  },
+  {
+   "id": "f2",
+   "who": "narr",
+   "text": "Por isso o balanceador também precisa ser redundante: dois ou mais, com um assumindo se o outro cair. Nas nuvens, o serviço gerenciado já cuida disso.",
+   "concept": true
+  },
+  {
+   "id": "g1",
+   "who": "narr",
+   "text": "Um último cuidado: sessões grudentas, que prendem um cliente a um servidor, parecem práticas, mas atrapalham a distribuição, e quebram quando aquele servidor cai. Prefira servidores sem estado."
+  },
+  {
+   "id": "h1",
+   "who": "narr",
+   "text": "Resumindo: o load balancer recebe num endereço único e distribui entre servidores iguais. Camada quatro ou sete, rodízio ou menos conexões, verificações de saúde, e redundância nele também."
+  }
+ ]
+}
